@@ -1,0 +1,2 @@
+PASS levels.expected.txt
+PASS introduced spurious polar survivor rejected on 20 levels
