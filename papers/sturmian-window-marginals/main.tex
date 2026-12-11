@@ -1,0 +1,65 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Finite Sturmian window laws]{Conditioning and observation costs for finite Sturmian window laws}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Sturmian word, Farey sequence, random word, marginal problem, hypothesis testing}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}On the length-$L$ factors of an irrational rotation word, individual site means determine a law on entire words. We compute the sharp total variation modulus of this inversion and the interval of attainable common means. At consecutive Fibonacci endpoint laws, tests using one site, two sites, or a complete word have different sample orders. Each test uses independent preparations and may select positions adaptively.\end{abstract}
+\maketitle
+\section{The window simplex}
+Fix $L\ge1$ and irrational $0<\alpha<1$. The allowed words have digits
+\begin{equation}\label{digits}
+ w_i(t)=\lfloor t+i\alpha\rfloor-\lfloor t+(i-1)\alpha\rfloor,\quad 1\le i\le L,\quad 0\le t<1.
+\end{equation}
+A preparation is an arbitrary law on these words. No stationarity or distribution on the phase is prescribed. Denote its site means by $m_i$. The Sturmian factor simplex and its partial-sum matrices are established results of O'Bryant \cite{ob}. Farey chambers for rotation languages occur in Frid and Jamet \cite{fj}. We use both structures to measure the conditioning of marginal inversion.
+\begin{proposition}\label{p:means}
+Let $a/b<\alpha<c/d$ be its neighbors in the Farey sequence of order $L$, including $0/1,1/1$. The map from window laws to site means is injective. Constant site means $p$ occur precisely on $[a/b,c/d]$. Their laws are affine mixtures of the two rational periodic endpoint laws. They have full support precisely in the open interval.
+\end{proposition}
+\begin{proof}
+The cuts $\theta_j=1-\{j\alpha\}$, $1\le j\le L$, are distinct interior points. The $j$th prefix sum of the word equals $\lfloor j\alpha\rfloor+\mathbf1_{t\ge\theta_j}$. Thus the $L+1$ successive phase intervals give distinct words. The tail masses at these cuts are
+\begin{equation}\label{tails}
+ T_j=\sum_{i=1}^j m_i-\lfloor j\alpha\rfloor .
+\end{equation}
+Sorting cuts and differencing successive tails, bracketed by $1,0$, recovers the law. For constant means, $\lfloor j\alpha\rfloor\le jp\le\lceil j\alpha\rceil$; intersecting over $j\le L$ gives exactly the nearest fractions as bounds. Throughout the open Farey chamber neither a cut collision nor passage through zero occurs, so the word set is fixed. At either rational endpoint choose a generic phase avoiding all periodic discontinuities. Every one of its finite orbit words persists as the slope approaches the interior. A uniform choice among the periodic phases gives mean equal to that rational slope at every site. Their mixtures give the required interval and injectivity forces those mixtures. Uniform phase at $\alpha$ gives full support. Every other interior point is a strict mixture of that law and an endpoint; either endpoint has period at most $L$ and omits a word.
+\end{proof}
+At fixed $L$ the equal-mean preparations even have matching length-$(L-1)$ prefix and suffix laws, by their periodic mixture representation. A word from such a preparation can be extended to an irrational full trajectory; invariance of the resulting full law is a separate question.
+One can also recognize the hypothesis among minimal aperiodic binary subshifts. If equal site means determine the window law for every $L$, the number of words is at most $L+1$: a shift-invariant probability exists by compact averaging and has full support by minimality. A matrix with columns $(1,w_1,\ldots,w_L)$ for more than $L+1$ words has a nonzero kernel vector. Small perturbations in either direction of the positive invariant window law would preserve its common means. By the Morse--Hedlund complexity bound there are at least $L+1$ words. Equality at every length characterizes Sturmian languages \cite{mh}; conversely Proposition~\ref{p:means} gives uniqueness even for unequal means.
+\section{Sharp reconstruction error}
+\begin{theorem}
+Put $s=\min(b,d)$ and $K=s(L+1-s)$. Among unrestricted pairs of window laws whose site means differ in maximum norm by at most $\eta\ge0$, the maximum total variation distance is $\min(1,K\eta)$. For two constant-mean preparations it is $K\min(\eta,1/(bd))$.
+\end{theorem}
+\begin{proof}
+For two laws put $U_j=\sum_{i\le j}(m_i-m'_i)$ and $U_0=0$. Equation~\eqref{tails} shows that twice the total variation distance is the sum of $|U_j-U_k|$ around the circular cut order, with $0$ the index at both ends. Each term is at most $|j-k|\,\|m-m'\|_\infty$. When all coordinate differences are identical, each bound is tight. To evaluate their sum use the rational endpoint laws. A primitive mechanical word of numerator and denominator coprime has least period its denominator: the integer count of ones in any shorter repeated period would force that denominator to divide its length. Each endpoint law is therefore uniform on respectively $b,d$ distinct words ($L\ge b,d$). Their union contains all $L+1$ words by Proposition~\ref{p:means}, so their overlap has size $b+d-L-1$. Their TV distance is $1-(b+d-L-1)/\max(b,d)$. Their mean gap is $1/(bd)$ by the determinant identity for adjacent Farey fractions. The ratio simplifies to $K$.
+For general laws the linear inverse in~\eqref{tails} applied to the all-ones difference gives a signed mass vector of sum zero. Its positive and negative parts each have mass $K$ by the just-computed slope. Dividing both by $K$ yields disjoint laws with mean gap $1/K$. Mixing both with the same fixed law supplies the entire first line segment. For constant-mean laws Proposition~\ref{p:means} makes their distance linear in $|p-p'|$ on the indicated interval.
+\end{proof}
+For example, at $\alpha=(3-\sqrt5)/2$, $L=3$, the words $001,010,100,101$ have respective masses $1-2p,p,1-2p,3p-1$. The slope of joint TV as a function of the common-mean difference is four.
+\section{Testing the periodic endpoints}
+\begin{theorem}
+Let $\alpha=(3-\sqrt5)/2$ and let $L$ tend to infinity through Fibonacci numbers. Compare the two endpoint laws with equal prior and target error at most $1/3$, using fresh independent windows. With access to one site of each window the required number of windows is $\Theta(L^4)$; for at most two sites it is $\Theta(L)$; for the entire window it is $\Theta(1)$.
+\end{theorem}
+\begin{proof}
+The convergents of $[0;2,1,1,\ldots]$ have consecutive Fibonacci denominators. Let $b$ denote the preceding denominator, so $b\asymp L$ and the two endpoints differ by $1/(bL)$. They stay bounded away from $0,1$. For a single read every site is Bernoulli with the same parameter under each alternative. A midpoint threshold and the variance bound suffice with $O((bL)^2)$ draws. Conversely one-draw relative entropy is bounded by chi-square, hence $O((bL)^{-2})$. The chain rule for adaptive choices and Pinsker's inequality give the matching lower bound.
+Use zero-based site indices $0,b$ in each two-read trial. They agree under period $b$. Under period $L$ their coding intervals are displaced by exactly one of the $L$ phase cells modulo a whole turn, by Farey adjacency. The symmetric difference of a nonempty proper cyclic interval and its unit translate has size two, giving disagreement probability $2/L$. Repetition gives the upper bound. For the converse couple each new trial by a shared uniform continuous phase. A digit at index $j<L$ is the difference of two floors and the probability of a discrepancy is at most $(2j+1)/(bL)$ by a union bound on their discontinuities. Fix past and any random seed. Until first disagreement, at most three sites may be queried across both branches of one adaptive two-read trial. Another union bound makes its mismatch probability $O(1/L)$. Over $n$ trials the transcript TV is at most $O(n/L)$, proving necessity. Finally the period-$L$ law puts mass at least $(L+1-b)/L$ on words outside the smaller support, bounded below by a positive constant. Repeating a full-word membership test finishes the proof.
+\end{proof}
+Different readout costs concern a specified pair of hypotheses. They do not supply samples from an arbitrary stationary source. The sharp norm uses the known inverse on a known word set; its relationship to other conditioning estimates for Sturmian simplices remains a specialist question.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+The formal supplement checks identities for mechanical prefix counts and finite phase laws and a path bound on marginal errors. Its hypotheses do not establish the Farey evaluation or the testing rates.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
