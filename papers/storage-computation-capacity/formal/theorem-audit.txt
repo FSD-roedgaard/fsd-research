@@ -1,0 +1,21 @@
+@C05Direction.physical : ∀ {m : ℕ} (C : List (C01.Wire (C01.Cube (C01.pairN m)))) (budget : C01.Cube m → ℕ),
+  (∀ (c : C01.Cube m), C01.Budget (C01.withCache (C01.Aff (C01.pairN m)) C) (budget c) (C01.pairQ m c)) →
+    ∑ c, (1 / 4) ^ budget c ≤ 2 ^ C.length * (5 / 4) ^ m
+'C05Direction.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+C05Contact.finite : ∀ (m k : ℕ), ↑m * Real.log (8 / 5) ≤ (↑(C03Rate.optimum m k) + 2 * ↑k) * Real.log 2
+'C05Contact.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+C05Contact.tangent : ∀ (a : ℝ) (ha : 0 ≤ a), Real.log (8 / 5) / Real.log 2 - 2 * a ≤ C04Rate.rate a ha
+'C05Contact.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+C05Contact.exact_fifth : C04Rate.rate (1 / 5) ⋯ = C04AnalyticUpper.ent (1 / 5) / Real.log 2
+'C05Contact.exact_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+C05Slope.contact_slope : HasDerivAt C05Slope.physicalRate (-2) (1 / 5)
+'C05Slope.contact_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+C04GrowingSparse.operational : ∀ (m k : ℕ → ℕ),
+  Filter.Tendsto k Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun i => ↑(m i) / ↑(k i)) Filter.atTop Filter.atTop →
+      Filter.Tendsto
+        (fun i => (↑(m i) - ↑(C03Rate.optimum (m i) (k i))) / ↑(k i) - Real.log (↑(m i) / ↑(k i)) / Real.log 2)
+        Filter.atTop (nhds (1 / Real.log 2))
+'C04GrowingSparse.operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+C04Half.threshold : ∀ (a : ℝ) (ha : 0 ≤ a), C04Rate.rate a ha = 0 ↔ 1 / 2 ≤ a
+'C04Half.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

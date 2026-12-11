@@ -1,0 +1,140 @@
+{
+  "Algebra": {
+    "sha256": "e804d1315998bfc66160ec699f5f8ac53f30eacae5e0ee08efd2fa217a82272d"
+  },
+  "AnalyticUpper": {
+    "sha256": "7695f29fcf7ab46a68de97b14b98df12a7b47aafcc41eb59901abebdff66915f"
+  },
+  "Assembly": {
+    "sha256": "545ce16b9ceed59fadd67e829bd1d3d4cb1cc3ce1d794239825fb341b4f9d9d5"
+  },
+  "BCH": {
+    "sha256": "ce2d3dab051ab0f3a6890cc108a497dcdc550c1f2170c4d0be8fa6067d97aefa"
+  },
+  "BCHConclude": {
+    "sha256": "4c518e7eaa13f777f46ca7ece1f31da8b9a97296f1bec3d356027c023b412257"
+  },
+  "BCHCube": {
+    "sha256": "dc61b7a14923f495e21ab69b189a442caa432669831878fc082bb9c1929897e4"
+  },
+  "BCHSigned": {
+    "sha256": "67c21ec01ddb413835072830c914ea8b1c0f5b21ab748e8424faf421074828f5"
+  },
+  "C01": {
+    "sha256": "0111b5e71b0d266d67c68e77947ed1ba8f21d4ddf59f4ea580719ec27c5ccb72"
+  },
+  "CircuitEnergy": {
+    "sha256": "f0420f1a66076fc37785e5076ea2e94698039263ad462dd5c12e7c705dc96bd3"
+  },
+  "CompileCover": {
+    "sha256": "9b80707015c4b4a0ede0454980f1325abec8530e755ab19a551ccb7e00ea9fac"
+  },
+  "CompileLift": {
+    "sha256": "b59835025743b83a5b2b84dd212115c88814d29a3b42ef9cbf592edeead430f7"
+  },
+  "CompileUpper": {
+    "sha256": "7a95051bde39eb6904aaecc6a1dd05c77bce43c4f50b41fb4cb7fcf1adfe1243"
+  },
+  "Compression": {
+    "sha256": "7166e68ae50b34bcfcf9460fb9df1bf5c67ae61fd5e46a48f60e4e7ef704ddcf"
+  },
+  "Contact": {
+    "sha256": "0c0e12558d4d45223f85712f15642dff4ca16c7df267c7733c30056e529541eb"
+  },
+  "Counting": {
+    "sha256": "d27b15cf6183857d4cce42a9aa5f036dffeeff3b8200977e3f1e870e70165fc2"
+  },
+  "CoveringLift": {
+    "sha256": "f922893ba91003f08c272013f7d64578e215856350ccd6af3058d1f598da0871"
+  },
+  "CubeSupport": {
+    "sha256": "7482be55d5ba45723ae7e95a30165cdb0439a3d3c1780e1eb0e6fdb7ca9556b2"
+  },
+  "DenseRate": {
+    "sha256": "ecdbc3a13ed70e8472ffaa3d0b88067315ed3a80f34db66b46dcbdeff7258bcd"
+  },
+  "DirectSum": {
+    "sha256": "2879946d6002ff78f489dec60555551d125ccea7527bf1a84a2a0bb0f326694e"
+  },
+  "Direction": {
+    "sha256": "6fbc86fb1f9d87acf32589d52ee997671891584bd7eb34879bcd3297c46a1ea1"
+  },
+  "Endpoint": {
+    "sha256": "fb16220e9df80cd7e3526d5e3c539a5062740bf968af857740d084a6d8f3ce06"
+  },
+  "Envelope": {
+    "sha256": "1d7b8c5402c9d7013241eb1a6ede03c61531d7e393d242ca96d6953403e02ab7"
+  },
+  "Fiber": {
+    "sha256": "8b300f481ea2ddf29e5553d5fbfc942988f2e2bf0a020fad7de992a1da41b600"
+  },
+  "Gram": {
+    "sha256": "bed989094d83d87fc45a4405e9e3a7ed031413911fc869cdf29e718bed1935a3"
+  },
+  "GrowingSparse": {
+    "sha256": "9f760f4597491027cd7b0b6a10812d220b9ffea3b1b6f239b95cbf1e26db3f5c"
+  },
+  "Half": {
+    "sha256": "0c8fa0b2ccda7ec2ac96637d7ef813f02279c77a531b68f24a8e5c7a8c59cd28"
+  },
+  "HammingUpper": {
+    "sha256": "1e52f4d0ae33e24330c3aa25a4f8b9f8a4ade108a971ba93ab42f9256b406fcf"
+  },
+  "Lift": {
+    "sha256": "fad51c28368f9261c5e1fae62c31a1bedb1c7c07c7f6d033a00d038adb9b2c1b"
+  },
+  "LiftCapacity": {
+    "sha256": "a6b5a64f1863b471a07ccc896e940985ac475d28d6f54adb7cf55ae8bbcbb01f"
+  },
+  "LiftRows": {
+    "sha256": "cebad29cedd8f03fdaffb4478db4ceae19b29dd12d50b20bc9cf23f037feb338"
+  },
+  "OrientedPairs": {
+    "sha256": "fdd0873c94236350d21eef3b9ec3ae22ed10a6c68eeca0021eaa53abd535189f"
+  },
+  "Parameters": {
+    "sha256": "d598f6582d78601d85aa7c696cd150f9385c7d436b47161cbbb648302c0c4627"
+  },
+  "PeakCost": {
+    "sha256": "7c2ba1e79f5c412c4bb77256ffe9dca25f484d7d7f553847de27ecf6a8f4a5b7"
+  },
+  "Periods": {
+    "sha256": "41b34098fef903160bf1605f04c60f9aff04f7deb5fbee1543a95325fffe4949"
+  },
+  "Rate": {
+    "sha256": "0879203bbd767b36ef9171f3c6d8a80631f2a5956b9276ed6b916f110eb2b010"
+  },
+  "Scalar": {
+    "sha256": "ea1db356af8699be3ac8774254856c2fee3247417308fd1b280096803ec5ca43"
+  },
+  "Schedule": {
+    "sha256": "6f4b8d23ccd3882f1532d83c836d7972c56c524f8a7e958ac8f265cb61afc452"
+  },
+  "Signed": {
+    "sha256": "646f60546e04cb3f63fcaf4f28a49cbdaa36c49d71defad426a31a999f8b4fe2"
+  },
+  "Slope": {
+    "sha256": "e3e8836e56d10f46ae2138d40c399c1a54395156d574e45a4e8265bc01696581"
+  },
+  "Sparse": {
+    "sha256": "efa20b88dcf02d32fd62d4f80b2d5d92113b78f1d53471d7df8806abcb42cb4a"
+  },
+  "SparseConverse": {
+    "sha256": "3efff810f8d300b50be55a634d2fbca0fa59ba7a2d78761a9268880d4fe9008d"
+  },
+  "Tensor": {
+    "sha256": "15a24a060e9c957bbc064bdc2af598eb08ac036bf1f67e893810d893ea6d12ae"
+  },
+  "TypeTerm": {
+    "sha256": "ce568a681de83c8e3eb9d88f2653169928e55f16acb9fe677956af9d0aca112d"
+  },
+  "Upper": {
+    "sha256": "b6bc4e0e96889c8fd07d1e5fc0ba35c55813201b6f74ce83d3cbd31493bedfa6"
+  },
+  "Volume": {
+    "sha256": "45491a52f8aa769a2cb1738081a3664ace47f8dd9fb0dfbc59569da234e98bbf"
+  },
+  "Walsh": {
+    "sha256": "79285c4c4f8f8d6cb6f6de8b0266d7ccea4487bd03f2ed029e4f0c473d0e5b6f"
+  }
+}

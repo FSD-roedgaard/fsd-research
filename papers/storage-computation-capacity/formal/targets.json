@@ -1,0 +1,41 @@
+{
+  "package": "B",
+  "endpoints": [
+    "Direction",
+    "Contact",
+    "Slope",
+    "GrowingSparse",
+    "Half"
+  ],
+  "declarations": [
+    "C05Direction.physical",
+    "C05Contact.finite",
+    "C05Contact.tangent",
+    "C05Contact.exact_fifth",
+    "C05Slope.contact_slope",
+    "C04GrowingSparse.operational",
+    "C04Half.threshold"
+  ],
+  "mutation": {
+    "module": "Slope",
+    "old": "HasDerivAt physicalRate (-2) (1/5:ℝ)",
+    "new": "HasDerivAt physicalRate (-3) (1/5:ℝ)",
+    "description": "one-fifth derivative changed from −2 to −3"
+  },
+  "profiles": {
+    "finite": {
+      "endpoints": [
+        "Direction"
+      ],
+      "declarations": [
+        "C05Direction.physical"
+      ],
+      "mutation": {
+        "module": "Direction",
+        "old": "(∑ c,(1/(4:ℝ))^(budget c)) ≤ (2:ℝ)^C.length * (5/4:ℝ)^m := by",
+        "new": "(∑ c,(1/(4:ℝ))^(budget c)) < (2:ℝ)^C.length * (5/4:ℝ)^m := by",
+        "description": "finite bound made strict, false at m=0 with empty cache"
+      }
+    }
+  }
+}

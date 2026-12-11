@@ -1,0 +1,6 @@
+Mutant.lean:56:2: error: 'change' tactic failed, pattern
+  ‖physicalRate x - physicalRate (1 / 5) - (x - 1 / 5) • -2‖ ≤ c * ‖x - 1 / 5‖
+is not definitionally equal to target
+  ‖physicalRate x - physicalRate (1 / 5) - (x - 1 / 5) • -3‖ ≤ c * ‖x - 1 / 5‖
+'C05Slope.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C05Slope.contact_slope' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
