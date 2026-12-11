@@ -1,0 +1,22 @@
+built SpectralTransport
+built QubitFrontierScalar
+built OperatorFrontier
+built BiasedQueries
+built OperationalFrontier
+built CapReciprocity
+built WalshPOVM
+built PGMCore
+built PGMFactorization
+built PGMCatalogue
+built YKL
+built Attainment
+built OptimalContacts
+built SupportBudget
+built DualSpectrum
+built DecoderSoundness
+built ProjectiveStability
+built SharpStability
+Built all 18 modules from the published sources.
+'Recovery.tiedSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.halfNonprojective' depends on axioms: [propext, Classical.choice, Quot.sound]
+

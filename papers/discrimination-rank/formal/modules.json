@@ -1,0 +1,54 @@
+{
+ "SharpStability": [
+  "ProjectiveStability"
+ ],
+ "ProjectiveStability": [
+  "DualSpectrum",
+  "DecoderSoundness"
+ ],
+ "DualSpectrum": [
+  "SupportBudget"
+ ],
+ "SupportBudget": [
+  "OptimalContacts"
+ ],
+ "OptimalContacts": [
+  "Attainment"
+ ],
+ "Attainment": [
+  "YKL"
+ ],
+ "YKL": [
+  "PGMCatalogue"
+ ],
+ "PGMCatalogue": [
+  "PGMFactorization"
+ ],
+ "PGMFactorization": [
+  "PGMCore"
+ ],
+ "PGMCore": [
+  "WalshPOVM"
+ ],
+ "WalshPOVM": [
+  "CapReciprocity"
+ ],
+ "CapReciprocity": [
+  "OperationalFrontier"
+ ],
+ "OperationalFrontier": [
+  "BiasedQueries"
+ ],
+ "BiasedQueries": [
+  "OperatorFrontier"
+ ],
+ "OperatorFrontier": [
+  "SpectralTransport",
+  "QubitFrontierScalar"
+ ],
+ "SpectralTransport": [],
+ "QubitFrontierScalar": [],
+ "DecoderSoundness": [
+  "OptimalContacts"
+ ]
+}

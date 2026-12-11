@@ -1,0 +1,4 @@
+'SpectralLocalization.trimRank' depends on axioms: [propext, Quot.sound]
+'SpectralLocalization.coneFromDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralLocalization.strictFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralLocalization.localizedKernel' depends on axioms: [propext, Classical.choice, Quot.sound]

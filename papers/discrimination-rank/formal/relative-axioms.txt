@@ -1,0 +1,4 @@
+'RelativeMargin.weightedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMargin.spectralFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMargin.perQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelativeMargin.relativeScalarConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
