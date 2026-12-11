@@ -1,0 +1,27 @@
+Lean 4.19.0; project source compiled in a fresh output directory against available upstream oleans.
+'BooleanCertificates.normalize_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.pack_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.pack_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.retains_empty_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.restriction_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.strong_subtype_assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.restriction_preserves_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.restriction_variables_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.clause_survival_characterization' depends on axioms: [propext, Quot.sound]
+'BooleanCertificates.surviving_clause_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.common_falsification_iff_no_assigned_conflict' depends on axioms: [propext, Quot.sound]
+'BooleanCertificates.not_strong_iff_missed_raw_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.strong_iff_hits_raw_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.large_obstruction_contains_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.hits_raw_iff_hits_rank_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.strong_iff_hits_rank_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.rank_five_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.raw_edge_subset_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.finite_exact_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.sharpness_empty_set_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.sharpness_singletons_succeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.sharpness_iff_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BooleanCertificates.sharpness_exact_representation_requires_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
