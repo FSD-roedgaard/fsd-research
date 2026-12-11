@@ -1,0 +1,4 @@
+PASS 108 integer synthesis operators; their restricted kernels and dimensions
+PASS 30 regular simplex tensor families; exact orthogonal projections and sharp trim
+PASS 60 exact commuting records, all-prior multi-bit dephased losses
+PASS 68 rational spectral ladders with exact primal/dual contact; B/e -> 0 and C/e -> infinity

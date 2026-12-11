@@ -1,0 +1,2 @@
+PASS rational noncommuting contact ensemble, all four spectral-sum inequalities.
+PASS 92 sharp integer rank-excess endpoints including ties at e=lambda/2.

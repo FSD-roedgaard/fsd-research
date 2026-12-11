@@ -1,0 +1,94 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Rank and stability of quantum measurements]{Rank excess and stability of minimum-error quantum measurements}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{State discrimination, positive operator-valued measures, semidefinite duality}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}An optimal measurement for a finite ensemble can have more total outcome rank than the dimension of the occupied support. We bound this integer excess sharply in terms of the spectrum of an optimal dual. If the discrimination error is smaller than half the least occupied eigenvalue of the average state, the optimal measurement is projective and unique. An explicit sharp spectral margin controls the Hilbert--Schmidt distance of every competing measurement. A relative margin gives a separate simultaneous bound for binary coarsenings.\end{abstract}
+\maketitle
+\section{The rank cost of an optimal readout}
+Consider $n\ge2$ labels, positive subnormalized matrices $A_x$ on the $d$-dimensional range of $S=\sum_x A_x$, and a positive operator-valued measure (POVM) $(M_x)$. Its success mass is $\sum_x\Tr M_xA_x$. The discrimination SDP and optimality conditions \cite{ykl,emv} give an optimal dual $Y\ge A_x$ with $\Tr Y$ the optimal success, and $(Y-A_x)M_x=M_x(Y-A_x)=0$ for every optimal measurement. Indeed the primal and dual have strictly feasible points, and the positive summands in the zero gap have vanishing traces. The total error mass is $e=\Tr S-\Tr Y$. All assertions are homogeneous in the substates. The support restriction makes $S$ positive definite and $Y\ge S/n$.
+
+\begin{theorem}\label{thm:rank}
+Write $y_1\le\cdots\le y_d$ for the eigenvalues of $Y$ and $K=\sum_x\rank M_x-d=(n-1)j+b$, $0\le b<n-1$. Then
+\begin{equation}
+ e\ge(n-1)\sum_{i=1}^j y_i+b y_{j+1},
+\end{equation}
+omitting the second term when $b=0$. Equality is attainable for each positive spectrum and each integer $0\le K\le(n-1)d$ before normalizing total mass.
+\end{theorem}
+\begin{proof}
+Let $Q_x$ project onto $\supp M_x$. Since $0\le M_x\le Q_x$ and $(Y-A_x)Q_x=0$,
+\[
+ e=\sum_x\Tr[(I-Q_x)A_x]+\Tr(YH),\qquad H=\sum_x Q_x-I.
+\]
+Here $0\le H\le(n-1)I$ and $\Tr H=K$. Its diagonal in an eigenbasis of $Y$ lies in $[0,n-1]^d$ with sum $K$. Moving mass to smaller eigenvalues only decreases the dot product. Filling the first $j$ slots and then $b$ proves the bound. For sharpness assign these filled quantities $k_i$ to the slots and put substate entry $y_i$ on $k_i+1$ tied labels in slot $i$, zero on the rest. Use the effect $1/(k_i+1)$ on each tied label of slot $i$. The diagonal dual with entries $y_i$ certifies optimality and $e=\sum_i k_iy_i$. Normalization scales the full spectrum and the error together.
+\end{proof}
+
+\section{A sharp margin for every alternative measurement}
+Let $\lambda$ be the least eigenvalue of $S$ on its occupied support. A large number of small dual eigenvalues can permit large rank excess at small error. The ratio $e/\lambda$ instead controls projectivity.
+
+\begin{theorem}\label{thm:margin}
+When $2e<\lambda$, every optimal effect is a projection $P_x$. The optimal labelled POVM is unique. For any competing POVM $N$ of excess loss $\eta=\Tr Y-\sum_x\Tr N_xA_x$,
+\begin{align}
+ Y-A_x&\ge(\lambda-2e)(I-P_x),\\
+ (\lambda-2e)\sum_x\Tr[N_x(I-P_x)]&\le\eta,\\
+ (\lambda-2e)\sum_x\|N_x-P_x\|_{\rm HS}^2&\le2\eta .
+\end{align}
+The threshold and the two constants are sharp.
+\end{theorem}
+\begin{proof}
+Put $\delta=\lambda_{\min}(Y)$, $B=I-\sum_x M_x^2$, $C=\sum_x M_xYM_x$, and $L=\sum_x(I-M_x)A_x(I-M_x)$. Contact gives $S=2Y-C+L$, $B,L\ge0$, and $\Tr L=e-\Tr(YB)$. Since $C\ge\delta(I-B)$ and $\Tr YB\ge\delta\Tr B$, using $L\le(\Tr L)I$ and $B\le(\Tr B)I$ yields $S\le2Y+(e-\delta)I$. A lowest eigenvector of $Y$ gives $\delta\ge\lambda-e$. Theorem~\ref{thm:rank} gives $K\delta\le e$. When $e<\delta$, the integer $K$ vanishes. Each $Q_x-M_x$ is positive and their traces sum to zero, so $P_x=M_x=Q_x$. Projections summing to $I$ are pairwise orthogonal.
+
+For $Q=I-P_x$, the first trace identity in the preceding proof gives $QA_xQ\le eQ$, since it is positive with trace at most $e$. Contact gives $Y-A_x=Q(Y-A_x)Q\ge(\lambda-2e)Q$. Summing against $N_x$ proves the leakage bound. Expand the norm squares and use $\sum\Tr N_x^2\le d$ to obtain the distance bound. Zero excess implies equality of each effect. On a one-dimensional record with priors $(1-e,e)$, $e<1/2$, the optimum always selects the first label. Selecting the second with probability $z$ gives leakage $z$ and excess $z(1-2e)$. At $z=1$ the norm sum is two. At $e=1/2$ every split is optimal.
+\end{proof}
+
+\section{Binary coarsenings at a relative margin}
+Small absolute eigenvalues can defeat the preceding criterion. Consider instead an orthogonal resolution $P_x$, a positive definite $D$ block diagonal in it and $W\ge0$ satisfying $P_xWP_x=P_x$. With $H=W-I$, take
+\[
+ A_x=\sqrt D\,W P_x W\sqrt D,\qquad Y=\sqrt D\,W\sqrt D .
+\]
+Compression gives $\|\sqrt W P_x\sqrt W\|\le1$, hence $A_x\le Y$. Direct multiplication gives $A_xP_x=YP_x$. Thus $P$ is optimal, $e=\Tr DH^2$.
+\begin{theorem}
+Put $c=\sqrt2-1$. If $\delta=\|H\|\le\sqrt c/(1+\sqrt c)$ and $e>0$, then for each binary question with word-decoder error $p$ and independently optimal error $a$ one has
+\begin{equation}
+ p/e\le 2a/e-(a/e)^2.
+\end{equation}
+Consequently for any identifying collection of binary coordinates,
+$e\le\sum_i a_i+\sqrt{(\sum_i a_i)^2-\sum_i a_i^2}$.
+\end{theorem}
+\begin{proof}
+Let $P$ sum the positive-answer projections, $J=I-P$, $U=PHP$, $V=PHJ$, $B=JHJ$. Write $D_+,D_-$ for the two restrictions. Index expansion gives
+\[
+ p=\Tr D_+VV^*+\Tr D_-V^*V,\quad
+ e-p=\Tr D_+U^2+\Tr D_-B^2.
+\]
+The signed marginal is $\Delta=\sqrt D W(P-J)W\sqrt D$. Its off-diagonal block is $C=\sqrt{D_+}(UV-VB)\sqrt{D_-}$. Its two correct signed diagonal blocks dominate $mD_+,mD_-$ with $m=(1-\delta)^2$: before conjugation the first is $(I+U)^2-VV^*\ge(1-\delta^2)I+2U+2U^2$, using $H^2\le\delta^2I$. The polynomial attains its minimum on $[-\delta,\delta]$ at $-\delta$, since $\delta\le1/2$. The second block obeys the same estimate.
+If $Q$ is the optimal binary projection, set $K=PQJ$. Since $Q^2=Q$, $KK^*\le P-PQP$, $K^*K\le JQJ$. Bound the gain $\Tr[(Q-P)\Delta]$ by its off-diagonal term $2\Re\Tr K^*C$ minus $m\Tr(D_+KK^*+D_-K^*K)$. Entrywise completion of squares gives
+\[
+ p-a\le m^{-1}\sum_{jk}\frac{d_jd_k}{d_j+d_k}|(UV-VB)_{jk}|^2
+\]
+in diagonal bases of the two $D$ blocks. The inequality $uv|s-t|^2/(u+v)\le u|s|^2+v|t|^2$ holds also with $u,v$ interchanged. The first assignment and $\|V\|\le\delta$ bound the sum by $\delta^2(e-p)$; the other and $\|U\|,\|B\|\le\delta$ bound it by $\delta^2p$. Thus $a/e\ge v-c\min(v,1-v)$ with $v=p/e$. These two line segments interpolate the convex function $1-\sqrt{1-v}$ at $0,1/2,1$, and hence dominate it. Rearrangement proves the coordinate inequality. Because a wrong label differs in at least one answer, $\sum_i p_i\ge e$. Solving the resulting quadratic in $e$ proves the last assertion.
+\end{proof}
+The relative condition concerns the chosen contact representation. General ensembles need not admit such a representation with small $\delta$. The discrimination SDP, contact equations and rank constraints in \cite{ykl,emv} are antecedents. The spectral budget and sharp distance estimates concern the joint distribution of ranks and the stability of a fixed decision. The exact finite examples and their reproduction instructions accompany the written proofs.
+
+\input{localization.tex}
+\section*{Contributions}
+Rico Brinch Rødgaard directed the research programme. AI systems assisted extensively with mathematical exploration, proof development, computational checks, literature analysis and manuscript preparation.
+\input{references.tex}
+\end{document}

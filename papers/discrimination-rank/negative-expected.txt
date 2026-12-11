@@ -1,0 +1,1 @@
+Rejected replacing the margin 1-2e by 1-e on an exact binary record.

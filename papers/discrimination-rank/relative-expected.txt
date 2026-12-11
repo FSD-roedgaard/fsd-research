@@ -1,0 +1,2 @@
+PASS 58 rational full-support star scales; relative Gram degeneracy and inverse spectral margin diverge
+PASS 35 binary partitions on exact mixed and pure contact records; rational real-root enclosures for the per-question quadratic
