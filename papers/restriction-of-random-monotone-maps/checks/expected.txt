@@ -1,0 +1,1 @@
+Singleton calibration checked for antichains of sizes 2 through 10. Upper-singleton restriction of the seed law fails.
