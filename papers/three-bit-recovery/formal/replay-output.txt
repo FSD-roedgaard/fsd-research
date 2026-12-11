@@ -1,0 +1,162 @@
+Lean 4.19.0. Fresh compilation from a new research-object directory.
+Public Mathlib dependency closure used the documented proof-only Nat.Digits patch.
+built SpectralTransport
+built QuadraticScalar
+built QubitFrontierScalar
+built CliffordCompression
+built RowChecks
+built OperatorFrontier
+built BiasedQueries
+built OperationalFrontier
+built CapReciprocity
+built WalshPOVM
+built PGMCore
+built PGMFactorization
+built PGMCatalogue
+built YKL
+built Attainment
+built OptimalContacts
+built DecoderSoundness
+built FreeOperators
+built CoefficientChecks
+built PolynomialEvaluation
+built AlgebraicCertificate
+built AffineCertificate
+built CliffordSlide
+built Generators
+built WordRegions
+built SignedCertificate
+built FiberBridge
+built TableConclusion
+built CoefficientBridge
+built FieldConclusion
+built TopologyAdapter
+built PhysicalTable
+built PhysicalLine
+built FairThreeAttainment
+built EndpointDecision
+built EndS
+built LiteralRows
+built WordTopologyData
+built CompressedEndSData
+built EndpointSharp
+built ConcreteAdapter
+built ChunkFacts
+built ChunkLookup
+built TopologyHeaders
+built FastTopology
+built WordBook
+built FiberHeaders
+built TopologyAlgebra
+built SymbolicWords
+built SymbolicPermutation
+built PairVolume
+built PairVolumeAdapter
+built BatchCoverage
+built WordAuditBlock0
+built EndQ
+built WordAuditBlock1
+built WordAuditBlock2
+built CompressedEndQData
+built EndpointLiteralBridge
+built WordAuditBlock3
+built WordAuditBlock4
+built TopologySymmetry
+built Dominance
+built RowBridge
+built SparseGram
+built WordAuditBlock5
+built PairCoverage
+built WordTopologyAudit
+built TopologyExtra
+built ConcreteInstance
+built HighS
+built HighQ
+built LowS
+built CoeffEndSContext
+built LowQ
+built CertificateGramPos
+built CoeffEndSRows8
+built CoeffEndSRows0
+built CoeffEndSRows24
+built CoeffEndSRows16
+built CoeffEndSRows32
+built CoeffEndSRows40
+built CoeffEndSRows48
+built CoeffEndSRows56
+built CoeffEndSRows64
+built CoeffEndSRows72
+built CoeffEndSRows80
+built FastJoin
+built FreeEndSBase
+built CoeffEndSRows88
+built FreeEndSBlock1
+built FreeEndSBlock2
+built FreeEndSBlock0
+built FreeEndSBlock4
+built FreeEndSBlock3
+built FreeEndSBlock5
+built FreeEndSBlock6
+built FreeEndSBlock7
+built FreeEndS
+built CoeffEndS
+built CoeffEndQContext
+built PositiveEndS
+built CoeffEndQRows8
+Two simultaneous unfinished dense-row compilers were stopped after sustained paging. Their work was discarded. All 103 successful source, object and log hashes were verified before serial continuation.
+Resumed from 103 hash-matched completed modules in this fresh run.
+built CoeffEndQRows0
+built CoeffEndQRows16
+built CoeffEndQRows24
+built CoeffEndQRows32
+built CoeffEndQRows40
+built CoeffEndQRows48
+built CoeffEndQRows56
+built CoeffEndQRows64
+built CoeffEndQRows72
+built CoeffEndQRows80
+built CoeffEndQRows88
+built FreeEndQBase
+built FreeEndQBlock0
+built FreeEndQBlock1
+built FreeEndQBlock2
+built FreeEndQBlock3
+built FreeEndQBlock4
+built FreeEndQBlock5
+built FreeEndQBlock6
+built FreeEndQBlock7
+built FreeEndQ
+built CoeffEndQ
+built PositiveEndQ
+built LineEndFreeBase
+built LineEndFreeBlock0
+built LineEndFreeBlock1
+built LineEndFreeBlock2
+built LineEndFreeBlock3
+built LineEndFreeBlock4
+built LineEndFreeBlock5
+built LineEndFree
+built LineEnd
+built BitPOVM
+built SumPOVMCoefficient
+built EndpointCertified
+built EndpointAssembly
+built EndpointWithTopology
+built EndpointWithWords
+built EndpointStandalone
+Recovery.EndpointDecision.unrestrictedFairUpper.{u_1} {H : Type u_1} [Fintype H] [DecidableEq H]
+  (A : WordDecisions.Word 3 → FiniteRecords.Mat H) (ha : WordDecisions.physical A) :
+  Recovery.EndpointDecision.bound A (3 + √6)
+'Recovery.EndpointDecision.unrestrictedFairUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recovery.EndpointDecision.exactFairThreeBitCoefficient : IsLeast {c | Recovery.EndpointDecision.admissible c} (3 + √6)
+'Recovery.EndpointDecision.exactFairThreeBitCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recovery.EndpointDecision.exactMeasuredThreeBitCoefficient :
+  IsLeast {c | Recovery.BitPOVM.measuredUniversal c} ((3 + √6) / 3)
+'Recovery.EndpointDecision.exactMeasuredThreeBitCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recovery.EndpointDecision.exactFromIndependentWords : IsLeast {c | Recovery.EndpointDecision.admissible c} (3 + √6)
+'Recovery.EndpointDecision.exactFromIndependentWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recovery.EndpointDecision.exactMeasuredFromIndependentWords :
+  IsLeast {c | Recovery.BitPOVM.measuredUniversal c} ((3 + √6) / 3)
+'Recovery.EndpointDecision.exactMeasuredFromIndependentWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rejected reduced mean-error constant. All checks passed.

@@ -1,0 +1,531 @@
+{
+ "EndpointCertified": [
+  "EndpointLiteralBridge",
+  "EndpointSharp",
+  "ConcreteInstance",
+  "PositiveEndS",
+  "PositiveEndQ",
+  "LineEnd",
+  "SumPOVMCoefficient"
+ ],
+ "EndpointLiteralBridge": [
+  "EndpointDecision",
+  "CompressedEndSData",
+  "CompressedEndQData"
+ ],
+ "EndpointDecision": [
+  "PhysicalLine",
+  "FairThreeAttainment"
+ ],
+ "PhysicalLine": [
+  "PhysicalTable"
+ ],
+ "PhysicalTable": [
+  "FieldConclusion",
+  "TopologyAdapter"
+ ],
+ "FieldConclusion": [
+  "TableConclusion",
+  "CoefficientBridge"
+ ],
+ "TableConclusion": [
+  "FiberBridge"
+ ],
+ "FiberBridge": [
+  "CoefficientChecks",
+  "SignedCertificate"
+ ],
+ "CoefficientChecks": [
+  "QuadraticScalar",
+  "FreeOperators"
+ ],
+ "QuadraticScalar": [],
+ "FreeOperators": [
+  "DecoderSoundness"
+ ],
+ "DecoderSoundness": [
+  "OptimalContacts"
+ ],
+ "OptimalContacts": [
+  "Attainment"
+ ],
+ "Attainment": [
+  "YKL"
+ ],
+ "YKL": [
+  "PGMCatalogue"
+ ],
+ "PGMCatalogue": [
+  "PGMFactorization"
+ ],
+ "PGMFactorization": [
+  "PGMCore"
+ ],
+ "PGMCore": [
+  "WalshPOVM"
+ ],
+ "WalshPOVM": [
+  "CapReciprocity"
+ ],
+ "CapReciprocity": [
+  "OperationalFrontier"
+ ],
+ "OperationalFrontier": [
+  "BiasedQueries"
+ ],
+ "BiasedQueries": [
+  "OperatorFrontier"
+ ],
+ "OperatorFrontier": [
+  "SpectralTransport",
+  "QubitFrontierScalar"
+ ],
+ "SpectralTransport": [],
+ "QubitFrontierScalar": [],
+ "SignedCertificate": [
+  "AffineCertificate",
+  "WordRegions"
+ ],
+ "AffineCertificate": [
+  "AlgebraicCertificate"
+ ],
+ "AlgebraicCertificate": [
+  "PolynomialEvaluation"
+ ],
+ "PolynomialEvaluation": [
+  "FreeOperators"
+ ],
+ "WordRegions": [
+  "Generators"
+ ],
+ "Generators": [
+  "CliffordSlide"
+ ],
+ "CliffordSlide": [
+  "WalshPOVM",
+  "CliffordCompression"
+ ],
+ "CliffordCompression": [],
+ "CoefficientBridge": [
+  "CoefficientChecks",
+  "SignedCertificate"
+ ],
+ "TopologyAdapter": [
+  "FiberBridge"
+ ],
+ "FairThreeAttainment": [
+  "DecoderSoundness"
+ ],
+ "CompressedEndSData": [
+  "WordTopologyData",
+  "LiteralRows",
+  "EndS"
+ ],
+ "WordTopologyData": [
+  "CoefficientChecks"
+ ],
+ "LiteralRows": [
+  "CoefficientChecks"
+ ],
+ "EndS": [
+  "RowChecks"
+ ],
+ "RowChecks": [
+  "QuadraticScalar"
+ ],
+ "CompressedEndQData": [
+  "WordTopologyData",
+  "LiteralRows",
+  "EndQ"
+ ],
+ "EndQ": [
+  "RowChecks"
+ ],
+ "EndpointSharp": [
+  "EndpointDecision"
+ ],
+ "ConcreteInstance": [
+  "ConcreteAdapter",
+  "TopologyExtra"
+ ],
+ "ConcreteAdapter": [
+  "PhysicalLine"
+ ],
+ "TopologyExtra": [
+  "WordTopologyAudit",
+  "TopologySymmetry"
+ ],
+ "WordTopologyAudit": [
+  "PairCoverage"
+ ],
+ "PairCoverage": [
+  "WordBook",
+  "FiberHeaders",
+  "PairVolumeAdapter",
+  "BatchCoverage",
+  "WordAuditBlock0",
+  "WordAuditBlock1",
+  "WordAuditBlock2",
+  "WordAuditBlock3",
+  "WordAuditBlock4",
+  "WordAuditBlock5"
+ ],
+ "WordBook": [
+  "FastTopology"
+ ],
+ "FastTopology": [
+  "WordTopologyData",
+  "ChunkLookup",
+  "TopologyHeaders"
+ ],
+ "ChunkLookup": [
+  "ChunkFacts"
+ ],
+ "ChunkFacts": [
+  "TopologyAdapter"
+ ],
+ "TopologyHeaders": [
+  "ChunkFacts",
+  "WordTopologyData"
+ ],
+ "FiberHeaders": [
+  "FastTopology"
+ ],
+ "PairVolumeAdapter": [
+  "PairVolume"
+ ],
+ "PairVolume": [
+  "TopologyAlgebra",
+  "SymbolicPermutation"
+ ],
+ "TopologyAlgebra": [
+  "TopologyAdapter"
+ ],
+ "SymbolicPermutation": [
+  "SymbolicWords"
+ ],
+ "SymbolicWords": [
+  "TopologyAlgebra"
+ ],
+ "BatchCoverage": [
+  "CoefficientChecks"
+ ],
+ "WordAuditBlock0": [
+  "FastTopology"
+ ],
+ "WordAuditBlock1": [
+  "FastTopology"
+ ],
+ "WordAuditBlock2": [
+  "FastTopology"
+ ],
+ "WordAuditBlock3": [
+  "FastTopology"
+ ],
+ "WordAuditBlock4": [
+  "FastTopology"
+ ],
+ "WordAuditBlock5": [
+  "FastTopology"
+ ],
+ "TopologySymmetry": [
+  "TopologyHeaders",
+  "SymbolicPermutation"
+ ],
+ "PositiveEndS": [
+  "SparseGram",
+  "CertificateGramPos",
+  "CoeffEndS"
+ ],
+ "SparseGram": [
+  "CoefficientBridge",
+  "RowBridge"
+ ],
+ "RowBridge": [
+  "RowChecks",
+  "Dominance"
+ ],
+ "Dominance": [],
+ "CertificateGramPos": [
+  "RowBridge",
+  "EndS",
+  "EndQ",
+  "HighS",
+  "HighQ",
+  "LowS",
+  "LowQ"
+ ],
+ "HighS": [
+  "RowChecks"
+ ],
+ "HighQ": [
+  "RowChecks"
+ ],
+ "LowS": [
+  "RowChecks"
+ ],
+ "LowQ": [
+  "RowChecks"
+ ],
+ "CoeffEndS": [
+  "CoeffEndSRows0",
+  "CoeffEndSRows8",
+  "CoeffEndSRows16",
+  "CoeffEndSRows24",
+  "CoeffEndSRows32",
+  "CoeffEndSRows40",
+  "CoeffEndSRows48",
+  "CoeffEndSRows56",
+  "CoeffEndSRows64",
+  "CoeffEndSRows72",
+  "CoeffEndSRows80",
+  "CoeffEndSRows88",
+  "FreeEndS"
+ ],
+ "CoeffEndSRows0": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSContext": [
+  "BatchCoverage",
+  "CompressedEndSData"
+ ],
+ "CoeffEndSRows8": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows16": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows24": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows32": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows40": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows48": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows56": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows64": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows72": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows80": [
+  "CoeffEndSContext"
+ ],
+ "CoeffEndSRows88": [
+  "CoeffEndSContext"
+ ],
+ "FreeEndS": [
+  "FreeEndSBlock0",
+  "FreeEndSBlock1",
+  "FreeEndSBlock2",
+  "FreeEndSBlock3",
+  "FreeEndSBlock4",
+  "FreeEndSBlock5",
+  "FreeEndSBlock6",
+  "FreeEndSBlock7"
+ ],
+ "FreeEndSBlock0": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBase": [
+  "CompressedEndSData",
+  "FastJoin",
+  "FastTopology"
+ ],
+ "FastJoin": [
+  "ChunkLookup",
+  "CoefficientChecks"
+ ],
+ "FreeEndSBlock1": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBlock2": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBlock3": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBlock4": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBlock5": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBlock6": [
+  "FreeEndSBase"
+ ],
+ "FreeEndSBlock7": [
+  "FreeEndSBase"
+ ],
+ "PositiveEndQ": [
+  "SparseGram",
+  "CertificateGramPos",
+  "CoeffEndQ"
+ ],
+ "CoeffEndQ": [
+  "CoeffEndQRows0",
+  "CoeffEndQRows8",
+  "CoeffEndQRows16",
+  "CoeffEndQRows24",
+  "CoeffEndQRows32",
+  "CoeffEndQRows40",
+  "CoeffEndQRows48",
+  "CoeffEndQRows56",
+  "CoeffEndQRows64",
+  "CoeffEndQRows72",
+  "CoeffEndQRows80",
+  "CoeffEndQRows88",
+  "FreeEndQ"
+ ],
+ "CoeffEndQRows0": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQContext": [
+  "BatchCoverage",
+  "CompressedEndQData"
+ ],
+ "CoeffEndQRows8": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows16": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows24": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows32": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows40": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows48": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows56": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows64": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows72": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows80": [
+  "CoeffEndQContext"
+ ],
+ "CoeffEndQRows88": [
+  "CoeffEndQContext"
+ ],
+ "FreeEndQ": [
+  "FreeEndQBlock0",
+  "FreeEndQBlock1",
+  "FreeEndQBlock2",
+  "FreeEndQBlock3",
+  "FreeEndQBlock4",
+  "FreeEndQBlock5",
+  "FreeEndQBlock6",
+  "FreeEndQBlock7"
+ ],
+ "FreeEndQBlock0": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBase": [
+  "CompressedEndQData",
+  "FastJoin",
+  "FastTopology"
+ ],
+ "FreeEndQBlock1": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBlock2": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBlock3": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBlock4": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBlock5": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBlock6": [
+  "FreeEndQBase"
+ ],
+ "FreeEndQBlock7": [
+  "FreeEndQBase"
+ ],
+ "LineEnd": [
+  "CoeffEndS",
+  "CoeffEndQ",
+  "LineEndFree"
+ ],
+ "LineEndFree": [
+  "LineEndFreeBlock0",
+  "LineEndFreeBlock1",
+  "LineEndFreeBlock2",
+  "LineEndFreeBlock3",
+  "LineEndFreeBlock4",
+  "LineEndFreeBlock5",
+  "BatchCoverage"
+ ],
+ "LineEndFreeBlock0": [
+  "LineEndFreeBase"
+ ],
+ "LineEndFreeBase": [
+  "FreeEndSBase",
+  "FreeEndQBase",
+  "FastJoin"
+ ],
+ "LineEndFreeBlock1": [
+  "LineEndFreeBase"
+ ],
+ "LineEndFreeBlock2": [
+  "LineEndFreeBase"
+ ],
+ "LineEndFreeBlock3": [
+  "LineEndFreeBase"
+ ],
+ "LineEndFreeBlock4": [
+  "LineEndFreeBase"
+ ],
+ "LineEndFreeBlock5": [
+  "LineEndFreeBase"
+ ],
+ "SumPOVMCoefficient": [
+  "BitPOVM",
+  "EndpointSharp"
+ ],
+ "BitPOVM": [
+  "EndpointDecision"
+ ],
+ "EndpointStandalone": [
+  "EndpointWithWords",
+  "PositiveEndS",
+  "PositiveEndQ",
+  "SumPOVMCoefficient"
+ ],
+ "EndpointWithWords": [
+  "EndpointWithTopology",
+  "FreeEndS",
+  "FreeEndQ",
+  "LineEndFree"
+ ],
+ "EndpointWithTopology": [
+  "EndpointAssembly",
+  "ConcreteInstance"
+ ],
+ "EndpointAssembly": [
+  "EndpointLiteralBridge",
+  "EndpointSharp"
+ ]
+}
