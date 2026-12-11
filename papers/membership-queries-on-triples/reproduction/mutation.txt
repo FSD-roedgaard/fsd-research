@@ -1,0 +1,6 @@
+Change '(35,7,28)' to '(35,7,27)' in SteinerTriples.lean. Lean rejected the mutated source.
+Mutation.lean:28:5: error: tactic 'decide' proved that the proposition
+  (triples.length, lines.length, safe.length) = (35, 7, 27)
+is false
+'SteinerTriples.line_transcript_has_safe_completion' depends on axioms: [propext]
+'SteinerTriples.class_counts' depends on axioms: [propext, sorryAx]

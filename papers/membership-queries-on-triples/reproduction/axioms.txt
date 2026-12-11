@@ -1,0 +1,2 @@
+'SteinerTriples.line_transcript_has_safe_completion' depends on axioms: [propext]
+'SteinerTriples.class_counts' depends on axioms: [propext]
