@@ -1,0 +1,4 @@
+Compiler: Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+Affinity.lean SHA-256: bc9d1e00f44b9ac4bba0bd4b385a5c3a3e0b5b42b96fecc5e971f12e20eb9691
+Fresh single-module elaboration: exit 0, no previous project object.
+Deliberate mutation adding one to the lower bound in sequential: rejected (exit 1).
