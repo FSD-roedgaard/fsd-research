@@ -1,0 +1,1 @@
+Inner-product counts through m=7. Weight-at-most-one counterexample violates additive charging at N=4.
