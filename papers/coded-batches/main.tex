@@ -1,0 +1,92 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MC}{\operatorname{MC}}
+\title[Coded storage for batched queries]{Coded storage for simultaneous and repeated product-parity queries}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Finite fields, Hamming codes, shared preprocessing, rank distributions, online circuits}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+A scalar gate adds at most one dimension to a linear space of available functions. Applying this observation to a batch of public feature-parity requests gives a sharp distributional bound when a projectively complete check matrix has a common extremal dual space for the query laws. For six binary products and three arbitrary stored bits we give the expected and worst shared costs. For seven products and four writable bits we determine the expected cost of a stream of repeated moderate-weight masks, and its extension to batches.
+\end{abstract}
+\maketitle
+\section{A common dual subspace}
+Let $F$ be a finite field of order $q$. Features $g_1,\ldots,g_m$ on a raw input set are linearly independent modulo a space $A$ of free raw functions that includes constants. A mask $x\in F^m$ requests $\sum_i x_i g_i$. An offline bank consists of $b=m-r$ arbitrary scalar functions. Online, every $F$-linear combination of the bank, $A$, and previous gate outputs is free. Each charged gate supplies one scalar wire. Assume each coordinate feature can be computed with one gate for the attainment constructions. A batch is revealed together, the wiring depends on the masks, and all answers must be exact for every raw record. The stream version specifies when gates and subsequent state updates may occur. In binary examples $g_i=u_iv_i$ on disjoint pairs and charged gates are binary ANDs.
+\begin{theorem}\label{thm:batch}
+Let $H$ be a rank-$r$ check matrix with a representative of each projective direction of $F^r$ among its columns. For independent masks $X_i$ with laws $\mu_i$, choose a nontrivial additive character $\psi$ and set
+\[
+\lambda_i=\max_{u\ne0}\Re\E\psi(u\cdot X_i).
+\]
+Suppose every nonzero row-space vector of $H$ attains that maximum for each $i$. The bank storing the feature parities indexed by a basis of $\ker H$ stochastically minimizes batch gate cost over arbitrary $b$-cell banks. The optimal cost is the rank of $\{HX_i\}$. Starting at rank zero, conditional on current rank $j<r$ the probability of staying at $j$ on the next draw $i$ is
+\begin{equation}\label{eq:hold}
+ h_i(j)=q^{-(r-j)}[1+(q^{r-j}-1)\lambda_i].
+\end{equation}
+Other steps increase rank by one, and rank $r$ is absorbing.
+\end{theorem}
+\begin{proof}
+The masks available freely form a subspace $U_0$ of dimension at most $b$ by independence modulo $A$. For requested span $D$, each gate adds at most one dimension of available functions, so the gate count is at least $\dim D-\dim(D\cap U_0)$. This holds even if a gate computes a high-degree function used only as an intermediate. Extend $U_0$ to any $b$-space $U$. The projected rank stays fixed just when the new mask belongs to the span $W$ of earlier masks and $U$. Writing $s=\operatorname{codim} W=r-j$, orthogonality gives $\mu_i(W)=q^{-s}\sum_{v\in W^\perp}\E\psi(v\cdot X_i)\le h_i(j)$ by taking real parts. For $U=\ker H$ equality holds because $W^\perp$ is contained in its dual. Couple the ranks whenever equal, using a uniform variate for holding. When unequal, steps of size at most one preserve the order. Conditional sampling of the rest of each history then gives stochastic domination.
+
+For the kernel bank, choose a basis for the observed syndrome span and realize each direction, up to scalar, by a column of $H$. One raw feature per basis element and the free kernel parities answer all requests by linear combination. The dimension lower bound is met for every batch.
+\end{proof}
+For an alternative input law, suppose the requested span $D$ is uniform among $d$-subspaces conditional on its dimension, with arbitrary internal dependence of requests. Every fixed $b$-space then gives the same projection-rank law, and the same projectively complete construction attains it. Explicitly its probability at $j$ is
+\[
+ \frac{{b\brack d-j}_q {r\brack j}_q q^{(b-d+j)j}}{{m\brack d}_q}
+\]
+on $\max(0,d-b)\le j\le\min(d,r)$. Indeed choose $D\cap U$, the projected $j$-space, and a linear map from that space to $U/(D\cap U)$ relative to a fixed section. This counts all eligible subspaces once. The Gaussian binomial coefficients and finite random-matrix rank laws are classical \cite{fulman}.
+\section{One missing syndrome}
+Take six binary pair-products and three stored bits. A rank-three matrix with columns the vectors $1,\ldots,6$ (written in binary) misses just $p=7$. Its kernel bank uses three parities. For an observed syndrome span of dimension $j\ge2$, choose a basis avoiding $p$: if needed, add a different basis vector to $p$. Every basis element is then a column. The gate cost is $j$ unless the span is exactly $\{0,p\}$, in which case it is two. Indeed two columns sum to $p$ and a one-gate evaluation in this linear feature bank would require a syndrome column: at a frozen bank word the same conclusion follows from the one-gate feature-dependent factorization \cite{covering}. More explicitly, on the all-zero product fiber the raw quadratic part of any one-gate circuit can contain only whole pairs, by evaluating zero, singleton, and admissible doubleton inputs. Its polar rank is at most two, so it equals at most one pair product. After removing it each frozen raw affine function constant on the target fibers takes the value it has at the all-ones record, since arbitrary unit variations are allowed in each zero block. Hence the residual mask is determined by the bank; for a linear bank this means membership in its kernel-word span.
+
+\begin{theorem}
+For $T\ge1$ independent uniform six-bit masks the smallest expected gate count over arbitrary three-bit banks is
+\[
+ \E\rank(M_{T,3})+(2^T-1)8^{-T}
+\]
+for a uniform binary $T$-by-$3$ matrix. The optimal worst-case counts are two for $T=1,2$ and three for $T\ge3$.
+\end{theorem}
+\begin{proof}
+The displayed construction attains the expectation, since the exceptional event requires all syndrome rows in $\{0,p\}$ with at least one $p$. Let $u$ be the dimension of available free masks for any bank. If $u=3$ its three stored bits span the three free feature parities modulo raw affine functions, since the latter are independent. Invertible affine recoding thus gives a linear checksum bank. Its parity check matrix misses some nonzero syndrome and the preceding necessity gives an extra gate on the corresponding line. Rank bounds all other events.
+
+If $u<3$ the rank lower bound in expectation is at least $\E\rank(M_{T,4})$. For $T\ge2$ couple to $M_{T,3}$ by adding a uniform column. An increase in rank after projection to the first two rows forces an increase in the full matrix. For $a=2^{-3}$, direct conditioning on the first row gives $\E\rank(M_{2,3})=2-3a+a^2$: the first row is nonzero with probability $1-a$ and the second increases the rank with probability $a(1-a)+(1-a)(1-2a)$. Thus the gain at two rows is $3a/2-3a^2/4>3a^2$, while $(2^T-1)a^T\le3a^2$ for $T\ge2$ by its successive ratios. For $T=1$ use the six-pair three-bit impossibility theorem \cite{covering}, which provides some mask costing at least two. Cost is constant on each coset of the free mask space. This costly coset compensates the unique zero-cost coset in the uniform mean, proving a lower bound of one. The construction attains it. For worst case the dimension bound gives at least $\min(T,3)$ and the cited impossibility supplies the singleton lower bound; the construction attains the stated upper bounds.
+\end{proof}
+\section{Repeated requests with writable memory}
+Take seven binary pairs and four arbitrary stored bits. Let $S$ be the 70 masks of weight three or four. A fresh innovation is uniform on $S$ and independent of earlier masks. The Hamming check matrix uses the seven nonzero three-bit columns. A nonzero dual word has weight four. For a test mask of weight $w$, the signed numerator of its coefficient under the innovation law is
+\[
+\sum_{l=3,4}\sum_j(-1)^j\binom wj\binom{7-w}{l-j}.
+\]
+At $w=0,\ldots,7$ these values are $70,0,-10,0,6,0,-10,0$, respectively. Therefore the dual attains the common maximum $3/35$. Theorem~\ref{thm:batch} gives holding probabilities $14/70,22/70,38/70$ at ranks zero through two. After $n$ innovations the optimal mean is
+\[
+ B(n)=3-7(19/35)^n+7(11/35)^n-3(1/5)^n .
+\]
+To see this, the codimension of any subspace of $\F_2^3$ equals the number of planes containing it minus the number of lines containing it plus three times the indicator that it is zero. Check dimensions $0,1,2,3$ directly. Every plane, line and zero has respective syndrome mass $19/35,11/35,1/5$ by orthogonality on its annihilator.
+
+\begin{theorem}
+Suppose a finite stream is delivered in batches. Each batch includes all $n$ independent innovations and may include copies of these or of a previously carried anchor request. Given boundary history and $n$, innovations have the law above; schedules are independent of the raw data. One actual request may be designated the next anchor. Only four scalar cells persist; the raw record remains accessible. The minimum total expected gate count is $\sum\E B(n)$. In particular, with singleton arrivals, one initial innovation and then a repeat of the previous request with probability $p$ or an independent innovation otherwise, the optimum over $N\ge1$ requests is
+\[
+(4/5)[1+(N-1)(1-p)] .
+\]
+\end{theorem}
+\begin{proof}
+Condition on the public history and $n$. The current bank gives four arbitrary functions, so Theorem~\ref{thm:batch} lower bounds the cost of serving its innovations irrespective of repetitions. Maintain a permuted Hamming kernel containing the previous anchor. Compute one product per independent innovation syndrome. If the new anchor is a miss, include its syndrome $v$ in the chosen basis and compute the product at the column $v$. Among the six other columns, the pairs $a,b$ with $a+b=v$ partition the columns. A missed weight-three or weight-four anchor must split one pair: if all pairs were constant, weight three would select the central column and one full pair, or weight four would select two full pairs, both of zero syndrome. Swapping the two positions in a split pair changes its syndrome by $v$, making the anchor free in the permuted kernel. Each modified parity is its old value plus the two swapped feature values, whose sum is available by adding the newly computed feature at $v$ to a zero-syndrome triple. Thus no extra gate is needed for writing the four new cells. For a hit retain the existing bank. Empty batches can preserve the previous state. The conditional lower bounds are met at every stage. The singleton formula uses $B(0)=0$ and $B(1)=4/5$; the scheme acts on observed masks without needing a flag distinguishing accidental repeats.
+\end{proof}
+For comparison restrict the four retained cells to individual coordinate products and permit changing the retained coordinates between batches. If a batch touches $t$ distinct nonretained coordinates, its exact cost is $t$. Computing them suffices. For necessity set the stored pairs to zero; the remaining target matrix has $t$ nonzero columns. The shared product-circuit agreement theorem \cite{rank} gives success one only if the puncture includes all those columns, since any surviving nonzero column has a nonzero scalar projection. Equivalently, on the common affine leaf of an exact circuit, the simultaneous puncture obtained by pivoting its affine equations must remove every nonzero column. Each untouched coordinate has probability $2^{-n}$ of being absent in $n$ independent innovations. An anchor supplied free at the start can be included in the retained set at the end, as its weight is at most four and all its new products have just been computed. The optimal mean per batch is therefore $3(1-2^{-n})$, and for singleton arrivals the optimum is $(3/2)[1+(N-1)(1-p)]$.
+
+The mechanism uses the classical Hamming code \cite{hamming}. This resource model leaves affine writes, public plan selection and raw reads unpriced. The theorem concerns exact joint gate counts under a specified query law; it gives no implementation timing or protocol guarantee. The structural condition of Theorem~\ref{thm:batch} need not hold for a general nonuniform law. Priority of the stated operational synthesis remains open.
+\section*{Reproducibility and contributions}
+The accompanying finite checker enumerates the binary subspaces and tests the update schedules. Lean checks the character numerators, the recurrence, and stochastic dominance and attainment lemmas. Applying those lemmas to arbitrary stored functions and the physical update of a Hamming bank uses the written arguments above. The director selected the programme and requested its assessment. AI systems assisted extensively with proof development, computation, formalization, literature comparison and drafting. Independent validation is outstanding.
+\input{references.tex}
+\end{document}
