@@ -1,0 +1,1 @@
+Run `python3 -I check.py` in this directory and compare stdout with `expected.txt`. Reproduced with CPython 3.9.6. All factorial products and squared entries use exact integer or rational arithmetic. Finite checks do not establish the general propositions.
