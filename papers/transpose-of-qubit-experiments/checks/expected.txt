@@ -1,0 +1,1 @@
+PASS: 125 rational radius triples; four channel vertices; weighted primal and dual bounds.
