@@ -1,0 +1,8 @@
+Lean 4.19.0; project source compiled in a fresh output directory against available upstream oleans.
+'MechanicalWindow.expected_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanicalWindow.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanicalWindow.constant_error_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanicalWindow.min_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanicalWindow.mechanical_cell_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanicalWindow.word_eq_iff_cut_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
