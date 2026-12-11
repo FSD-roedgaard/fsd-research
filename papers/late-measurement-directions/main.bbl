@@ -1,0 +1,24 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{bww}
+Manuel~A. Ballester, Stephanie Wehner, and Andreas Winter, \emph{State
+  discrimination with post-measurement information}, IEEE Transactions on
+  Information Theory \textbf{54} (2008), 4183--4198.
+
+\bibitem{gw}
+Deepthi Gopal and Stephanie Wehner, \emph{Using postmeasurement information in
+  state discrimination}, Physical Review A \textbf{82} (2010), 022326.
+
+\bibitem{wst}
+Stephanie Wehner, Christian Schaffner, and Barbara~M. Terhal,
+  \emph{Cryptography from noisy storage}, Physical Review Letters \textbf{100}
+  (2008), 220502.
+
+\end{thebibliography}

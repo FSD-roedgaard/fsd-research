@@ -1,0 +1,54 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Late measurement directions]{Discrimination with a late measurement direction and a flagged erasure}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{state discrimination, postmeasurement information, erasure channel}
+\begin{abstract}We optimize the probability of recovering a uniformly random sign encoded by a direction in a family of anticommuting observables. A classical outcome can be retained while one quantum register undergoes flagged erasure. We reduce the general directional problem to a maximization on a Euclidean ball. For equally likely orthogonal directions the optimum has an explicit expression at every erasure probability.\end{abstract}
+\maketitle
+\section{The statistical experiment}
+Let $k\ge2$, and let $\Gamma_1,\ldots,\Gamma_k$ be pairwise anticommuting Hermitian involutions on $\mathbb C^d$. Write $\Gamma(t)=\sum_i t_i\Gamma_i$. For a unit vector $n$ with law $\mu$ on the real unit sphere and an independent fair sign $b$, the input is $(I+b\Gamma(n))/d$. Conjugation by a perpendicular Clifford direction shows that $\Gamma(n)$ is traceless. An instrument acts before $n$ is given, retaining arbitrary classical data and one $d$-dimensional output. Independently this output survives with probability $s=1-q$ and otherwise is replaced by a distinguishable erasure flag. The receiver learns $n$ and guesses $b$ on every trial. There is no additional persistent quantum register or preshared entanglement.
+Gopal and Wehner's classical-output experiment already treats the antipodal Clifford ensembles \cite{gw}. Ballester, Wehner and Winter study postmeasurement information with bounded storage \cite{bww}. Noisy-storage discrimination \cite{wst} and incompatibility of decoding measurements address related constraints. The flag in the present problem is visible after the instrument.
+
+\section{The support formula}
+\begin{theorem} The largest bias $2P_{\rm succ}-1$ is the maximum on $\|t\|_2\le1$ of
+\begin{equation}\label{bias}
+ \int\left(q|t\cdot n|+s\sqrt{1-\|t\|_2^2+(t\cdot n)^2}\right)\,d\mu(n).
+\end{equation}
+A two-outcome instrument attains it.
+\end{theorem}
+\begin{proof}
+Refine an instrument to its individual nonzero Kraus operators $K$. The unconditional branch weight is $w=\Tr K^*K/d$, independent of $n$, and the normalized vector $t_i=\Tr(K^*K\Gamma_i)/\Tr K^*K$ lies in the unit ball since $\Gamma(v)^2=\|v\|^2 I$. On erasure the branch bias is $|t\cdot n|$. On survival it is $\|K\Gamma(n)K^*\|_1/\Tr K^*K$ by optimal binary discrimination. Take a maximizing output sign observable $S$ with $S^2=I$. In the normalized vectorization of $K$, the latter bias is the expectation of $\Gamma(n)^T\otimes S$. Extend $n$ to an orthonormal basis with vectors $v\perp n$. The operators $\Gamma(v)^T\otimes I$ together with $\Gamma(n)^T\otimes S$ are anticommuting involutions, hence the sum of squares of their expectations is at most one by the same norm argument. The other expectations are $t\cdot v$, giving the square root in \eqref{bias}. Average over branches and directions. For general outcome measures take the density of the finite-dimensional Choi-valued measure with respect to its trace measure and use the columns of its positive square root for measurable Kraus terms.
+
+For equality choose $K_\pm=\sqrt{(I\pm\Gamma(t))/2}$, with branch weights $1/2$ and normalized expectation vectors $\pm t$. Write $r=\|t\|$, $U=\Gamma(t)/r$, $a=n\cdot t/r$, and $\Gamma(n)=aU+\sqrt{1-a^2}\,V$ for an anticommuting $V$ (zero coefficients follow by continuity). Twice the branch sandwich is
+\[
+2K_\pm\Gamma(n)K_\pm^*=\pm raI+aU+\sqrt{(1-r^2)(1-a^2)}\,V .
+\]
+The traceless term has eigenvalues $\pm\sqrt{1-r^2+r^2a^2}$ of equal multiplicity. Their magnitude is at least $|ra|$, so the normalized trace norm achieves the required square root. The erasure bias is attained by choosing the more probable sign. Compactness and continuity give a maximizing $t$.
+\end{proof}
+\section{Orthogonal axes}
+\begin{corollary} With $k$ equally likely coordinate directions, the optimal bias is
+\begin{equation}
+\begin{cases}\sqrt{(1-q)^2+q^2/(k-1)},&0\le q\le(k-1)/k,\\
+1/\sqrt k,&(k-1)/k\le q\le1.
+\end{cases}
+\end{equation}
+For arbitrary strictly positive axis probabilities $p_i$, the classical-only optimum is $\|p\|_2$ and is optimal in the full problem exactly for $q\ge(k-1)/k$.
+\end{corollary}
+\begin{proof} Take $t_i\ge0$. Each term $\sqrt{1-\sum_{j\ne i}t_j^2}$ is concave on the ball. For equal priors symmetrize to $t_i=c$. The maximum of $qc+s\sqrt{1-(k-1)c^2}$ on $0\le c\le1/\sqrt k$ is the unconstrained ellipse support when $c=q/((k-1)\sqrt{s^2+q^2/(k-1)})$ is feasible, and occurs at the right endpoint otherwise. For general $p$, the erased-only score on the ball is maximized at $t=p/\|p\|$. There the derivative of the full objective is $(q-(k-1)s)p$: the $j$th partial derivative is $qp_j-s\sum_{i\ne j}p_it_j/t_i$. Concavity gives global optimality for an outward or zero gradient. An inward radial step improves the value below the threshold.\end{proof}
+The scalar threshold uses positive probabilities and orthogonal directions. A biased sign, a flag available before the instrument, or conditioning the score on survival changes the statistical experiment. The proof concerns a single use.
+\section*{Contributions and reproducibility}
+R. B. R{\o}dgaard directed the programme and set the research questions. AI systems assisted with mathematical exploration, proof development, checking, literature analysis and writing. These checks were carried out within the programme. The accompanying Lean source addresses the three scalar ellipse and tangent statements. The instrument representation, trace-norm equality and optimization over instruments have written proofs.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
