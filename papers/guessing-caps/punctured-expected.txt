@@ -1,0 +1,3 @@
+PASS SymPy exact quintic root isolation, quartic discriminant, double-root witness.
+PASS Z3 unrestricted active scalar box upper at the isolated root.
+PASS rational witness brackets 1/2<a<51/100, 1/10<z<1/5.

@@ -1,0 +1,111 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Coordinate sections of quantum guessing regions]{Coordinate sections and boundary reduction for quantum guessing probabilities}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Quantum random access codes, guessing probability, convex geometry}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}We study the biases of separately optimal binary questions about a common quantum record under a constraint on whole-word guessing probability. For bit strings the sections at success $1/2$ and $1/4$ are intersections of the unit cube with concentric balls. We obtain reciprocal sections by positive complementation and identify the faces of the normalized error region where selected coordinates vanish, uniformly over finite dimensions. An exact vector program describes balanced binary catalogues at the self-dual cap.\end{abstract}
+\maketitle
+\section{Guessing a word or a coordinate}
+Let $x\in\{0,1\}^r$, $N=2^r$. A one-copy quantum record consists of positive matrices $R_x$ with total trace one on a common finite-dimensional complex space. Let $D$ be optimal word success, $e=1-D$, $g_i=\|\sum_x(-1)^{x_i}R_x\|_1$ the optimum bias, and $a_i=(1-g_i)/2$. A cap $D\le c$ places no separate upper bound on dimension. A uniform input encoded in dimension $d$ does imply $D\le d/N$, by $R_x\le I/N$. We use $\mathcal B_r(c)$ for the bias vectors attainable under the cap. Orthogonal flags make each of these optimal scores affine under mixing.
+
+\section{An exact two-coordinate tradeoff}
+\begin{theorem}\label{two}
+Let $r=2$, $0<w<1$, $v=1-w$, $h=\sqrt{w^2+v^2}$ and $g=wg_1+vg_2$. The minimum $D$ at $g$ interpolates the four points $(g,D)=(0,1/4),(1/3,1/3),(h,1/2),(1,1)$. In particular the least coefficient of $wa_1+va_2$ in a word-error upper bound is $1/(1-h)$.
+\end{theorem}
+\begin{proof}
+Let $A,B$ be optimal Hermitian sign involutions. Any affine lower support $\alpha+\beta g$, $\beta\ge0$, through or below the four vertices has
+\[
+4\alpha\le1,\quad 3\alpha+\beta\le1,\quad 2\alpha+2h\beta\le1,\quad \alpha+\beta\le1.
+\]
+For signs $a,b$ form $H_{ab}=waA+vbB$ and $(\alpha I+\beta H_{ab})_+$. The anticommutator $(AB+BA)/2$ commutes with $A,B$; on its $s$-eigenspace $H_{ab}^2=(h^2+2wv\,a b s)I$. Denote the two square roots in decreasing order by $c,d$. Then $c\le1$, $c+d\le2h$. Pairing each $H$ with $-H$ gives a scalar sum of positive parts over $c,d,-d,-c$. The partial sums of this ordered list are $0,c,c+d,c,0$. The four displayed conditions ensure that the sum of the positive parts is at most one. Complete the four effects to a POVM, trace against $R_{ab}$ and obtain $D\ge\alpha+\beta g$. The three supporting lines have increasing slopes $1/4,1/(6h-2),1/[2(1-h)]$.
+The vertices are attained respectively by a uniform hidden word, a uniform word with one randomly chosen false word excluded, the uniform qubit ensemble with Bloch vectors $(wa,0,vb)/h$, and perfect disclosure. For the qubit the projections sum to $2I$, the effects equal half the projections, and the dual $I/4$ matches; the two biases are $w/h,v/h$. Flags fill the segments.
+\end{proof}
+Guessing probability as an information constraint and numerical tradeoffs are established \cite{tav,manna}. For every ensemble, the direct sum over uniformly masked inputs with mask disclosed preserves its scores and makes the actual prior uniform. An originality comparison with a uniform-input result must take that fact into account.
+
+\section{Two exact spherical sections}
+\begin{theorem}\label{balls}
+For $k=1,2$ and $r\ge2$, at $D=2^{-k}$ the bias vectors are exactly
+\begin{equation}\label{ball}
+ 0\le g_i\le1,\qquad \sum_i g_i^2\le r-k .
+\end{equation}
+The same body is obtained with $D\le2^{-k}$. For a uniform prior and dimension at most $N/2^k$ this body is also attained if $D$ is allowed to vary.
+\end{theorem}
+\begin{proof}
+Set $S=\sum_xR_x$, restrict inverses to its support and let $B_x=S^{-1/4}R_xS^{-1/4}$. Measuring the square-root measurement gives joint probabilities $J_{xy}=\Tr B_xB_y$. This table is entrywise nonnegative, positive semidefinite and has total sum one. For coordinate $i$ write $b_x=(-1)^{x_i}$ and $X=\sum b_xB_x$. If $U$ is the optimal binary sign, two Hilbert--Schmidt Cauchy--Schwarz inequalities yield
+\[
+ g_i^2=(\Tr X S^{1/4}US^{1/4})^2\le\Tr X^2=\sum_{xy} b_xb_yJ_{xy},
+\]
+since $\Tr(S^{1/2}US^{1/2}U)\le\Tr S=1$. Hence the expected Hamming distance is at most $\sum(1-g_i^2)/2$. It is at least $1-D$. Also the probability of an odd Hamming distance is at most $1/2$ by positivity of $J$ on the full parity sign. The pointwise inequality $d\ge2\mathbf1_{d>0}-\mathbf1_{d\text{ odd}}$ gives a second lower bound $3/2-2D$. This proves both converses, including at the dimension cap. The measurement and the fair converse have precedents in \cite{renes,tan,lin}.
+
+Here are the matching sphere constructions. On the cube put $G_i=Z_1\cdots Z_{i-1}X_i$ for Pauli flips and signs, and $\Gamma=\prod Z_i$. These flips anticommute pairwise and with $\Gamma$. Write $G(v)=\sum v_iG_i$.
+For $k=1$ choose $t_i^2=1-g_i^2$, so $\|t\|=1$. The projection $P=(I+G(t))/2$ has constant diagonal $1/2$. Since $PG_iP=t_iP$ by anticommutation, $Z_iG(t)Z_i=G(t)-2t_iG_i$ gives
+$(PZ_iP)^2=(1-t_i^2)P$.
+
+For $k=2$ put $u_i=1-g_i^2$, $\sum u_i=2$. There are orthonormal real vectors $a,c$ with $a_i^2+c_i^2=u_i$: the vector $(u_i)$ is majorized by $(1,1,0,\ldots,0)$ since $u_i\le1$, and real Schur--Horn \cite{horn} supplies a projection with that diagonal. Let $A=G(a)$ and $C=i\Gamma G(c)$. These are commuting Hermitian involutions, so $P=(I+A)(I+C)/4$ is a projection. Its diagonal is $1/4$: $A,C$ flip one bit and the diagonal of $G(a)G(c)$ equals $a\cdot c=0$. For $T=G_i$, $V=i\Gamma G_i$ the anticommutators imply $PTP=a_iP$, $PVP=c_iP$. Moreover $TV=-i\Gamma$ has zero compression because $A$ anticommutes with $\Gamma$. Conjugating $A,C$ by $Z_i$ subtracts $2a_i T,2c_iV$ respectively. Expanding their product between $P$ gives $(PZ_iP)^2=(1-a_i^2-c_i^2)P$.
+
+In both cases encode uniform $x$ as the pure vector $2^{k/2}P|x\rangle$ in $\operatorname{im}P$. The effects $P|x\rangle\langle x|P$ sum to $P$ and achieve $D=2^{-k}$, matching the dimension bound. The signed marginal is $(2^k/N)PZ_iP$; its trace norm is $g_i$. These constructions specialize previously studied fair QRAC encodings \cite{suz,aki,tan} by varying the direction or plane. For any point of the body choose a dominating sphere point along the line to the all-ones vector. Independent input bit flips scale the signed marginals under the uniform prior by arbitrary factors in $[0,1]$. This realizes the whole capped body in the same dimension.
+
+For exact success, every nonspherical extreme point of \eqref{ball} must be a cube vertex: a fractional coordinate could otherwise be perturbed both ways. Such a vertex has at least $k$ zero coordinates; let $U$ be their support. Reveal the coset of a binary subspace generated by $\mathbf1_U$ for $k=1$, and by $\mathbf1_U$ and one of its unit coordinates for $k=2$. Each coset has $2^k$ equally probable words, and precisely the specified bits are known. Finite convex combinations realize every point.
+\end{proof}
+
+For positive weights $w_i$ summing to one, set $h=\max_{b\in\mathcal B_r(1/2)}w\cdot b$. For $e\ge1/2$ the sharp coefficient of $\sum w_i a_i$ equals $1/(1-h)$. Indeed $s_i=1-g_i^2$ gives $\sum s_i\ge2e$. Convexity of $f(s)=1-\sqrt{1-s}$ gives $f(s_i)\ge2e f(s_i/(2e))$. The minimum of $\sum w_i f(t_i)$ on $0\le t_i\le1,\sum t_i\ge1$ equals $1-h$ by monotonicity. Equality is attained at $D=1/2$ by Theorem~\ref{balls}.
+
+\section{Reciprocity and exact coordinate faces}
+For $c>1/N$ choose a word dual $Y\ge R_x$ of trace $c$ by strong SDP duality and padding. Let $t=Nc-1$. The substates $(Y-R_x)/t$ have total trace one and are dominated by $Y/t$. The new signed differences are the original ones times $-1/t$ and the operation is involutive on pairs. Thus
+\begin{equation}\label{recip}
+ \mathcal B_r(c)=t\mathcal B_r(c/t)
+\end{equation}
+with the cube as the cap body for $c\ge1$. The identity holds for any set of contrasts with vanishing counting means. At $c=1/N$ all states equal their dual, so all biases vanish.
+
+Impose $k$ biases equal to one and $m$ equal to zero. The residual cap body is exactly $\mathcal B_{r-k-m}(2^mc)$. Perfect coordinates separate words of different answers into orthogonal supports, by the equality case of the trace-norm discrimination formula. Read that block before optimizing any other answer, hence deleting the perfect coordinates preserves word success. A residual optimal guess can be extended by $m$ uniformly random bits at cost factor $2^{-m}$ in success. Conversely append $k$ independently disclosed perfect bits and $m$ independent hidden uniform bits. This gives the stated body and the designated faces.
+
+\section{Balanced catalogues at the self-dual cap}
+Let $N$ labels carry signs $f_{xj}$ with $\sum_xf_{xj}=0$ for each column. In this section $g_j=\|\sum_x f_{xj} R_x\|_1$.
+\begin{proposition}
+For $w_j\ge0$, the support $\max_{D\le2/N}\sum_jw_j g_j$ equals
+\begin{equation}
+ \frac1N\max_{\|b_j\|=1}\sum_x\Big\|\sum_j w_j f_{xj}b_j\Big\|_2
+\end{equation}
+over real vectors in dimension at most the number of columns. It is attained with a uniform prior at $D=2/N$. For strictly positive weights it equals $\|w\|_2$ exactly when all distinct columns are orthogonal.
+\end{proposition}
+\begin{proof}
+With dual trace $c=2/N$ put $E_x=Y^{-1/2}R_xY^{-1/2}$ on its support. Vectorize $\sqrt{Y/c}$ as a unit vector $\psi$ and take optimal signs $B_j$. Balance cancels the identity in $2E_x-I$; the payoff is $N^{-1}\sum_{xj}w_j f_{xj}\Re\langle((2E_x-I)^\mathsf T\otimes I)\psi,(I\otimes B_j)\psi\rangle$, where the vectorization is in a basis diagonalizing $Y$. Realification gives vectors of norm at most one. Optimizing the row vectors gives the stated sum. Separate orthogonal padding permits unit column vectors, whose span has at most the column count as dimension.
+
+Conversely let $v_x=\sum_jw_jf_{xj}b_j$, $u_x=v_x/\|v_x\|$ when nonzero, taking any unit vector otherwise. In a finite traceless Clifford representation $G$ in dimension $d$, take $R_x=(I+G(u_x))/(Nd)$, with tests $G(b_j)$. Using $\Tr G(u)G(v)=d\langle u,v\rangle$ gives the vector objective and dual $2I/(Nd)$. If the optimum is positive the POVM elements $\|v_x\|(I+G(u_x))/\sum_y\|v_y\|$ sum to $I$ by balance and attain $2/N$. For zero weights simply report a nonconstant bit of the uniform label. Orthonormal $b_j$ give the benchmark. If columns are pairwise orthogonal Jensen's inequality yields the matching upper by averaging the squared row norm. Otherwise let only a correlated pair $j,k$ have inner product $z$ and choose its sign so that $z\sum_x f_{xj}f_{xk}>0$. The derivative at zero with respect to $|z|$ of the average row norm is $w_jw_k|\sum_x f_{xj}f_{xk}|/(N\|w\|_2)>0$.
+\end{proof}
+The vector representation is the usual Clifford realization of real correlation matrices. Positive-weight supports do not by themselves describe all coordinates for dependent questions; for example duplicated columns must give identical biases.
+
+\section{Faces obtained from relatively vanishing errors}
+Let $G_r$ be the closure of $(a_i/e)_i$ over finite records with $e>0$.
+\begin{theorem}
+For $J$ a proper subset of the coordinates, the face $u_j=0$ for $j\in J$ equals $\{0\}^J\times G_{r-|J|}$ after permuting coordinates.
+\end{theorem}
+\begin{proof}
+For the substring $F=x_J$, the PGM Hamming bound in Theorem~\ref{balls} gives optimum error $\eta\le2\sum_{j\in J}a_j$. Dilate an optimal substring measurement to projections $P_f$, retaining the isometric copies of $R_x$. Set $R'_x=P_{F(x)}R_xP_{F(x)}$ with unnormalized total $1-\eta$. For any loss $0\le L(x,a)\le1$ the optimal risks satisfy $|\sqrt{b'}-\sqrt b|\le\sqrt\eta$. Indeed the square root of a fixed POVM risk is the direct-sum Hilbert--Schmidt norm of $\sqrt{L(x,a)}\sqrt{M_a}\sqrt{R_x}$. Inserting $P_{F(x)}$ before $\sqrt{R_x}$ perturbs the norm by at most $\sqrt\eta$ by summing $\sum_a L(x,a)M_a\le I$. Take infima. Also $e\le\eta+e'$ by reading the substring and decoding each correct block optimally.
+Write $t=\eta/e$. We have $1-t\le e'/e\le(1+\sqrt t)^2$ and $|a'_i/e-a_i/e|\le2\sqrt t+t$ since $a_i\le e$. For $t<1$, $a'_i/e'\le1$ then gives $|a'_i/e'-a_i/e|\le4\sqrt t+2t$. The primed record discloses $F$, so its normalized risks are those of the remaining substring even after its total mass is normalized. Along any sequence approaching the face, $t\to0$. The converse follows by appending constant coordinates.
+\end{proof}
+The theorem allows dimension to grow and $e$ to tend to zero simultaneously. It gives no complete intermediate tradeoff for more than two bits. The finite computational controls accompany the proofs; they cover specified examples.
+
+\input{sections.tex}
+\input{punctured.tex}
+\section*{Contributions}
+Rico Brinch Rødgaard directed the research programme. AI systems assisted extensively with mathematical exploration, proof development, computational checks, literature analysis and manuscript preparation.
+\input{references.tex}
+\end{document}

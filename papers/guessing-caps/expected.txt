@@ -1,0 +1,6 @@
+Exact integer matrix certificate, Python 3.9.6
+r=2, a=[3, -4]/5, c=[-4, -3]/5: projection, diagonal, all 2 coordinate squares PASS
+r=3, a=[12, -4, -6]/14, c=[-4, 6, -12]/14: projection, diagonal, all 3 coordinate squares PASS
+r=4, a=[28, -4, -6, -8]/30, c=[-4, 22, -12, -16]/30: projection, diagonal, all 4 coordinate squares PASS
+r=5, a=[53, -4, -6, -8, -10]/55, c=[-4, 47, -12, -16, -20]/55: projection, diagonal, all 5 coordinate squares PASS
+r=4, a=[1, 0, 0, 0]/1, c=[0, 1, 0, 0]/1: projection, diagonal, all 4 coordinate squares PASS

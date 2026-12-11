@@ -1,0 +1,23 @@
+\section{The punctured square}
+Consider fair binary queries with one word absent. The least coefficient $K$ multiplying their mean error is $2/(1-\gamma)$, where $1/4<\gamma<63/250$ is the unique root in that interval of
+\[
+ 142\gamma^5+698\gamma^4+335\gamma^3-755\gamma^2-352\gamma+128=0.
+\]
+To show this, for any pair of sign observables $O_i$ and the three permitted sign words $x$, put $H_x=(x_1O_1+x_2O_2)/2$. For a positive trace-one $Y$, maximizing over $0\le R_x\le Y$ yields the test
+\begin{equation}\label{punct}
+ \sum_x\Tr[\sqrt Y(H_x-\gamma I)\sqrt Y]_+\le 1-\gamma.
+\end{equation}
+Indeed for the feasible dual $Y$ this is precisely $\sum_x\Tr R_x-\Tr Y\le K\sum_x\Tr R_x(I-H_x)/2$, after maximization over the independent subeffects. Homogeneity then gives the word-error converse by taking an optimal dual and optimal signs. In the other direction positive spectral projections attain each of the separate maxima, producing a physical record after normalization.
+
+The left hand side is concave in $Y$ by its maximization over $0\le R_x\le Y$. Two sign involutions split into joint invariant lines and planes by the two-projection lemma (diagonalize $PQP$ on the range of $P$, pairing each nontrivial eigenvector with its component under $Q$ on the complementary range). Pinching $Y$ to these blocks averages commuting sign conjugations, so can only increase the left side. Homogeneity and additivity reduce the test to a single block. Scalar signs pass since at most one score equals one. On an irreducible plane the three $H_x$ can be written $aZ,bX,-bX$ for perpendicular Pauli axes with $a,b\ge0$, $a^2+b^2=1$. By simultaneous conjugation with $Z$ and concavity use $Y=(I+zZ)/2$; maximizing permits $z\ge0$ because only the contribution of $aZ$ depends on its sign. If $a\le\gamma$ or $b\le\gamma$, the contributions are bounded respectively by $(b-\gamma)_+$ or $(a-\gamma)_+$. Otherwise the two $X$ terms have total positive trace $-\gamma+\sqrt{b^2-(b^2-\gamma^2)z^2}$. With $u=(a-\gamma)/2$, $W=1-a^2-\gamma^2$, inequality \eqref{punct} becomes
+\[
+ F=(1-u(1+z))^2-(1-a^2-Wz^2)\ge0,
+\]
+where the sign of the unsquared right hand side is positive. The supplied exact real-algebra checker isolates the quintic root by a rational root count and checks unsatisfiability of the defining equation, root interval, $a\ge\gamma$, $W\ge0$, $0\le z\le1$ and $F<0$ together.
+
+For attainment take $a=n/d$, $z=u(1-u)/(W+u^2)$, where
+\begin{align*}
+ n&=73\gamma^5+292\gamma^4+100\gamma^3-338\gamma^2-128\gamma+64,\\
+ d&=117\gamma^4+64\gamma^3-240\gamma^2-96\gamma+64 .
+\end{align*}
+The same exact checker verifies $d\ne0$, $1/2<a<51/100$, $1/10<z<1/5$ and, by polynomial remainders, $(2-a+\gamma)^2W=(1-a^2)(4W+(a-\gamma)^2)$. This last equality gives $F=0$ by substituting the specified $z$ and completing the square. Let $E_x$ be the positive spectral projections of $\sqrt Y(H_x-\gamma I)\sqrt Y$, all rank one by the strict brackets. For $T=\sum_x\Tr YE_x$ the positive states $\sqrt Y E_x\sqrt Y/T$ have dual $Y/T$. Equality in the scalar test gives $1/T=1-Kq_{\rm given}\le1-Kq_{\rm opt}\le D\le1/T$. The middle inequality is the proved converse. Three positive-prior lines in a qubit cannot have both bits perfectly distinguishable; that would make every pair orthogonal. This proves sharpness. For fixed pure-state rank bounds on the full square, the physical rank descent theorem in the companion paper on near-orthogonal records identifies the same constant as the limiting coefficient at word error zero with varying priors.
