@@ -1,0 +1,4 @@
+m=6 aggregate=21/32,2/3 J=1 differences=3/16,-1/8 tie=5/16
+m=10 aggregate=319/512,799/1280 J=1 differences=33/256,-15/128 tie=63/256
+m=14 aggregate=2477/4096,271/448 J=1 differences=217/2048,-53/512 tie=429/2048
+m=18 aggregate=77691/131072,349627/589824 J=1 differences=6095/65536,-1515/16384 tie=12155/65536
