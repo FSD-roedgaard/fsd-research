@@ -1,0 +1,55 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Obstructions for strong backdoors]{Canonical obstruction clutters for strong Horn-or-binary backdoors}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{SAT backdoor, hitting set, clutter, Horn formula, binary clause}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}A strong backdoor to the union of Horn and binary formulas may leave a different residual class on different assignments. We give the signed obstruction description, exhibit the least universal rank on the original variables, and characterize the realizable minimal obstruction families having no triple. Two disjoint five-edges cannot be realized. An analogous same-variable rank bound fails for the union of Horn and dual-Horn formulas.\end{abstract}
+\maketitle
+\section{Signed obstructions}
+Work on a fixed finite declared set $V$. Normalize a CNF by deduplicating literals and deleting tautologies. A clause $C$ has disjoint positive and negative supports $P_C,N_C$ and support $Q_C=P_C\cup N_C$. An assignment on $S\subseteq V$ deletes satisfied clauses and deletes assigned literals elsewhere. An empty clause may remain; the tests here are syntactic. A formula is Horn when every clause has at most one positive literal, and binary (Krom) when every clause has at most two literals. Call $S$ strong if, for every assignment to it, the residual is Horn or is binary. The assignment precedes the choice of class.
+Gaspers et al.\ \cite{gm} already give the bounded branching analysis for these heterogeneous classes via bad pairs. Its witnesses yield the upper bound of rank five. We make the dependence on literal signs and minimal obstructions explicit to ask a converse question: which fixed-vertex clutters arise?
+\begin{theorem}\label{edges}
+For each ordered clause pair $C,D$, positive pair $u\subseteq P_C$, and triple $t\subseteq Q_D$, form
+\begin{equation}\label{edge}
+ E=u\cup t\cup (P_C\cap N_D)\cup(N_C\cap P_D).
+\end{equation}
+The strong sets are exactly the transversals of these edges. The inclusion-minimal edges have size between three and five. No universal smaller upper bound holds for hypergraphs representing exactly all strong sets on $V$.
+\end{theorem}
+\begin{proof}
+Two clauses can survive a common assignment on $S$ exactly if $S$ misses their opposite-sign conflicts: assign every variable mentioned by either so that its occurring literal is false, with arbitrary values elsewhere in $S$. If $S$ misses~\eqref{edge}, this assignment preserves two positive literals and a triple, witnessing both failures. Conversely any failing residual contains witnesses of these two kinds; they survive together and their defining edge misses $S$. This includes $C=D$.
+An edge of size greater than five has some conflict $x\notin u\cup t$. Inside $C$, the chosen positive pair and the triple $u\cup\{x\}$ give a strictly smaller edge with $C=D$. All edges contain a triple. For sharpness use $(a\lor b)\land(\neg c\lor\neg d\lor\neg e)$ on distinct variables. Exactly the empty set fails: assigning any variable removes or repairs one of the two violations regardless of its value. Any exact hypergraph must have an edge, and every singleton must meet every edge, forcing all five vertices in it.
+\end{proof}
+The inclusion-minimal obstruction family is canonical: its complements are exactly the maximal failing sets, by the transversal equivalence. This is the elementary complement form of classical blocker duality \cite{ef}.
+\section{Realizability without triple obstructions}
+\begin{theorem}
+A clutter $\mathcal M$ with no three-element edges on a given $V$ is the canonical obstruction family of a normalized formula if and only if there are families $\mathcal P,\mathcal T$ of pairs and triples such that no $u\in\mathcal P$ is contained in any $t\in\mathcal T$, and $\mathcal M$ consists of the minimal unions $u\cup t$ over $\mathcal P\times\mathcal T$. Either family may be empty.
+\end{theorem}
+\begin{proof}
+Any non-Horn clause with width at least three would itself supply a three-edge, necessarily minimal. Thus all non-Horn clauses are positive binary clauses. Take their supports as $\mathcal P$, and all triples from clauses of width at least three as $\mathcal T$. In each such pair of clauses the conflicts lie inside $u$, giving exactly the full product of unions in~\eqref{edge}. A containment would give a three-edge. Conversely use one positive binary clause per $u$ and one negative triple clause per $t$. Precisely those supply the respective pairs and triples and their conflicts are absorbed by $u$. Thus the specified minimal family is realized.
+\end{proof}
+Two disjoint five-sets alone are impossible: each would split as a disjoint pair and triple. Crossing the pair of one with the triple of the other gives an edge containing neither required minimal edge. Pure triple clutters, on the other hand, are realized by taking their all-positive clauses: each triple is an edge, and each cross-clause edge contains its triple. Mixed sizes including three are not classified.
+\section{Two boundary tests}
+Signs cannot generally be dropped in~\eqref{edge}. In $(z\lor a\lor b)\land(\neg z\lor\neg c\lor\neg d\lor\neg e)$ either assignment to $z$ leaves a Horn or a binary formula, although ignoring conflicts would let the pair $a,b$ and triple $c,d,e$ survive.
+For the union of Horn and dual-Horn, take one all-positive and one all-negative clause on the same $n\ge2$ variables. Before restriction both tests fail. Assigning one variable either value satisfies one of the clauses, leaving the other monochromatic. Every singleton succeeds, hence the unique possible minimal obstruction is the entire $n$-set. The failure of bounded rank concerns exact representation on the original variables; the wider complexity classification for opposite base classes is already in \cite{gm}. Backdoor DNFs \cite{oss} admit a different representation with terms fixing different sets. Neither this example nor the realizability classification establishes a separation of complexity classes. Priority for the no-triples classification remains open.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+The Lean supplement covers signed rank-five equivalence for normalized clauses and the five-variable sharpness example. The no-triples realization criterion and opposite-class example use the written proofs.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
