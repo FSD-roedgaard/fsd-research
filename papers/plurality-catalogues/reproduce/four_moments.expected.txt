@@ -1,0 +1,1 @@
+Dense q=4: active order 4 for all n>=7; sizes 5 and 6 active at 5.

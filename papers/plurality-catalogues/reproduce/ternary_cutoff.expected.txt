@@ -1,0 +1,6 @@
+Orders 13–16: exact finite k,n cases 662 polynomial sign certificates 660
+Orders 17–28: profiles checked at the universal slope 5/2 661
+Order 28 admits hereditary continuation to all larger orders.
+n=300 marked 12-list, rational mixture weights 49775/534612,650375/801918,350185/3742284,6443/2806713
+Marked-set normalized slack -2900/2806713 other overlap minimum 20282525/1481944464
+Exact overlap classes tested 88 all tests through eleven pass, marked order twelve fails

@@ -1,0 +1,4 @@
+Positive rational weights: 1232/9963 14357/16605 584/49815
+Through size fifteen: 133 overlap classes; minimum slack vs 44/81 equals zero
+Equality occurs at: [(4, 0), (4, 1), (4, 4), (15, 15)]
+Marked 16-set reciprocal score: 9856/18225 difference vs 44/81: -44/18225

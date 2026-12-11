@@ -1,0 +1,11 @@
+PASS cutoff_interval
+PASS finite_controls
+PASS designs
+PASS four_exact
+PASS four_moments
+PASS four_symbol
+PASS moment_identities
+PASS ternary_cutoff
+PASS ternary_reference
+PASS ternary_robust_lower
+PASS deliberately altered assertion rejected

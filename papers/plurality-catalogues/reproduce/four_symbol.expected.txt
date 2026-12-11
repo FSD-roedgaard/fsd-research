@@ -1,0 +1,2 @@
+Upper tail: 6413 profile inequalities at slope 11/5; 40-set hereditary margin.
+Marked 22-set: 250 exact overlap classes through 21; minimum slack zero; fixed deficit 31/22064

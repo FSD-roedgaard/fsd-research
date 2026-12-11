@@ -1,0 +1,3 @@
+Order 22 automatically passes: 218 finite populations and 1706 unbounded polynomial sign certificates.
+n=4000 marked 21-set: weights 1266875/2283429,12827096/29684577,388106/29684577
+All 228 overlap classes through 20 pass; marked slack -17125/277056052

@@ -1,0 +1,4 @@
+PASS all real x>=v>=0 at alpha 6768709/2000000 with 1889 outward-rounded boxes
+PASS explicit violating continuum test x=v=91957/50000 at alpha 16921773/5000000
+PASS unique nonzero variational contact at x=v in (1.83,1.85); 1745 outside boxes
+PASS exact enclosure 3.3843545 <= lim U(q)/q <= 3.3843546
