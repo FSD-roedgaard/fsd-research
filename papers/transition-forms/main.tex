@@ -1,0 +1,85 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\C}{\mathbb C}
+\title[Transition forms and quantum recovery]{Coercivity of transition forms and recovery of a quantum channel}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Quantum recovery, binary state discrimination, coercivity, channel correction}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+A finite family of orthogonal pairs on a quantum system and reference defines a quadratic form on Hermitian operators modulo scalars. We show that positivity of this form is necessary and sufficient for vanishing binary confusion on the pairs to imply uniform recoverability of the entire channel input at fixed dimension. Explicit bounds compare the best linear recovery constant to the reciprocal coercivity parameter. The lower examples permit a classical label in the channel output.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $S=\C^D$, $D\ge2$. Fix finitely many pairs of orthogonal unit vectors $x_j,y_j\in S\otimes R_j$ with positive weights $w_j$ summing to one. A common quantum channel $T$ acts on $S$, and each $R_j$ is retained. All systems are finite dimensional. Set $\rho_j=(T\otimes\id)(|x_j\rangle\langle x_j|)$ and define $\tau_j$ analogously using $y_j$. For each pair use its optimal binary confusion, the sum of the two conditional errors. Its weighted mean is
+\begin{equation}
+ d(T)=\sum_jw_j\min_{0\le F\le I}\{\Tr[(I-F)\rho_j]+\Tr[F\tau_j]\}.
+\end{equation}
+The effect may depend on $j$; each positive and negative state within that pair is scored against the same effect. The expression equals $\sum_jw_j(1-\|\rho_j-\tau_j\|_1/2)$ by spectral decomposition.
+Define $e(T)=\inf_R\|RT-\id\|_\diamond$, infimum over deterministic trace-preserving completely positive decoders. This unhalved distance allows every reference input. For Hermitian $B$, write $r(B)$ for half its spectral range, and put
+\begin{equation}
+ \gamma=\min_{r(B)=1}\sum_j w_j |\langle y_j,(B\otimes I)x_j\rangle|^2 .
+\end{equation}
+Orthogonality makes the form invariant under adding scalars. After centering the range the minimization is compact.
+\begin{theorem}\label{th}
+At fixed $D$, the supremum of $e(T)$ over finite-output channels with $d(T)\le t$ tends to zero as $t\downarrow0$ if and only if $\gamma>0$. When $\gamma>0$, the smallest $K$ such that $e(T)\le K d(T)$ for all such channels obeys
+\begin{equation}
+ (2\gamma)^{-1}\le K\le 24D^2(2D-1)/\gamma .
+\end{equation}
+\end{theorem}
+Exact correction and correctable algebras are governed by operator relations \cite{knill,algebra}. Renes obtains entanglement recovery from complementary guesses \cite{renes}. Here the data are arbitrary finite paired discrimination losses of a common channel, and the conclusion is a uniform diamond error. For unrestricted decoders, Picozzi \cite[Eq.~(3)]{picozzi} identifies the optimal normalized diamond error with one minus the optimal worst-input squared entanglement fidelity. This conversion applies once that worst-input quantity is controlled; Lemma~\ref{bridge} instead starts with an environmental observable bound and first controls the fidelity at the maximally mixed input. The dimension factors in the upper and lower bounds differ. The precise relationship of this quantitative conditioning estimate to prior robust correction theorems warrants specialist assessment.
+ 
+\section{A weighted complementary-channel estimate}
+Let $J:S\to B\otimes E$ dilate $T$, $C$ be its complementary channel, and $\sigma=C(I/D)$ restricted to its support. Write $L(X)=C(X)-\sigma\Tr X$.
+\begin{lemma}\label{bridge}
+If for all Hermitian $A$ on this support
+\begin{equation}\label{eq:h}
+ \|C^*(A)-(\Tr\sigma A)I\|\le h(\Tr\sigma A^2)^{1/2},
+\end{equation}
+then $e(T)\le3D(2D-1)h^2$.
+\end{lemma}
+\begin{proof}
+In an eigenbasis of $\sigma$, define $n_\sigma(X)^2=\sum_{kl}2|X_{kl}|^2/(\sigma_k+\sigma_l)$. On Hermitians it is dual to $(\Tr\sigma A^2)^{1/2}$ via the real trace pairing. Indeed, solving $(\sigma A+A\sigma)/2=X$ gives the norming direction. For Hermitian $H$, \eqref{eq:h} and trace duality imply $n_\sigma(L(H))\le h\|H\|_1$. Thus $n_\sigma(L(E_{ii}))^2\le h^2$ for matrix units, and $n_\sigma(L(E_{ij}))^2\le2h^2$ for $i\ne j$. For the latter split the unit into Hermitian real and imaginary parts, each of trace norm one. The weighted inner product of their Hermitian images is real, so the squared norm adds.
+ 
+Let $\Phi$ be a normalized maximally entangled vector on a copy of $S$ and $S$ itself, $\rho=(\id\otimes C)(|\Phi\rangle\langle\Phi|)$, and $\omega=I/D\otimes\sigma$. Entrywise evaluation yields
+\[
+ n_\omega(\rho-\omega)^2=D^{-1}\sum_{ij} n_\sigma(L(E_{ij}))^2\le q=(2D-1)h^2 .
+\]
+Write $(\omega X+X\omega)/2=\rho-\omega$ with $X$ Hermitian and $n^2=\Tr\omega X^2$. The positive matrix $\xi=(I+X/2)\omega(I+X/2)=\rho+X\omega X/4$ has trace $1+n^2/4$. For positive matrices the Bures distance is the minimum Hilbert--Schmidt distance between amplitudes of the two matrices, and its square is the sum of the traces minus twice their root fidelity \cite{uhl}. The displayed factorization gives $d_B(\omega,\xi)\le n/2$. Since $\xi\ge\rho$, operator monotonicity of square root gives $\Tr\sqrt{\sqrt\rho\xi\sqrt\rho}\ge1$ and hence $d_B(\xi,\rho)\le n/2$. By the triangle inequality and normalization, $1-F_{\rm root}(\rho,\omega)^2\le d_B(\rho,\omega)^2\le q$. Uhlmann's theorem aligns a purification of $\rho$ with one of $\omega$ consisting of a Bell pair and a purification of $\sigma$. The auxiliary isometry acts on $B$ with an enlarged ancillary space. Tracing the ancillary outputs yields a decoder with Bell overlap at least $1-q$.
+ 
+For $q\ge1$ the result is immediate from $e\le2$. Otherwise let $A_i$ be Kraus operators of the decoded channel. Rotate the Kraus coordinates so $A_0$ alone has nonzero trace, with $|\Tr A_0|^2\ge D^2(1-q)$. Thus $\Tr A_0^*A_0\ge D(1-q)$ and $H=I-A_0^*A_0\ge0$ has trace at most $Dq$. Append a unitary polar correction so the principal Kraus operator becomes $P=\sqrt{I-H}$. The diamond distance between $X\mapsto PXP$ and identity is at most $2\|I-P\|\le2\|H\|$ by expanding the difference on an arbitrary spectator. The remaining completely positive term has diamond norm $\|H\|$, as follows by its Stinespring operator norm or trace duality. This proves the claim.
+\end{proof}
+ 
+\section{Proof and sharpness in the conditioning parameter}
+\begin{proof}[Proof of Theorem \ref{th}]
+Let $X_j,Y_j$ be the dilated vectors, and regard each optimal effect $F_j$ as acting trivially on $E$. Write $a_j,b_j$ for its two errors. For $M=C^*(A)$, the transition $\langle y_j,(M\otimes I)x_j\rangle$ equals $\langle Y_j, A X_j\rangle$. Both $\|A X_j\|^2$ and $\|A Y_j\|^2$ are bounded by $D\Tr\sigma A^2$, since the associated input marginal is bounded by $I$. Insert $I=F_j+(I-F_j)$ in this inner product. The effect commutes with $A$. Cauchy--Schwarz and $0\le F_j\le I$ bound the magnitude by $(D\Tr\sigma A^2)^{1/2}(\sqrt{a_j}+\sqrt{b_j})$. Squaring and averaging proves $\gamma r(M)^2\le2D\Tr\sigma A^2 d(T)$. Since $D^{-1}\Tr M=\Tr\sigma A$ lies in its spectral interval, \eqref{eq:h} follows with $h^2=8D d(T)/\gamma$ when $\gamma>0$. Apply Lemma \ref{bridge}.
+ 
+For the converse take a minimizing $B$ with extremal eigenvalues $-1,1$. Given $0<z<1$, form the channel $T_z(X)=\bigoplus_{\pm}K_\pm X K_\pm$ with $K_\pm=\sqrt{(I\pm zB)/2}$. In each branch the support projector of the transformed $x_j$ accepts it perfectly. Write $m_j=\langle x_j,(B\otimes I)x_j\rangle$. The branch overlap with the transformed $y_j$ before normalization is $\pm z\langle x_j,(B\otimes I)y_j\rangle/2$. After dividing its squared modulus by the squared norm $(1\pm zm_j)/2$ of the positive vector and summing both branches, the negative error is
+\[
+ \frac{z^2 |\langle x_j,(B\otimes I)y_j\rangle|^2}{1-z^2m_j^2}.
+\]
+It follows that $d(T_z)\le z^2\gamma/(1-z^2)$. For the two opposite equal superpositions of the extremal eigenvectors the original trace distance is two, and the output trace distance is $2\sqrt{1-z^2}$ by the off-diagonal multiplier in each block. Contractivity and the triangle inequality give $e(T_z)\ge1-\sqrt{1-z^2}$. If $\gamma=0$ take a fixed $z$. If $\gamma>0$ take $z\downarrow0$ in the ratio of the two bounds.
+\end{proof}
+ 
+\section*{Scope and reproducibility}
+The form is positive exactly when the real and imaginary transition functionals have trivial common kernel on traceless Hermitians. A dimension count alone does not give positive conditioning. The reference dimensions, orthogonal input pairs and access to all channel outputs are part of the hypotheses. Attached finite-dimensional rational examples exhibit full and deficient real rank. The proofs of the uniform recovery estimates are analytical. The exact correction framework is established; no priority for that framework is claimed.
+ 
+\section*{Contributions}
+R. B. R{\o}dgaard directed the programme. AI systems assisted extensively with exploration, proof development, computation, literature analysis and manuscript preparation, including formal-verification work in the source programme. The whole theorem has not undergone independent specialist validation.
+\begin{thebibliography}{9}
+\bibitem{algebra} C. B\'eny, A. Kempf and D. W. Kribs, Generalization of quantum error correction via the Heisenberg picture, \emph{Phys. Rev. Lett.} \textbf{98} (2007), 100502.
+\bibitem{knill} E. Knill and R. Laflamme, Theory of quantum error-correcting codes, \emph{Phys. Rev. A} \textbf{55} (1997), 900--911.
+\bibitem{picozzi} D. Picozzi, Fidelity determines the minimum error of quantum recovery, arXiv:2611.07344v1 (2026).
+\bibitem{renes} J. M. Renes, Uncertainty relations and approximate quantum error correction, \emph{Phys. Rev. A} \textbf{94} (2016), 032314.
+\bibitem{uhl} A. Uhlmann, The transition probability in the state space of a $*$-algebra, \emph{Rep. Math. Phys.} \textbf{9} (1976), 273--279.
+\end{thebibliography}
+\end{document}
