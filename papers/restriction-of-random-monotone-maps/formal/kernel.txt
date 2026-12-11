@@ -1,0 +1,6 @@
+Lean 4.19.0; project source compiled in a fresh output directory against available upstream oleans.
+'EndpointStability.endpointTV_eq_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointStability.endpointTV_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointStability.two_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointStability.stable_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
