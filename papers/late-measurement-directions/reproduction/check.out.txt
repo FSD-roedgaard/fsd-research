@@ -1,0 +1,19 @@
+{
+  "python": "3.13.12",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "qiskit": "2.3.0",
+  "seed": 20261203,
+  "matrix_achievability_checks": 266,
+  "max_achievability_abs_error": 1.1102230246251565e-15,
+  "random_coarse_instruments": 322,
+  "largest_random_excess_over_theorem": -0.08563937244298092,
+  "weighted_threshold_numerical_checks": 12,
+  "haar_integral_max_error": 3.3306690738754696e-16,
+  "qiskit_example": {
+    "score": 0.8952847075210474,
+    "store_only": 0.875,
+    "classical_only": 0.8535533905932737
+  },
+  "physical_experiment": "NOT RUN"
+}

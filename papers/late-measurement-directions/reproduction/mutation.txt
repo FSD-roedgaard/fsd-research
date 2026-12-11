@@ -1,0 +1,9 @@
+Change '(q*v-h*s*c)^2 := by' to '(q*v-h*s*c)^2 + 1 := by' in CliffordScalar.lean. Lean rejected the mutated source.
+Mutation.lean:13:2: error: ring failed, ring expressions not equal
+h c v s q : ℝ
+hpos : 0 < h
+ellipse : v ^ 2 + h * c ^ 2 = 1
+⊢ -1 = 0
+'CliffordScalar.ellipse_gap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CliffordScalar.tangent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordScalar.tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
