@@ -1,0 +1,55 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Transposition for axial qubit experiments]{Decision tables and the approximation of transposition for axial qubit experiments}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{quantum statistical comparison, qubit channel, transposition, minimax error}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}Global transposition preserves all attainable outcome tables of a labelled quantum experiment, including joint measurements on arbitrary batches. We compute the single-input channel error between a six-state axial qubit experiment and its transpose. At positive axial radii the optimal worst-case trace distance is the reciprocal of the sum of their reciprocals. An elementary twirling argument gives matching bounds for unequal radii.\end{abstract}
+\maketitle
+\section{Outcome tables with no external reference}
+Given an ensemble indexed by a finite set $\Theta$, with density matrices $\rho_\theta$, its $n$-input tables are all conditional laws
+\begin{equation}
+ p(y\mid\theta_1,\ldots,\theta_n)=\operatorname{tr}\big[M_y(\rho_{\theta_1}\otimes\cdots\otimes\rho_{\theta_n})\big]
+\end{equation}
+for a common POVM $M$ with specified finite outcome alphabet. Effects are positive and sum to the identity. A table comparison allows a different measurement for each ensemble. Classical experiments have a simple property: if their singleton table sets coincide for every finite alphabet, each can simulate the other's raw outcomes by a stochastic kernel. Indeed, using the identity readout on the desired output experiment gives the required kernel on the source by table equality. For quantum experiments complete comparison involves additional auxiliary resources \cite{sh,bus}.
+\begin{proposition}\label{p:trans}
+A labelled quantum experiment and its transpose in a fixed basis have the same sets of outcome tables for every batch size and finite alphabet.
+\end{proposition}
+\begin{proof}
+The product of transposed states is the global transpose of the product. Transposing every POVM effect likewise gives a POVM, and $\operatorname{tr}(A^TB^T)=\operatorname{tr}(BA)$. This constructs the same table in both directions since transposition is involutive.
+\end{proof}
+This is a statement about global transposition, including the measurement. Requiring the same calibrated measurement, or adjoining an unchanged labelled auxiliary quantum experiment, changes the comparison. Even infinitely many distinct table comparisons do not specify a one-input completely positive transformation between the experiments.
+\section{The unequal-radius minimax distance}
+Write a qubit state as $(I+v\cdot\sigma)/2$ for $\|v\|_2\le1$, with $\sigma$ the three Pauli matrices. Let $E$ be the six states with Bloch vectors $v=\pm r_i e_i$, $i=x,y,z$, and $0<r_i\le1$. The transpose on vectors in this basis is $J=\operatorname{diag}(1,-1,1)$. Let $D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$. For qubits it is half the Euclidean distance between the Bloch vectors, since their difference has eigenvalues $\pm\|v-v'\|_2/2$.
+\begin{theorem}
+The minimum over completely positive trace-preserving one-input qubit channels $\Phi$ of $\max_{\rho\in E}D(\Phi(\rho),\rho^T)$ equals
+\begin{equation}\label{err}
+ \delta=\left(1/r_x+1/r_y+1/r_z\right)^{-1}.
+\end{equation}
+If any radius vanishes the minimum is zero.
+\end{theorem}
+\begin{proof}
+Conjugation by one of $I,X,Y,Z$ acts by a diagonal rotation with signs of product one. These commute with $J$ and permute the test vectors within each antipodal pair. Average, over the four conjugations, the channel preceded and followed by that same conjugation. The maximum distance does not increase by unitary invariance and convexity. In the affine action $v\mapsto Mv+c$, this average kills $c$ and all off-diagonal entries of $M$ by sign cancellation. A unital diagonal qubit channel is a mixture of Pauli conjugations: its normalized Choi matrix is diagonal in the orthonormal Bell basis (it is a linear combination of $I\otimes I$ and $\sigma_i^T\otimes\sigma_i$), and the four Bell projectors are exactly the Choi matrices of those conjugations. Complete positivity and trace preservation therefore give nonnegative weights with sum one.
+Relative to the desired signs $J$, each vertex flips either a single axis or all three. Let $p_i$ be the total weight of vertices flipping axis $i$. The error on that axis equals $r_i p_i$ and $\sum_i p_i\ge1$. If the worst error is $t$, then $1\le t\sum_i1/r_i$. Conversely assign probability $\delta/r_i$ to the vertex flipping just $i$. The weights sum to one and all errors equal $\delta$. For a missing axis take its single-flip vertex, which agrees with $J$ on the observed plane.
+\end{proof}
+Thus all the batch table sets can coincide with a positive single-input conversion error. Equal pure-state radii give the known value $1/3$ of the approximate transpose \cite{lim}. At radii $(1,1/2,1/4)$ the value is $1/7$; as a radius tends to zero the gap vanishes continuously. This is an elementary finite anisotropic optimization over the standard channel tetrahedron. We do not claim a new physical transformation or priority for the minimax expression. Repeated identical inputs supplied to the converter, as opposed to multiple input ensembles used only to define tables, constitute a different resource.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
