@@ -1,0 +1,97 @@
+Staged 27 private modules for project
+Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+BUILT FieldWitness
+BUILT FlatChart
+BUILT Geometry
+BUILT C01
+BUILT Lift
+BUILT Frontier
+BUILT FeatureElimination
+BUILT RankDistance
+BUILT Weights
+BUILT Spectral
+BUILT QuadraticElimination
+BUILT RankOptimal
+BUILT Chain
+BUILT Distribution
+BUILT Normalize
+BUILT FourierGate
+BUILT Peak
+BUILT TableModel
+BUILT Attain
+BUILT BentFamily
+BUILT Agreement
+BUILT Circuit
+BUILT Packed
+BUILT Optimal
+BUILT SharpProfile
+BUILT Optimum
+BUILT RandomShift
+@C03Field.optimal_profile : ∀ {F : Type} [inst : Field F] {X Y : Type} [inst_1 : AddCommGroup X] [inst_2 : Module F X]
+  [inst_3 : AddCommGroup Y] [inst_4 : Module F Y] [inst_5 : FiniteDimensional F X] [inst_6 : Fintype F]
+  [inst_7 : Fintype X] [inst_8 : Fintype Y] (W : Submodule F (C03Field.Bil F X Y)) (M : C03Field.Bil F X Y) (s k : ℕ),
+  let t := C03Field.distance W M - s * k;
+  ∃ f,
+    C03Field.Tables s (C03Field.start W) k f ∧
+      C03Field.hits f (C03Field.ev M) * Fintype.card F * Fintype.card F ^ t =
+          Fintype.card X * Fintype.card Y * (Fintype.card F ^ t + (Fintype.card F - 1)) ∧
+        ∀ j ≤ k,
+          ∀ (g : X × Y → F),
+            C03Field.Tables s (C03Field.start W) j g → C03Field.hits g (C03Field.ev M) ≤ C03Field.hits f (C03Field.ev M)
+'C03Field.optimal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C03Field.optimal_product_profile : ∀ {F : Type} [inst : Field F] {X Y : Type} [inst_1 : AddCommGroup X]
+  [inst_2 : Module F X] [inst_3 : AddCommGroup Y] [inst_4 : Module F Y] [inst_5 : FiniteDimensional F X]
+  [inst_6 : Fintype F] [inst_7 : Fintype X] [inst_8 : Fintype Y] (W : Submodule F (C03Field.Bil F X Y))
+  (M : C03Field.Bil F X Y) (k : ℕ),
+  let t := C03Field.distance W M - k;
+  ∃ j ≤ k,
+    ∃ f,
+      C03Field.Run (C03Field.start W) j f ∧
+        C03Field.hits f (C03Field.ev M) * Fintype.card F * Fintype.card F ^ t =
+            Fintype.card X * Fintype.card Y * (Fintype.card F ^ t + (Fintype.card F - 1)) ∧
+          ∀ i ≤ k,
+            ∀ (g : X × Y → F),
+              C03Field.Run (C03Field.start W) i g → C03Field.hits g (C03Field.ev M) ≤ C03Field.hits f (C03Field.ev M)
+'C03Field.optimal_product_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C03Field.randomized_pointwise : ∀ {F : Type} [inst : Field F] {X Y : Type} [inst_1 : AddCommGroup X]
+  [inst_2 : Module F X] [inst_3 : AddCommGroup Y] [inst_4 : Module F Y] [inst_5 : Fintype X] [inst_6 : Fintype Y]
+  [inst_7 : Fintype F] [inst_8 : FiniteDimensional F X] (W : Submodule F (C03Field.Bil F X Y)) (M : C03Field.Bil F X Y)
+  (s k : ℕ),
+  let r := C03Field.distance W M - s * k;
+  ∃ dec,
+    (∀ (t : X × Y), C03Field.Tables s (C03Field.start W) k (dec t)) ∧
+      ∀ (x : X × Y),
+        (C03Field.hits (fun t => dec t x) fun x_1 => C03Field.ev M x) * Fintype.card F * Fintype.card F ^ r =
+          Fintype.card X * Fintype.card Y * (Fintype.card F ^ r + (Fintype.card F - 1))
+'C03Field.randomized_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C03Field.randomized_converse : ∀ {F : Type} [inst : Field F] {X Y : Type} [inst_1 : AddCommGroup X]
+  [inst_2 : Module F X] [inst_3 : AddCommGroup Y] [inst_4 : Module F Y] [inst_5 : Fintype X] [inst_6 : Fintype Y]
+  [inst_7 : Fintype F] [inst_8 : FiniteDimensional F X] (W : Submodule F (C03Field.Bil F X Y)) (M : C03Field.Bil F X Y)
+  (s k : ℕ) {T : Type} [inst_9 : Fintype T] (dec : T → X × Y → F),
+  (∀ (t : T), ∃ j ≤ k, C03Field.Tables s (C03Field.start W) j (dec t)) →
+    let r := C03Field.distance W M - s * k;
+    ∃ x,
+      (C03Field.hits (fun t => dec t x) fun x_1 => C03Field.ev M x) * Fintype.card F * Fintype.card F ^ r ≤
+        Fintype.card T * (Fintype.card F ^ r + (Fintype.card F - 1))
+'C03Field.randomized_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+C03BentFamily.family_exact : ∀ (j : ℕ),
+  C01.Can (C01.Aff (C03BentFamily.dim j)) (j + 4) (C03BentFamily.family j) ∧
+    ∀ (k : ℕ), C01.Can (C01.Aff (C03BentFamily.dim j)) k (C03BentFamily.family j) → j + 4 ≤ k
+'C03BentFamily.family_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C04Geometry.optimal_joint_circuit : ∀ {F : Type u_1} {I : Type u_2} {T : Type u_3} [inst : Field F]
+  [inst_1 : Fintype F] [inst_2 : Fintype I] [inst_3 : DecidableEq I] [inst_4 : Fintype T] [inst_5 : DecidableEq T]
+  (C : I → T → F) (K : ℕ),
+  ∃ J,
+    J.card ≤ K ∧
+      C04Geometry.Shared C04Geometry.free J.card (C04Geometry.selected C J) ∧
+        (∀ (U : Finset I), U.card ≤ K → C04Geometry.weightSum C U ≤ C04Geometry.weightSum C J) ∧
+          ∀ (k : ℕ) (w : C04Geometry.Pairs I F → T → F),
+            k ≤ K →
+              C04Geometry.Shared C04Geometry.free k w →
+                C04Geometry.countHits Finset.univ (C04Geometry.exactTarget C04Geometry.identityFeature C) w ≤
+                  C04Geometry.countHits Finset.univ (C04Geometry.exactTarget C04Geometry.identityFeature C)
+                    (C04Geometry.selected C J)
+'C04Geometry.optimal_joint_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REJECTED inserted false declaration rejected
+PASS 27 private modules and 6 final declaration audits

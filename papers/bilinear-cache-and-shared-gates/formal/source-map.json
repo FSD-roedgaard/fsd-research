@@ -1,0 +1,83 @@
+{
+  "RandomShift": {
+    "sha256": "09bd5840f191109245dba404317256f881553a01ab2b748d42cdf09d25a98bb0"
+  },
+  "Optimum": {
+    "sha256": "4274bbe2ad1a2c16a89ced427572644cf2521f04dadb3a534dd217ed5e216a0b"
+  },
+  "SharpProfile": {
+    "sha256": "a06e05820992dd7de320a371ae6e913fe5f8c81f1b94d1654b6500fe58575f78"
+  },
+  "Packed": {
+    "sha256": "3577dcec8f2d72059741655a1c0bd40c697af70cb75cfd5291823af503773867"
+  },
+  "Agreement": {
+    "sha256": "f4cbfac1be6faed277617de47aad49b2710fcee8059b26a92193527c1a030a43"
+  },
+  "TableModel": {
+    "sha256": "505f0c957beec42676c1bc2ca21b9d5680ca4109a01d4edfa8e58b685d8584ae"
+  },
+  "FourierGate": {
+    "sha256": "091e09996899caf977afddda6fffa7b83fc39184e58f5c95a73cc8dffbc3cee2"
+  },
+  "RankOptimal": {
+    "sha256": "f5a657872c801b57ac051b32582b5675d44202d9c11bfce6005e62d77bac46cb"
+  },
+  "RankDistance": {
+    "sha256": "d581732da9393aa050bb06152803c3997b809bd764c1587c34b8092426e84e83"
+  },
+  "FieldWitness": {
+    "sha256": "b07374926606815d56d36f743d81c4ab0a735229095ba94346547f6a349fbcf7"
+  },
+  "BentFamily": {
+    "sha256": "706ee2246eef528345f47a5ef7a5c755c7abad0b8d7ce1ab03a4794f0a40b3e3"
+  },
+  "Normalize": {
+    "sha256": "2d48279af2907b0ff3e170822a7cc11c842fa25b5087f3cbdb18592007ae1b14"
+  },
+  "Chain": {
+    "sha256": "3b678e5099fe26ba18705e15f0c75df7565cc2cc70dcaae608a24c972cee0fad"
+  },
+  "QuadraticElimination": {
+    "sha256": "a699874fcde13dbb961c4d999e4905d20c9716e5f8929d6bba11b76e27b2e88a"
+  },
+  "FeatureElimination": {
+    "sha256": "024f476432f5ef06bc8f45c0a99be6fb47148e243742a06996e5e58c0b235af9"
+  },
+  "Lift": {
+    "sha256": "fad51c28368f9261c5e1fae62c31a1bedb1c7c07c7f6d033a00d038adb9b2c1b"
+  },
+  "C01": {
+    "sha256": "0111b5e71b0d266d67c68e77947ed1ba8f21d4ddf59f4ea580719ec27c5ccb72"
+  },
+  "Optimal": {
+    "sha256": "e9cb04f355c20ab764cbaa35c56349944083e8a7c5bafdd06501ab633b93650b"
+  },
+  "Circuit": {
+    "sha256": "1121b737404539eac18970db557da987d7edd81aff5ca7c262d6feabf92c4bba"
+  },
+  "Attain": {
+    "sha256": "49460487a1ed01fb2da7f8406689b4e6af2601a8d3ac34423c4119a673411b58"
+  },
+  "Peak": {
+    "sha256": "0f5587706238a01ed7c8c907c37a7cab379ef30249e6d69add14106287522c17"
+  },
+  "Distribution": {
+    "sha256": "c95eee17daba75de39185c1e12ab233a2bb4c6c315a4749c11775cc551eb50a3"
+  },
+  "Spectral": {
+    "sha256": "1e74e8f92574805a12270584c39928a763f9752ea9ecbbfd3fba326b4203b71f"
+  },
+  "Weights": {
+    "sha256": "519f273011d0c4a462bc8af17b8cd5daf6059605ee22d19a65a36ba416f412de"
+  },
+  "Frontier": {
+    "sha256": "089dc74e4e25e337a992072dd7bebe7a6b6057f70f78368643a13b440fa1a38f"
+  },
+  "Geometry": {
+    "sha256": "a358072b5cc6f4dc77c5af9e618c8acb99af92799e26efe769b1547ab5ac0d99"
+  },
+  "FlatChart": {
+    "sha256": "1fb4c543d3822cb5ec2a99aa7142a56d4955d87d3f6bb05994654ba20b9b980b"
+  }
+}

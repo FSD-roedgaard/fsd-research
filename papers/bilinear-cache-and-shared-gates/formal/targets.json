@@ -1,0 +1,23 @@
+{
+  "package": "project",
+  "profiles": {},
+  "endpoints": [
+    "RandomShift",
+    "BentFamily",
+    "Optimal"
+  ],
+  "declarations": [
+    "C03Field.optimal_profile",
+    "C03Field.optimal_product_profile",
+    "C03Field.randomized_pointwise",
+    "C03Field.randomized_converse",
+    "C03BentFamily.family_exact",
+    "C04Geometry.optimal_joint_circuit"
+  ],
+  "mutation": {
+    "module": "Optimum",
+    "old": "theorem optimal_profile ",
+    "new": "theorem rejected_control : False := by decide\n\ntheorem optimal_profile ",
+    "description": "inserted false declaration rejected"
+  }
+}

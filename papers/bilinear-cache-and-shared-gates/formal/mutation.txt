@@ -1,0 +1,5 @@
+Mutant.lean:36:39: error: tactic 'decide' proved that the proposition
+  False
+is false
+'C03Field.optimal_product_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C03Field.optimal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
