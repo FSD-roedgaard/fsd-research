@@ -1,0 +1,8 @@
+cube cycle rank: 5 gauges: 32
+commuting masks: [0]
+one-anticommuting-pair masks: [10, 12, 17]
+strict real rational correlation matrix certificates at K=5: 28
+smallest of the exact rational positive pivots, rounded: 0.139638
+PASS exhaustive finite reduction and rational inequalities.
+PASS exact weighted Hermiticity, antiunitary symmetry, all three translation gauges.
+Squared Hilbert–Schmidt norm of noncommuting cycle commutator: 2654208/390625

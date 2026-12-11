@@ -1,0 +1,29 @@
+3.13.12 2.2.6
+coordinates = 4 alphabet = 2 degree = 5 basis words = 485
+Formal measurement coefficient per sum = 383/200
+Normalization defect L1 < 1.9422620900802786e-09
+Normalization vector bound < 2.5423424903316644e-08
+Quadratic risk defect < 1.3503064449831021e-06
+PASS rational positive-square certificate and exact relative-defect repair
+PROVED word error / sum coordinate errors <= 191501/100000
+PROVED fair word error / mean coordinate error <= 191501/25000
+coordinates = 2 alphabet = 3 degree = 4 basis words = 61
+Formal measurement coefficient per sum = 87/50
+Normalization defect L1 < 3.7153041304157845e-10
+Normalization vector bound < 2.734674794346918e-09
+Quadratic risk defect < 3.255758205164579e-08
+PASS rational positive-square certificate and exact relative-defect repair
+PROVED word error / sum coordinate errors <= 1741/1000
+PROVED fair word error / mean coordinate error <= 1741/500
+coordinates = 2 alphabet = 4 degree = 4 basis words = 241
+Formal measurement coefficient per sum = 37/20
+Normalization defect L1 < 1.0745873507065083e-09
+Normalization vector bound < 1.1687913337084762e-08
+Quadratic risk defect < 3.620824929810169e-07
+PASS rational positive-square certificate and exact relative-defect repair
+PROVED word error / sum coordinate errors <= 1851/1000
+PROVED fair word error / mean coordinate error <= 1851/500
+PASS independent CRT 4 coordinates 2 answers 485 words 2565 orbits; upper per sum 191501/100000
+PASS independent CRT 2 coordinates 4 answers 241 words 1353 orbits; upper per sum 1851/1000
+PASS independent CRT 2 coordinates 3 answers 61 words 80 orbits; upper per sum 1741/1000
+Rejected a one-unit calibration error in the ternary table.
