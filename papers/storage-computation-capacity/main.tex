@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MC}{\operatorname{MC}}
+\title[Storage and computation for product parities]{Storage and computation for product parities with arbitrary Boolean preprocessing}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Multiplicative complexity, covering codes, Boolean functions, shared preprocessing}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+A common bank of Boolean functions of a record is available before a public query arrives. For every parity of $m$ disjoint pair products, a circuit reads both the record and the bank and computes the parity exactly. Binary AND gates have unit cost and affine operations have zero cost. For any bank of $b$ bits and mask-dependent costs $k_c$ we prove $\sum_c4^{-k_c}\le 2^b(5/4)^m$. The storage fraction at fresh-gate fraction $1/5$ is $1-H_2(1/5)$ and has derivative $-2$ there. We determine the first two terms of the storage saving for growing sublinear budgets and the threshold for zero storage rate. The general positive-density rate remains open.
+\end{abstract}
+\maketitle
+\section{Model and results}
+Throughout, $\log$ has base two, and $\ln$ has base $e$. An input consists of $m$ independent binary pairs in the sense that every tuple $x=(u_i,v_i)_{i=1}^m$ is allowed. Write $F_i(x)=u_iv_i$, and $Q_c=c\cdot F$ for $c\in\F_2^m$. Multiplicative complexity counts ANDs in the affine Boolean basis \cite{boyar,mirwald}. Here one may choose a single function $C:\F_2^{2m}\to\F_2^b$ before the mask is given.
+\begin{definition}
+For each public mask $c$, fix a finite straight-line program. Its initial wires are the raw bits, the bank bits and constants. It may take any affine combination of available wires, use a wire repeatedly, and adjoin a binary product of two available wires at unit cost. It must return $Q_c(x)$ for every $x$ with the same wiring across all values of $C(x)$. The offline computation of $C$ and selection of the program by $c$ are uncharged.
+\end{definition}
+Let $b(m,k)$ be the minimum bank width for all masks with at most $k$ gates per mask. Let $H_2(a)=-a\log a-(1-a)\log(1-a)$ with $0\log0=0$.
+\begin{theorem}\label{thm:main}
+Every bank with feasible integer budgets $k_c$ satisfies
+\begin{equation}\label{eq:moment}
+\sum_{c\in\F_2^m}4^{-k_c}\le 2^b(5/4)^m .
+\end{equation}
+The limit $R(a)=\lim_{m\to\infty}b(m,\lfloor am\rfloor)/m$ exists for $a\ge0$. It satisfies
+\[
+R(1/5)=1-H_2(1/5),\qquad R'(1/5)=-2,\qquad
+R(a)=0\ \Longleftrightarrow\ a\ge 1/2.
+\]
+For $k\to\infty$ and $k=o(m)$ the saving satisfies
+\begin{equation}\label{eq:sparse}
+m-b(m,k)=k\log(m/k)+(\log e)k+o(k).
+\end{equation}
+For each fixed positive $k$ it is $k\log m+O_k(1)$.
+\end{theorem}
+\section{A bound from common circuit directions}
+For any map $F:\F_2^n\to\F_2^t$, write $p_h=\max_v\Pr[F(X+h)+F(X)=v]$ for uniform $X$. The argument applies with all output parities as queries.
+\begin{lemma}
+For any common bank, $2^{-t}\sum_c4^{-k_c}\le 2^b\E_h p_h$.
+\end{lemma}
+\begin{proof}
+In the two operands of every gate expand all affine operations into affine forms of raw bits, bank bits and earlier ANDs. Stack the raw linear parts of the operands into a matrix $L_c$ having at most $2k_c$ rows. Let $K_c=\ker L_c$, and let $\ell_c$ be the raw linear part of the final output. For $h\in K_c$ and $C(x+h)=C(x)$, induction over gates gives identical operands and gate outputs at the two records. The target difference is then $\ell_c(h)$.
+
+Write $D_h=\{x:C(x+h)=C(x)\}$, $d_h=\Pr[X\in D_h]$, $S_h=\{c:h\in K_c\}$ and $P_h(v)=\Pr[X\in D_h, F(X+h)+F(X)=v]$. Each atom is at most $p_h$. For $c\in S_h$ the character $\chi_c(v)=(-1)^{c\cdot v}$ is constant on its support. Orthogonality gives
+\[
+|S_h|d_h^2\le\sum_c\left|\sum_v\chi_c(v)P_h(v)\right|^2
+=2^t\sum_v P_h(v)^2\le 2^t p_h d_h.
+\]
+Thus $|S_h|d_h\le 2^tp_h$, including when $d_h=0$. For independent uniform $X,H$ the two records $X$ and $X+H$ are independent. The probability of a collision in $(C,L_c)$ is $\E_h[1_{h\in K_c}d_h]$. It is the sum of squared label masses and hence at least $2^{-b-2k_c}$ by Cauchy--Schwarz. Sum over masks and use the upper bound.
+\end{proof}
+A shift $(s,t)$ changes $uv$ by $tu+sv+st$. The largest atom is one at the zero shift and one half at the other three shifts. Independence yields $\E_h p_h=(5/8)^m$ and proves \eqref{eq:moment}. At $b=0$, assigning $k_c=\wt(c)$ gives equality. The conclusion also applies to an arbitrary feature map with at most $\Delta$ solutions to each nonzero-shift differential equation, upon substituting $p_0=1$ and $p_h\le \Delta/2^n$ for $h\ne0$.
+\section{Asymptotic contact and achievability}
+Concatenating independent banks and adding their outputs gives $b(m+n,k+l)\le b(m,k)+b(n,l)$. Monotonicity in the gate budget and superadditivity of $\lfloor am\rfloor$ imply subadditivity at fixed $a$. Fekete's lemma gives the limit as the infimum of the normalized widths. Equation \eqref{eq:moment} with a common budget gives
+\begin{equation}\label{eq:tangent}
+R(a)\ge T(a):=\log(8/5)-2a .
+\end{equation}
+Write $V(m,k)=\sum_{0\le j\le\min(k,m)}\binom mj$. For a binary linear covering code with radius $k$, store the feature parities of a generator basis. A preselected codeword near the mask supplies a free parity. At most $k$ raw products correct its discrepancy. Linear covering is classical \cite{cover,davydov}. For precision we give the needed finite estimate. Starting at the zero code, denote its uncovered set by $S$. On adding generator $y$ the holes form $S\cap(S+y)$, of average size $|S|^2/2^m$. Choose a minimizer repeatedly. The uncovered fraction after $j$ steps is at most $(1-V(m,k)/2^m)^{2^j}$. With $j=\lceil\log(2^m(m+1)/V(m,k))\rceil$ the number of holes is less than one. The full space suffices if $j>m$. Thus a code of some dimension $b'$ has $2^{b'-m}V(m,k)\le 2(m+1)$.
+Stirling's formula and the largest summand give $m^{-1}\log V(m,\lfloor am\rfloor)\to H_2(a)$ for $0\le a\le 1/2$. Hence $R(a)\le 1-H_2(a)$. At $p=1/5$ the two bounds coincide; the derivative of the upper curve there is $\log(p/(1-p))=-2$. The difference of these smooth bounding curves is $O((a-p)^2)$ near $p$. Squeezing the two one-sided difference quotients proves the derivative. No interval of equality with the entropy curve follows.
+\subsection{Quadratic features on repeated blocks}
+An analogous contact holds for a whole space of overlapping quadratic queries. Let one block have a fixed tuple $G:\F_2^n\to\F_2^t$ of quadratic features. Each query on $m$ blocks chooses one mask per block, and the common bank may use their complete joint raw record. For $s\in\F_2^t$ write $w(s)$ for half the alternating polar rank of $s\cdot G$. Put
+\[
+ Z=\sum_s4^{-w(s)},\qquad \pi(s)=4^{-w(s)}/Z,\qquad a_*=\sum_s \pi(s)w(s).
+\]
+The normalized optimal storage at $a_*$ gates per block equals $t-\log Z-2a_*$. If $w$ is nonconstant, its derivative at $a_*$ is $-2$.
+
+Indeed, a scalar quadratic of polar rank $2w$ differs by an affine function from $w$ products in independent linear coordinates, by successively splitting off nonsingular pairs. For each shift $h$, the derivative of $G$ is an affine map of the raw record, hence is uniform on its affine image. Thus $2^t p_h$ counts the $s$ for which $h$ belongs to the radical of the polar of $s\cdot G$. Averaging over $h$ counts each such mask with weight $2^{-2w(s)}$. Independence of blocks gives a factor $Z^m$ in the moment inequality, so $b+2k\ge m(t-\log Z)$. For attainment in the $mt$-bit mask space, let $B$ consist of words of total weight $\sum_i w(s_i)\le k$. Each is computable in $k$ gates by the disjoint-block decompositions. The greedy translation construction of this section, starting with $B$ instead of a Hamming ball, covers the mask space by $B$ plus a linear space of dimension at most $mt-\log|B|+O(\log(mt+1))$. Store the feature parities of its basis. Approximate the frequencies $\pi$ from below by assigning $\lfloor m\pi(s)\rfloor$ occurrences to each $s\ne0$ and the balance to zero. This type lies in $B$ and has $2^{mH(\pi)+o(m)}$ words; $H(\pi)=\log Z+2a_*$. The limit exists by the same subadditivity argument. If $w$ is nonconstant, replacing $\pi$ by the Gibbs family $\pi_\lambda(s)\propto 2^{-\lambda w(s)}$ parametrizes an attainable rate $t-H(\pi_\lambda)$ with slope $-\lambda$ as a function of its mean $a_\lambda$: $a'_\lambda=-(\ln2)\operatorname{Var}_{\pi_\lambda}w<0$ and $H(\pi_\lambda)=\log Z_\lambda+\lambda a_\lambda$. The upper curve touches the finite lower line at $\lambda=2$. The same squeezing proves the derivative. For $G=(x_1x_2,x_2x_3+x_4x_5)$ the half-ranks are $0,1,2,2$, yielding $Z=11/8$ and $a_*=4/11$. These are contacts for changed feature spaces. They give no second interior contact for the original one-product query.
+
+\section{The sparse converse}
+Write phases as real signs on uniform raw inputs. In the identity
+\[
+(-1)^{uv}=\tfrac12(1+(-1)^u+(-1)^v-(-1)^{u+v}),
+\]
+eliminate ANDs in reverse order from each decoder's phase. Each active gate doubles the total absolute coefficient at most. The result is a sum of affine raw phases times bank parities with total absolute coefficient at most $2^k$. Taking correlation with the correct target shows some term has magnitude at least $2^{-k}$. Orient it positively. A common bank parity occurs for a set $S$ of $M\ge 2^{m-b}$ masks. For each member let $v_c$ be its oriented target sign times the raw-affine phase. Its inner product with the common bank parity is at least $2^{-k}$. For one binary product all affine correlations have magnitude $1/2$. Independence then gives $|\langle v_c,v_e\rangle|\le 2^{-\dist(c,e)}$. Hence
+\begin{equation}\label{eq:gram}
+M^24^{-k}\le \left\|\sum_{c\in S}v_c\right\|_2^2\le
+\sum_{c,e\in S}2^{-\dist(c,e)} .
+\end{equation}
+Distances of small cube sets occur in related extremal estimates \cite{kirshner}. Here a tensor estimate suffices. For $1<p\le2$ put
+\[
+ A_p=\max_{0\le t\le1}\frac{1+t+t^2}{(1+t^p)^{2/p}} .
+\]
+This bounds the quadratic form of the two-symbol kernel with diagonal one and off-diagonal $1/2$ on the unnormalized $\ell_p$ unit ball, by symmetry and homogeneity. Its positive definiteness gives the bilinear bound by Cauchy--Schwarz. For tensor powers, split nonnegative vectors by their last bit, apply the previous-dimensional bound to each slice pair, and use the two-symbol estimate on the slice norms. Thus the last member of \eqref{eq:gram} is at most $A_p^m M^{2/p}$.
+
+Set $\lambda=(p-1)/p$ and $\tau=2^{-1/(p-1)}$. At $p=1$ the objective is $1-t/(1+t)^2$, with unique maximum at zero. Continuity and compactness place every maximizer in $[0,1/16]$ for $p$ sufficiently near one. At a positive maximizer the objective is at least one. Bernoulli's inequality then gives $t^{p-1}\le p(1+t)/2\le 3/5$. From $x-x^2/2\le\ln(1+x)\le x$ for $x\ge0$ and $t\le1$,
+\[
+\ln A_p\le t-(2/p)t^p+2t^2
+\le \lambda\tau+2(3/5)^{2/(p-1)}.
+\]
+The first two terms take their maximum at $t=\tau$. This also bounds the zero endpoint. For $a=k/m\downarrow0$, take $\lambda=\ln2/\ln(1/a)$, so $\tau=2a$. Taking logs in \eqref{eq:gram} yields
+\[
+\ln M\le k\ln(m/k)+k+(m/\lambda)(2a)^\gamma,
+\qquad \gamma=2\ln(5/3)/\ln2>1 .
+\]
+The last term is $o(k)$ even for fixed positive $k$ as $m\to\infty$. Use $(m-b)\ln2\le\ln M$.
+\section{A covering construction at all sparse lengths}
+The greedy construction loses $O(\log m)$ bits, which can exceed $k$. We recall the finite-field lifting argument \cite{cover,davydov}. A check matrix of rank $r$ and radius $k$ represents every syndrome using at most $k$ distinct columns. Append $k$ zero columns to a base of length $n$ so every syndrome has a representation on exactly $k$ positions. Give the $n+k$ columns distinct locators $\lambda_i$ in $\F_q$, $q=2^d\ge n+k$. Replace column $h_i$ by the $q$ columns
+\[
+(h_i,t,t\lambda_i,\ldots,t\lambda_i^{k-1}),\qquad t\in\F_q,
+\]
+reading each field symbol in a binary basis. Given a desired syndrome, choose $k$ positions for its first component; their Vandermonde matrix determines the $t$'s for the other components. Thus rank is $r+kd$ and radius at most $k$ at length $q(n+k)$. Zero padding preserves both claims.
+
+Set $h=(k+1)^2$. For $m<16h^2$ the greedy bound has log-density $O(\log(k+1))$. Otherwise choose the largest power of two $q\le m/(2h)$ and set $n=\lfloor m/q\rfloor-k$. Then $2h\le n+k<4h<q$ and $m<q(n+k+1)$. Lift a greedy base cover and pad. The final density is bounded by
+\[
+2(n+1)\frac{V(m,k)}{q^k V(n,k)}\le 4e(n+1).
+\]
+Indeed the backward ratios of successive binomial terms at length $m$ are at most $1/2$ up to $k$. Thus $V(m,k)\le 2m^k/k!$, while $V(n,k)\ge(n-k+1)^k/k!$. The ratio with $q^k$ is at most $2(1+2k/(n-k+1))^k\le2e$ as $n-k+1>2k^2$. The saving is consequently at least $\log V(m,k)-O(\log(k+1))$. In the growing sparse regime $V$ eventually lies between $\binom mk$ and twice that number. Stirling's formula and the falling factorial expansion give $\ln V=k\ln(m/k)+k+O(k^2/m+\ln(k+1))$. This proves \eqref{eq:sparse}; the same two bounds give the fixed-$k$ assertion. For $k=0$ the independent quadratic classes modulo affine functions require $m$ bank bits, and storing the $m$ products suffices.
+\section{The zero-rate threshold}
+One total parity answers a weight-$w$ mask at cost $\min(w,m-w)$, giving zero rate for $a\ge1/2$. For the converse take a largest fiber $D$ of the bank, of density at least $2^{-b}$. Substituting its label in the decoders yields raw $k$-gate functions $f_c$, and $v_c=(-1)^{Q_c+f_c}$ is one throughout $D$. Reverse gate elimination and disjoint-pair correlations applied to two concatenated circuits give
+\[
+|\E_x v_c(x)v_e(x)|\le\min(1,2^{2k-\dist(c,e)}).
+\]
+Use normalized Fourier coefficients on the mask cube. Suppose a real polynomial $P$ has Boolean degree $d<m$, $P(0)=1$, and $|P|\le\epsilon$ off zero. Put $h=(\epsilon+\chi_{\boldsymbol1} P)/(1+\epsilon)$ and $\nu=\widehat h$, with $\boldsymbol1$ the all-ones mask. Then $h\ge0$, $h(0)=1$. For each record,
+\[
+\E_c\sum_s\nu(s)v_c v_{c+s}=\sum_u h(u)\widehat v(u)^2\ge0.
+\]
+On $D$ it equals one. The zero-shift coefficient is $\epsilon/(1+\epsilon)$ since $d<m$. Other supported shifts have weight at least $m-d$. Averaging on raw records and using the correlation bound gives
+\begin{equation}\label{eq:threshold}
+2^{-b}\le\frac{\epsilon+2^{2k-m+d}\sum_S|\widehat P(S)|}{1+\epsilon}.
+\end{equation}
+
+\begin{lemma}\label{lem:poly}
+For $1\le d\le m/3$ such a polynomial exists with
+\[
+\sum_S|\widehat P(S)|\le3\cdot6^d,\qquad
+\epsilon^2=\frac m{2d+1}\prod_{j=1}^{d}\frac{m-j}{m+j}.
+\]
+\end{lemma}
+\begin{proof}
+Write $B(x,j)=x(x-1)\cdots(x-j+1)/j!$ and $\Delta f(x)=f(x+1)-f(x)$. Put $G(x)=B(x,d)B(x-m,d)$, $T=\Delta^d G$ and $P(u)=T(\wt(u)-1)/T(-1)$. The polynomial has degree at most $d$. Zeros of $G$ at $0,\ldots,d-1$ give $T(-1)=(-1)^d\binom{m+d}d$. Expand one $T$ in $\sum_{x=0}^{m-1} T(x)^2$ as the difference of $G$ and shift indices. The zeros of $G$ at $0,\ldots,d-1$ and $m,\ldots,m+d-1$ leave $y=d,\ldots,m-1$. The multiplier of $G(y)$ is $(-1)^d$ times the $d$th backward difference of $T$, whose constant value $\binom{2d}d$ follows from the leading coefficient. On the surviving indices $(-1)^dG(y)=\binom yd\binom{m-y+d-1}d$. Vandermonde convolution yields
+\[
+\sum_{x=0}^{m-1}T(x)^2=\binom{2d}d\binom{m+d}{2d+1}.
+\]
+Dividing by $T(-1)^2$ upper bounds the square at each nonzero weight and gives the asserted $\epsilon^2$ by cancellation.
+
+Newton's formula expands $T(w-1)$ in $B(w-1,j)$ with coefficients $\Delta^{d+j}G(0)=\binom{d+j}j B(d-m,d-j)$. Indeed $\binom{d+j}i\binom id=\binom{d+j}d\binom j{i-d}$ in the difference expansion, leaving the $j$th difference of $B(x-m,d)$ at $x=d$. The last factor has absolute value $\binom{m-j-1}{d-j}$. Pascal's identity gives $B(w-1,j)=\sum_{i=0}^j(-1)^{j-i}B(w,i)$. For $w=\wt(u)$ the latter terms are sums of $\binom mi$ squarefree monomials, each of Fourier $\ell_1$ norm one. For $j\le d\le m/3$, $\sum_{i\le j}\binom mi\le2\binom mj$. Now use
+\[
+\binom{m-j-1}{d-j}\binom mj
+=\frac m{m-j}\binom{m-1}d\binom dj,
+\]
+with $m/(m-j)\le3/2$, $\binom{m-1}d\le |T(-1)|$ and $\binom{d+j}j\le2^{d+j}$. The Fourier norm is at most $3\sum_{j=0}^d\binom dj 2^{d+j}=3\cdot6^d$.
+\end{proof}
+For $a<1/2$ take $0<\beta<\min(1/3,(1-2a)/\log12)$ and $d=\lfloor\beta m\rfloor$, $k=\lfloor am\rfloor$. At least $\beta m/3$ factors in the product are eventually at most $(1-\beta/3)/(1+\beta/3)$, so $\epsilon$ decreases exponentially. The other numerator term in \eqref{eq:threshold} is at most $3\cdot2^{2k-m}12^d$, also exponentially small. Thus $\liminf b/m>0$.
+\section{Scope and related models}
+The fixed wiring hypothesis has a finite counterexample. On three pairs at least one of the four pair values is absent. Store one absent value in two bits. Flipping the AND truth table at just this value yields an affine function, since the resulting table has even parity. A bank-controlled, freely selected program could apply that predictor to every selected pair at no cost. It would answer all eight masks, whereas $2^2(5/4)^3=125/16<8$.
+
+Cai's Theorem 3.2 (report numbering) concerns block parities in bounded-depth circuits with input-dependent help \cite{cai}. Those block parities cost zero here. Arvind and Srinivasan's Theorem 3 produces a hard truth table conditionally on a remote-point algorithm \cite{arvind}. Once its approximation space permits degree two on raw coordinates, it already contains the present targets. Their noncommutative results concern formal polynomials and branching programs. Filmus et al. require separate preprocessors and a bounded-depth referee \cite{filmus}. Linear systematic structures \cite{nr} explain the coding construction. Coordinate-probe lower bounds \cite{garg} charge even a long raw parity, which is free here. None of those direct specializations establishes \eqref{eq:moment}. Rate--distortion theory \cite{shannon} gives the familiar entropy expression for a source with mean distortion; the present interface requires exact answers to every mask from one jointly preprocessed raw record. The possibility of an indirect prior implication remains open.
+
+\section*{Verification and contributions}
+The accompanying Lean project audits declarations for the finite converse, the exact contact, its derivative, the growing-sparse law, and the threshold. Its semantic state is an affine span enlarged by chosen products of previously available wires. Reading a fixed circuit in topological order gives a run in that semantics; conversely every chosen affine form is realizable from the available wires. The formal threshold argument uses a different certificate from Lemma~\ref{lem:poly}. The checks directory includes exact finite replays and strict-inequality and polynomial mutations. The reproduction guide records the compiler and the upstream proof substitution used in the internal audit. Independent specialist validation remains outstanding. The programme director selected the research questions and assessment requirements. AI systems assisted substantially in exploration, proofs, computation, Lean development, literature comparison and drafting.
+\input{references.tex}
+\end{document}
