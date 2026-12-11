@@ -1,0 +1,101 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MC}{\operatorname{MC}}
+\title[Rank distance and product circuits]{Rank distance and joint agreement in circuits for bilinear forms}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Bilinear forms, multiplicative complexity, rank distance, Walsh transform, generalized Hamming weights}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+For a bilinear target over a finite field, we compute the exact uniform agreement of a bounded-gate circuit supplied with fixed bilinear auxiliary forms. The answer depends only on the rank distance to their span. For a vector of diagonal forms without auxiliary storage, we give an exact joint agreement formula in terms of the punctured code. We relate affine restrictions of the same vector map to generalized Hamming weights. In the Boolean scalar case a terminal-dependency refinement of the phase spectral norm identifies a rigidity condition for optimal quadratic decoders.
+\end{abstract}
+\maketitle
+\section{Scalar approximation with fixed bilinear storage}
+Let $F$ be a field of order $q$, and $x\in F^n$, $y\in F^m$. A bank supplies the values of fixed bilinear forms $x^TD_i y$ plus known raw-affine offsets. Write $W=\Span_F\{D_i\}$. All affine field operations and reuse of wires are free. Each new nonlinear gate computes a public $F$-valued function of at most $2s$ available field elements, $s\ge1$. Wiring is fixed for the requested matrix, including across all bank values. A multiplication of two available scalars is a special binary gate.
+\begin{theorem}\label{thm:rank}
+For target $x^TMy$ put $d=\min_{D\in W}\rank(M-D)$. The least exact gate count is $\lceil d/s\rceil$. The largest probability of correctness under independent uniform $x,y$, with at most $k$ gates, is
+\begin{equation}\label{eq:profile}
+q^{-1}+(1-q^{-1})q^{-\max(d-sk,0)} .
+\end{equation}
+The same number is the optimum worst-input success probability with independent public coins and a per-coin gate cap. For $s=1$ all assertions remain true if only binary multiplication is allowed.
+\end{theorem}
+\begin{proof}
+Fix a nontrivial additive character $\psi$ of $F$. For a $t$-input gate $G$ its output phase $\psi(aG)$ has Fourier coefficients $K_a(\xi)=\E_u\psi(aG(u)-\xi\cdot u)$. Parseval and Cauchy--Schwarz give $\sum_\xi|K_a(\xi)|\le q^{t/2}$. Expand the last gate in a phase of an affine output by Fourier inversion. Each resulting phase is affine in the earlier wires. Repeat in reverse topological order, so that each physical gate is charged at most once. The resulting sum of starting-wire characters has total absolute coefficient at most $q^{sk}$. The argument is valid after substituting the actual cached values even when operands are correlated.
+
+For any nonzero output frequency $a$, any starting character has correlation with $\psi(a x^TMy)$ at most $q^{-d}$ in magnitude. Indeed, after rescaling its matrix coefficient the residual is $a(M-D)$, $D\in W$, plus a raw affine shift. Summing over $y$ forces $x$ into an empty set or an affine fiber of relative size $q^{-\rank(M-D)}$. Orthogonality holds in extension fields as well since $u\mapsto au$ is bijective for $a\ne0$. The error character therefore has magnitude at most $\min(1,q^{sk-d})$. Averaging over all $a$ gives the equality indicator and proves the upper bound in \eqref{eq:profile}.
+
+Choose a rank minimizer. Its residual is the sum of $d$ products of independent linear forms on each side, by a rank factorization. Compute the first $\min(sk,d)$ products in groups of at most $s$ by a sum-of-products gate. Add the stored combination. For the $r=\max(d-sk,0)$ omitted products the error is the inner product of two independent uniform $r$-vectors. It is zero surely if the first vector is zero, and with probability $1/q$ otherwise. This proves attainment. For $s=1$ all used gates are multiplications.
+
+A mixture cannot have worst-case success exceeding its uniform success. Conversely, translate $(x,y)$ by independent uniform shifts $(u,v)$ before the optimal evaluation. Every stored bilinear form and the target change by a known raw-affine function for fixed shifts, so both the inputs to the program and the output correction are available freely. This achieves the same success on every fixed input.
+\end{proof}
+Rank-metric distance and the character spaces of bilinear forms are classical \cite{delsarte}. With zero bank the binary scalar quadratic case reduces to the classical half-polar-rank law \cite{mirwald}. For overlapping binary quadratics in one vector space there is an analogous extension: take $d$ to be the least half-rank of the alternating polar of the target plus a bank parity. To verify it, split off a nonsingular pair of polar directions, then continue on its orthogonal complement. A rank-$2r$ quadratic is a sum of $r$ disjoint products in independent linear coordinates, plus an affine function. Its maximum affine correlation is $2^{-r}$, by the single-pair Walsh calculation and independence. Apply the preceding Fourier bound and compute the first $\min(sk,d)$ residual products. Translations again admit affine corrections. General odd-characteristic quadratics need a different invariant: $x^2+y^2$ over $\F_3$ vanishes only at zero and hence cannot be the product of two homogeneous linear forms. A single multiplication of affine inputs plus an affine output would force such a factorization by uniqueness of reduced polynomials.
+
+\section{Affine restrictions and joint agreement}
+Let $C$ be a $t\times m$ matrix with columns $C_i$. Write $G(x,y)=\sum_i C_i x_i y_i$. We first determine the image geometry over any field. Suppose $C$ has row rank $t$. Let $h(r)$ be the greatest dimension of a row subcode supported on at most $r$ coordinates. These numbers invert the generalized weight hierarchy \cite{wei}.
+\begin{theorem}
+For $0\le r\le2m$, minimize over nonempty codimension-$r$ affine flats and arbitrary affine shifts of $G$. The least possible maximum dimension of the image on a fixed-$x$ slice is $t-h(r)$. Over $F$ of order $q$ the least cardinality of the total image is $q^{t-h(r)}$.
+\end{theorem}
+\begin{proof}
+Write the flat as $Lx+My=a$ and reduce its independent equations into $u=\rank M$ rows with independent $y$-parts $M_0$ and $r-u$ pure-$x$ rows. Select $u$ pivot columns $T$ of $M_0$. Fix $x_T$ to their values at a feasible point. The pure-$x$ constraints and these fixings form a consistent system of rank at most $r$. Its column pivot set $P$ may include $T$, since the fixing rows contain the corresponding coordinate rows. All $x$ outside $P$ are freely prescribable.
+
+The submatrix of $C$ outside $P$ has rank $j\ge t-h(r)$, by the definition of $h$. Choose $j$ output rows and $j$ columns $S$ outside $P$ giving a nonsingular minor. For the chosen output rows the $y$-linear matrix is the corresponding part of $C\operatorname{diag}(x)+E$, with $E$ the shift. Stack these rows above $M_0$ and use columns $S,T$. The determinant is multilinear in $x_S$ and its full product coefficient is $\pm\det C_{\rm rows,S}\det (M_0)_T\ne0$. A nonzero multilinear polynomial is nonzero somewhere on the zero-one cube by inclusion--exclusion. Choose such $x_S$, choose the other free coordinates, and solve the pivot system for $x$. The stacked equations now give all $j$ selected outputs by varying $y$ on this slice.
+
+For $r\le m$, choose $r$ coordinates $J$ supporting a subcode of dimension $h(r)$. Fix $x_J=0$, use zero shift, and set the remaining $x$ to one on a slice. The full image and this slice's image both equal the column span outside $J$. For $r\ge m$, fix all $x=0$ and add $r-m$ equations on $y$. This proves both minima.
+\end{proof}
+A different invariant determines the most probable attainable value. For $J\subseteq\{1,\ldots,m\}$ set
+\[
+ A_J=q^{-t}\sum_{\lambda\in F^t} q^{-|\{i\notin J:\lambda\cdot C_i\ne0\}|}.
+\]
+\begin{theorem}\label{thm:shared}
+With independent uniform raw coordinates, the largest probability that a circuit with at most $k$ shared binary field multiplications returns the entire vector $G$ is $\max_{|J|\le k}A_J$. There is no bank in this statement. It permits arbitrary redundant outputs.
+\end{theorem}
+\begin{proof}
+On any branch on which earlier products are affine, condition on the value of one affine operand of the next product. The new product is affine on the resulting flats. Thus the input cube partitions into affine leaves of codimension at most $k$ where all output wires are affine.
+
+On a given leaf subtract its output from $G$. More generally permit a fixed $y$-linear term $Ey$ and any $x$-only term. Eliminate the affine equations one by one. If a row has a nonzero $y_i$ coefficient, condition on $x_i$ and solve for $y_i$. Its formerly bilinear term becomes linear in the remaining $y$ plus an $x$-only term. If the row has only $x$ coefficients, condition on $y_i$ and solve for a pivot $x_i$ in terms only of the remaining $x$. Its contribution is $x$-only. In both cases the form of the residual is preserved with a new fixed $y$-linear term on each branch. Pivot choices depend only on coefficient matrices; a row that reduces to zero imposes only consistency of its right side. The union $J$ of deleted pairs is therefore common to all nonempty branches of this elimination, with $|J|\le k$. On a terminal nonempty branch the remaining pairs are independent uniform. Averaging a character of frequency $\lambda$ over remaining $y$ forces one prespecified value of $x_i$ for each $i\notin J$ with $\lambda\cdot C_i\ne0$. Magnitudes are thus bounded by the corresponding summands in $q^t A_J$. Averaging the equality indicator over $\lambda$ proves the upper bound for every circuit leaf. A maximizer $J$ is attained by computing exactly the indicated raw products: the residual has the displayed character expectations, all real and nonnegative. Translation as in Theorem~\ref{thm:rank} also gives the randomized worst-input value.
+\end{proof}
+In the independent-coordinate case, the relation between output spectrum and codeword weights is classical \cite{tomasi}. The upper bound above must also control every mixed affine leaf of an arbitrary multiplication circuit. Freezing each word of a $b$-bit Boolean bank gives at most $2^b$ raw programs. Their success sets cover the success set of the advised program, giving at most $2^b$ times the relevant raw agreement bound (and at most one).
+
+For two binary output rows the column multiplicities $(3,3,0)$ and $(3,2,1)$ on the three possible nonzero columns have equal generalized weights $(3,6)$. Their nonzero codeword weights are respectively $(3,3,6)$ and $(3,4,5)$, giving no-gate joint success $81/256$ and $78/256$.
+
+If output $j$ is a parity of $w_j$ binary products in a disjoint group and its own cone contains at most $t_j$ gates, the joint success is exactly
+\[
+\prod_j \frac{1+2^{-\max(w_j-t_j,0)}}{2}.
+\]
+Indeed discard tests with $t_j\ge w_j$ for the upper bound. Expand the joint equality indicator into output characters. For a subset $I$, the XOR of its outputs has at most $\sum_{j\in I}t_j$ gates, and the target has $\sum_{j\in I}w_j$ disjoint pairs. The scalar Fourier argument gives absolute correlation at most $\prod_{j\in I}2^{t_j-w_j}$. The expansion factors to give the bound. Computing $\min(w_j,t_j)$ products independently in each group attains it.
+\section{Boolean spectral rigidity}
+Normalize a single-output Boolean circuit by expanding every affine form in raw bits and earlier AND outputs; remove unused gates. Let $k$ be its number of ANDs and let $s$ be the number whose outputs feed no later AND. All these terminal outputs occur in the final affine sum. Order them last. Let $r$ be the rank over $\F_2$ of the coefficients of the $k-s$ other gates in the $2s$ terminal operands. Write $A(f)=\sum_a|\widehat{(-1)^f}(a)|$.
+\begin{theorem}\label{thm:terminal}
+$A(f)\le 2^k(3/4)^r$. This bound is attained for each $k=2r+t$, $r,t\ge0$. A nonquadratic bent function on $2d$ bits requires at least $d+1$ AND gates, and the bound is attained for every $d\ge3$.
+\end{theorem}
+\begin{proof}
+Reverse-eliminate each gate $ab$ in an active phase by the four signs $1,(-1)^a,(-1)^b,-(-1)^{a+b}$ with coefficients of magnitude $1/2$. Sample the four choices uniformly and multiply a path's absolute weight multiplier by two at an active gate or one otherwise. The uncollected absolute coefficient sum is the expectation of the product of these multipliers. The $s$ terminal gates are active. Their expansions translate the remaining coefficient vector by a uniform vector of an $r$-dimensional subspace. Reveal its coordinates in reverse topological order. At exactly $r$ pivot positions the next bit is conditionally fair given all later coordinates. The actual current coefficient is that bit plus a function of later coordinates and independent later branch samples. Its conditional expected multiplier is $3/2$, and the other multipliers are at most two. Iterated expectation in this reveal order gives the stated bound; collecting equal frequencies only decreases absolute mass.
+
+For $h=ab+(c+ab)d$ the phases on $d=0,1$ are those of $ab$ and $c$, of disjoint Fourier supports in the first three variables. Summing the two final-variable frequencies gives $A(h)=2+1=3$. Disjoint sums of $r$ copies of $h$ and $t$ raw products multiply their norms and give rank $r$. If a circuit has a dependency between ANDs, a path to a terminal shows $r\ge1$. A circuit with none computes a quadratic. A bent function on $2d$ bits has every Walsh magnitude $2^{-d}$ and hence spectral norm $2^d$. A nonquadratic bent function therefore cannot use only $d$ gates. The example $x\cdot y+x_1x_2x_3$ is bent by summing over $y$, has degree three, and uses $d+1$ gates by replacing $y_1$ by $y_1+x_2x_3$.
+\end{proof}
+With fixed quadratic cache bits one can apply Theorem~\ref{thm:terminal} on independent formal raw and cache coordinates, then substitute the true cache graph in the resulting affine-character expansion. Exactness gives a residual quadratic with an affine correlation at least $2^{-k}(4/3)^r$. Its nonzero Walsh correlations are dyadic of exponent minus half the polar rank. If $r>0$, some residual has half-rank at most $k-1$ and is computable from the same bank with fewer gates. Thus optimal normalized, pruned scalar quadratic decoders have no nonlinear-to-nonlinear dependency. The usual raw Walsh bounds and multiplicative complexity measures have established antecedents \cite{mirwald,boyar}; the priority of the terminal-rank refinement and the precise operational comparisons remains open.
+For any Boolean feature vector $F$ and mask $s$, write $w(s)=\MC(s\cdot F)$ for its raw gate count and $e(s)$ for the codimension of the subspace of its constant derivative directions. For $p_h=\max_y\Pr[ F(X+h)+F(X)=y]$, the zero-bank partition satisfies
+\[
+ \sum_s4^{-w(s)}\ \le\ \sum_s2^{-e(s)}\ \le\ 2^t\E_h p_h.
+\]
+For the first inequality, the common kernel of the at most $2w(s)$ raw linear parts in the gate operands yields constant derivatives of the output. For the second, at each $h$ the masks constant on the derivative support are the annihilator of its affine hull direction; the reciprocal hull size is at most its largest atom. If both outer quantities coincide, each $e(s)=2w(s)$, and every derivative distribution of the vector map is uniform on an affine space. For a scalar component $f=s\cdot F$ its sign autocorrelation then vanishes outside its constant derivative space, and is a character on that space. Fourier inversion shows the squared Walsh coefficients are $2^{-e(s)}$ on a coset of the annihilator and zero elsewhere. Thus $A(f)=2^{e(s)/2}=2^{w(s)}$. The strict terminal penalty excludes any nonquadratic component. Conversely when all features are quadratic the derivative is affine in $X$ for each $h$ and $e(s)$ is the polar rank $2w(s)$. Equality follows. The characterization of partially bent sign spectra is classical; here the circuit inequality excludes the nonquadratic equality cases.
+
+\section*{Reproducibility and contributions}
+The formal and checks directories identify the exact scalar finite-field declarations, the binary bent family, and the joint circuit optimum. The determinant and terminal-rank proofs above are written arguments. A finite Walsh or gate-table check alone does not prove them. Research direction and assessment criteria were supplied by the programme director. AI systems contributed extensively to the mathematics, formalization, exact checks, literature work and preparation of the text. No independent validation is recorded.
+\input{references.tex}
+\end{document}
