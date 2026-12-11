@@ -1,0 +1,123 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MC}{\operatorname{MC}}
+\title[Small banks for product parities]{Covering bounds and one-gate frontiers for product parities}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Boolean circuits, covering radius, multiplicative complexity, affine restrictions, auxiliary functions}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+With a raw Boolean record available online, we compare several ways of storing auxiliary functions for parity queries on disjoint products. We prove a weighted covering theorem for final-XOR menus, a one-helper elimination principle, and an exact radius-one criterion for feature-dependent banks. For completely unrestricted Boolean banks, three stored bits and one fresh AND suffice for all masks precisely through five pairs. We also bound storage by the number of quadratic cosets occupied by specialized decoders, obtaining an interval of exact rates for one nonlinear online layer.
+\end{abstract}
+\maketitle
+\section{A menu of arbitrary functions}
+All raw bits can be read, and all affine Boolean operations and fanout are free. A binary AND has unit cost regardless of depth. Write $M(f)$ for the minimum raw AND count of a scalar function. A public mask selects its circuit before the raw record or its stored label is examined. First consider a restricted interface: the mask selects one of $K$ stored functions $p$, and the answer is that function plus a raw circuit's output. Let $g_i$ be the AND of a block of $s_i\ge2$ distinct raw bits, and assume all $m$ blocks are disjoint. Write $Q_c=c\cdot g$, $N=\sum_i s_i$, $w_i=s_i-1$ and $d_w(c,d)=\sum_{i:c_i\ne d_i} w_i$.
+\begin{theorem}\label{thm:round}
+For each arbitrary Boolean $p$ there is a mask $d$ such that $M(p+Q_c)\ge d_w(c,d)$ simultaneously for all $c$. The minimum worst-case residual cost on a nonempty mask set $S$ for a menu of $K\ge1$ members is its minimum weighted covering radius with at most $K$ centers in $\F_2^m$.
+\end{theorem}
+\begin{proof}
+For $W(f)=\sum_x(-1)^{f(x)}$, $2^{N-k}$ divides $W(f)$ when $f$ has a raw circuit with $k\le N$ ANDs. Indeed, on a flat where preceding wires are affine, split on a nonconstant affine operand of the next gate. The gate is affine on both branches; constant operands require no split. Final leaves have codimension at most $k$. The affine sign sums there are zero or signed powers of two divisible by $2^{N-k}$.
+
+The all-ones feature vector has exactly one raw preimage. Character orthogonality gives
+\[
+\sum_t(-1)^{t\cdot\boldsymbol1}W(p+Q_t)
+=2^m\sum_{x:g(x)=\boldsymbol1}(-1)^{p(x)}=\pm2^m.
+\]
+Some $W(p+Q_t)$ is indivisible by $2^{m+1}$. Thus $M(p+Q_t)\ge N-m$. Concatenating an optimal circuit for $p+Q_c$ with separate product trees on the differing blocks shows $N-m\le M(p+Q_c)+d_w(c,t)$. With $d$ the complement of $t$, the two distances sum to $N-m$. This yields the bound. Round every menu member separately. Conversely store $Q_d$ at each chosen center, and repair each query from its nearest center by its differing products. Centers and tie-breaking depend only on the public mask.
+\end{proof}
+\section{Unrestricted use of one helper}
+An arbitrary bank may now enter operands as well as the output. Let $a(f)$ be the smallest codimension of a nonempty raw affine flat on which $f$ is affine.
+\begin{lemma}
+With one arbitrary stored bit $p$, the optimal cost $M_p(f)$ lies between $\min(a(f),M(f+p))$ and $\min(M(f),M(f+p))$. More generally, on any promise domain $D$, if $f$ is nonaffine on every nonempty intersection of $D$ with a flat of codimension at most $k$, then a $k$-gate helper circuit on $D$ gives a raw $k$-gate circuit for $f+p$ on $D$.
+\end{lemma}
+\begin{proof}
+Keep the helper variable $z$ formal. Inductively partition only raw space into flats on which every available wire equals $A(x)+e z$, with $A$ affine and $e$ constant. At a gate, if both operands involve $z$, rewrite $ab=a(a+b)+a$. One operand of the product is now raw-affine on this leaf. Split on it unless constant. Each split costs at most one codimension. On each final leaf meeting $D$, if the output coefficient of $z$ is zero the target is raw-affine there. Under the stated hardness condition all such coefficients are one, so plugging $z=0$ in the original circuit computes $f+p$ on $D$. For the upper bounds ignore $p$ or XOR it at the output.
+\end{proof}
+For a scalar quadratic $f$ of polar rank $2r$, $a(f)=M(f)=r$. A symplectic basis writes $f$ as $r$ disjoint pairs plus affine remainder, giving $r$ gates and an affine flat by fixing one coordinate per pair. Isotropic subspaces have codimension at least $r$: a codimension-$j$ isotropic subspace has polar image inside its $j$-dimensional annihilator, and adding a complement increases that image by at most $j$. The raw affine branching argument bounds $a(f)\le M(f)$. This agrees with the classical quadratic complexity theorem \cite{mirwald}; normality relative to affine subspaces is also studied in \cite{carlet}.
+
+Hence $M_p(f)=\min(M(f),M(f+p))$ for every binary quadratic. For all pair parities with offline AND budget $P$, Theorem~\ref{thm:round} gives a center $d$ of weight at most $M(p)\le P$ by setting $c=0$. The best worst cost for one bit is
+\[
+m-\lceil \min(P,m)/2\rceil .
+\]
+Indeed the lower bound is the maximum of $\min(\wt(c),\wt(c+d))$, equalling $m-\lceil\wt(d)/2\rceil$ by filling the coordinates outside $d$ and balancing inside. Store the parity of $\min(P,m)$ products for attainment.
+\section{Feature-dependent one-gate banks}
+\begin{theorem}
+Suppose the bank is an arbitrary $b$-bit function $P(g)$ of the disjoint product vector. For a set of parity masks, one online gate suffices exactly when there exists a linear subspace of dimension at most $b$ such that every requested mask is a subspace word or differs from one in a single two-bit block.
+\end{theorem}
+\begin{proof}
+Freeze a label $z$. A one-gate decoder is a product of two raw affine forms plus a raw affine form, whose quadratic part $R$ is independent of $z$: the label only shifts operand constants. At product vector zero the output must be constant on the fiber. Test zero, singleton supports and all two-coordinate supports except those that complete a two-bit block. The first two tests determine the constant and linear coefficients, and the last tests kill all quadratic coefficients except whole two-bit blocks. The polar rank of a single product is at most two, whereas $s$ disjoint products have polar rank $2s$. Thus $R$ is zero or one product $g_j$.
+
+After subtracting $R$, the frozen output is a raw affine function $L_z$ constant on each fiber of the product vector with that label. In a block with $g_i=0$, independently testing the zero block and each unit vector forces its raw coefficients in $L_z$ to vanish. In blocks with $g_i=1$ the raw bits are all one. Thus on every such fiber $L_z$ has the same value $L_z(\boldsymbol1)$. The target therefore differs by zero or one permitted feature from a function only of $P(g)$. All product parities determined by $P(g)$ form a linear subspace of dimension at most $b$, because $j$ independent parities realize $2^j$ words and there are at most $2^b$ labels. This proves necessity. For sufficiency store basis parities and repair the one possible missing two-bit product.
+\end{proof}
+\subsection{A face obstruction at every gate budget}
+For pair products write $p_i=x_i y_i$. With bank $F(p)$ and $k$ fresh ANDs, each reachable mask $c$ admits a set $J$ of size at most $k$ such that on the whole face $p_J=0$, $c\cdot p$ is determined by $F(p)$. To prove this, expand affine operations so the $2k$ raw linear operand parts form a sketch $A$ and the output is $L(x,y)+H(A(x,y),F(p))$. The raw records giving $p=0$ have full difference set: every two-bit difference is realized by two entries in $\{00,01,10\}$. Thus $L$ vanishes on $\ker A$ since the true output is constant throughout this fiber; it can be absorbed into the sketch. Greedily select pairs whose images in $A$ gain two dimensions modulo the images already selected. At most $k$ pairs are selected. For each remaining pair choose a nonzero difference $e_i$ mapping into the selected span. For two product words zero on $J$, realize difference $e_i$ at each outside pair where they differ, and zero where they agree. The differing bits are realized by $11$ and its translate. Cancel the resulting sketch difference by differences on selected pairs, possible since both words are zero there. The two raw representatives now have equal sketches, so equal labels give equal parities as claimed.
+
+If $F(p)$ factors through a fixed linear sketch $Hp$, parity on this face must annihilate $\ker(H|_{J^c})$ after restriction to $J^c$. Thus $c$ differs in at most $k$ positions from some word of the row space of $H$. Conversely storing its basis parities attains this Hamming distance for every query. A nonlinear recoding of those same linear measurements cannot improve the gate costs of the basis bank.
+
+\section{A six-pair obstruction with arbitrary storage}
+For this section all blocks are pairs. A decoder may read arbitrary $b$-bit functions of the full raw record. All vector spaces are binary.
+\begin{theorem}\label{thm:six}
+With three stored bits, at most one online AND serves all masks exactly when $m\le5$. For six pairs and three stored bits the optimal worst-case cost is two. With two stored bits the one-gate cutoff is $m\le4$.
+\end{theorem}
+\begin{lemma}\label{lem:level}
+On any affine-shifted level $D=\{Q_d=A\}$ on five pairs with $\wt(d)\ge2$, one arbitrary helper and one AND cannot serve all five-pair masks.
+\end{lemma}
+\begin{proof}
+Let $p_i$ denote the exterior product of the coordinate forms for pair $i$ and $\omega_c=\sum_{i:c_i=1}p_i$. The squarefree highest possible degree of a product of Boolean polynomials is their exterior product in characteristic two, since a repeated coordinate lowers degree. Call a mask hard if it fails to be raw-affine on each nonempty hyperplane section of $D$. When $d,c,c+d$ all have weight at least two, $c$ is hard. Indeed, if $Q_c+B$ vanished upon imposing $Q_d=A$ and $L=t$ for $L$ nonzero linear, multiplication by the two indicators would give the zero polynomial. Its degree-five term is $\omega_c\omega_d L$. Quartic coefficients of $\omega_c\omega_d$ on whole pairs $i,j$ equal one exactly between different nonzero types $(c_i,d_i)$. No pair index meets every such edge: three types give a triangle, and with two types each has size at least two by the weight assumption. Choose an index of $L$ with nonzero coefficient and an edge missing its pair. The two whole pairs and singleton specify a unique nonzero monomial, a contradiction. The same argument excludes an empty section under these weight hypotheses.
+
+The one-helper lemma now gives $Q_c+p$ on $D$ as a raw one-gate function for every hard $c$ (the whole domain is covered by hyperplane sections). Its quadratic polar $T_c$ has rank at most two. Differences $T_c+T_e$ equal $\omega_{c+e}$ modulo the space $W$ of polars of quadratics affine on $D$. Every $T\in W$ satisfies $T\omega_d=0$ by multiplying a vanishing quadratic by the level indicator. Permute so the first $w$ pairs support $d$. For $w\ge3$ any coefficient except a full active pair can be isolated by adjoining a disjoint active pair: it is the only full active pair in that union. On unions of two active pairs the coefficient relation equates their coefficients. Thus $W\subseteq\{0,\omega_d\}$. For $w=2$ the same isolation kills every coefficient involving a coordinate outside its first two pairs.
+
+Encode masks by integers, least significant bit first. For $d=3$ use hard masks $5,24$; their difference has rank six on the three outside pairs regardless of $W$. For $d=7$ use $9,18$; their difference $27$ and its translate $28$ have weights four and three. For $d=15$ use $3,21$; the differences $22,25$ both have weight three. Each case contradicts $\rank(T_c+T_e)\le4$. For $d=31$ use $3,5,10$. The differences $6,9$ from mask $3$ have weight two with disjoint supports; adding $31$ would give weight three. Each rank-four form must therefore be a sum of two rank-two polars, one common to both. For such a sum the images of both summands lie in the image of the sum by equality of dimensions. Here the two rank-four images are disjoint. A common rank-two image is impossible.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+Suppose three bits $C$ serve six pairs. On a homogeneous hyperplane $H$ (or the full cube), if two independent cache parities became known affine raw functions on $H\cap\{Q_e=A\}$ with $\wt(e)\ge3$, select a pivot raw coordinate in $H$, set its partner to zero and solve for that pivot. This leaves five full pairs and an affine-shifted level of weight at least two. For the full cube set an entire pair to zero; in this case weight two also suffices by dropping an outside pair. Recoding the bank linearly and substituting those two affine values leaves one arbitrary helper on the level, contradicting Lemma~\ref{lem:level}.
+
+Arrange $C(0)=0$ by an affine offset, and absorb operand constants in the affine output. Normalize each one-gate decoder according to its two cache-coefficient vectors. If dependent, exchange or add operands using $UV=(U+V)V+V$ to write
+\[
+Q_c=\lambda_c C+A_c(x)+L_c(x)V_c(x,C),
+\]
+with $L_c$ homogeneous linear raw. If independent, write $Q_c=\lambda_c C+A_c+O(U,V)$ with $O(U,V)=UV+U+V$, absorbing affine terms. This last function is the indicator of a nonzero operand pair, invariant under an invertible two-dimensional basis change. For $\wt(c)\ge2$, $\lambda_c\ne0$. A zero label in the dependent case would make $Q_c$ affine on $L_c=0$, contrary to polar rank. In the independent case the level $Q_c=A_c$ forces $U=V=0$, contradicting the preceding paragraph.
+
+Two masks at distance at least three cannot share a label. For two dependent decoders, set their raw operands to zero; their difference would be affine on a flat of codimension at most two. For independent decoders with the same plane of cache coefficients, choose the same basis; equate the two raw operand pairs, again on a flat of codimension at most two. Both cases contradict the polar rank of the difference. For one decoder of each type, set the raw operand to zero. The difference up to affine terms is now $O(U,V)$, whose zero level forces both independent cache parities to be affine. For two different planes their intersection is a line. Choose its nonzero vector as first operand coefficient in both, and equate their first raw parts on a homogeneous hyperplane. There the difference of the two nonlinear terms is $(1+U)(V+W)$. Its level one gives $U=0$ and $V+W=1$, with independent cache coefficients because the planes are different. Both remaining cases contradict the reduction to Lemma~\ref{lem:level}.
+
+The masks $11,12,18,21,33,38,56,63$ all have weight at least two and mutual distance at least three. They require eight distinct nonzero labels in $\F_2^3$. This proves impossibility for six pairs and hence longer lengths by setting extra pairs to zero. Two gates suffice for six by storing one parity per triple and computing the minority side in each triple. For $m=5$ choose a binary rank-two check matrix whose five columns include every nonzero syndrome; its kernel has dimension three. Store its basis parities and repair any syndrome by at most one raw product. Similarly four pairs require only two bits. A two-bit one-gate scheme on five pairs could be extended to three bits on six pairs by storing the extra product, which is impossible. Shorter lengths follow by restriction.
+\end{proof}
+\section{Quadratic specializations of a common bank}
+Let every mask on $m$ pairs have a fixed decoder with at most $k$ ANDs. Freeze the bank at a word with largest fiber $A$ of uniform raw density $p\ge2^{-b}$, obtaining raw functions $f_c$. Partition masks by the cosets of $f_c$ modulo Boolean functions of degree at most two, and let $L$ count occupied cosets. Put $D\sim\operatorname{Bin}(m,1/2)$.
+\begin{theorem}
+\begin{equation}\label{eq:fiber}
+2^b L\,\E 2^{-\max(D-k,0)}\ge1.
+\end{equation}
+With arbitrary preprocessing and all online ANDs in one nonlinear layer the optimal asymptotic storage fraction equals $1-H_2(a)$ for $1/3\le a\le1/2$, where $k=\lfloor am\rfloor$ and $H_2$ denotes binary entropy.
+\end{theorem}
+\begin{proof}
+Fix a class $B$, set $R_c=Q_c+f_c$, choose $v=R_{c_0}$ there, and let $W$ be the vector space spanned by $R_c+v$ for $c\in B$. Its elements are quadratics vanishing on $A$, so
+$\E_{w\in W}\E_x(-1)^{w(x)}=\Pr_x[\forall w\in W,\ w(x)=0]\ge p$.
+For fixed $w$, round the arbitrary function $v+w$ by Theorem~\ref{thm:round} to $d(w)$. For each $c\in B$, $g=w+R_c+v\in W$ has polar rank $2j$, has a $j$-AND circuit and has absolute bias at most $2^{-j}$ by the disjoint-pair normal form. Since $Q_c+v+w=f_c+g$, rounding gives $\dist(c,d(w))\le k+j$. Thus $|\E_x(-1)^g|\le2^{-\max(\dist(c,d(w))-k,0)}$. Sum over $c\in B$ and average over $w$. On the left $w\mapsto g$ is a translation of $W$ for each $c$, giving at least $|B|p$. On the right enlarge the sum to all masks to obtain $2^m\E 2^{-\max(D-k,0)}$. Some class has size at least $2^m/L$, proving \eqref{eq:fiber}.
+
+With one nonlinear layer each $f_c$ is quadratic, so $L=1$. The negative normalized log of the binomial expectation converges to
+\[
+J(a)=\min_{0\le x\le1}\{1-H_2(x)+\max(x-a,0)\},
+\]
+by the standard binomial type bounds (the $m+1$ summands have exponents within $O(\log(m+1)/m)$ of their entropy approximations). For $1/3\le a\le1/2$ the minimum occurs at $a$: on the left $1-H_2$ is decreasing; on the right $1-H_2(x)+x-a$ has its global minimum at $1/3$. Linear covering codes attain storage fraction $1-H_2(a)$ by computing the residual products in one layer. For completeness, starting from the zero linear code, adding a generator translates its uncovered set of fraction $u$ to leave an average uncovered fraction $u^2$. Iterate from $1-2^{-m}\sum_{i\le k}\binom mi$ until fewer than one hole remains; this takes at most $m-\log_2\sum_{i\le k}\binom mi+O(\log m)$ generators.
+\end{proof}
+The terms in \eqref{eq:fiber} measure behavior after all stored bits have been frozen. They give no such interval law for all unrestricted decoders. For $0\le a\le1/3$ the same minimization yields only $J(a)=\log_2(4/3)-a$ in the one-layer model.
+\section*{Prior work and reproducibility}
+Covering radii and linear checksum constructions are classical \cite{cover,hamming}. The raw rank and normality results supply ingredients for the one-bit case \cite{mirwald,carlet}. Kleitman's diameter theorem \cite{kleitman} is relevant to bounds on label classes in the small-cache problem; it does not produce the label for arbitrary nonlinear stored functions. Candidate contributions lie in the stated conversions from circuits to covering problems and the restricted six-pair obstruction. Priority is open. The attached formal project lists the precise five/six-pair, one-helper and quadratic-specialization declarations. The checks directory includes a second exhaustive test on the twenty canonical five-pair levels. The complete arguments above also give a direct finite algebraic proof. The director chose the scientific programme and review requirements. AI assistance included exploration, proof construction, formalization, exact computation, literature review and manuscript preparation. No independent assessment is recorded.
+\input{references.tex}
+\end{document}
