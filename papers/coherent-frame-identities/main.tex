@@ -1,0 +1,103 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\C}{\mathbb C}
+\title[Haar quadratic forms on symmetric tensors]{A Haar quadratic form on maps from symmetric tensors}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Symmetric tensors, coherent states, Haar measure, quadratic forms}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+We evaluate a quadratic form obtained by projecting the image of a pure tensor perpendicular to its generating vector and then averaging over that vector. In Hilbert--Schmidt coordinates the form is a scalar multiple of the squared distance to a space of polynomial multipliers. An occupation-number computation gives the entire spectrum. For a positive operator we also derive a rotation-averaged bound controlled by one coherent-state probability law at every subresolution scale. We evaluate the row norm of the absolute coherent-state kernel, which tends to $2^{d-1}$ at fixed dimension.
+\end{abstract}
+\maketitle
+\section{Projection away from the generating ray}
+Equip $H=\C^d$, $d\ge2$, with its standard inner product. Let $S_s=\Sym^s H$ with its inherited Hilbert norm, $D_s=\binom{s+d-1}{s}$, and $S_0=\C$. Let $E$ be any finite-dimensional complex Hilbert space. For a linear $V:S_s\to H\otimes E$ and the unitary-invariant probability measure $\mu$ on the unit sphere put
+\[
+ \mathcal L(V)=\int\|[(I-|z\rangle\langle z|)\otimes I]V z^{\otimes s}\|^2\,d\mu(z).
+\]
+Write $\mathcal N$ for the space of maps $(I\otimes U)|_{S_s}$, using the natural isometric inclusion $S_s\subset H\otimes S_{s-1}$ and arbitrary linear $U:S_{s-1}\to E$. Write $\operatorname{dist}_2$ for Hilbert--Schmidt distance.
+\begin{proposition}
+For each integer $s\ge1$,
+\begin{equation}\label{eq:gap}
+ \mathcal L(V)=\frac{d+s-1}{D_s(d+s)}\operatorname{dist}_2(V,\mathcal N)^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The environment factors orthogonally, so take $E=\C$. For a multi-index $\alpha$ with $|\alpha|=s$, the normalized occupation coefficient of $z^{\otimes s}$ is $\sqrt{s!/\alpha!}\,z^\alpha$. The Haar moment of $z^\tau\overline z^{\nu}$ vanishes unless $\tau=\nu$ by invariance under coordinate phases. For equal indices its value is $(d-1)!\tau!/(d-1+|\tau|)!$. Indeed the squared moduli of a Haar vector are independent exponential variables divided by their sum, hence uniform on the probability simplex; iterated beta integration gives the stated moments. In particular $\int |z^{\otimes s}\rangle\langle z^{\otimes s}|\,d\mu=I/D_s$.
+ 
+Let $V_{a\alpha}$ be the output/input coordinates of $V$. The subtracted term $\int |\langle z,Vz^{\otimes s}\rangle|^2d\mu$ is a Hermitian form with matrix $M$. The monomials are $\bar z_a z^\alpha$, so blocks are indexed by $\gamma=\alpha-e_a$; entries in different blocks integrate to zero. For $\gamma\ge0$ and $|\gamma|=s-1$, all $d$ values of $a$ occur, and moment substitution gives
+\begin{equation}
+ M_\gamma=\frac{I+w w^*}{D_s(d+s)},\qquad w_a=\sqrt{\gamma_a+1}.
+\end{equation}
+Indeed, the balanced exponent for rows $a,b$ is $\gamma+e_a+e_b$. On the diagonal its factorial ratio gives $\gamma_a+2$; off diagonal it gives $\sqrt{(\gamma_a+1)(\gamma_b+1)}$. The remaining blocks have exactly one negative coordinate $-1$ in $\gamma$, which forces $a$ to be that coordinate. Their single diagonal entry is $1/[D_s(d+s)]$. Subtract $M$ from $I/D_s$. Since $\|w\|^2=s+d-1$, each nonnegative block has kernel of dimension one and one positive eigenvalue of multiplicity $d-1$ equal to the scalar in \eqref{eq:gap}. The singleton blocks have the same positive eigenvalue.
+ 
+Every element of $\mathcal N$ sends $z^{\otimes s}$ to $z\otimes U z^{\otimes(s-1)}$, hence lies in the kernel. The map from $U$ is injective since pure powers span $S_{s-1}$ by polarization. There are exactly $D_{s-1}$ nonnegative blocks. Equality of dimensions identifies the kernel and proves \eqref{eq:gap}.
+\end{proof}
+\section{Absolute coherent kernels}
+Taking absolute values before integrating a coherent resolution can introduce dimension dependence even though the original resolution is tight.
+\begin{proposition}
+For fixed unit $x\in H$ and $k=d-1$, the absolute kernel row has mass
+\begin{equation}
+ D_s\int|\langle x,z\rangle|^s\,d\mu(z)=\prod_{j=1}^{k}\frac{s+j}{s/2+j}.
+\end{equation}
+For fixed $d$ this tends to $2^{d-1}$ as $s\to\infty$.
+\end{proposition}
+\begin{proof}
+By unitary invariance take $x=e_1$. The simplex law in the first proof gives $|z_1|^2$ density $k(1-t)^{k-1}$ on $[0,1]$. Its $s/2$ moment is $k!/\prod_{j=1}^k(s/2+j)$ by beta integration. Multiply by $D_s=\prod_{j=1}^k(s+j)/k!$ and take the limit factor by factor.
+\end{proof}
+The row mass is the cost of taking the pointwise modulus in that resolution. It is not a general converse on other ways to use coherent states.
+ 
+\section{Local rotations below the coherent width}
+Let $k=d-1$, let $\theta(x,y)=\arccos |\langle x,y\rangle|$ on projective space, and denote $x^{\otimes s}$ by $x_s$. The sphere measure induces the projective measure, again called $\mu$. Define $K_\ell(x,y)=(1+\theta(x,y)/\ell)^{-q}$ with fixed $q>4k+6$. Write $\pi(g)$ for the $s$th symmetric power of a unitary representative of $g\in PU(d)$; its scalar phase does not affect quadratic forms.
+ 
+\begin{proposition}
+Fix $d$ and fixed positive constants $A,B$. Use a fixed bi-invariant Riemannian metric on $PU(d)$. For $s\ge2$ and $s^{-1}\le r\le s^{-1/2}$, let $\nu_r$ have support in the ball of radius $Ar$ at the identity and Haar density at most $Br^{-(d^2-1)}$. For any $M\ge0$ on $S_s$ and unit $\psi\in S_s$ put $m(x)=\langle x_s,Mx_s\rangle$ and $P_\psi(dz)=D_s|\langle z_s,\psi\rangle|^2d\mu(z)$. Then with $\ell=(sr)^{-1}$,
+\begin{equation}
+ \int \langle\pi(g)\psi,M\pi(g)\psi\rangle\,d\nu_r(g)
+ \le C D_s\int P_\psi(dz)\int K_\ell(z,x)m(x)\,d\mu(x),
+\end{equation}
+where $C$ may depend on $d,q,A,B$ and the metric. The same probability $P_\psi$ works at every such $r$.
+\end{proposition}
+\begin{proof}
+Write $D=D_s$ and $R=s^{-1/2}$. In a normal chart around the identity dominate the density by a nonnegative smooth bump $b_r$ supported in a ball of radius $C r$. Dilation of a fixed smooth cutoff shows its Haar $L^1$ norm is bounded and the $L^1$ norms of its $j$th left-invariant derivatives (unit directions) are at most $C_jr^{-j}$. This domination is justified before expansion since $M\ge0$. For the finitely many $s$ outside a fixed chart regime the proposition follows by enlarging $C$: the kernel is bounded below on the compact projective space, $D\int m=\mathrm{Tr}(M)$ and $\|M\|\le\mathrm{Tr}(M)$.
+ 
+The averaged product $W=\int b_r(g)\langle x,gy\rangle^s\overline{\langle x',gy'\rangle^s}\,dg$ satisfies, for every fixed integer $j$,
+\begin{align}
+ |W| \le C_j &\exp[-cs\{\theta(x,y)^2+\theta(x',y')^2\}]\nonumber\\
+ &\hspace{12mm}\cdot(1+sr\theta(x,x'))^{-j}.\label{eq:kernel}
+\end{align}
+Here and below $c>0$ can decrease between bounds. For the Gaussian factor use $|\langle x,gy\rangle|=\cos\theta(x,gy)$ and $\theta(gy,y)\le C r\le C R$. For the additional decay choose the unit Hilbert--Schmidt generator $H=(P_x-P_{x'})/\|P_x-P_{x'}\|_2$ if the rays differ, where $P_x=|x\rangle\langle x|$. Its two expectation values differ by $\alpha=\sqrt2\sin\theta(x,x')$. For the rephased coefficient
+\[
+ u(t)=e^{-it\langle x,Hx\rangle}\langle x,e^{itH}gy\rangle
+\]
+one has $|u'(0)|\le2\sin\theta(x,gy)$ by subtracting the component along $x$, and $|u^{(a)}(0)|\le2^a$ for $a\ge2$. When differentiating $u^s$ a total of $j$ times, a term differentiating $p$ distinct factors, $a$ of them once, is bounded by $C_j s^p\theta(x,gy)^a\cos(\theta(x,gy))^{s-p}$. Since $2p-a\le j$, Gaussian absorption gives $C_js^{j/2}e^{-cs\theta(x,y)^2}$ for $s\ge2j$ (finitely many smaller $s$ are covered as above). Apply this argument to both coefficients; rephasing the product removes the frequency $s\alpha$. Integrating $j$ derivatives of the compactly supported rephased product by parts along the left-invariant direction gives an upper bound for $|s\alpha|^j|W|$ by $C_j r^{-j}$ times the two Gaussians: in the Leibniz expansion each derivative on the bump costs $r^{-1}$ and each rephased derivative costs at most $\sqrt{s}\le r^{-1}$. More explicitly the integral of $(\partial_H-is\alpha)^j(b_r\,\langle x,gy\rangle^s\overline{\langle x',gy'\rangle^s})$ equals $(-is\alpha)^jW$ by Haar invariance. Combine with the bound without derivatives to obtain \eqref{eq:kernel}, also valid at coincident rays.
+ 
+Insert the coherent identity $D\int |x_s\rangle\langle x_s|\,d\mu=I$ on both sides of each $\pi(g)$ factor in the quadratic form. Positivity gives $|\langle x'_s,Mx_s\rangle|\le\sqrt{m(x')m(x)}$. Put $a(y)=|\langle y_s,\psi\rangle|$ and $v(x)=D\int e^{-cs\theta(x,y)^2}a(y)\,d\mu(y)$. Choose an integer $j\ge q$. Bound \eqref{eq:kernel} in the four integrals to obtain the upper bound
+\[
+ CD^2\iint v(x)v(x')\sqrt{m(x)m(x')}K_\ell(x,x')\,d\mu(x)d\mu(x').
+\]
+Use $2uv\le u^2+v^2$ with $u=v(x)\sqrt{m(x')}$, $v=v(x')\sqrt{m(x)}$. Symmetry leaves $CD^2\iint v(x)^2 m(x')K_\ell(x,x')$. The beta law gives ball mass $\sin^{2k}(t)$ at angular radius $t$. In particular the Gaussian $e^{-cs\theta^2}$ times any fixed polynomial in $\sqrt{s}\theta$ has integral at most $C/D$ (integrate $C\theta^{2k-1}$ against the Gaussian and use $D\asymp_d s^k$). Cauchy--Schwarz now gives $v(x)^2\le CD\int e^{-cs\theta(x,y)^2}a(y)^2\,d\mu(y)$. Finally $K_\ell(x,x')\le (1+\theta(x,y)/\ell)^qK_\ell(y,x')$ by the triangle inequality. Since $\ell\ge R$, its polynomial factor has the same Gaussian-integral bound. Integrating in $x$ gives
+\[
+ CD^2\iint a(y)^2 K_\ell(y,x')m(x')\,d\mu(y)d\mu(x'),
+\]
+as claimed.
+\end{proof}
+The dimension dependence of $C$ is unrestricted here. In particular this estimate alone gives no dimension-uniform bound.
+
+\section*{Relation to the literature and verification}
+Haar moments and symmetric-subspace integrals are standard in pure-state estimation \cite{hayashi}. Mi\v sta and Fiur\'a\v sek compute a qubit fidelity operator in their study of partial state estimation \cite{mista}; its spectrum already gives the qubit instance of the gap, after matching normalizations. The present note gives an arbitrary-dimensional entrywise derivation, the absolute-row comparison and the local two-frame estimate. Ioos, Kaminker, Polterovich and Shmoish study spectral aspects of the Berezin transform \cite{ioos}; the exact domination by a common law at reciprocal angular scales requires specialist comparison with that literature. No priority for the moment formula, the qubit spectrum, or a new general theorem of representation theory is asserted. The accompanying rational check verifies the squared block relations at small $d,s$. A human specialist has not independently validated the statements.
+ 
+\section*{Contributions}
+R. B. R{\o}dgaard directed the research programme. AI systems assisted extensively with mathematical exploration, derivations, computation, literature analysis and drafting, including formal-verification work in the source programme. The proofs given here are analytical.
+\begin{thebibliography}{9}
+\bibitem{hayashi} A. Hayashi, T. Hashimoto and M. Horibe, Reexamination of optimal quantum state estimation of pure states, \emph{Phys. Rev. A} \textbf{72} (2005), 032325.
+\bibitem{ioos} L. Ioos, V. Kaminker, L. Polterovich and D. Shmoish, Spectral aspects of the Berezin transform, arXiv:1811.03155 (2018).
+\bibitem{mista} L. Mi\v sta, Jr. and J. Fiur\'a\v sek, Optimal partial estimation of quantum states from several copies, \emph{Phys. Rev. A} \textbf{74} (2006), 022316.
+\end{thebibliography}
+\end{document}
