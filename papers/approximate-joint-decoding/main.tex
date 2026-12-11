@@ -1,0 +1,83 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Simultaneous finite-valued readouts]{Simultaneous decoding bounds for finite-valued quantum readouts}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Quantum measurements, noncommutative sums of squares, joint decoding}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}For four binary questions about one quantum record, the error of a joint guess is at most $1.91501$ times the sum of the separately optimal errors. For two ternary or two quaternary questions the respective coefficients are $1.741$ and $1.851$. We give exact integer witnesses and a relative error estimate that converts approximately normalized polynomial measurements into genuine POVMs. These are upper bounds; the optimal coefficients remain undetermined.\end{abstract}
+\maketitle
+\section{Operational comparison}
+Let $r$ classical questions each have at most $q$ possible answers. A finite-dimensional quantum record encodes their answer tuple $x$ by substates $R_x\ge0$ with total trace one. Either each question is measured separately on its own copy, with minimum error $a_i$, or the tuple is guessed in one measurement, with minimum error $e$. The prior is arbitrary and some tuples may be absent. Grouping the word pretty-good measurement into its individual answers gives the pretty-good measurement for each question. Its error in each coordinate is at most $2a_i-a_i^2$ by the Barnum--Knill square-success bound \cite{bk}. A union bound gives $e\le\sum_i(2a_i-a_i^2)$.
+
+\begin{theorem}\label{main}
+For every ensemble as above, $e\le c_*\sum_i a_i$ with the following constants:
+\[
+\begin{array}{c|c|c|c}
+ r&q&c_*&\text{number of basis words}\\\hline
+4&2&191501/100000&485\\
+2&3&1741/1000&61\\
+2&4&1851/1000&241
+\end{array}
+\]
+\end{theorem}
+For a stronger wordwise statement fix an arbitrary $q$-outcome measurement per question, padding fewer outcomes with zeros. Dilate each to a projective resolution with the same inclusion of the input: the isometry $v\mapsto(\sqrt{M_{ij}}v)_j$ can be matched to a fixed inclusion by a unitary in the common finite space. It suffices to find one tuple POVM $E$ with
+\[
+ I-E_x\le c_*\sum_i(I-P_{i,x_i})
+\]
+for any projective resolutions $P_{ij}$. Compression to the original space, choice of separately optimal tests, and tracing against $R_x$ then give the theorem.
+
+\section{Correction relative to the coordinate error}
+Let $\omega=\exp(2\pi i/q)$, $U_i=\sum_j\omega^jP_{ij}$ and use the group algebra of the free product of $r$ copies of the cyclic group of order $q$. A reduced word consists of nontrivial powers with successive generator indices distinct. Translation $\alpha_x$ sends $u_i$ to $\omega^{-x_i}u_i$. Write
+$L=\sum_i(I-q^{-1}\sum_{j=0}^{q-1}u_i^j)$.
+Let $A,B$ be positive sums of squares, averaged over coordinate permutations and generator inversions, whose coefficients are real and invariant under word inversion. Suppose $A(1)=1$, $A(\omega^x)=0$ for nonzero scalar tuples, $B(1)=0$. Set
+\[
+ S=\sum_x\alpha_x(A),\quad h=S-I,\quad R=A-B-(I-cL).
+\]
+These residuals vanish when all generators are one. For a group polynomial $H$ write $H_g$ for its coefficient at a word $g$. Define
+\[
+ h_0=\sum_g|h_g|,\quad s=2\sum_g|h_g||g|,\quad
+ d=\frac2r\sum_g(|h_g|+|R_g|)|g|^2 .
+\]
+\begin{lemma}
+If $h_0\le1/2$, $c\ge0$ and $c+d\le9/4$, then normalizing $\alpha_x(A)$ by $S^{-1/2}$ on both sides gives a POVM satisfying the wordwise inequality with coefficient $c+d+5s+3s^2$.
+\end{lemma}
+\begin{proof}
+For a unit vector $v$ put $b_i=\langle v,(I-P_{i0})v\rangle$ and $b=\sum b_i$. For any nontrivial power, $\|(U_i^j-I)v\|\le2\sqrt{b_i}$ since it fixes $P_{i0}$. Product telescoping gives $\|(g(U)-I)v\|\le2\sum_{i\text{ in }g}\sqrt{b_i}$ counting occurrences. For either real self-adjoint residual $H$ of zero augmentation,
+\[
+ \langle v,Hv\rangle=-\tfrac12\sum_g H_g\|(g(U)-I)v\|^2 .
+\]
+Indeed inversion pairs give the real part of the expectation and the constant term sums to zero. By Cauchy--Schwarz on each word and permutation symmetry the absolute value is at most $(2/r)\sum |H_g||g|^2 b$. Also $\|hv\|\le s\sqrt b$. Since $\|h\|\le h_0$, $S$ has spectrum in $[1/2,3/2]$ and is invariant under all translations. The bound $|t^{-1/2}-1|/|t-1|=1/[\sqrt t(1+\sqrt t)]\le1$ on that interval gives $\|(S^{-1/2}-I)v\|\le s\sqrt b$. Now $J=S-A\ge0$, $J\le S$. From $J=h-B+cL-R$ we get $\langle v,Jv\rangle\le(c+d)b$. Therefore
+\[
+ \|J^{1/2}S^{-1/2}v\|\le (\sqrt{c+d}+3s/2)\sqrt b .
+\]
+Squaring gives the claimed coefficient since $\sqrt{c+d}\le3/2$. Replacing each $U_i$ by $\omega^{-x_i}U_i$ proves the bound for label $x$. Positivity and the exact sum identity give a POVM.
+\end{proof}
+
+\section{The finite certificates}
+Each compressed JSON table lists its basis degree $d_0$, alphabet, arity, integer rows $F,H$, scale and rational $c,c_*$. Order reduced words through degree $d_0$ by length and lexicographically with generator order first and exponent $1,\ldots,q-1$ second. For a row $f$ interpreted as its polynomial form the square $f^*f$. Sum these over the rows of $F$, divide by $\sum_f(\sum_g f_g)^2$ and average under the symmetries to obtain $A$. For $B$ use $H$ and the supplied scale squared instead. In every $F$ row the coefficient sums agree on all $q^r$ total exponent classes. This implies the required zeros at nontrivial scalar characters. All $H$ rows have zero augmentation.
+
+Multiply words by combining adjacent powers of a common generator modulo $q$. In the signed sum for $S$ only the zero exponent class survives, with multiplier $q^r$. On each symmetry and inversion orbit the symmetrized coefficients are constant, so the absolute orbit sum is its exact contribution to the coefficient norm. The accompanying two arithmetic checkers recover $h,R$ and check the lemma's hypotheses and $c+d+5s+3s^2\le c_*<2$ in all three cases. One forms integer Grams in explicitly bounded machine-size limbs and recombines with arbitrary precision; the other reconstructs coefficients modulo several primes with magnitude bounds. This proves Theorem~\ref{main} using only the packaged integer witnesses plus the preceding estimates. A corruption of an integer in a calibrated row breaks its character sums and is rejected.
+
+For the two-question cases the equally weighted binary qubit code on four words with perpendicular Pauli axes, padded with unused outcomes, has $D=1/2$ and biases $1/\sqrt2$ on both questions. Its ratio is $1+1/\sqrt2$. For four fair bits the signed cube compression of \cite{suz} provides the lower coefficient $4+2\sqrt3$ relative to mean bit error. The present upper coefficient in that normalization is $7.66004$. Neither pair of bounds coincides. No infinite-alphabet or general sharp converse is asserted. The exact arithmetic and the written normalization argument have distinct verification scopes.
+
+\input{transport.tex}
+\section*{Contributions}
+Rico Brinch Rødgaard directed the research programme. AI systems assisted extensively with mathematical exploration, proof development, computational checks, literature analysis and manuscript preparation.
+\input{references.tex}
+\end{document}

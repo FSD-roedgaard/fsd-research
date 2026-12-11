@@ -1,0 +1,4 @@
+'JointReadout.Repair.wordTelescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointReadout.Repair.wordSquareControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointReadout.Repair.inverseRootLipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointReadout.Repair.repairedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
