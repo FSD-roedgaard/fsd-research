@@ -1,0 +1,2 @@
+203 Kraus matrix units checked; ranks and Bell bounds checked in 7 dimensions.
+Symmetric-sign mutation rejected in all 7 dimensions.
