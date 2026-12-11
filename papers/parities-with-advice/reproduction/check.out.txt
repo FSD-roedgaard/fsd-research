@@ -1,0 +1,22 @@
+{
+  "general_greedy_covers": 552,
+  "phase_pair_checks": 4680,
+  "exact_one_bit_family": [
+    {
+      "n": 5,
+      "t": 1,
+      "input_mask_pairs": 1024
+    },
+    {
+      "n": 9,
+      "t": 2,
+      "input_mask_pairs": 262144
+    }
+  ],
+  "classical_n5_t1_cache_basis": [
+    7,
+    9,
+    18
+  ],
+  "status": "PASS"
+}

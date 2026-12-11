@@ -1,0 +1,8 @@
+Change 'length = 6' to 'length = 7' in FiniteParity.lean. Lean rejected the mutated source.
+Mutation.lean:19:93: error: tactic 'decide' proved that the proposition
+  (List.filter (fun q => decide (wt 5 q ≤ 1)) (List.range 32)).length = 7
+is false
+'FiniteParity.residualWeight' depends on axioms: [propext]
+'FiniteParity.decodeAll' depends on axioms: [propext]
+'FiniteParity.ballSize' does not depend on any axioms
+'FiniteParity.exactClassicalVolume' depends on axioms: [sorryAx]

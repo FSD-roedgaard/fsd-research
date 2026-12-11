@@ -1,0 +1,4 @@
+'FiniteParity.residualWeight' depends on axioms: [propext]
+'FiniteParity.decodeAll' depends on axioms: [propext]
+'FiniteParity.ballSize' does not depend on any axioms
+'FiniteParity.exactClassicalVolume' does not depend on any axioms
