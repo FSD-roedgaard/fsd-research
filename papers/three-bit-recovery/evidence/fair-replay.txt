@@ -1,0 +1,32 @@
+3.9.6 (default, Oct 19 2026, 19:18:13) 
+[Clang 21.0.0 (clang-2100.4.1.1)]
+PASS positive Gram certificate by exact squared-root-field diagonal dominance, rows 75 + 89
+PASS 3070 free-word identities. Degree 5. Arbitrary finite dimension.
+PASS fair three-bit coefficient upper 3+sqrt(6), attained at word success 1/2.
+SHA-256 2d1d40a1d2033cdc080fa22f9d62231121155b6b903f50911f7083eac70c11a9
+PASS positive Gram certificate by exact squared-root-field diagonal dominance, rows 80 + 84
+PASS 3070 free-word identities. Degree 5. Arbitrary finite dimension.
+PASS universal fair support D >= -sqrt(3)/6 + (2+sqrt(3))*mean_bias/4
+SHA-256 34e27767d54bb7268b7ba59a0aa565e67f639f40ad12f465a338a9aa9d007849
+PASS positive Gram certificate by exact squared-root-field diagonal dominance, rows 72 + 84
+PASS 3070 free-word identities. Degree 5. Arbitrary finite dimension.
+PASS universal fair support D >= -sqrt(6)/6 + (2+sqrt(6))*mean_bias/4
+SHA-256 aa46a2a8a47f3c0e4c076ab803cec96c5cc566c18340c73fefc8dfd3dcf52a90
+PASS endpoint 6 real embedding, two independent lower dyadic Gram brackets, 75 89 strict integer pivots
+PASS 3070 free coefficients by four independent integer specializations and explicit 8-sign reconstruction
+PASS operational supporting line endpoint for unrestricted fair queries.
+PASS low 3 real embedding, two independent lower dyadic Gram brackets, 80 84 strict integer pivots
+PASS 3070 free coefficients by four independent integer specializations and explicit 8-sign reconstruction
+PASS operational supporting line low for unrestricted fair queries.
+PASS high 6 real embedding, two independent lower dyadic Gram brackets, 72 84 strict integer pivots
+PASS 3070 free coefficients by four independent integer specializations and explicit 8-sign reconstruction
+PASS operational supporting line high for unrestricted fair queries.
+PASS four-dimensional half-success tight frame and three optimal trace norms
+PASS six-word trine, complementary trace norms and both exact caps
+PASS Clifford self-dual frame with bias 1/sqrt(3)
+PASS all three universal support lines meet endpoints and reciprocal caps give the other four vertices
+PASS rejected positivity corruption: AssertionError: ('positive row residual failed', 0)
+PASS rejected coefficient corruption: AssertionError: ((2, 0, 1, 2, 1, 0, 1), 'domination')
+PASS nonuniform prior with zero states, flagged uniform twirl; D and all coordinate biases preserved: (Fraction(1, 2), (Fraction(9, 16), Fraction(7, 16), Fraction(5, 8)))
+PASS removing flag destroys this invariance
+PASS independently checked witness refutes applying the sum-error coefficient to mean error

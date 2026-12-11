@@ -1,0 +1,14 @@
+3.12.16 2.3.5
+PASS Q(sqrt(6)): all 75 success and 89 slack face polynomials annihilate the prescribed signed-cube subspaces at fair weights.
+PASS Q(sqrt(6)): all required deterministic sign evaluations vanish separately on every basis polynomial.
+bases 75 89
+full map (1847, 6855) computing modular rank
+maprank 1840 codim 7
+PASS face constraints ranks 19 and 5
+compatibility rank 7 annihilator check 0
+PASS exact complementary rank minors over F_1009; symbol sqrt(6) maps to 174
+PASS field 1033 sqrt(6) realization 218 face dimensions 75/89
+PASS automatic first derivatives; independent compatibility rank 7 and zero composition
+PASS 1840-square weighted Gram determinant 807 mod 1033 seed 125
+PASS coefficient-map rank 1840, codimension 7, second prime
+PASS all large matrix products recomputed in unsigned C-integer arithmetic.
