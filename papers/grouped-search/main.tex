@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\KL}{KL}
+\title[Bernoulli detection from binned records]{Detecting a single Bernoulli change with passive bins and selectable groups}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Adaptive sensing, sparse detection, controlled experiments, minimax testing}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+We study detection of one elevated Bernoulli probability when the underlying site is hidden. With uniformly sampled sites and a fixed partition into possibly unequal bins, we determine the finite-sample rate for records that label all observations or only events. We give an exact integer criterion for optimizing the partition rate factor. When a controller can choose a group but cannot steer within it, feedback removes the logarithmic search cost across groups while preserving the cost within each group. For directly selectable heterogeneous arms the preset cost instead depends on the ranked arm difficulties. Likelihood mixtures and sequential elimination yield explicit comparisons between these observation models.
+\end{abstract}
+\maketitle
+\section{Observation and control}
+With one anomalous Bernoulli site, recording where an event occurred and choosing where to look are distinct sources of information. We first allow passive observations from an arbitrary partition. We then add control over groups while keeping a random label within each group, and finally allow direct sampling of arms with unequal difficulties. In each case the decision is binary; the site need not be identified.
+ 
+Sparse multinomial testing is studied by Bhattacharya and Mukherjee \cite{bm}, heterogeneous Gaussian signals by Chhor, Mukherjee and Sen \cite{cms}, and domain compression under communication constraints by Acharya et al.\ \cite{acharya}. Castro gives adaptive sparse detection and estimation bounds \cite{castro}, and Malloy and Nowak analyze sequential support recovery \cite{malloy}. Here the sensing and label constraints are explicit parts of a finite experiment. The likelihood-mixture and elimination methods are classical. Priority for the specific combinations of constraints and rates is open.
+ 
+Throughout $0<b\le1/4$ bounds each of the two testing errors, $\lambda=\log(1/b)$ and logarithms are natural. For a passive full-label observation let $\pi_j$ be the chance of label $j$, with Bernoulli baseline $p$ and conditional increase $a_j$ when that label is affected. Its likelihood $L_j$ satisfies
+\begin{equation}\label{eq:common}
+ \mathbb E_0[(L_i-1)(L_j-1)]
+ =\begin{cases}
+ \pi_j a_j^2/[p(1-p)],&i=j,\\
+ 0,&i\ne j.
+ \end{cases}
+\end{equation}
+The centered likelihood vanishes off label $j$, and on that label it is $a_j/p$ for a one and $-a_j/(1-p)$ for a zero. Product moments follow by independence for a fixed sequence of draws. This identity supplies the common lower bound mechanism in both the passive and controllable experiments.
+ 
+\section{Passive sampling with unequal bin sizes}
+\begin{definition}
+Let $M\ge1$. Each independent trial selects a uniform element of $\{1,\ldots,M\}$, with replacement. The settings are partitioned into $1\le K\le M$ bins of sizes $h_1\ge\cdots\ge h_K\ge1$. Given the selected setting, an event indicator is drawn with probability $p$ under the null. Under an alternative this probability is $p+\delta$ at one unknown fixed setting and $p$ elsewhere, with $0<\delta\le p\le 1/2$. The full observation consists of the event indicator and the selected bin. The event-only observation consists of the bin of an event or one common no-event symbol. Both include the total number of trials.
+\end{definition}
+For $0<b\le1/4$, let $N_f,N_e$ denote the least fixed sample sizes for which a test has type I error at most $b$ and maximum type II error at most $b$ in the respective experiments. 
+
+\begin{theorem}\label{th:bins}
+If $H=\max_{1\le j\le K}h_j\log((j+1)/b)$, then
+\begin{equation}
+ \frac{pM}{16\delta^2} H \le N_f\le N_e
+ \le \left\lceil\frac{40pM}{\delta^2}H\right\rceil .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $a=\delta/M$ and $q_j=p h_j/M$. The count $X_j$ of events in bin $j$ is marginally binomial with success parameter $q_j$ under the null and $q_j+a$ under a change in that bin. Reject if $X_j/N>q_j+a/2$ for any $j$. Since $a\le q_j$, Bernstein's inequality for bounded independent summands bounds each null upper tail and each affected lower tail by $\exp(-Na^2/(20q_j))$. Indeed the variance per trial is at most $2q_j$, and the tail displacement is $a/2$. Under the stated upper bound for the required $N$, the tail is at most $b/[j(j+1)]$, since $\log(j(j+1)/b)\le2\log((j+1)/b)$. Summation controls type I error. The affected bin alone controls type II error. The full observer can discard the additional labels.
+
+For the lower bound, let $L_i$ be the single-trial likelihood ratio against the null for a change in bin $i$ in the full experiment. A mass $a$ moves from the negative to the positive cell in this bin. In \eqref{eq:common} take $\pi_j=h_j/M$ and $a_j=\delta/h_j$. Hence
+\begin{equation}
+ \E_0 L_iL_j=1\quad(i\ne j),\qquad
+ \E_0 L_j^2=1+b_j,\qquad b_j=\frac{\delta^2}{p(1-p)M h_j}.
+\end{equation}
+Choose the changed bin uniformly among the first $j$ and hold it fixed for $N$ trials. Independence conditional on the bin gives the mixture chi-squared divergence
+\[
+  j^{-2}\sum_{i\le j}\big((1+b_i)^N-1\big).
+\]
+If $N\le\log(j+1)/(4b_j)$, this is at most $((j+1)^{1/4}-1)/j\le1/4$, by concavity. Thus the total variation distance is at most $1/4$, while the difference between the rejection probabilities must be at least $1-2b\ge1/2$. This proves the first component $N_f>\max_j\log(j+1)/(4b_j)$.
+
+For a change in bin one, $D(P_1\|P_0)\le \log(1+b_1)\le b_1$, by Jensen's inequality under $P_1$. Applying the relative entropy data-processing inequality to the binary decision gives
+\[
+ N_f b_1\ge (1-2b)\log((1-b)/b)
+       \ge \tfrac14\log(1/b).
+\]
+The last inequality uses $1-2b\ge1/2$ and $1-b\ge\sqrt{b}$. Since $1-p\ge1/2$ and $H\le \max_j h_j\log(j+1)+h_1\log(1/b)$, half the sum of the two lower bounds proves the claim.
+\end{proof}
+
+\subsection{Choice of the partition}
+\begin{proposition}
+Write $w_j=\log((j+1)/b)$ and fix $K\le M$. A partition with $H\le t$ exists precisely when
+\begin{equation}
+ \lfloor t/w_K\rfloor\ge1,\qquad
+ \sum_{j=1}^K \lfloor t/w_j\rfloor\ge M .
+\end{equation}
+The smallest achievable $t$ belongs to $\{h w_j:1\le j\le K,\ 1\le h\le M-K+1\}$.
+\end{proposition}
+\begin{proof}
+The integer capacities $\lfloor t/w_j\rfloor$ decrease with $j$, and each bin requires at least one setting. Conversely, assign one setting to each bin and fill the remaining capacity in increasing index order until all settings have been placed. The two inequalities give sufficient room and the resulting sizes are nonincreasing. For any partition its maximum is realized by one bin, whose size is at most $M-K+1$. There are finitely many partitions.
+\end{proof}
+
+At $b=1/4$, $M=30$ and $K=4$, the sizes $(9,8,7,6)$ improve the factor obtained from $(8,8,7,7)$: the respective values of $\exp(H)$ are the maxima of $8^9,12^8,16^7,20^6$ and of $8^8,12^8,16^7,20^7$. This optimizes a guaranteed rate factor up to the constants in Theorem~\ref{th:bins}. Exact risk at a specified finite $N$ is a separate optimization.
+
+\subsection{Calibration and missing labels}
+The two observations can have distinct likelihoods. In the event-only experiment, $\E_0 L_iL_j=1+a^2/(1-p)$ for $i\ne j$, due to the shared no-event outcome. The lower bound in Theorem~\ref{th:bins} uses the full observation. If $K=1$ and the null event probability may vary, the alternative produces exactly the same observation as a null with probability $p+\delta/M$. Positive and negative changes that cancel inside a bin are also unidentifiable from these observations. The theorem assumes a single positive change, independent uniform settings and calibrated probabilities.
+
+The accompanying \texttt{reproduction/passive/check.py} enumerates finite likelihood products and compares the partition characterization with exhaustive enumeration at $b=1/4$. These exact checks support the formulas in selected finite examples. The general sample bound has a written proof. Its statistical ingredients are classical. A theorem-identical antecedent for the combined experiment and heterogeneous partition factor has not been established here.
+
+\section{Selectable groups with passive labels}
+There are $G\ge1$ groups, $L\ge1$ cells per group and $h\ge1$ sites per cell. On a visit to a group a site is drawn uniformly and independently from it. Conditional on its identity, the mark is Bernoulli with probability $p$ under $P_0$. Under an alternative one fixed site has probability $p+\delta$. All other probabilities equal $p$. Assume $0<p\le1/2$, $0<\delta\le p/2$. Each cell label is observed, the site identity is hidden, and the draws are independent conditional on the choices. Thus all alternatives in cell $(g,j)$ have the same observation law $P_{gj}$. Given that cell, the mark has probability $p+a$ with $a=\delta/h$.
+ 
+A preset design draws its entire group schedule independently of the data. An adaptive design chooses the next group using previous observations and independent randomization. Let $n$ be a deterministic upper bound on the number of draws on every path. For $0<b\le1/4$ we require both $P_0(\text{reject})\le b$ and $\max_{gj} P_{gj}(\text{accept})\le b$. Write $w=p/a^2$. The symbol $\asymp$ uses universal positive constants.
+ 
+\begin{theorem}\label{th:groups}
+The smallest budgets meeting the two error requirements satisfy
+\begin{align}
+ n_{\rm pre}&\asymp wGL\{\lambda+\log(GL)\},\\
+ n_{\rm ad}&\asymp wGL\{\lambda+\log L\}.
+\end{align}
+The upper bounds require the cell label only when the mark equals one.
+\end{theorem}
+For $G=1$, take $M=Lh$ and $h_j=h$ in Theorem~\ref{th:bins}. Its rate factor is $pMh\log((L+1)/b)/\delta^2$, in agreement with Theorem~\ref{th:groups} on the common parameter range. For $G>1$ each visit selects a group: a controller can discard whole groups but cannot select an observed cell. Unequal passive bin sizes and unequal costs of directly selected arms are therefore different design questions. The passive size penalty in Theorem~\ref{th:bins} is a maximum, whereas the direct-arm budget in Theorem~\ref{th:hetero} is a sum.
+\subsection{Elimination and mixture bounds}
+\begin{proof}[Proof of Theorem \ref{th:groups}]
+In $m$ visits to one group, the number of ones in a given cell is binomial of mean $mp/L$ or $m(p+a)/L$. With threshold $m(p+a/2)/L$, Bernstein's inequality gives each one-sided error at most $\exp[-c m/(wL)]$ for an absolute $c>0$, since $a\le p/2$. Equal allocations of $\lceil CwL(\lambda+\log(GL))\rceil$ and a union bound prove the preset upper bound.
+ 
+For the adaptive design begin with every group. At round $i\ge1$ give each survivor $\lceil CwL(\lambda+\log L+i)\rceil$ fresh visits. Retain it if some cell crosses threshold. Reject if more than $\lfloor G2^{-i}\rfloor$ groups remain, and accept if none remain. Otherwise continue. For large enough $C$, under the null the conditional probability of retaining any given tested group is at most $b4^{-i-2}$. Markov's inequality puts the probability of a null overflow at round $i$ at most $2^i b4^{-i-2}$, including when the cap is below one. Under an alternative the probability of losing the affected group, conditional on reaching the round with it present, is at most $b4^{-i-2}$. Both error sums are below $b$. After finitely many rounds the cap vanishes. Before round $i$ there are at most $G2^{1-i}$ groups, so summing the deterministic allocation gives the asserted budget. Here $w\ge8$ absorbs integer rounding.
+ 
+Let $N_g$ count visits to $g$. For a fixed alternative in that group, the chain rule gives
+\begin{equation}
+ \KL(P_0\Vert P_{gj})=
+ {\mathbb E}_0N_g\,\mathrm{kl}(p\Vert p+a)/L
+ \le C{\mathbb E}_0N_g/(wL)
+\end{equation}
+for the full stopped record by padding the transcript after stopping. The Bernoulli bound follows from $\mathrm{kl}(p\Vert q)\le (p-q)^2/[q(1-q)]$ and $q\le3/4$. Applying data processing to the decision gives a lower bound $(1-2b)\log((1-b)/b)\ge c\lambda$. Summation forces $n\ge c wGL\lambda$ even with feedback.
+ 
+Consider a mixture uniform over the $L$ possible affected cells of a fixed group. For $m$ full visits, let $Z_j$ be the likelihood ratio for cell $j$. In one visit \eqref{eq:common} has $\pi_j=1/L$. Different centered likelihoods are orthogonal and each has second moment $v=a^2/[Lp(1-p)]$. By independence the mixture satisfies
+\begin{equation}\label{eq:mix}
+ \chi^2=\frac{(1+v)^m-1}{L}.
+\end{equation}
+For $m=\lfloor c wL\log(1+L)\rfloor$ and small absolute $c$, this gives $\TV\le\tfrac12\sqrt{\chi^2}\le1/16$ uniformly (use concavity of $(1+L)^{2c}$). Give each group an independent infinite tape of observations. Stop immediately before a proposed $(m+1)$st visit to the designated group and append a stop symbol. Its truncated transcript is a function of $m$ readings from that group and other independent randomness. Its laws under the null and the mixture differ in total variation by at most $1/16$. If $\mathbb E_0 N_g<(m+1)/8$, the null stopping-symbol probability is at most $1/8$, and its alternative probability is at most $3/16$. The full rejection probabilities would differ by at most $1/16+3/16$: compare rejection before the symbol and add its alternative probability. This contradicts the required separation $1-2b\ge1/2$. Sum over groups for the within-group logarithm.
+ 
+For preset schedules take the uniform prior on all $GL$ cells. Conditional on any independent schedule seed, discard the at most $G/16$ groups visited more than $16n/G$ times. The conditional original mixture differs from its restriction by at most $1/16$ in total variation. With padding to the full preset schedule, distinct alternatives again have cross moment one. The restricted mixture therefore has chi-square at most
+\begin{equation}
+ \frac{16}{15GL}\{\exp(32 n/(wGL))-1\}.
+\end{equation}
+For $n\le c wGL\log(1+GL)$ with $c$ small this gives total variation strictly below $1/2$ even after restoring the omitted groups. Integrating over the seed contradicts the decision separation. The confidence and search bounds together give the stated sums.
+\end{proof}
+ 
+\section{Heterogeneous arms}
+Arm $j$ now emits a Bernoulli mark with known probability $p_j\in(0,1/2]$. Alternative $j$ increases only this probability by $a_j\in(0,p_j/2]$. Arms are directly selectable and draws are conditionally independent. Relabel so $w_1\ge\cdots\ge w_J$, where $w_j=p_j/a_j^2$.
+\begin{theorem}\label{th:hetero}
+With the same error requirements and budget conventions,
+\begin{equation}
+ n_{\rm pre}\asymp \sum_{j=1}^J w_j\{\lambda+\log(j+1)\},
+ \qquad n_{\rm ad}\asymp \lambda\sum_{j=1}^J w_j .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The threshold $p_j+a_j/2$ on the sample mean has either error at most $\exp(-c m_j/w_j)$ on $m_j$ trials. Preset $m_j=\lceil Cw_j(\lambda+\log(j+1))\rceil$ bounds false flags by $b/[j(j+1)]$ and misses by $b$. Adaptively keep a set of arms of total weight initially $W=\sum w_j$. In round $i$ test each survivor with $\lceil Cw_j(\lambda+i)\rceil$ observations. After retaining flagged arms reject if their total weight exceeds $2^{-i}W$, and accept if there are none. Under the null the expected surviving weight at round $i$, counting zero after termination, is at most $b4^{-i-2}W$. Markov and summation control false rejection. A true arm is lost in some executed round with probability at most $\sum_i b4^{-i-2}$. The cap drops below the smallest weight after finitely many rounds. Summing the costs using the cap from the preceding round gives $CW\lambda$. The confidence lower follows exactly as before, summing $\mathbb E_0N_j\ge c w_j\lambda$.
+ 
+For a preset design and any subset $S$ of $r$ arms with $w_j\ge u$, we claim $\mathbb E N_S\ge c r u\log(1+r)$. If the expectation were less than a sufficiently small multiple of this quantity, Markov would bound the probability of schedules exceeding $c_0 ru\log(1+r)$ visits to $S$ by $1/16$ for any fixed small $c_0$. On the remaining schedules delete the arms with $N_j>16N_S/r$, at most $r/16$. In the uniform mixture over the rest distinct likelihoods have cross moment one and the diagonal second moments are at most $\exp(2 N_j/u)$. Thus the conditional chi-square is at most $16[(1+r)^{32c_0}-1]/(15r)$. Adding the two discarded masses yields total variation below $1/2$ for small $c_0$, a contradiction. Apply this bound to the complete disjoint blocks $[2^{k-1},2^k-1]$ for $k\ge1$. Each preceding complete block costs at least a fixed multiple of the sum of $w_j\log(j+1)$ in the next block, even if the latter is truncated, by monotonicity and the factor-two change in size. The first arm is already paid for by the confidence bound. Summing proves the preset converse.
+\end{proof}
+ 
+\section{A scalar mark near a noiseless boundary}
+The bounded relative shift assumption can obscure the transition between linear and quadratic cost near a noiseless null. Consider the single directly observed Bernoulli mark with known baseline $p\in[0,1/4]$ and known increase $a\in(0,1/4]$. Under the same binary error requirement its trial count is
+\begin{equation}
+ n\asymp (p+a)\lambda/a^2 .
+\end{equation}
+Indeed, Bernstein's inequality at threshold $p+a/2$ supplies the upper bound, including the case $p=0$. Conversely, data processing forces $n\,\mathrm{kl}(p\Vert p+a)\ge c\lambda$ and the latter relative entropy is at most $a^2/[(p+a)(1-p-a)]\le 2a^2/(p+a)$. This elementary one-arm calculation isolates the contribution of scalar readout noise. In particular a fixed positive baseline has quadratic small-shift cost, while $p=O(a)$ has inverse-linear cost. A marginal background frequency without independent Bernoulli trials does not imply these rates.
+ 
+\section{Scope and reproducibility}
+The bounds concern detection of one fixed upward shift. Site identification within an observed cell is impossible from this experiment because the single-site alternatives there induce identical laws. Access to the raw site or the ability to choose a cell changes the observation model. The orders give no sharp leading constants. The accompanying exact-rational calculation enumerates all short full-label transcripts and compares their likelihood mixtures to \eqref{eq:mix}; it also checks that a deliberately changed likelihood fails. This finite check covers the second-moment identity. The companion passive checks enumerate partitions and distinguish the event-only likelihood. All minimax bounds above have analytical proofs.
+ 
+\section*{Contributions}
+The programme was directed by R. B. R{\o}dgaard. AI systems assisted extensively with mathematical exploration, proof development, computations, literature analysis and preparation of the manuscript. The source programme also used AI-assisted formal verification. No complete machine proof or independent replication of these minimax theorems is claimed.
+\enlargethispage{2\baselineskip}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
