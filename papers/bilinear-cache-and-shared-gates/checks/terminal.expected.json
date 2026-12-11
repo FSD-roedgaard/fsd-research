@@ -1,0 +1,111 @@
+{
+  "exhaustive_two_gate_reduced_wirings": [
+    {
+      "raw_bits": 1,
+      "flat_count": 100,
+      "chain_count": 520,
+      "flat_sharp": 0,
+      "chain_sharp": 0,
+      "distinct_represented_cubics_before_output_affine": 0
+    },
+    {
+      "raw_bits": 2,
+      "flat_count": 1296,
+      "chain_count": 7200,
+      "flat_sharp": 0,
+      "chain_sharp": 0,
+      "distinct_represented_cubics_before_output_affine": 0
+    },
+    {
+      "raw_bits": 3,
+      "flat_count": 18496,
+      "chain_count": 106624,
+      "flat_sharp": 0,
+      "chain_sharp": 0,
+      "distinct_represented_cubics_before_output_affine": 120
+    }
+  ],
+  "enumeration_conventions": "unordered gate operands, constants included, output modulo a raw affine shift, syntactically dead gates removed",
+  "sharp_rank_examples": [
+    {
+      "rank": 1,
+      "independent_products": 0,
+      "raw_bits": 4,
+      "gates": 2,
+      "exact_spectral_norm": 3,
+      "max_walsh_numerator": 8
+    },
+    {
+      "rank": 1,
+      "independent_products": 1,
+      "raw_bits": 6,
+      "gates": 3,
+      "exact_spectral_norm": 6,
+      "max_walsh_numerator": 16
+    },
+    {
+      "rank": 1,
+      "independent_products": 2,
+      "raw_bits": 8,
+      "gates": 4,
+      "exact_spectral_norm": 12,
+      "max_walsh_numerator": 32
+    },
+    {
+      "rank": 2,
+      "independent_products": 0,
+      "raw_bits": 8,
+      "gates": 4,
+      "exact_spectral_norm": 9,
+      "max_walsh_numerator": 64
+    },
+    {
+      "rank": 2,
+      "independent_products": 1,
+      "raw_bits": 10,
+      "gates": 5,
+      "exact_spectral_norm": 18,
+      "max_walsh_numerator": 128
+    },
+    {
+      "rank": 3,
+      "independent_products": 0,
+      "raw_bits": 12,
+      "gates": 6,
+      "exact_spectral_norm": 27,
+      "max_walsh_numerator": 512
+    }
+  ],
+  "bent_truth_tables": [
+    {
+      "half_dimension": 3,
+      "raw_assignments": 64,
+      "all_walsh_magnitudes": 8
+    },
+    {
+      "half_dimension": 4,
+      "raw_assignments": 256,
+      "all_walsh_magnitudes": 16
+    },
+    {
+      "half_dimension": 5,
+      "raw_assignments": 1024,
+      "all_walsh_magnitudes": 32
+    },
+    {
+      "half_dimension": 6,
+      "raw_assignments": 4096,
+      "all_walsh_magnitudes": 64
+    },
+    {
+      "half_dimension": 7,
+      "raw_assignments": 16384,
+      "all_walsh_magnitudes": 128
+    },
+    {
+      "half_dimension": 8,
+      "raw_assignments": 65536,
+      "all_walsh_magnitudes": 256
+    }
+  ]
+}

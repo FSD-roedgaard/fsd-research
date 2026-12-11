@@ -1,0 +1,4 @@
+q=3 n=m=2 cache(e11)=0 targets=81 raw_words=81 operand_planes=130 output_cosets_total=1170 rank_distance_histogram= 1 32 48 PASS
+q=2 n=m=3 cache(e11)=0 targets=16 raw_words=64 operand_planes=651 output_cosets_total=10416 rank_distance_histogram= 1 6 5 4 PASS
+q=3 n=m=2 cache(e11)=1 targets=81 raw_words=81 operand_planes=1210 output_cosets_total=32670 rank_distance_histogram= 3 66 12 PASS
+q=2 n=m=3 cache(e11)=1 targets=16 raw_words=64 operand_planes=2667 output_cosets_total=85344 rank_distance_histogram= 2 6 6 2 PASS
