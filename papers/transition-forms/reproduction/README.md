@@ -1,0 +1,1 @@
+Run `python3 -I check.py` from this directory. Compare stdout with `expected.txt`. CPython 3.9.6 was used. Exact integer determinants test sample rank and a duplicate-row mutation. The script does not test the analytical error constant or provide a machine proof.

@@ -1,0 +1,1 @@
+Two distinct Pauli bases span all three real directions; duplicate-basis mutation rejected.
