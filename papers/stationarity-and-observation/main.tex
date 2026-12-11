@@ -1,0 +1,75 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Stationarity from observations]{Approximate stationarity from distributional and scalar observations}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{stationarity, occupation measure, optimal stopping, observability, polynomial extrapolation}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}Two experiments test stationarity of a preparation under a known transformation. With total variation access to its one-step residual, a penalized mean equals a supremum over orbit segments, or over stopped occupations for a stochastic kernel. With access only to the means of a fixed observable under a reversible finite chain, the minimum exact horizon is the number of its active nonstationary eigenvalues. An interpolation norm gives the sharp error factor, which can grow exponentially at the minimum horizon.\end{abstract}
+\maketitle
+\section{A variational formula for the distributional residual}
+For a nonempty measurable space $X$, a Markov kernel $K$, a bounded real measurable $f$, and a countably additive probability $\mu$, write $\mu f=\int f\,d\mu$ and $d_K(\mu)=\TV(\mu,\mu K)$. This experiment requires the entire input and output laws. Maximization over invariant probabilities and the use of coboundaries in orbit optimization are classical \cite{jen}. Stopping and occupation measures also have an established duality \cite{cs}. The penalty below is the total variation of the one-step residual.
+\begin{theorem}\label{stop}
+For $\lambda\ge0$,
+\begin{equation}
+ \sup_\mu\{\mu f-\lambda d_K(\mu)\}
+ =\sup_{x,\tau}\frac{\E_x\sum_{j=0}^{\tau-1}f(X_j)-\lambda}{\E_x\tau},
+\end{equation}
+where $x$ ranges over starting states and $\tau$ over bounded positive integer stopping times for the natural filtration of the chain. If $K$ is induced by a deterministic map $T$, the right side is $\sup_{x,n\ge1}(\sum_{j<n}f(T^jx)-\lambda)/n$.
+\end{theorem}
+\begin{proof}
+Normalize the expected occupation measure up to $\tau-1$ by $\E_x\tau$. Its residual is $(\delta_x-\mathcal L_x(X_\tau))/\E_x\tau$, by summing the conditional expectations of one-step increments on the events $\{j<\tau\}$. Its residual TV is at most $1/\E_x\tau$, giving one inequality. Put $c$ equal to the right side, $h=f-c$, and define $g_0=0$, $g_{m+1}=\max(0,h+Kg_m)$. Finite-horizon backward induction identifies $g_m$ with the optimal expected partial sum allowing immediate stopping: continue precisely when the continuation value is positive. At a fixed starting state the first decision is deterministic. Positive-time policies have expected sum of $h$ at most $\lambda$ by the definition of $c$, so $0\le g_m\le\lambda$. The sequence increases, hence $g=\lim g_m$ satisfies $h\le g-Kg$ by monotone convergence. Integrating gives $\mu h\le(\mu-\mu K)g\le\lambda d_K(\mu)$, as required. In a deterministic orbit the time chosen from a fixed start is just an integer.
+\end{proof}
+For deterministic $T$ the least $C$ with $|\mu f-a|\le C d_K(\mu)$ for every $\mu$ is the supremum of $|\sum_{j<n}(f(T^jx)-a)|$ over $x,n\ge1$, possibly infinite. The orbit occupation proves necessity. If that supremum is finite, use Theorem~\ref{stop} for both signs of $f-a$ at penalty $C$.
+A fixed horizon need not give the stochastic formula. Let $a$ stay at $a$ or move to absorbing $b$ equiprobably, and set $f=\mathbf1_{\{a\}}$, $\lambda=1$. A law of mass $s$ at $a$ gives objective $s/2$, so the optimum is $1/2$. The fixed-$n$ orbit expression from $a$ is $(1-2^{1-n})/n$, with maximum $1/4$ (check $n\le3$, then use $1/n$). Stopping on entrance to $b$, truncated at $n$, approaches $1/2$.
+\section{Stationarity with only a scalar readout}
+Now suppose $X$ is finite, $K$ irreducible and reversible with stationary probability $\pi$, and $f:X\to[0,1]$. Only $q_t=\mu K^tf$ is available at each $t$, with common preparation $\mu$. Let $p=\pi f$ and $F=f-p$. Let $\lambda_1,\ldots,\lambda_d$ be the distinct eigenvalues with nonzero component in $F$ for the self-adjoint operator on $L^2(\pi)$. These are real and exclude $1$. Minimal-polynomial consensus algorithms and vector extrapolation precede this formulation \cite{sh,sidi}. We measure bias against the largest lag discrepancy of this one chosen readout.
+\begin{theorem}\label{depth}
+Equalities $q_0=q_t$ for $1\le t\le H$ imply $q_0=p$ for every initial law exactly when $H\ge d$. For $d\ge1$, $H\ge d$, the best constant in
+\begin{equation}\label{factor}
+ |q_0-p|\le C_H\max_{1\le t\le H}|q_0-q_t|
+\end{equation}
+is the minimum of $\sum_{t=1}^H |b_t|$ over $B(z)=\sum_{t=0}^H b_t z^t$ with $B(1)=1$ and $B(\lambda_j)=0$ for all $j$.
+\end{theorem}
+\begin{proof}
+The function $F$ belongs to the span of $F-K^tF$ for $1\le t\le H$ exactly when such a polynomial exists. Indeed writing $F=\sum_{t\ge1}b_t(F-K^tF)$ gives $B(K)F=0$ with $b_0=1-\sum_{t\ge1}b_t$; spectral decomposition gives precisely the roots. When $H<d$ no polynomial qualifies. The orthogonal component of $F$ off this span is nonzero and centered. A sufficiently small multiple added to density $1$ relative to $\pi$ yields a strictly positive initial law with zero tested differences and nonzero bias. For $H\ge d$ the product $\prod_j(z-\lambda_j)/(1-\lambda_j)$ supplies a polynomial. Every such $B$ gives $q_0-p=\sum_{t\ge1}b_t(q_0-q_t)$. Conversely the bias on the subspace of difference vectors from centered signed perturbations of $\pi$ is linear. Its norm for the maximum norm equals the sharp probability-law constant because every signed direction becomes a probability perturbation after scaling. Finite-dimensional Hahn--Banach extends this functional with the same norm, giving coefficients of that $\ell^1$ norm. The resulting relation for every centered perturbation implies the stated identity of centered functions and hence the required roots. For $d=0$ the bias is identically zero.
+\end{proof}
+\section{Two detectors on a cycle}
+On the simple random walk on a cycle of $4m$ sites, both a parity detector and the indicator of a contiguous half have stationary mean $1/2$. Centered parity has eigenvalue $-1$; its sharp constant at depth one is $1/2$. For the half-cycle indicator the Fourier coefficient at every odd frequency is nonzero, by summing a finite geometric series, and all nonconstant even coefficients vanish. The distinct active eigenvalues are therefore
+\[
+ \lambda_j=\cos((2j-1)\pi/(2m)),\qquad 1\le j\le m .
+\]
+At the minimal horizon there is only one normalized annihilator, the Chebyshev polynomial $T_m$. Its coefficients on powers of the same parity as $m$ alternate in sign by $T_{m+1}=2zT_m-T_{m-1}$. Evaluation at $i$ aligns their phases. Subtracting $|T_m(0)|$ gives
+\begin{equation}
+ C_m=\big((1+\sqrt2)^m+(1-\sqrt2)^m\big)/2-\mathbf1_{2\mid m}.
+\end{equation}
+\begin{proposition}
+For $m\ge2$ and $0<\eta\le1$ the least $H$ with $C_H\le1+\eta$ is $\Theta(m^2\log(1+1/\eta))$ with absolute constants.
+\end{proposition}
+\begin{proof}
+A small stationary perturbation along the top active eigenspace gives $C_H\ge(1-\lambda_1^H)^{-1}$. Since $-\log\cos x$ lies between $x^2/2$ and $x^2$ for $0\le x\le\pi/4$, the asserted lower order follows. For the upper bound put $k_j=\min(j,m+1-j)$ and choose the least positive $s_j$ with $\alpha_j=|\lambda_j|^{s_j}\le\eta/(32k_j^2)$. Use
+\[
+ B(z)=\prod_j\frac{z^{s_j}-\lambda_j^{s_j}}{1-\lambda_j^{s_j}}.
+\]
+Its coefficient norm is at most $\prod_j (1+\alpha_j)/(1-\alpha_j)$. The log of this product is bounded by $3\sum_j\alpha_j\le(6\eta/32)\sum k^{-2}<\eta/2\le\log(1+\eta)$. The bound $-\log\cos x\ge x^2/2$ on $[0,\pi/2)$ gives $s_j\le1+8m^2\log(32k_j^2/\eta)/(\pi^2(2k_j-1)^2)$, also true at a zero eigenvalue. Summing, and using convergence of $\sum (1+\log k)/k^2$, gives the upper order via Theorem~\ref{depth}.
+\end{proof}
+This horizon measures repetitions of a calibrated operation per preparation. Sampling fluctuations in the estimated means require an additional experimental model. Apparent constancy of the readout has only the single scalar conclusion in Theorem~\ref{depth}. The precise interpolation norm and cycle example should be compared with prior conditioning results for polynomial extrapolation; no general claim of priority is made.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
