@@ -1,0 +1,4 @@
+Lean 4.19.0; project source compiled in a fresh output directory against available upstream oleans.
+'BooleanCertificates.affine_certificate' depends on axioms: [propext, Quot.sound]
+'BooleanCertificates.no_plane' depends on axioms: [propext]
+exit 0
