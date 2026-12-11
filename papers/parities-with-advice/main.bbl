@@ -1,0 +1,29 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{cleve}
+Richard Cleve, Wim van Dam, Michael Nielsen, and Alain Tapp, \emph{Quantum
+  entanglement and the communication complexity of the inner product function},
+  Quantum Computing and Quantum Communications, Lecture Notes in Computer
+  Science, vol. 1509, Springer, 1999, pp.~61--74.
+
+\bibitem{copeland}
+Daniel Copeland and Jamie Pommersheim, \emph{Quantum query complexity of
+  symmetric oracle problems}, Quantum \textbf{5} (2021), 403.
+
+\bibitem{farhi}
+Edward Farhi, Jeffrey Goldstone, Sam Gutmann, and Michael Sipser, \emph{How
+  many functions can be distinguished with k quantum queries?}, Physical Review
+  A \textbf{60} (1999), 4331--4333.
+
+\bibitem{storage}
+Sivaramakrishnan Natarajan~Ramamoorthy and Cyrus Rashtchian, \emph{Equivalence
+  of systematic linear data structures and matrix rigidity}, ITCS, 2020.
+
+\end{thebibliography}

@@ -1,0 +1,50 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Advice and delayed parities]{Advice and oracle queries for delayed parity recovery}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{quantum queries, parity, linear covering, advice}
+\begin{abstract}A preprocessor encodes a binary word before a parity mask is chosen. If the decoder can make coherent queries to a fixed family of linear probes, we bound its advice dimension by a character-counting argument. A linear covering construction matches the bound up to logarithmically many bits and gives the exact limiting rate for coordinate probes. We also give the classical query analogue.\end{abstract}
+\maketitle
+\section{Problem and antecedents}
+Let $G=\mathbb F_2^n$, $N=2^n$, $n\ge1$. The data $x\in G$ are known at preprocessing time. A later mask $s\in G$ requests $s\cdot x$. For a fixed public $A\subseteq G$, a query sends $|a,z\rangle$ to $|a,z+a\cdot x\rangle$ for $a\in A\cup\{0\}$. Write $K_r$ for the sums of at most $r$ members of $A$. A single, possibly mixed, advice register of dimension at most $2^b$ is available to one decoder. All other registers are initially independent of $x$ and of the advice; in particular there is no entanglement shared with the receiving side before encoding. Computation between queries is free. In the classical model the advice and queries are classical. Internal or shared randomness, if used, is independent of the input.
+Clean inner-product computation and its reversal are known from communication complexity \cite{cleve}. Query-dependent dimension bounds appear in \cite{farhi}, and character spaces for group oracles in \cite{copeland}. Systematic linear data structures \cite{storage} motivate the covering construction. Our assertion concerns arbitrary advice and the full set of parity masks. The underlying query and covering methods are established.
+
+\section{Finite advice bounds}
+\begin{theorem}\label{finite}
+Fix an integer $t\ge0$ and $0\le\epsilon<1/2$. Put $r=2t$ for coherent queries and $r=t$ for classical queries, and $m=|K_r|$. Average success at least $1-\epsilon$ on an independent uniform pair $(x,s)$ implies
+\begin{equation} 2^b m\ge (1-2\epsilon)^2N. \end{equation}
+There is a deterministic zero-error scheme on every input, using classical advice in either model, with at most $\min\{n,\lceil\log_2((n\ln2+1)N/m)\rceil\}$ bits.
+\end{theorem}
+\begin{proof}
+Purify the coherent decoder, defer measurements and pad unused calls with address zero. For each $s$, denote its unitary implementation by $U_{s,x}$ and the output sign observable by $Z$. On uniform superposition over $s$, apply the controlled $U$, the sign, and the inverse. Fourier-transform the mask register. If $|\phi_x\rangle$ purifies the advice with zero workspace, the amplitude along $|x\rangle|\phi_x\rangle$ is
+\begin{equation}
+ d_x=N^{-1}\sum_s(-1)^{s\cdot x}\langle\phi_x|U_{s,x}^*ZU_{s,x}|\phi_x\rangle .
+\end{equation}
+This is the average signed success bias at $x$, so the probability of identifying $x$ averages at least $(\mathbb E d_x)^2$. The purifying reference participates in no operation. For the dimension upper bound below we trace out this reference while retaining the entire decoder workspace. In the answer Fourier basis a query multiplies amplitudes by either $1$ or $(-1)^{a\cdot x}$. Starting from advice basis state $j$, induction gives the final decoder vector $\sum_{u\in K_{2t}}(-1)^{u\cdot x}v_{j,u}$ with coefficients independent of $x$. All decoder outputs before the final measurement lie in the same subspace of dimension at most $2^b m$, including for mixed advice. Each density is bounded by its support projector $P$ onto that common space. For any guessing measurement $(M_x)$ the mean success is at most $N^{-1}\sum_x\Tr M_x P\le2^b m/N$. The argument may condition on public randomness and use Jensen's inequality.
+
+In the classical case fix the randomness to achieve at least the mean bias. On a nonempty advice fiber $F$, each depth-$t$ decision tree computes a sign in the span $W$ of characters $\chi_u|_F$ for $u\in K_t$: each leaf indicator expands as a product of at most $t$ factors $(1\pm\chi_a)/2$. In the uniform inner product on $F$, let $P_W$ be the orthogonal projection. The bias on $F$ is at most $(\mathbb E_s\|P_W\chi_s\|^2)^{1/2}=(\dim W/|F|)^{1/2}$, by character orthogonality on the full mask space. Weight by $|F|/N$ and sum. Cauchy--Schwarz over at most $2^b$ fibers gives bias at most $(2^bm/N)^{1/2}$.
+
+For attainment grow a subspace $L$ from zero. If $U=G\setminus(L+K_r)$, adjoining $v$ leaves $U\cap(U+v)$ missed. A uniform shift has expected missed fraction $(|U|/N)^2$. Whenever $U$ is nonempty, a suitable shift decreases it and is independent of $L$. After $b$ steps the missed fraction is at most $\exp(-2^b m/N)$, which is less than $1/N$ at the stated bound. Alternatively store $x$. Store the inner products with a basis of $L$ and represent $s=\ell+u$. The advice evaluates $\ell\cdot x$. Each classical query evaluates one residual probe. For two probes $a,b$, prepare a uniform branch qubit indexing $a$ or $b$ with a minus-state answer register; a query writes the two signs as phases. Undo the address selection and apply a Hadamard to the branch. Its value is $(a+b)\cdot x$ with certainty. Zero padding permits at most $t$ calls.
+\end{proof}
+\section{Coordinate probes and limitations}
+\begin{corollary}
+For $A$ the coordinate vectors, $t=\lfloor\alpha n\rfloor$, $\alpha\ge0$, and fixed worst-case error below $1/2$, optimal $b/n$ converges to $1-H_2(\min\{2\alpha,1/2\})$ in the coherent model and $1-H_2(\min\{\alpha,1/2\})$ in the classical model.
+\end{corollary}
+\begin{proof} Here $m=\sum_{j=0}^{\min(r,n)}\binom nj$. Below half radius, its base-two logarithm lies between the logarithm of the last term and that value plus $\log_2(n+1)$. Stirling's formula gives the binary entropy exponent. At or above half radius the exponent is one, including sequences converging to the half-radius. Divide the finite bounds by $n$.\end{proof}
+At $n=5,t=1$ one cached full parity works for coherent reads by choosing a mask or its complement of weight at most two. Classically a radius-one ball has size six, so at least three advice bits are needed for exact recovery. The span of the five-bit masks of integer values $7,9,18$ has radius one. The argument requires all masks for the converse; a single-coordinate request family can be answered with one read and zero advice. Vanishing asymptotic rate permits sublinear storage. Circuit time and physical oracle implementation are separate costs.
+\section*{Contributions and reproducibility}
+R. B. R{\o}dgaard directed the programme and set the research questions. AI systems assisted with mathematical exploration, proof development, checking, literature analysis and writing. These checks were carried out within the programme. The accompanying integer enumeration and four finite Lean statements check the worked examples. The general lower bound, covering argument and limit have written proofs.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
