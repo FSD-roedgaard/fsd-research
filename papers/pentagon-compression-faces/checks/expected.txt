@@ -1,0 +1,2 @@
+Trace masks on face 15: [2, 3, 4, 5, 7, 9, 10, 12, 14]
+31 face collections; feasible by size: 5, 10, 10, 0, 0; 8536 nodes.
