@@ -1,0 +1,121 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Three-bit quantum recovery]{Sharp dimension-independent bounds for three-bit quantum recovery}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Quantum state discrimination, random access codes, noncommutative polynomials}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}Let a finite quantum record encode a classical three-bit word with an arbitrary prior. We determine the joint region of optimal whole-word success and the mean of the three separately optimized coordinate biases. Its upper boundary is a polygon obtained from three exact noncommutative certificates and a reciprocity of guessing caps. In particular, whole-word error is at most $3+\sqrt6$ times mean coordinate error, with equality at a known four-dimensional code. We also determine the sharp coefficient for unequal query weights in an unspecified open neighborhood of the uniform distribution.\end{abstract}
+\maketitle
+\section{Two kinds of recovery}
+A receiver either guesses an entire word $x\in\{0,1\}^3$ or learns an index $i$ and guesses $x_i$. For each experiment the receiver uses one copy. Let $R_x\ge0$ on a common finite-dimensional complex space satisfy $\sum_x\Tr R_x=1$. Thus $\Tr R_x$ is the prior, possibly zero. With the maximum over positive effects summing to the identity, put
+\begin{equation}
+ D=\max_M\sum_x\Tr R_xM_x,\qquad
+ g_i=\Big\|\sum_x(-1)^{x_i}R_x\Big\|_1,\quad a_i=(1-g_i)/2.
+\end{equation}
+The observable maximizing the linear binary payoff is the spectral sign of the signed sum, chosen to be $+1$ on the kernel. It is a Hermitian involution and $a_i$ is the minimum bit error. The three signs may be incompatible. Write $g=(g_1+g_2+g_3)/3$.
+
+\begin{theorem}\label{thm:region}
+The attainable pairs are exactly $1/8\le D\le1$ and $\max(0,2D-1)\le g\le h(D)$, where $h$ linearly interpolates the columns below:
+\[
+\begin{array}{c|cccccccc}
+D&1/8&1/7&1/6&1/5&1/4&1/3&1/2&1\\
+h(D)&0&1/7&\sqrt{2/3}/3&2/5&1/\sqrt3&2/3&\sqrt{2/3}&1 .
+\end{array}
+\]
+In particular the least $K$ for which $1-D\le K(a_1+a_2+a_3)/3$ in all finite dimensions is $3+\sqrt6$.
+\end{theorem}
+The whole-word resource appears in informationally restricted correlation models \cite{tav,tav2}. Manna, Chaturvedi and Saha \cite[Sec.~III and Fig.~1(c)]{manna} study this same fair tradeoff. Their panel (c) gives a classical bound and a quantum feasible numerical upper bound (QUB) on minimum distinguishability. Their semidefinite hierarchy also yields arbitrary-dimensional numerical lower bounds, denoted $Q_2$ and $Q_3$ in Fig.~1. These numerical bounds concern the same operational resource; the affine certificates below supply exact inequalities. Indeed replacing $R_x$ by $\bigoplus_s R_{x\oplus s}/8$ produces a uniform prior and preserves all four scores by blockwise optimization. A uniform-input converse with unrestricted finite dimension would thus apply here. The candidate contribution is the exact universal converse and polygon. The half-success construction has antecedents \cite{suz,kondo}, with rigidity results for parity-oblivious ensembles \cite{essay,essay2} and for the dimension bound $2^{n-1}$ at uniform input \cite{rig}. We do not use rigidity to prove the polygon. The dimension-bounded optima of \cite{tan} do not impose a converse dimension bound on a record with $D\le1/2$.
+
+\section{Affine converses from three binary observables}
+For an eight-outcome word measurement we seek a single positive operator polynomial with sign-flipped translates. Free words here have letters $0,1,2$ with reduction $ii=\varnothing$. Evaluation at three Hermitian involutions respects multiplication and the involution of word reversal.
+\begin{lemma}\label{lem:cert}
+For each row $(\alpha,\beta)$ in the table there are two positive operator polynomials $F,J$ satisfying
+\begin{equation}\label{eq:cert}
+ F(O)-J(O)=\alpha I+(\beta/3)\sum_i O_i,\qquad
+ \sum_{s\in\{\pm1\}^3}F(sO)=I.
+\end{equation}
+\[
+\begin{array}{l|cc|c}
+\text{certificate}&\alpha&\beta&\text{Gram orders}\\\hline
+\text{lower chord}&-\sqrt3/6&(2+\sqrt3)/4&80,84\\
+\text{upper chord}&-\sqrt6/6&(2+\sqrt6)/4&72,84\\
+\text{endpoint}&1-(3+\sqrt6)/2&(3+\sqrt6)/2&75,89
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The three accompanying integer tables are finite witnesses for the displayed identities. Here are their full interpretation and the arithmetic test. In length-lexicographic order take the 94 reduced words of length at most five, starting at index zero. In a basis row of $B$ or $C$ the triple $(j,a,b)$ adds $(a+b\sqrt d)w_j$, with $d$ given by the table. The arrays $S,Q$ supply the successive upper-triangular entries $(a+b\sqrt d)/n$, $n=\mathtt{den}$. Reflect across the diagonal. Form $F$ by averaging $B^*SB$ over all six coordinate permutations. Use $C^*QC$ for $J$ with the same average.
+
+For either Gram matrix $G$, take the supplied lower triangular integer matrix $L$ and subtract $LL^{\mathsf T}/\mathtt{chol\_den}^2$. In each of the 484 resulting rows over the six matrices, the diagonal strictly exceeds the sum of absolute off-diagonal entries. This implies positivity by $2|u_i u_j|\le |u_i|^2+|u_j|^2$. Signs in the quadratic field are decided by their rational parts and squaring when the parts oppose. Thus $F,J$ are positive on vector-valued words in every dimension.
+
+For each product of rows, multiply their coefficients and accumulate at the word obtained by concatenating the reversed left word with the right and cancelling successive repeated letters. Averaging the six permutations and subtracting gives the constant $\alpha$, the three one-letter coefficients $\beta/3$, and zero at all other words. In $F$ the even-parity words (even multiplicity of each letter) have constant $1/8$ and all other coefficients zero within that parity class. Sign summation kills the other parity classes. This verifies \eqref{eq:cert}. The two exact algorithms supplied with the tables independently evaluate all 3,070 coordinates per row of the table; the second also tests positivity by dyadic lower bounds and fraction-free principal minors.
+\end{proof}
+Use the optimal sign observables and set $M_x=F(((-1)^{x_i}O_i)_i)$. These effects sum to $I$, and their slacks $J$ are positive. Tracing the first identity against $R_x$ at each sign gives $D\ge\alpha+\beta g$. The endpoint row proves the asserted coefficient upper bound.
+
+\section{Vertex ensembles}
+Weak SDP duality gives $D\le\Tr Y$ whenever $Y\ge R_x$ for all $x$. The optimal such trace is attained and equals $D$ by strict feasibility ($M_x=I/8$, $Y=tI$ for large $t$).
+
+At $D=1/2$ take the four even words as an orthonormal basis in dimension four. For an odd word $o$, its coefficient at $o\oplus e_i$ is $(-1)^{\sum_{j<i}o_j}/\sqrt3$ and the remaining coefficient vanishes. To see orthogonality on the whole cube define $J_i$ to flip bit $i$ with the same prefix sign. The $J_i$ are real symmetric involutions and $J_iJ_j=-J_jJ_i$ for $i\ne j$, since flipping the earlier bit changes exactly one prefix. Then $U=\sum_i J_i/\sqrt3$ is an orthogonal involution interchanging parity sectors. The odd vectors form a second basis. Let $P_x$ be the eight line projections. The ensemble $P_x/8$, effects $P_x/2$ and dual $I/8$ give $D=1/2$. If $Z_i$ multiplies a cube word by its $i$th sign, then the unscaled signed marginal on the even sector is $Z_i+UZ_iU$. The anticommutator of $U$ and $Z_iUZ_i=U-2J_i/\sqrt3$ is $2I/3$, so the square of the marginal is $8I/3$. Hence $g_i=\sqrt{2/3}$. Here the error ratio is $1/(1-\sqrt{2/3})=3+\sqrt6$.
+
+At $D=1/4$ use eight equally likely pure qubit states of Bloch vectors $(({-1})^{x_i})_i/\sqrt3$. Their projections sum to $4I$, the effects $P_x/4$ and dual $I/8$ match, and the signed marginal is the corresponding Pauli matrix divided by $2\sqrt3$. At $D=1/3$ take plane unit vectors $v_1+v_2+v_3=0$ spaced $120^\circ$ apart. For the sign word with the lone negative coordinate $j$ use Bloch vector $-v_j$ and for its antipode use $v_j$, each with prior $1/6$. The projections sum to $3I$. The effects $P_x/3$ and dual $I/6$ match; each signed marginal is $(v_i\cdot\sigma)/3$. Perfect disclosure gives $(1,1)$.
+These four points lie on the consecutive supports of Lemma~\ref{lem:cert}. An orthogonal flag makes optimal scores affine in the mixing weights: compress any measurement to each block and conversely use optimal block measurements. This proves the upper edge for $D\ge1/4$.
+
+\section{Reciprocity and filling the polygon}
+Let $H(c)$ be the supremum of $g$ when $D\le c$. For $c>1/8$ add a positive scalar to an optimal dual to obtain $Y$ of trace $c$. Then
+\begin{equation}
+ R'_x=(Y-R_x)/(8c-1),\qquad Y'=Y/(8c-1),\qquad c'=c/(8c-1)
+\end{equation}
+give a normalized ensemble and a feasible dual of trace $c'$. This is an involution on such pairs; the signed marginals are negated and scaled. Thus $H(c)=(8c-1)H(c')$. The affine converses already proved have positive slopes and hence give the capped values from $1/4$ upward. Substitution gives the remaining upper segments from $1/7$ to $1/4$. For $1/8<c\le1/7$, $c'\ge1$ and $H(c')=1$. At $1/8$ the positive differences $Y-R_x$ have total trace zero.
+
+The transformed endpoints are attained at the stated exact successes. For an equal-prior tight frame of eight lines in dimension $d$, $\sum P_x=(8/d)I$, the complement uses $(I-P_x)/(8(d-1))$ and effects $(I-P_x)/(8-8/d)$, attaining dual trace $d/[8(d-1)]$. Use $d=8,4,2$. For the six-line trine ensemble set $P_x=0$ at the two absent labels. Its complement has $R'_x=(I-P_x)/10$; always guessing an absent label now attains $1/5$. At $1/8$ use an independent uniform word. Flags fill each segment.
+
+Any optimal word guess induces binary successes at least $D$, so $g\ge\max(0,2D-1)$. Revealing the unordered antipodal pair of a uniform word gives $(1/2,0)$. Mixing this with the independent uniform word or with perfect disclosure attains each lower point. Finally mix upper and lower records at fixed $D$. This proves Theorem~\ref{thm:region}.
+At the fair half-success equality point the word PGM has joint table $J_{xy}=\Tr(B_xB_y)$, $B_x=S^{-1/4}R_xS^{-1/4}$ on $\supp S$, $S=\sum_xR_x$. Schatten Cauchy--Schwarz gives $g_i^2\le\sum_{xy}(-1)^{x_i+y_i}J_{xy}$. In any finite dimension these PGM inequalities yield $\sum_i g_i^2\le 3-2(1-D)$ by comparing Hamming distance to word error. This step in the argument of Suzuki \cite[Theorem 3]{rig} therefore already gives the sharp mean upper $\sqrt{2/3}$ at $D=1/2$, without a dimension cap. At equality the expected Hamming distance is at most $(3-\sum g_i^2)/2\le1/2$ and at least its word error, itself at least $1/2$. Equality forces mass $1/2$ on the diagonal and the rest on neighbors. The full parity correlation is zero and equals $\|\sum_x(-1)^{|x|}B_x\|_{\rm HS}^2$. Conjugating by $S^{1/4}$ yields equal even and odd prior-weighted mixtures. This verifies the parity hypothesis of the subnormalized-state equality analysis in \cite{essay2}; the public rigidity conclusion covers the fair attaining structure.
+
+\section{Unequal request probabilities near the symmetric point}
+\begin{theorem}
+On some relatively open neighborhood of $(1/3,1/3,1/3)$ in the positive simplex, the least coefficient multiplying $\sum_iw_i a_i$ is $(1-\sqrt2\|w\|_2)^{-1}$.
+\end{theorem}
+\begin{proof}
+Write $g_i=\sqrt2 w_i/\|w\|_2$, $u_i=1-g_i^2$. Near the centre $u_i>0$ and $\sum u_i=1$. Replace $U$ in the even/odd construction by $U(u)=\sum_i\sqrt{u_i}J_i$. The same anticommutator proof gives the same $D=1/2$ and marginal biases $g_i$. If $T_i=8\Delta_i$ denotes the signed marginal without the prior weight, $O_i=T_i/(2g_i)$ is its optimal involution. The matrices vary analytically. Let $P=P_{000}$. The suffix-signed flip in coordinate $j$ (sign the sum over later occupied positions) commutes with every $J_i$. Composing it with $U(u)$ on the even sector permutes stored lines by translation $e_j$ and conjugates each $O_i$ by the corresponding scalar sign. At fair weights permutations of coordinates also act: sign each permuted cube basis vector by the parity of the inversions of its occupied positions. This conjugates the prefix flips to their permuted counterparts, fixes $P$ and commutes with the fair $U$.
+
+Let $V$ be the space spanned by the 94 real words of degree at most five. Define $B(w)$ by vanishing at the seven scalar sign triples other than $+++$ and by $p(O)(I-P)=0$. Define $C(w)$ by vanishing at $+++$ and $q(O)P=0$. Their constraint ranks are at most $7+12$ and $1+4$. At fair weights the supplied matrix evaluations give ranks 19 and 5, so the ranks persist and bases vary continuously by solving fixed maximal minors. At the centre the supplied endpoint bases are bases of these spaces: evaluation checks membership, and the exact rank tests in the supplement certify full dimension. For symmetric Grams on these bases use $F=B^*SB$, $J=C^*QC$, with no permutation average. Define the linear map
+\[
+ (S,Q)\longmapsto (L,N)=(F-J,2^{-3}\!\sum_s F(sO))
+\]
+as a map of formal coefficient spaces (in the last expression $O$ denotes the free generators). Reversal identifies coordinates and $N$ has only even parity. The codomain has dimension 1,847. A positive definite pair maps to the fair certificate: conjugate the strict Gram pair by the six coordinate permutations on the invariant basis spaces and average.
+
+There are compatibility conditions on this image. First, $L(+++) =8N(+++)$. Second, with $s_x=((-1)^{x_i})_i$, we have
+\[
+ (I-P_x)L(s_xO)P_x=0,\qquad
+ 8N(O)=\sum_x\Tr[P_x L(s_xO)]P_x .
+\]
+These follow from the support conditions on $F$ and $J$ and $\rank P_x=1$. Finally, holding the polynomial coefficients fixed, both independent derivatives along $\sum u_i=1$ of $8\Tr N(O)-\sum_x\Tr[P_x L(s_xO)]$ vanish at the chosen $u$. Indeed its value at a varying cube is the sum over $x$ of $\Tr[(I-P_x)F(s_xO)]+\Tr[P_xJ(s_xO)]$. Each is a quadratic form in factors that vanish at the chosen parameter. This argument applies to indefinite Grams as well.
+
+At the fair parameter the matrix of these constraints has rank at least seven and the Gram map rank at least 1,840. The supplementary modular elimination uses the endpoint bases over $\mathbb Q(\sqrt6)$, with coefficients reduced in $\mathbb F_{1009}$ using a root of six and nonvanishing denominators. Its input is completely determined by the formulas above; the source constructs both matrices including the derivative constraints and evaluates the pivot ranks in exact arithmetic. Nonzero minors persist in characteristic zero. Since $1840+7=1847$ and the image is contained in the compatibility kernel, they agree. The same minors stay nonzero in a neighborhood, and inclusion continues to hold there.
+
+Set $H=\sqrt2\|w\|_2$, $t=1/[2(1-H)]$. The target $N=I/8$, $L=(1-t)I+t\sum_i w_i O_i$ satisfies all constraints. Indeed $L(+++)=1$. On $P_x$, $\sum_i w_i s_{xi}O_i$ has eigenvalue $H$: the ratio $w_i/g_i$ is constant; all lines of distance at least two from $x$ are orthogonal to $P_x$, so the unscaled signed sum applied to $P_x$ is $(3P_x+\sum_{d(x,y)=1}P_y)P_x=4P_x$. Hence $L(s_xO)P_x=P_x/2$, and $\sum_xP_x=2I$. For the derivative constraints the variable term is proportional to $\sum_iw_i\sqrt{1-u_i}$, whose derivative vanishes on the tangent plane since $w_i/g_i$ is constant. A solution to the coefficient equations varies continuously through the positive fair solution: hold free variables fixed, invert the nonzero maximal minor, and use equality of the image and compatibility kernel for all other rows. Positivity persists. Therefore $F(s_xO)$ is a POVM with the asserted bound for every binary test tuple. The signed cube attains equality.
+\end{proof}
+The argument determines no numerical radius. The supplied finite certificates establish the fair supports and the rank calculations. Only the fair sharp coefficient has a complete companion Lean endpoint; the full polygon and neighborhood additionally use the written arguments above.
+
+\input{qubit.tex}
+\section*{Contributions}
+Rico Brinch Rødgaard directed the research programme. AI systems assisted extensively with mathematical exploration, proof development, computational checks, literature analysis and manuscript preparation.
+\input{references.tex}
+\end{document}
