@@ -1,0 +1,64 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Coarsening of binary experiments]{Bayes error and divergence loss under coarsening of binary experiments}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{comparison of experiments, Bayes risk, symmetric relative entropy, coarsening}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}For a binary experiment followed by a coarsening, we give a sharp lower envelope for the decrease of a convex posterior functional in terms of the two Bayes errors. The symmetric relative entropy specializes this inequality to time-direction inference at a fixed horizon. A stationary five-state random walk approaches the envelope at prescribed interior errors.\end{abstract}
+\maketitle
+\section{Nested binary observations}
+For a label $Y\in\{0,1\}$ with arbitrary prior, let $X$ be an observation and $T$ obtained by a channel conditionally independent of $Y$ given $X$. Write $m=2\Pr(Y=1\mid X)-1$ and $n=\E[m\mid T]$. Denote the minimum misclassification probabilities of the coarse and fine observers by $e_0,e_1$ respectively. Thus $2e_0=1-\E|n|$ and $2e_1=1-\E|m|$. Posterior representations and their relation to divergences are standard in the comparison of binary experiments \cite{rw}. Our question concerns the difference of two functionals along a given channel.
+\begin{theorem}\label{conv}
+Let $g:[0,1]\to[0,\infty]$ be nondecreasing and convex, finite and continuous on $[0,1)$, with $g(0)=0$ and $g(1)=\lim_{z\uparrow1}g(z)$. Suppose both expectations below are finite. For $e_0>0$,
+\begin{equation}
+ \E g(|m|)-\E g(|n|)\ \ge\ 2e_0\, g(1-e_1/e_0).
+\end{equation}
+At $e_0=0$ the difference is zero. For bounded $g$ the envelope is attained at every admissible pair of errors and prior.
+\end{theorem}
+\begin{proof}
+Put $s=|n|$ and $t=\E(|m|\mid T)$, so $0\le s\le t\le1$. Jensen conditionally gives a loss of at least $g(t)-g(s)$. With $d=t-s$ and $s<1$,
+\[
+ g(s+d)-g(s)\ge(1-s)g(d/(1-s)).
+\]
+Indeed at $0\le h<d$ one has $s+h\ge h/(1-s)$, so the increasing right derivative at the former argument dominates that at the latter. Integration and a limit at the endpoint prove the display. Cells $s=1$ contribute zero. Average using Jensen with weights $(1-s)/(2e_0)$ and use $\E(t-s)=2(e_0-e_1)$. At $e_0=0$ the label is already certain. For bounded $g$, place mass $2e_0$ in a coarse cell with fair label, with the remaining mass split into deterministic label cells to match the prescribed prior. In the fair cell provide a binary symmetric fine observation of crossover $e_1/(2e_0)$. The conditional absolute posterior there moves from zero to $1-e_1/e_0$, giving equality.
+\end{proof}
+With $h$ binary entropy in nats and $g(z)=\log2-h((1+z)/2)$, the difference is conditional mutual information. For discrete coarse observations this specialization follows from the sharper cellwise estimate in Silva et al.\ \cite{silva}, Theorem~10, by the same perspective argument. The erasure example also appears in the erasure-side-information rate--distortion formula of Verdú and Weissman \cite{vw}. Conversely, unchanged Bayes error does not force preserved information: posterior $0.8$ can split equally into $0.7$ and $0.9$.
+\section{Finite-horizon reversal}
+Let $P$ be a finite trajectory law and $Q=R_*P$ for an involution $R$. Give them equal prior. Suppose $P$ and $Q$ are mutually absolutely continuous and that the coarsening intertwines reversal with an involution on its output, so both input and output pairs are interchanged by reversal. Write $\Sigma=D(P\|Q)$, using natural logarithms, and let $\Delta\Sigma$ be its drop after the observation channel.
+\begin{corollary}\label{rev}
+For $0<e_1\le e_0$, where the error now concerns the direction label,
+\begin{equation}
+ \Delta\Sigma\ge 2e_0(1-e_1/e_0)\log\frac{2e_0-e_1}{e_1}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+At equal prior the signed posterior bias is $(P-Q)/(P+Q)$ on mixture support. For $g(z)=z\log((1+z)/(1-z))$, which is nondecreasing and convex, $\E g(|m|)$ equals $(D(P\|Q)+D(Q\|P))/2$. Reversal makes both directed divergences equal, also after coarsening. Apply Theorem~\ref{conv}.
+\end{proof}
+At $e_0=1/2$ the underlying one-experiment symmetric-divergence bound is established \cite{sason}. A bound on the loss between two experiments cannot in general be obtained by subtracting lower bounds on each one.
+\begin{proposition}
+At every $0<e_1<e_0<1/2$, the right side of Corollary~\ref{rev} is the infimum even among one-step stationary finite-state trajectories with the errors held fixed.
+\end{proposition}
+\begin{proof}
+Start a walk uniformly on $\mathbb Z/5\mathbb Z$, with independent increments in $\{\pm1,\pm2\}$. Give the size-two pair probability $w$ and its minority sign conditional probability $\delta$. Give the size-one pair probability $1-w$ and its minority sign probability $\eta$. Reverse by interchanging the two states. Retain just size and, for size one, sign. The coarsening commutes with sign reversal. In either experiment the initial location carries no direction information beyond the displacement. The errors are $(1-w)\eta+w/2$ and $(1-w)\eta+w\delta$, and the divergence loss is $w g(1-2\delta)$. Choose $w=(e_0-\eta)/(1/2-\eta)$ and $\delta=(e_1-(1-w)\eta)/w$. For sufficiently small positive $\eta$ all transition types have positive mass. Letting $\eta\downarrow0$ keeps the errors fixed and yields the desired infimum. At $e_0=1/2$ one can instead hide the sign of a biased nearest-neighbor step on a stationary three-cycle and attain equality. At $e_0=e_1$ the identity coarsening attains zero loss.
+\end{proof}
+Without reversal, directed divergence alone can violate the claimed bound. Under blind coarsening take $P=(4/5,1/5)$ and $Q=(2/5,3/5)$. The proposed bound becomes $g(2/5)$, whereas $5D(P\|Q)=\log(16/3)<\log(49/9)=5g(2/5)$. The arithmetic inequality is $48<49$. The fixed-horizon statistic has a thermodynamic interpretation only when the physical reversal and measurement model justify it. The conditional convex formulation and stationary realization use classical tools; priority for this particular envelope is undetermined.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
