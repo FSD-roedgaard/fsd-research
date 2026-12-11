@@ -1,0 +1,1 @@
+6561 two-cell laws passed. Directed-divergence extension fails since 48 < 49.
