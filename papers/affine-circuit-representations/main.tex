@@ -1,0 +1,235 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Affine representations for Boolean circuits]{Limits of affine representations for Boolean circuits}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Boolean circuit, Walsh spectrum, affine certificate, parity decision, quadratic Boolean function}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}Three counting arguments distinguish explicit affine descriptions from the Boolean circuits they represent. Some polynomial-size circuits require exponentially many gatewise Walsh entries on every affine partition. A one-center affine certificate bounds nonlinear gate counts but the analogous sum over independent centers fails. For comparison we give the established affine-cover calculation for inner product. These examples concern specific representations and do not imply a general circuit lower bound beyond the stated linear estimate.\end{abstract}
+\maketitle
+\section{Explicit Walsh lists}
+Walsh support of a quadratic is governed by its polar rank. Fourier sparsity is a classical resource for studying Boolean functions \cite{sanyal}. We use this identity to count an explicit list at each gate and each block. The second and third sections contrast charging many certificates with counting flats in a cover. All vector spaces in these examples are finite. No restriction here is justified as a normal form for arbitrary satisfiability algorithms.
+Let \(B=a+U\subseteq\F^n\) be a nonempty affine flat, parametrized by
+\(z\in\F^r\) through any basis of \(U\). The explicit sign-Walsh list of
+a Boolean gate on \(B\) contains a separate pair \((u,W(u))\) for each
+nonzero \(W(u)=\sum_z(-1)^{g(z)+u\cdot z}\), where \(g\) is the restricted
+gate. The cost below counts one record per such pair, per gate, per flat.
+A shared gate is counted once on a flat. The partition may use affine
+flats with different bases, dimensions and directions.
+\begin{lemma}
+For a quadratic Boolean polynomial \(q\) (degree at most two), put
+\(P(x,y)=q(x+y)+q(x)+q(y)+q(0)\). Its sign-Walsh list has
+\(2^{\operatorname{rank}P}\) entries.
+\end{lemma}
+\begin{proof}
+The polar form \(P\) is bilinear alternating, and \(K=\operatorname{rad} P\) is a
+linear subspace. Squaring the unnormalized coefficient and reindexing one
+summation by \(y=x+t\) gives
+\[
+ W(u)^2=\sum_t(-1)^{q(t)+q(0)+u\cdot t}
+                   \sum_x(-1)^{P(x,t)}
+       =2^r\sum_{t\in K}(-1)^{q(t)+q(0)+u\cdot t}.
+\]
+The restriction of \(t\mapsto q(t)+q(0)\) to \(K\) is linear, so the last
+sum is \(\lvert K\rvert\) precisely when \(u\) extends that functional,
+and zero otherwise. There are \(2^{r-\dim K}\) extensions. The polar form
+on an affine translate of \(U\) is the restriction of the original form
+to \(U\), transported along its basis.
+\end{proof}
+\begin{lemma}
+For every \(n\ge1\), one can choose \(2n^2\) alternating forms
+\(P_j\) on \(\F^n\) such that every subspace \(U\) has a
+\(j\) with \(\operatorname{rank}(P_j|_{U\times U})
+=2\lfloor\dim(U)/2\rfloor\).
+\end{lemma}
+\begin{proof}
+A uniformly random ambient alternating form restricts to a uniform form
+on \(U\) by extension of a basis. For \(r=\dim U>0\), any particular
+nonzero \(t\) lies in the radical with probability \(2^{-(r-1)}\):
+in a basis beginning with \(t\), the other \(r-1\) entries in its row
+are independent fair bits. Thus the expected kernel size is
+\(1+(2^r-1)2^{1-r}<3\). Alternating forms have even rank: if a
+pair has nonzero pairing, its plane splits off orthogonally as a
+nonsingular summand, and induction applies. When \(r\) is even, failure
+of maximal rank forces kernel size at least four, against a universal
+minimum of one. Its probability is less than \(2/3\). When \(r\) is
+odd the analogous sizes are eight and two, so failure has probability
+less than \(1/6\). The zero-dimensional case is immediate. Every subspace
+is the column span of some \(n\)-by-\(n\) binary matrix. For \(2n^2\)
+independent draws the probability that some subspace misses maximal
+rank is bounded by \(2^{n^2}(2/3)^{2n^2}=(8/9)^{n^2}<1\).
+\end{proof}
+\begin{theorem}
+For every \(n\ge1\) there exists an unsatisfiable Boolean circuit on
+\(n\) inputs and \(O(n^4+1)\) binary AND/OR and unary NOT gates such
+that for every partition into affine flats the total number of
+per-flat explicit sign-Walsh records over gates in the output cone is
+at least \(2^{n-1}\). On each \(r\)-flat some gate alone contributes
+\(2^{2\lfloor r/2\rfloor}\).
+\end{theorem}
+\begin{proof}
+For the simultaneous maximal-rank family just constructed compute each
+\(q_j(x)=\sum_{i<k}P_j(e_i,e_k)x_ix_k\) in \(\F\). These are the
+required polar forms. AND gates compute pair products, and parity
+trees use a constant number of basis gates per binary XOR. Empty
+sums use \(x_1\wedge\neg x_1\). Form the disjunction \(Z\) of all
+designated values and output \(Z\wedge\neg Z\). Every designated
+gate is in the output cone, and the stated gate bound follows.
+On any flat, the two lemmas supply a gate with at least half as many
+records as points on the flat. Summing over a disjoint cover proves the
+claim. The construction could use \(Z\) directly for a satisfiable
+example when \(n\ge2\). The contradiction at the output is deliberately
+easy for a different decision algorithm.
+\end{proof}
+\paragraph{Scope.}
+This certificate falsifies the proposed total record bound
+\(O(2^n/n^{10})\) even with free choice of partition. Implicit coefficient
+descriptions, global cross-flat sharing, semantic simplification and
+algorithms that skip gate lists fall outside the specified operation.
+It provides no lower bound for unrestricted Circuit-SAT.
+\section{Affine certificates through accepting inputs}
+Work over $\mathbb F_2$. A total Boolean function $g$ may complete a promise
+problem arbitrarily off its promise. Write $\kappa_g(z)$ for the minimum
+codimension of an affine subspace containing $z$ on which $g$ is constant.
+Use unrestricted acyclic circuits over all binary Boolean functions $B_2$,
+with arbitrary fan-out. Count a gate as nonlinear when its two-argument truth
+table is not affine. Constants and projections may be supplied as wires.
+
+\begin{lemma}[One center]
+If a circuit for $g$ contains $k$ nonlinear gates, then
+$\kappa_g(z)\leq k+1$ for every $z$.
+\end{lemma}
+\begin{proof}
+Begin with the whole space and process gates in topological order.
+The invariant is that every processed wire is affine on the current space
+through $z$. An affine gate preserves the invariant. For a nonlinear gate,
+its two inputs are affine there. Restrict its first input to its value at
+$z$. This intersects the space with at most one hyperplane, retains $z$,
+and turns the gate into a unary Boolean function of an affine input.
+Every unary Boolean function is affine. All previously processed wires stay
+affine under restriction, including those feeding multiple later gates.
+Finally restrict the affine output to its value at $z$. The number of
+independent restrictions is at most $k+1$.
+\end{proof}
+
+\begin{theorem}[A linear bound at the exact promise thresholds]
+Let $N=2^n$, let $t$ be a nonnegative integer and let a promise decider $g$
+on $N$ bits accept at least one string and reject every truth table having
+represented $B_2$ circuit size greater than $t$. Let $M_n(t)$ count the
+distinct functions of represented size at most $t$. Every circuit for $g$
+contains at least $N-\lfloor\log_2 M_n(t)\rfloor-1$ nonlinear gates.
+In particular this lower bound is $N-O(n2^{\beta n})$ for the
+size gap used in hardness magnification \cite{ops}, with upper represented-size threshold $t=\lfloor2^{\beta n}\rfloor$, for every fixed $0<\beta<1$ and large $n$.
+\end{theorem}
+\begin{proof}
+Pick any accepted $z$. Every all-accepting affine space through it has size
+at most $M_n(t)$, even if some accepted strings are outside the promise.
+Thus $\kappa_g(z)\ge N-\lfloor\log_2 M_n(t)\rfloor$. Apply the lemma.
+To count, put $u=n+t+2$ and allow two additional constant wires in the
+encoding. For a circuit of length $j\leq t$, overcount its ordered gate
+choices by $(16u^2)^j$ and its output choices by $u$.
+Therefore $M_n(t)\le(t+1)u(16u^2)^t$. For
+$t=\lfloor 2^{\beta n}\rfloor$ this has binary logarithm
+$O(n2^{\beta n})$. Easy constant or projection tables exist at every
+sufficiently large length. This proof uses no efficient construction of a
+hard table or of a promise decider.
+\end{proof}
+
+\begin{proposition}[Counterexample to accumulation]
+There exist $N$ linearly independent accepting vectors for a total Boolean
+function on $N$ inputs, each with $\kappa=N-1$, represented by a circuit
+with at most $3N-5$ nonlinear gates for $N\ge3$.
+Consequently the conjecture $\sum_{i=1}^q\kappa_g(z_i)\le k+q$ for
+independent accepting vectors of a circuit with $k$ nonlinear gates is false,
+even for the unit vectors in a truth-table coordinate space.
+\end{proposition}
+\begin{proof}
+Let $h(x)$ test whether $x$ has Hamming weight at most one. Its accepting set
+is $S=\{0,e_1,\ldots,e_N\}$. Four distinct elements of $S$ never sum to zero:
+each participating basis vector contributes a unique nonzero coordinate.
+Every affine subspace of dimension at least two contains four distinct
+points whose sum is zero. The line $\{0,e_i\}$ realizes dimension one,
+so $\kappa_h(e_i)=N-1$. Scan the bits, maintaining $a$ (at least one 1 so
+far) and $b$ (at least two). Initialize on the first two bits with their OR
+and AND. With next bit $x$ update simultaneously to
+$(a\lor x,\ b\lor(a\land x))$. Omit the final update of $a$ and output
+$\neg b$. This uses $2+3(N-3)+2=3N-5$ nonlinear gates with free affine
+negation. For $N=4$ the proposed inequality reads $12\le11$.
+More generally any $q$ chosen unit vectors give a charge $q(N-1)$ against
+at most $3N-5+q$, which fails for $q=\lfloor N^\delta\rfloor$ with fixed
+$0<\delta\le1$ and sufficiently large $N$.
+\end{proof}
+
+For $N=2^n$ each unit vector represents an $n$-literal minterm and has
+$O(n)$ gates; all are YES for large $n$ in the promise problem discussed above. The function
+$h$ itself rejects some other YES tables and hence is not a decider of that
+gap. The counterexample targets the general gate inequality, precisely the
+extra premise the proposed magnification used. The single-center argument
+uses the standard affine-restriction operation of Boyar, Find and Peralta,
+\cite{bfp}, Sections
+2.4 and 6. No priority or strengthened general separation is claimed.
+\section{An established exact cover calculation}
+For $m\ge1$ write $V=\mathbb F_2^{2m}$ and $q(x,y)=x\cdot y$, with
+$x,y\in\mathbb F_2^m$. An exact cover of a fiber is a union of affine
+subspaces equal to that fiber. Overlap is allowed.
+\begin{proposition} The minimum number of flats covering $q^{-1}(1)$ is
+$2^m-1$. Every cover of $q^{-1}(0)$ uses at least
+$\lceil(2^m+1)/2\rceil$ flats. Both bounds persist under every invertible
+affine input transformation. \end{proposition} The exact one-fiber statement is Theorem~1.5
+of Cohen and Shinkar, \emph{The Complexity of DNF of Parities}, ITCS 2016,
+\cite{cs}.
+\begin{proof}
+The polar form $B((x,y),(u,v))=x\cdot v+u\cdot y$ is nondegenerate:
+pairing with the standard coordinate vectors tests every coordinate.
+If $q$ is constant on $t+U$, taking its second difference in directions
+$a,b\in U$ gives $B(a,b)=0$. Consequently $U\subseteq U^\perp$,
+so $\dim U\le m$ by rank--nullity.
+
+Suppose now $\dim U=m$ and some coset is constant. Then $U=U^\perp$.
+The restriction of $q$ to $U$ is linear since $q(0)=0$ and its polar form
+there vanishes. On $v+U$ the linear part is
+$u\mapsto q(u)+B(v,u)$. The map $V/U\to U^*$ defined by $v\mapsto B(v,-)|_U$
+is bijective by its kernel and the equal dimensions. Thus exactly one coset
+has zero linear part. Each other coset is balanced, by translation by a
+direction where its linear part is one. The complete sign sum is
+\[
+\sum_{x,y}(-1)^{x\cdot y}=2^m,
+\]
+because $x=0$ contributes $2^m$ and each nonzero $x$ contributes zero.
+The unique constant coset therefore has color zero. In particular every
+flat of color one has size at most $2^{m-1}$.
+
+For each $x\ne 0$, exactly $2^{m-1}$ values of $y$ satisfy $q(x,y)=1$.
+Thus the one-fiber has $(2^m-1)2^{m-1}$ points. Dividing by the largest
+permitted flat size bounds every cover below by $2^m-1$, even with overlaps.
+The slices $\{x\}\times\{y:x\cdot y=1\}$ attain the bound disjointly.
+The zero-fiber has $(2^m+1)2^{m-1}$ points and each of its flats has at most
+$2^m$ points, giving the claimed ceiling. Affine bijections transport covers
+and their inverses transport them back. Finally $m$ pairwise AND gates
+and $m-1$ XOR gates compute $q$, with constant expansion per gate on
+the AND/NOT basis. Reading or emitting one explicit entry per flat already
+exceeds any polynomial in this circuit's $O(m\log(m+1))$ encoding length.
+\end{proof}
+\paragraph{Boundary.} We prove no exact minimum for the zero-fiber. The
+input change is affine and invertible. The lower bound imposes no cost on an
+algorithm that tests this particular quadratic directly.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+The Lean supplement checks algebraic substitution and a four-point obstruction for a chosen encoding. Its formal claims do not include the full random-form, circuit-counting, or affine-cover arguments.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
