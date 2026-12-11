@@ -1,0 +1,9 @@
+{
+  "three_bit_maps": 65536,
+  "bank_choices_per_map": 257,
+  "exact_feature_bank_instances": 16842752,
+  "finite_inequality_equalities": 16384,
+  "two_product_physical_banks": 65536,
+  "two_product_banks_by_worst_cost": [0, 1152, 64384],
+  "free_lookup_answers": 512
+}

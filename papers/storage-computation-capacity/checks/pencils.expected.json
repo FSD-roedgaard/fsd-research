@@ -1,0 +1,14 @@
+{
+  "scalar_n3": {
+    "functions": 256,
+    "equality": 128,
+    "strict": 128
+  },
+  "four_variable_unordered_pencils": 2080,
+  "five_variable_deterministic_pencils": 320,
+  "example": [
+    "11/8",
+    "4/11"
+  ],
+  "one_fifth_value": 0.278071905113
+}

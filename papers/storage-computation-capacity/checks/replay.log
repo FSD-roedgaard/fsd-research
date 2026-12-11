@@ -1,0 +1,7 @@
+PASS  finite-circuits.expected.json (byte comparison)
+PASS all 65536 one-bit encoders times four targets and all final slopes and raw period spaces. Max 16*sum 2^(-r) = 40 (one-bit cap 50). Constant encoders give 25 (zero-bit cap 25).
+PASS  gram.expected.json (byte comparison)
+PASS  sparse.expected.json (byte comparison)
+PASS  strict finite-moment mutation rejected at its equality guard (exit 2)
+PASS  off-by-one polynomial norm mutation rejected at its assertion
+PASS pencils.expected.json
