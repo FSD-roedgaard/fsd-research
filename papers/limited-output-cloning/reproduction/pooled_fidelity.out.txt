@@ -1,0 +1,6 @@
+PASS: all permutation-moment and Gram identities and virtual matrix units, dimensions 2..6.
+PASS: top multiplicity d and relative subleading spectral radius 1/(d+2), dimensions 2..6.
+PASS: two-note Schmidt type and retained-overlap identities, all ranks, dimensions 2..6.
+d=4 n=10: critical rate 1.356779649, one type rate 1.166177810, retained top mass 0.266827932
+d=4 n=100: critical rate 1.356779649, one type rate 1.321515356, retained top mass 0.086783865
+d=4 n=1000: critical rate 1.356779649, one type rate 1.351596326, retained top mass 0.027521004

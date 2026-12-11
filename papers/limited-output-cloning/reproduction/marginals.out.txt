@@ -1,0 +1,9 @@
+PASS: 135 strict weight cases in dimensions 2..7, all intermediate k.
+PASS: exact integer overlap/plane Gram matrices and endpoint identities.
+PASS: spectral optimization and cyclic-instrument trace preservation/fidelities.
+PASS: pooled allocation counterexample by rational square bounds.
+isolated two-note joint success 0.106102245110
+pooled two-note success at least 0.114740683673
+d=4, k=1, active f=0.9, largest fallback g=0.139951905284
+d=4, k=2, active f=0.9, largest fallback g=0.199215674165
+d=4, k=4, active f=0.9, largest fallback g=0.295236875483

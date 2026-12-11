@@ -1,0 +1,5 @@
+d=2: 2 compressed third-moment spectra and trace-preserving seed averages agree
+d=3: 3 compressed third-moment spectra and trace-preserving seed averages agree
+d=4: 4 compressed third-moment spectra and trace-preserving seed averages agree
+d=5: 5 compressed third-moment spectra and trace-preserving seed averages agree
+d=6: 6 compressed third-moment spectra and trace-preserving seed averages agree

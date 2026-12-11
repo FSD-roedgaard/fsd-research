@@ -1,0 +1,1 @@
+Replace g=d+k+5 by g=d+k+4 in global_fidelity.py. The numerical equality assertion fails at d=2, k=1. This control was executed.
