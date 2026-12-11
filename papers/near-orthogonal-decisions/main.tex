@@ -1,0 +1,81 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Bayes loss near orthogonal quantum records]{Partition errors and asymmetric Bayes loss near orthogonal quantum records}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Quantum state discrimination, Bures distance, Bayes risk}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}For finite mixed quantum ensembles we control every partition error between two multiples of a cut energy of the same label Gram matrix. At a regular distinguishable reference we compute the leading Bayes regret of an arbitrary finite cost table with unique minimizing actions. The directed cross-regrets determine an explicit pairwise coefficient. All symmetric tables admit the same leading measurement, while asymmetric tables may require different rotations.\end{abstract}
+\maketitle
+\section{Ensembles and weighted overlaps}
+A finite label $x$ has subnormalized state $R_x=T_xT_x^*$ on one quantum system. Use minimal column spaces, let $T=[T_x]$, $G=T^*T$ and $D_0=\bigoplus_x G_{xx}$. Drop zero-probability labels and normalize $\Tr G=1$. By polar decomposition the columns of $\sqrt G$ represent the same experiment up to an isometry on the physical support. Choose a basis in each label block diagonalizing $D_0$, denote the positive eigenvalues by $\lambda_a$ and the label of mode $a$ by $x(a)$. For a partition $P$ of the labels let $\epsilon_P$ be the least probability of reporting a wrong cell, and put
+\begin{equation}
+ J_P=\sum_{a<b:\,P(x(a))\ne P(x(b))}
+ \frac{|G_{ab}|^2}{\lambda_a+\lambda_b}.
+\end{equation}
+Gram geometry, Bures distance, and asymptotic discrimination have established connections \cite{bjl,hub,tyson}. We use one reference for all questions and keep the two directions of each decision cost at a regular endpoint.
+
+\begin{theorem}\label{rel}
+If $0<lD_0\le G\le uD_0$, then simultaneously for every partition,
+$J_P/u\le\epsilon_P\le J_P/l$.
+If for every pair separated by $P$ the total weight of separating questions $Q_j$ is at least $\delta>0$, then $\epsilon_P\le (u/l\delta)\sum_j w_j\epsilon_{Q_j}$ for nonnegative weights.
+\end{theorem}
+\begin{proof}
+For $D>0$ diagonal with eigenvalues $d_i$, define
+\[
+ N_D(H)=\tfrac12\sum_{ij}\frac{|H_{ij}|^2}{d_i+d_j}
+       =\sup_{K=K^*\ne0}\frac{(\Tr KH)^2}{4\Tr DK^2}
+\]
+by weighted Cauchy--Schwarz on matrix units. Write $d(A,B)^2=\Tr(A+B)-2\|\sqrt A\sqrt B\|_1$, equivalently the least squared Hilbert--Schmidt distance between amplitude factors $X,Y$ with $XX^*=A,YY^*=B$. This variational relation follows from polar decomposition. If $A,B\le uD$, choose minimizing factors and $W=(X+Y)/2$. Then $WW^*\le(A+B)/2\le uD$ and $A-B=(X-Y)W^*+W(X-Y)^*$. Cauchy--Schwarz in the dual formula yields $N_D(A-B)\le u d(A,B)^2$.
+
+If $A,B\ge lD$, join them by $A_t=(1-t)A+tB$. Solve $L_tA_t+A_tL_t=B-A$ with $L_t=L_t^*$ and $\dot X_t=L_tX_t$, $X_0=\sqrt A$. Uniqueness of the linear ODE for $X_tX_t^*$ implies $X_tX_t^*=A_t$. Its squared speed $\Tr A_t L_t^2=N_{A_t}(B-A)\le N_D(B-A)/l$ by the dual formula. Integrating the speed bounds $d(A,B)$ from above.
+
+For a binary partition let $Z$ be its diagonal sign on modes. The signed marginal has norm $\|\sqrt G Z\sqrt G\|_1$, equal to the fidelity term for $G,ZGZ$. Thus its optimal binary error is $d(G,ZGZ)^2/4\ge J_Z/u$. For a general partition give its cells independent fair signs. Reading an optimal cell measurement and grouping outcomes by sign incurs expected error $\epsilon_P/2$. A separately optimal sign measurement does at least as well. Averaging $J_Z$ gives $J_P/2$, proving the lower bound.
+For the upper let $A$ be $G$ pinched to cells, so $A\ge lD_0$. The least $\|U\sqrt G-\sqrt A\|_{\rm HS}^2$ over unitaries $U$ is $d(G,A)^2$, by polar decomposition. With this rotation, reading the column-space cell projections incurs the squared norm of off-cell entries of $U\sqrt G$; those of $\sqrt A$ vanish. Thus $\epsilon_P\le d(G,A)^2\le N_{D_0}(G-A)/l=J_P/l$. Comparing weights termwise proves the final bound.
+\end{proof}
+For $G=D_0+tH$ supported off diagonal on just one separated pair, $u/l\to1$ and the asymptotic factor $1/\delta$ is attained if that pair has separation $\delta$. Whole-word error tending to zero alone does not enforce this relative condition: mixing a fixed ambiguous experiment with a perfectly disclosed orthogonal branch scales all errors and preserves its ambiguous relative block.
+
+\section{A regular endpoint with directed costs}
+Fix the finite column space and let $G(t)=G_0+tH+o(t)$ as $t\downarrow0$, where $G_0$ is label-block diagonal and positive definite with trace one. Diagonalize within labels with eigenvalues $\lambda_a>0$. For each true label $x$, subtract the minimum of its finite decision costs from its entire row. Assume it has a unique minimizing action $f(x)$, possibly shared by labels. Write $c_{xy}$ for the regret of giving action $f(y)$ at $x$. Let $R_c(t)$ denote the minimum total regret at the actual priors.
+\begin{theorem}\label{limit}
+With $x=x(a), y=x(b)$,
+\begin{equation}
+ \lim_{t\downarrow0}\frac{R_c(t)}{t^2}
+ =\sum_{a<b:\, f(x)\ne f(y)}
+ \frac{c_{xy}c_{yx}|H_{ab}|^2}{c_{xy}\lambda_a+c_{yx}\lambda_b}.
+\end{equation}
+When the cross-regrets of separated pairs are symmetric, a common leading measurement followed by table-specific postprocessing attains all the minima.
+\end{theorem}
+\begin{proof}
+Let $A=\sqrt{G_0}$, $d_a=\sqrt{\lambda_a}$ and $\sqrt{G(t)}=A+tB+o(t)$, where $B_{ab}=H_{ab}/(d_a+d_b)$ from differentiating the matrix square. The Lyapunov map is invertible at $A>0$, justifying this expansion. Group modes by best action, with projections $P_j$. Rotate columns by $\exp(tK)$ for skew-adjoint $K$ and read the group. At a separated pair its coefficient of $t^2$ is
+\[
+ c_{yx}|B_{ab}+K_{ab}d_b|^2+c_{xy}|B_{ab}-K_{ab}d_a|^2 .
+\]
+The minimizing entry is $(c_{xy}d_a-c_{yx}d_b)B_{ab}/(c_{yx}d_b^2+c_{xy}d_a^2)$, compatible with $K_{ba}=-\overline{K_{ab}}$. Substitution gives the asserted summand. The entries can be chosen together. For symmetric regrets the same entry $(d_a-d_b)B_{ab}/(\lambda_a+\lambda_b)$ works on every pair of different labels, so one can read the fine label and group afterwards.
+
+For the lower bound choose an optimal measurement at each $t$. Stack the positive square roots of its effects into an isometry, with rows $V_j$ in fixed finite outcome spaces. The cost of each wrong best-action report is bounded below by a positive constant whenever there is a wrong action. The upper bound just proved therefore implies $\|V_j\sqrt{G(t)}P_h\|_{\rm HS}=O(t)$ for $h\ne j$. Invertibility and block diagonality of $A$ imply $V_jP_h=O(t)$. For each nonempty block $j$, the isometry identity gives $(V_jP_j)^*(V_jP_j)=I_j+O(t^2)$. Its polar isometry $W_j$ obeys $W_j^*V_jP_j=I_j+O(t^2)$.
+Along a subsequence approaching the lower limit, take convergent subsequences of the bounded cross entries $W_j^*V_jP_h/t\to L_{jh}$. Orthogonality of the $j,h$ isometry columns gives $L_{jh}+L_{hj}^*=0$, since contributions of the other outcomes are $O(t^2)$. Project the wrong amplitudes onto $\operatorname{ran}W_j$, which only reduces squared norms. The leading compressed amplitude is $t(B_{jh}+L_{jh}A_h)+o(t)$. Dropping nonnegative contributions from unused actions and orthogonal complements gives a lower bound by the same pairwise quadratics for skew-adjoint cross entries $L$. Their minima give the matching bound.
+\end{proof}
+If a positive target coefficient on a pair has zero total query coefficient there, the local ratio is unbounded. Otherwise the best constant comparing the quadratic forms equals the greatest ratio of the target pair coefficient to its weighted query coefficient: compare termwise, and perturb only that pair for equality. This is a statement about quadratic forms at the specified regular reference. Tied actions need separate treatment; a common zero-cost action can eliminate all regret. The symmetric denominator agrees with the Bures metric \cite{hub,bjl}; Bayesian cost measurements have broad antecedents \cite{wal}. The finite-rank directed formula and simultaneous finite inequalities require separate priority assessment. A companion exact-arithmetic check tests specific cost tables and bounds.
+
+\input{rank-descent.tex}
+\input{spectra.tex}
+\section*{Contributions}
+Rico Brinch Rødgaard directed the research programme. AI systems assisted extensively with mathematical exploration, proof development, computational checks, literature analysis and manuscript preparation.
+\input{references.tex}
+\end{document}

@@ -1,0 +1,27 @@
+\section{Endpoint descent for bounded physical ranks}
+Fix rank bounds $m_x$ on the actual substates and positive weights of finitely many partition queries, of total weight one. Assume at least two labels are available and the minimum weighted separation of distinct available labels is $\delta>0$. Write $q$ for the weighted sum of optimal query errors and $e$ for the optimal full-label error. Let $K(m)$ be the supremum of $e/q$ at $e>0$, assigning zero if at most one label remains. Write $\mathbf e_h$ for a unit rank increment.
+\begin{theorem}
+\begin{equation}
+ \lim_{t\downarrow0}\sup_{0<e\le t}\frac e q
+ =\max\big\{1/\delta,\ \max_{h:m_h>0}K(m-\mathbf e_h)\big\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take a sequence $e\downarrow0$, and pass to a subsequence with fixed actual ranks. Write its substates as sums of rank-one spectral modes $\lambda_a|u_a\rangle\langle u_a|$. After another subsequence each $\lambda_a/e$ has a limit in $[0,\infty]$. Call the modes with infinite limit high and all others low. High modes exist; the low total mass is $O(e)$. Two distinct-label modes obey
+\[
+ e\ge\lambda_a\lambda_b|\langle u_a,u_b\rangle|^2/(\lambda_a+\lambda_b)
+\]
+by restricting a word decoder to the two labels and the binary trace-norm formula. Thus the unweighted high-mode Gram tends to $I$. By polar orthogonalization find an orthonormal basis $v_b$ of their span $V$ with $\max_b\|u_b-v_b\|=o(1)$. By Theorem~\ref{rel} each high-only partition error $\epsilon_f^H$ is its cut energy to relative error $o(1)$; these errors and energies are $O(e)$ by restriction. This uses the unnormalized high-only ensemble and the fact that its relative Gram is its unweighted Gram.
+
+For each low mode $a$ project onto $z_a=\Pi_{V^\perp}u_a$, retaining weight $\lambda_a$; let $\epsilon_f^L$ be the unnormalized optimal error of these projected substates. Simultaneously for the finite set of tasks,
+\[
+ \epsilon_f=\epsilon_f^H+\epsilon_f^L+
+ \sum_{a\text{ low},\,b\text{ high}: f(x(a))\ne f(x(b))}
+     \lambda_a|\langle v_b,u_a\rangle|^2+o(e).
+\]
+To see this, the optimal $f$-POVM has total error at most $e$. Each high mode has wrong probability at most $e/\lambda_b=o(1)$, also true for its nearby unit vector $v_b$. Since every effect and its complement are positive contractions, on $v_b$ an effect differs from the indicated correct-answer projection by $o(1)$ in norm. The number of high modes is bounded, so every cross-block $V$ to $V^\perp$ effect is $o(1)$ in norm. On low vectors, the high block contributes the displayed classical sum, the orthogonal block costs at least $\epsilon_f^L$, and the total cross-block error is $o(e)$. The high inputs cost at least $\epsilon_f^H$. Conversely take the block direct sum of optimal high and low measurements. The high optimum's error is at most $e$ and has the same convergence on $V$; the expansion gives the reverse bound.
+
+The high-only cut and each high--low term compare word cost to weighted query cost with factor $1/\delta$. For any high mode with label $h$, the projected low profile fits $m-\mathbf e_h$; if it has positive mass normalize it to apply its $K$. These constants are finite: coarsening a word PGM gives the PGM of each query. The standard square-success bound \cite{bk} gives PGM error at most twice optimal, and each wrong entry of the word confusion table incurs weighted query loss at least $\delta$. Thus $e\le2q/\delta$. Combining the three terms gives the desired upper limit.
+For each rank-deleted record add a perfectly distinguishable orthogonal state at label $h$ with mass $1-t$, and scale the old record by $t$. The new rank fits and both losses scale by $t$. For the pair attaining $\delta$, send two distinct pure states with overlap tending to zero. Each separating question has error $e$ and every other has zero error. These give the lower limit.
+\end{proof}
+In particular, for pure states on four labels the endpoint equals the greatest all-error coefficient on a three-label subset, provided the pair term occurs there. Uniform lower bounds on priors would change this conclusion because rare labels are used in the rank-deleted construction.

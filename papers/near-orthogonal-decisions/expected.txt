@@ -1,0 +1,6 @@
+PASS symbolic minimum for arbitrary strictly positive asymmetric losses and eigenvalues
+PASS exact binary Helstrom expansion including asymmetric priors and costs
+PASS Z3 nonnegative square-root rearrangement
+PASS independent Hilbert-Schmidt and binary-duality controls for 168 finite partition cases
+PASS directed-cost mixed-state asymptotic construction for a shared best decision
+PASS spectral-tail scalar envelope for every coordinate pair
