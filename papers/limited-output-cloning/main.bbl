@@ -1,0 +1,28 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{banaszek}
+Konrad Banaszek, \emph{Fidelity balance in quantum operations}, Physical Review
+  Letters \textbf{86} (2001), 1366--1369.
+
+\bibitem{king}
+Christopher King, \emph{The capacity of the quantum depolarizing channel}, IEEE
+  Transactions on Information Theory \textbf{49} (2003), 221--229.
+
+\bibitem{msw}
+Keiji Matsumoto, Toshiyuki Shimono, and Andreas Winter, \emph{Remarks on
+  additivity of the holevo channel capacity and of the entanglement of
+  formation}, Communications in Mathematical Physics \textbf{246} (2004),
+  427--442.
+
+\bibitem{werner}
+Reinhard~F. Werner, \emph{Optimal cloning of pure states}, Physical Review A
+  \textbf{58} (1998), 1827--1832.
+
+\end{thebibliography}

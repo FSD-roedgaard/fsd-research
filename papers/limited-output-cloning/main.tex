@@ -1,0 +1,72 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Dimension-constrained cloning]{Global and marginal cloning fidelities with a dimension-constrained output}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{quantum cloning, Schmidt number, entanglement fidelity, depolarizing channel}
+\begin{abstract}One output of a universal cloning channel is delivered through a finite quantum register assisted by unlimited classical communication. We compute the optimal global fidelity for a single input and the support function for the two marginal entanglement fidelities. Under independent repetitions and a pooled register, we determine the threshold for matching the unrestricted global-fidelity exponent. The threshold entropy has a known interpretation in the entanglement theory of depolarizing channels.\end{abstract}
+\maketitle
+\section{Channel and reduction}
+A $d$-level input, $d\ge2$, is mapped to two $d$-level outputs $A,B$. The encoder sends $A$ and an arbitrary classical label, together with a quantum system of dimension $k$ to the decoder producing $B$. There is no extra coherent link, feedback or preshared entanglement. For independent inputs, a single pooled register of dimension $K$ can be used for all the $B$ outputs. A per-slot restriction is a different model.
+For normalized Choi states on $RAB$, each refined pure branch has Schmidt rank at most $k$ across $RA:B$, since a decoder Kraus operator has at most $k$ columns. Conversely, given a convex combination of such vectors with $R$ marginal $I/d$, unvectorization gives a trace-preserving Kraus family. Each branch can be compressed to its $B$ support and the classical label permits the decoder to reverse the embedding. For objectives invariant under $\bar U\otimes U\otimes U$, maximizing over just unit vectors of Schmidt rank at most $k$ suffices: averaging a maximizing vector's projector over the $d^2$ simultaneous Weyl displacements sets its $R$ marginal to $I/d$ without changing its score. Products of these twirls give the same reduction for independent repetitions.
+
+\section{Global fidelity for one input}
+For a uniform random pure input state $\psi$ (also denoting its projector by $\psi$) the score is $\Tr[(\psi\otimes\psi)\mathcal E(\psi)]$. Haar measure may be replaced by any weighted exact projective $3$-design.
+\begin{theorem} For $1\le k\le d$, put $h=d+k+5$. The optimal average global fidelity is
+\begin{equation}
+ p_k=\frac{h+\sqrt{h^2-8(d+2)}}{2(d+1)(d+2)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The payoff operator is $M=d\int\psi^T\otimes\psi\otimes\psi\,d\psi$. Let $S$ swap $A,B$, let $\Omega=\sum_i|i,i\rangle$ and set $W|j\rangle=(I+S)(\Omega\otimes |j\rangle)$. Expanding the six permutations of the third symmetric projector and transposing $R$ gives $(d+1)(d+2)M=I+S+WW^*$. Joint unitary symmetry allows compression to the first $k$ coordinates of $B$. For $j\le k$ the compressed $j$th column is $a_j+b_j$ where
+\[
+a_j=\sum_{i\le k}(|i,i,j\rangle+|i,j,i\rangle),\qquad b_j=\sum_{i>k}|i,i,j\rangle .
+\]
+These are orthogonal of squared norms $2(k+1)$ and $d-k$. The compressed $I+S$ has eigenvalues $2,1$ there. The update by their sum on the normalized pair has trace $h$ and determinant $2(d+2)$. Different $j$ give orthogonal blocks. For $j>k$ a column $\sum_{i\le k}|i,j,i\rangle$ has updated eigenvalue $1+k$. The remaining orthogonal complement has norm at most two. The larger root dominates, since already the direction of $a_j$ gives at least $2+2(k+1)$. At $k=d$ the $b_j$ direction disappears and the top value is still the larger root. The twirl supplies a trace-preserving attaining channel.
+\end{proof}
+
+\section{Pooled storage}
+Set $p=2/(d+1)$ and $u=((d+3),1,\ldots,1)/(2(d+1))$ with length $d$. Write $B_n(K)$ for the largest expected global fidelity when every one of $n$ independent inputs must contribute its target pair to the joint overlap. Entropies and rates use base two.
+\begin{theorem} For $K_n=\lfloor 2^{nR}\rfloor$, $R\ge0$, the ratio $B_n(K_n)/p^n$ tends to one for $R>H(u)$ and decreases exponentially for $R<H(u)$. At $R=H(u)$ its lower limit is at least $1/2$.
+\end{theorem}
+\begin{proof}
+Put $V=W/\sqrt{2(d+1)}$, $P=VV^*$ and $P_+=(I+S)/2$. The preceding expansion and $W^*W=2(d+1)I$ give
+\[
+ M/p=P+\eta(P_+-P),\qquad \eta=1/(d+2).
+\]
+The constrained-side marginal of $V\rho V^*$ is the depolarizing channel $D(\rho)=((d+2)\rho+I\Tr\rho)/(2(d+1))$: the two diagonal contractions in $W\rho W^*$ give $d\rho$ and $I\Tr\rho$, and the cross terms give $2\rho$. A pure input has output spectrum $u$.
+
+Consider $v=V|1\rangle$. Truncating $v^{\otimes n}$ to its largest $K$ Schmidt terms and normalizing gives squared overlap equal to their total mass. The normalized payoff dominates the projector onto $v^{\otimes n}$, so this mass is achievable. For $R>H(u)$, the independent information contents have sample mean converging to $H(u)$. Thus strings of probability at least $2^{-n(H(u)+\epsilon)}$ have total mass tending to one and their count fits within $K_n$ for sufficiently small $\epsilon>0$. At equality take all strings with at most $m=\lfloor n\theta\rfloor$ light symbols, $\theta=(d-1)/(2(d+1))$. Their last layer has size $\binom nm(d-1)^m=O(2^{nH(u)}/\sqrt n)$ by Stirling's formula. Ratios of successive layer sizes going downward are at most $1/(d+3)$; hence all these layers fit. Their mass is $\Pr\{\operatorname{Bin}(n,\theta)\le m\}\to 1/2$.
+
+For the converse let $R<H(u)$. For some $s>1$, $R<H_s(u)$, where $H_s$ denotes R\'enyi entropy. Write $c=1-1/s$. King's maximal-output-norm theorem for depolarizing channels \cite{king} gives $\|D^{\otimes m}(\rho)\|_s\le2^{-cmH_s(u)}$ for every joint input. Projection of a rank-$K$ unit vector onto the range of $P^{\otimes m}$ has squared norm bounded by the largest squared overlap with a unit vector in that range. For each range vector this is bounded by its top-$K$ Schmidt mass, hence by $K^c 2^{-cmH_s(u)}$ by H\"older's inequality. Convex mixtures and partial traces of complete slots on both sides preserve the Schmidt-number bound.
+
+Let $l=\lfloor \gamma n\rfloor$ for a small fixed $\gamma>0$. Sectors with more than $l$ factors outside the top spaces have normalized payoff at most $\eta^{l+1}$. The projector onto the remaining sectors is dominated by a sum of $\binom nl$ projectors imposing $P$ on $n-l$ chosen sites. Therefore
+\begin{equation} B_n(K_n)/p^n\le \eta^{l+1}+\binom nl\,2^{c(\log_2 K_n-(n-l)H_s(u))}.\end{equation}
+The second exponential rate is at most $H_2(\gamma)+c(R-(1-\gamma)H_s(u))$, strictly negative for small enough $\gamma$ by continuity at zero.
+\end{proof}
+
+\section{Marginal entanglement fidelities}
+Let $f,g$ denote the entanglement fidelities of the two marginal channels at the maximally mixed input. They are tested in separate experiments.
+\begin{theorem} For $a,b\ge0$ the maximum of $af+bg$ is
+\begin{equation} \tfrac12\left(a+bk/d+\sqrt{(a-bk/d)^2+4ab/d^2}\right).\end{equation}
+\end{theorem}
+\begin{proof}
+The payoff is $a\Phi_{RA}\otimes I_B+b\Phi_{RB}\otimes I_A$ with $\Phi=|\Omega\rangle\langle\Omega|/d$. Compress to a fixed $k$-plane on $B$. Multiplying by $d$, the operator is the sum of outer products of $p_j=\sum_{r\le d}|r,r,j\rangle$, $j\le k$, with weight $a$, and $q_i=\sum_{r\le k}|r,i,r\rangle$, $i\le d$, with weight $b$. Their within-family Gram matrices are $dI,kI$ and the cross matrix has entries $\delta_{ji}$. The normalized $p_j,q_j$ have overlap $1/\sqrt{dk}$, with orthogonal planes for distinct $j$. On each plane the scaled-back operator has trace $a+bk/d$ and determinant $ab(k/d-1/d^2)$. Remaining $q_i$ contribute at most $bk/d$. Taking the larger eigenvalue and twirling proves the claim.
+\end{proof}
+\section{Antecedents and limits}
+Werner proved unrestricted universal cloning \cite{werner}. At $k=1$ the marginal tradeoff is Banaszek's estimation--disturbance tradeoff \cite{banaszek}; at $k=d$ the asymmetric cloning endpoint is established. Matsumoto, Shimono and Winter's Example 6 already identifies $H(u)$ as an entanglement cost for the depolarizing Stinespring range \cite{msw}. The pooled proof uses a relative payoff penalty below that entropy and allows states outside the top space. It leaves open the boundary ratio and the whole subcritical exponent. The results require independent source draws; they do not establish an experimentally enforced limit on storage.
+\section*{Contributions and reproducibility}
+R. B. R{\o}dgaard directed the programme and set the research questions. AI systems assisted with mathematical exploration, proof development, checking, literature analysis and writing. These checks were carried out within the programme. Direct finite matrix calculations accompany the paper. The general spectral and asymptotic results have written proofs.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
