@@ -1,0 +1,32 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{alves}
+G.~P. Alves, N.~Gigena, and J.~Kaniewski, \emph{Biased random access codes},
+  Physical Review A \textbf{108} (2023), 042608.
+
+\bibitem{ambainis}
+Andris Ambainis, Debbie Leung, Laura Man{\v c}inska, and Maris Ozols,
+  \emph{Quantum random access codes with shared randomness}, 2009,
+  arXiv:0810.2937.
+
+\bibitem{chan}
+Ada Chan, \emph{Complex {Hadamard} matrices, instantaneous uniform mixing and
+  cubes}, Algebraic Combinatorics \textbf{3} (2020), 757--774.
+
+\bibitem{odonnell}
+Ryan O'Donnell, \emph{Analysis of boolean functions}, Cambridge University
+  Press, 2014.
+
+\bibitem{tsitsiklis}
+John~N. Tsitsiklis, \emph{Decentralized detection by a large number of
+  sensors}, Mathematics of Control, Signals and Systems \textbf{1} (1988),
+  167--182.
+
+\end{thebibliography}

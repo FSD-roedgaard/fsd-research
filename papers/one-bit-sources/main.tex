@@ -1,0 +1,91 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title[One-bit recovery under dependent sources]{One-bit recovery of a delayed coordinate under a dependent binary source}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{random access codes, Boolean Fourier analysis, hypothesis testing}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+A recorder observes a binary vector and commits one bit before receiving a uniform coordinate query. We characterize the balanced source laws for which the optimal classical success probability equals that of independent fair signs. Equality holds precisely when antipodal symmetrization is uniform. For a known family of even-parity alternatives, testing from the correctness bit of an optimal encoder requires order $2^m m^3$ trials. With suitable handling of majority ties, one extra indicator of the queried coordinate reduces the optimal order within the same policy class to $m^2$. Both bounds concern a specified pair of hypotheses and a fixed error probability.
+\end{abstract}
+\maketitle
+\section{Coordinate recovery}
+Let $m\ge1$. A recorder knows the distribution $\nu$ of a sign vector $Y=(Y_1,\ldots,Y_m)$ and observes all of $Y$. It retains a single sign $B$. An independent uniform $J\in\{1,\ldots,m\}$ is then disclosed to the decoder, which uses $(B,J)$ to predict $Y_J$. We assume $\E Y_i=0$ for every $i$. Let $P(\nu)$ be the maximum success probability and $U$ the uniform law on the sign cube. Independent shared or private randomness gives mixtures of deterministic protocols and leaves the maximum unchanged.
+
+Ambainis et al. give the optimal classical majority protocol for independent inputs \cite{ambainis}. Alves, Gigena and Kaniewski study biased random access codes and give a weighted-majority normal form \cite{alves}. We use that reduction in the balanced marginal case to ask which dependent laws give the same optimum as $U$. The Walsh analysis uses the standard spectrum of a middle slice \cite{odonnell}. The corresponding distance operator on antipodal pairs is also related to the known layer spectra of folded cubes \cite{chan}.
+
+\begin{theorem}\label{th:antipodal}
+Set $\nu^+(y)=(\nu(y)+\nu(-y))/2$. Then $P(\nu)\ge P(U)$, and equality holds if and only if $\nu^+=U$.
+\end{theorem}
+\begin{proof}
+For a fixed encoder the decoder at coordinate $i$ can reply with a constant, $B$, or $-B$. A constant has zero correlation by marginal balance. The best correlation is therefore $|\E B Y_i|$. Maximizing over both the decoder signs $s_i$ and the encoder gives
+\begin{equation}\label{eq:signed}
+ P(\nu)=\tfrac12+\frac{1}{2m}\max_s F_\nu(s),\qquad
+ F_\nu(s)=\E_\nu\left|\sum_i s_iY_i\right|.
+\end{equation}
+For fixed $s$ the optimum is signed majority, with either action on a tie.
+
+Write $K(y)=|\sum_i y_i|$, $\chi_A(y)=\prod_{i\in A}y_i$ and $c_{m,k}=\E_U K\chi_A$ for $|A|=k$. Sign reversal kills all odd levels. For even $k\ge2$ put $n=m+(m\bmod2)-2$ and $h=(k-2)/2$. Then
+\begin{equation}\label{eq:coef}
+ c_{m,k}=(-1)^h\frac{\binom{n}{n/2}}{2^n}
+               \frac{\binom{n/2}{h}}{\binom{n}{2h}}.
+\end{equation}
+Indeed, when $m$ is even, average first over two coordinates of $A$. At remaining sign sum $t$ the mixed difference equals $(|t+2|+|t-2|-2|t|)/4=\ind_{\{t=0\}}$. Conditional on this event the $n$ remaining coordinates comprise $n/2$ signs of either type. The mean of their product on $2h$ specified coordinates equals the coefficient of $z^{2h}$ in $(1+z)^{n/2}(1-z)^{n/2}$ divided by $\binom{n}{2h}$. Multiplication by the tie probability gives \eqref{eq:coef}. For odd $m$, averaging over one added sign leaves every absolute odd sum unchanged and gives the same coefficient in dimension $m+1$.
+
+By Fourier expansion on the sign cube,
+\[
+ F_\nu(s)=\sum_{A\subseteq[m]} c_{m,|A|}(\E_\nu\chi_A)\chi_A(s).
+\]
+Its mean over uniform $s$ is its constant coefficient, the value for $U$. Equality of its maximum and mean is equivalent to constant $F_\nu$. By \eqref{eq:coef}, this holds precisely when all nonempty even moments of $\nu$ vanish. These are exactly the nonconstant moments that survive antipodal symmetrization. Fourier inversion proves the assertion, including $m=1$.
+\end{proof}
+
+For example, a uniform binary linear code with every coordinate nonconstant has strictly greater optimum than $U$ exactly when its dual contains a nonzero even-weight word. Indeed the character mean is the indicator of dual membership, by summing the character over the code. In dimension three, a single parity constraint occupying all three coordinates preserves the optimum, although the constrained law has half the support of $U$.
+
+\section{Testing under the accuracy constraint}
+Take $m=4r+2$, $r\ge1$, and a known set $A$ of $2r+2$ coordinates. Compare $H_0=U$ and $H_1=U(\cdot\mid \chi_A=1)$. Under $H_1$ the density relative to $U$ is $1+\chi_A$. Choose a signing maximizing \eqref{eq:signed} under $H_1$, use its majority encoder off ties, and allow any randomized, source-dependent tie rule. Predict $s_J B$. Trials are independent for a fixed policy. The risk requirement is that both error probabilities be at most a fixed $\epsilon\in(0,1/2)$.
+
+\begin{theorem}\label{th:trials}
+Every such policy is accuracy-optimal under both hypotheses. If the statistician observes only correctness, the number of trials required is $\Theta(2^m m^3)$. If the statistician observes correctness and $\ind_{\{J=1\}}$, the best policy in this class needs $\Theta(m^2)$ trials. The lower bound in the latter assertion holds even when the whole index is observed.
+\end{theorem}
+\begin{proof}
+For fixed $y$, averaging correctness over $J$ gives $1/2+B\sum_i s_i y_i/(2m)$, independent of tie choices. Every signing attains the uniform optimum. The density $1+\chi_A$, \eqref{eq:signed} and \eqref{eq:coef} give the correctness probability difference
+\[
+ \Delta=\frac{|c_{m,2r+2}|}{2m}
+       =\frac{\binom{2r}{r}}{2m\,2^{4r}}
+       =\Theta(2^{-m/2}m^{-3/2}).
+\]
+The first data model produces Bernoulli probabilities $p_0=P(U)$ and $p_0+\Delta$. Cauchy--Schwarz gives $1/2\le p_0\le1/2+1/(2\sqrt m)$. Thresholding the sample mean gives $O_\epsilon(\Delta^{-2})$ trials by Hoeffding's inequality. The one-trial relative entropy in the direction $H_1$ to $H_0$ is at most $\Delta^2/[p_0(1-p_0)]$ by the chi-squared bound. Data processing to the final decision requires total relative entropy at least $(1-2\epsilon)\log((1-\epsilon)/\epsilon)>0$, proving the lower bound.
+
+On ties compare the two rules $B=\pm s_1 Y_1\chi_A(Y)$, identical off ties. Let $d_i$ be the alternative minus null conditional success probability at $J=i$. For these two rules the difference in $d_1$ equals $\E_0[\chi_A s_1Y_1(s_1Y_1\chi_A)\ind_{\rm tie}]=\tau$, where $\tau=\binom{m}{m/2}/2^m$. At least one rule thus has $|d_1|\ge\tau/2$. Use it on every trial; its choice may depend on the two known laws. A threshold test needs $O_\epsilon(\tau^{-2})$ observations with $J=1$. In $N$ trials the number of these is binomial with mean $N/m$ under either hypothesis. A binomial lower tail bound and $\tau=\Theta(m^{-1/2})$ give $N=O_\epsilon(m^2)$.
+
+For the converse let $z_i=s_iY_i$ under $U$. Write $g(z)=\operatorname{sign}(\sum z_i)$ with $g=0$ on ties, and let $t(z)$ be the conditional mean of $B$ on a tie, zero elsewhere. Up to the same signing factor at each coordinate,
+\[
+ 2d_i=\E_0\chi_A(z) z_i g(z)+\E_0\chi_A(z)z_i t(z).
+\]
+For the first term the degree is $|A|\pm1$. Symmetry makes all Fourier coefficients equal within a level; Parseval bounds the squared coefficient at degree $j$ by $1/\binom{m}{j}$. For $m\ge10$ the two degrees lie between $2$ and $m-2$. The sum of squares over $i$ is therefore $O(1/m)$; a larger absolute constant includes $m=6$.
+
+Conditional on a tie, $z$ has covariance matrix with diagonal $1$, off-diagonal $-1/(m-1)$, since $\sum z_i=0$ and the law is exchangeable. Its largest eigenvalue is $m/(m-1)$. For $w_i=\E_0[\chi_A(z)z_i t(z)\mid\mathrm{tie}]$, Cauchy--Schwarz along any Euclidean unit vector gives $\|w\|_2^2\le m/(m-1)$. Multiplication by $\tau^2=O(1/m)$ bounds the sum of squares of the second terms. Thus $\sum_i d_i^2=O(1/m)$.
+
+Under the null, $\E_0 z_i g(z)=\tau$: conditioning on the other $m-1$ signs gives $1/2$ if their sum is $\pm1$ and zero otherwise. The tie correction has modulus at most $\tau$. Hence every null conditional success probability lies in $[1/2,1/2+\tau]\subset[1/2,13/16]$. Its Bernoulli relative entropy from the corresponding alternative, in the direction used above, is $O(d_i^2)$. Averaging over uniform $J$ yields $O(m^{-2})$ per observation, even with full index labels. Product additivity and data processing give $N=\Omega_\epsilon(m^2)$.
+\end{proof}
+
+\section{Interpretation and checks}
+Direct access to the known parity needs only $O_\epsilon(1)$ trials: it is always positive under $H_1$ and fair under $H_0$. Theorem~\ref{th:trials} restricts the recorder to a policy that is optimal for a separate coordinate task. It permits access to the entire input and knowledge of $A$ when choosing a tie rule. Classical finite-message detection already permits designs tailored to a hypothesis test \cite{tsitsiklis}. The contribution here is the effect of a single label on testing subject to the stated accuracy constraint. Priority for this precise restriction and the antipodal criterion remains open. The accompanying exact enumeration checks the change in the first coordinate and the aggregate rates in finite dimensions. The asymptotic assertions have written proofs.
+\section*{Contributions}
+R. B. Rødgaard directed the research programme. AI systems assisted with mathematical exploration, proof development, computation, literature comparison and manuscript preparation. The reported verification was internal.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
