@@ -1,0 +1,69 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Restriction of random monotone maps]{Uniform stability under restriction for random monotone maps}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{finite poset, random expansion, induced embedding, total variation}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}A family of probability laws on monotone maps from finite posets to a fixed finite poset can be compared along every induced embedding. We prove that its largest total variation discrepancy bounds its distance to a single law on constant maps. The reverse estimate has a factor of two. Both coefficients are sharp already for random ideals. Calibrating the constant law by the singleton instead of optimizing it changes the sharp uniform coefficient.\end{abstract}
+\maketitle
+\section{Restriction of laws}
+Consistent random expansions are distributions on expansions of finite structures that agree under restriction along embeddings. This framework is classical \cite{akl,ps}. For random orders, the expanded relation orders all the vertices. Here each vertex is assigned a label in a fixed finite ordered set, and assignments must be isotone. We ask how far a roughly consistent system of such assignments can be from an exactly consistent one.
+\begin{definition}
+Fix a nonempty finite poset $S$. For every nonempty finite poset $P$, give its set of isotone maps $P\to S$ a probability $\mu_P$. One may take a skeleton and all its embeddings. An induced embedding $e:P\to Q$ preserves and reflects order. It induces restriction $e^*g=g\circ e$. For a probability $\nu$ on $S$, write $C_\nu(P)$ for the law of the constant map with label drawn from $\nu$. Set
+\begin{align}
+ \Delta&=\sup_{e:P\hookrightarrow Q}\TV(\mu_P,(e^*)_*\mu_Q),\\
+ D&=\inf_\nu\sup_P\TV(\mu_P,C_\nu(P)).
+\end{align}
+Here $\TV$ is the supremum of discrepancies on events, or half the sum of absolute mass differences.
+\end{definition}
+\begin{theorem}\label{t:main}
+The infimum is attained and $D\le\Delta\le 2D$. The exactly consistent laws are precisely the $C_\nu$. Both constants are optimal even for a two-element chain $S$.
+\end{theorem}
+\begin{proof}
+For any finite menu $P_1,\ldots,P_k$, take its ordinal sum $B$. In an ordinal sum every element in an earlier summand lies strictly below each element of a later summand. Stack $L$ copies of $B$ by ordinal sum and draw the random isotone map on this larger poset. Fix a linear extension of $S$, assigning integer ranks $0,\dots,|S|-1$. The maximum rank on each copy of $B$ is at most the minimum on the next. The sum of their rank spreads is thus at most $|S|-1$. Choose a copy uniformly and read one fixed position of $B$ there, with resulting label law $\nu_L$. Except on at most $(|S|-1)/L$ of the averaged mass the entire copy has this label. Coupling the restriction on its $P_i$ with this label therefore costs at most $(|S|-1)/L$ in total variation. Each restriction of the original larger law to any specified $P_i$ differs from $\mu_{P_i}$ by at most $\Delta$, so convexity gives
+\[
+ \TV(\mu_{P_i},C_{\nu_L}(P_i))\le\Delta+(|S|-1)/L.
+\]
+Compactness of the finite probability simplex supplies a subsequential limit valid for the whole menu. The closed sets defined by these constraints at tolerance $\Delta$ have the finite intersection property, hence a common point for all $P$. The objective defining $D$ is lower semicontinuous on the same simplex. Finally $C_\nu$ restricts exactly and total variation contracts under restriction. The triangle inequality along each embedding gives $\Delta\le 2D$.
+\end{proof}
+\section{Sharp examples and singleton calibration}
+Identify an ideal with the isotone binary labeling that puts the smaller label on included elements. Let $M_p$ give the full ideal mass $p$ and the empty ideal the balance. Change only the law on the two-element chain: give its nonempty proper ideal mass $\delta\in(0,1]$ and its empty ideal the rest. All other types have the empty ideal surely. Restricting to the lower singleton detects discrepancy $\delta$. Other nonisomorphisms compare a changed law with an unchanged one or compare unchanged laws, at cost at most $\delta$. Since an endpoint law misses all intermediate mass, $D=\Delta=\delta$.
+Alternatively assign $M_{1/2+d}$ to odd sizes and $M_{1/2-d}$ to even sizes, $0<d\le1/2$. The midpoint solves the uniform minimization and a singleton embeds in a two-element chain, giving $D=d$ and $\Delta=2d$.
+\begin{proposition}
+For binary ideals, fixing $s$ to the singleton's full probability gives $\sup_P\TV(\mu_P,M_s(P))\le 2\Delta$. No smaller universal factor works.
+\end{proposition}
+\begin{proof}
+At a minimizer $p$ the singleton term yields $|p-s|\le D$. Apply the triangle inequality and Theorem~\ref{t:main}. For sharpness let $r=1/2$ and $0<\delta\le1/2$. Use $M_r$ except on the singleton, where $s=r+\delta$, and the $n$-point antichain ($n\ge2$). Give the latter full mass $r-\delta(1-1/n)$, spread total mass $\delta$ uniformly on the subsets missing one point, and place the balance on the empty set. Each one-point marginal is $r$, and distance to $M_r$ is $\delta$. Restrictions along proper embeddings incident to just the exceptional antichain cost at most $\delta$ by contraction or comparison to $M_r$. Comparisons involving the singleton have discrepancy at most $\delta$, and all exceptional laws are invariant under automorphisms. Hence $\Delta=\delta$. On the antichain the full event alone differs from $M_s$ by $(2-1/n)\delta$.
+\end{proof}
+\section{Changing the comparison class}
+Give each site an independent success mark of probability $q\in(0,1)$ and include a site when it and every predecessor succeed. This is an ideal. Restriction to a down-set agrees by using the same marks. Conversely any retained point with $k>0$ omitted predecessors has its standalone inclusion probability multiplied by $q^k$, so agreement fails. Thus the full induced-embedding hypothesis has mathematical content. Finite menus of tests cannot by themselves certify a bound on all embeddings. Exact projectivity is an elementary instance of consistent expansion. The stability and calibration estimates compare a uniform defect across all sizes, a different quantity from size-cutoff discrepancy for random vertex orders \cite{akl}. Priority for these quantitative estimates remains undetermined.
+\section{What the support and the sampling law identify}
+Restriction of the \emph{set} of ideals is always onto the ideals of the induced subposet: every visible ideal extends by downward closure in the full poset. If the law on ideals is arbitrary, a prescribed visible law lifts by distributing each visible mass over its nonempty fiber. Consequently hidden order is unidentifiable from this experiment alone. In a calibrated chart the support of all ideals determines the relation $i\le j$ by the test that every ideal containing $j$ contains $i$; if the relation fails, the principal ideal of $j$ witnesses failure of the test.
+\begin{proposition}
+For a uniform ideal of an alternating fence on $n\ge3$ points, the absolute covariance of the two endpoint membership bits is $1/F_{n+2}^2$, where $F_0=0,F_1=1$ are Fibonacci numbers. Testing the joint endpoint law against independent endpoints with the same marginals at equal prior and error $1/3$ requires $\Theta(F_{n+2}^4)$ independent pairs.
+\end{proposition}
+\begin{proof}
+Complement the lower-level membership bits. The constraints now forbid adjacent ones, and the count table of endpoint settings is $A^{n-1}$ for $A=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$: each path transition adds one compatible bit. Its determinant has magnitude one and its entries sum to $Z=F_{n+2}$ by the Fibonacci recurrence. For a binary joint law its determinant is the covariance. Each endpoint marginal of a one is $p=F_n/Z\in[1/3,1/2]$. Relative to the independent product the four joint masses differ by alternating $\pm d$, $d=1/Z^2$. Their chi-square divergence from the product is $d^2/[p^2(1-p)^2]\le36d^2$. Relative entropy is bounded by chi-square and adds across independent trials; Pinsker bounds the variation for $M$ trials by $\sqrt{18M}d$. Constant testing advantage requires $M=\Omega(d^{-2})$. Thresholding the frequency of the $11$ cell at the midpoint of its two probabilities suffices with $O(d^{-2})$ trials by Chebyshev. The known path determinant also follows from the independent-set identity of Bencs \cite{bencs}.
+\end{proof}
+This last calculation assumes uniform sampling on a particular order. Its exponentially small covariance is compatible with the uniform restriction-defect theorem because these are different experiments.
+\section*{Reproducibility and contributions}
+The proofs above are written arguments. The accompanying Python check exercises finite examples and a counterexample using standard-library arithmetic. It supplies no independent or formal verification of the general statements.
+The formal supplement checks scalar endpoint-distance and common-parameter lemmas. The argument using arbitrarily many ordered blocks is written.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
