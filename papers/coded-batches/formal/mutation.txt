@@ -1,0 +1,11 @@
+Mutant.lean:80:39: error: tactic 'decide' proved that the proposition
+  False
+is false
+'C04Batch.mean_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C04Batch.walsh_table' depends on axioms: [propext]
+'C04Batch.walsh_at' depends on axioms: [propext, Quot.sound]
+'C04Batch.fourier_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C04Batch.envelope_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C04Batch.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C04Batch.stochastic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C04Batch.stochastic_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]

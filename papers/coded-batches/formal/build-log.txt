@@ -1,0 +1,26 @@
+Staged 1 private modules for project
+Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+BUILT BatchLaw
+@C04Batch.stochastic_bound : ∀ {S : Type u_1} {I : Type u_2} [inst : Fintype I] (r : S → ℕ) (v : ℕ → ℚ),
+  (∀ (j : ℕ), v j ≤ v (j + 1)) →
+    ∀ (l : List (C04Batch.Stage S I)),
+      (∀ a ∈ l, C04Batch.valid r a) →
+        ∀ (s : S),
+          C04Batch.envelope v (List.map C04Batch.Stage.holding l) (r s) ≤ C04Batch.actual (fun t => v (r t)) l s
+'C04Batch.stochastic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C04Batch.stochastic_attainment : ∀ {S : Type u_1} {I : Type u_2} [inst : Fintype I] (r : S → ℕ) (v : ℕ → ℚ)
+  (l : List (C04Batch.Stage S I)),
+  (∀ a ∈ l, C04Batch.valid r a) →
+    (∀ a ∈ l, ∀ (s : S), C04Batch.stay a.weights a.next r s = a.holding (r s)) →
+      ∀ (s : S), C04Batch.actual (fun t => v (r t)) l s = C04Batch.envelope v (List.map C04Batch.Stage.holding l) (r s)
+'C04Batch.stochastic_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+C04Batch.walsh_at : ∀ mask < 128, C04Batch.signedCount mask = C04Batch.expectedWalsh (C04Batch.weight7 mask)
+'C04Batch.walsh_at' depends on axioms: [propext, Quot.sound]
+C04Batch.mean_formulas : ∀ (n : ℕ),
+  C04Batch.codedMean n 0 = 3 - 7 * (19 / 35) ^ n + 7 * (11 / 35) ^ n - 3 * (1 / 5) ^ n ∧
+    C04Batch.codedMean n 1 = 3 - 3 * (19 / 35) ^ n + (11 / 35) ^ n ∧
+      C04Batch.codedMean n 2 = 3 - (19 / 35) ^ n ∧ C04Batch.codedMean n 3 = 3
+'C04Batch.mean_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REJECTED inserted false declaration rejected
+PASS 1 private modules and 4 final declaration audits

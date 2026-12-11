@@ -1,0 +1,19 @@
+{
+  "package": "project",
+  "profiles": {},
+  "endpoints": [
+    "BatchLaw"
+  ],
+  "declarations": [
+    "C04Batch.stochastic_bound",
+    "C04Batch.stochastic_attainment",
+    "C04Batch.walsh_at",
+    "C04Batch.mean_formulas"
+  ],
+  "mutation": {
+    "module": "BatchLaw",
+    "old": "theorem stochastic_bound ",
+    "new": "theorem rejected_control : False := by decide\n\ntheorem stochastic_bound ",
+    "description": "inserted false declaration rejected"
+  }
+}
