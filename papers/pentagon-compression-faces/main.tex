@@ -1,0 +1,48 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\title[Compression faces of a marked pentagon]{A four-domain obstruction to one-example compression on the pentagon}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{sample compression, concept class, exhaustive search, finite obstruction}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}For the ten concepts of the Warmuth pentagon, we test whether one labelled-example decoder can serve several prescribed four-point observation domains. Every triple of domains admits a common decoder, whereas no four do. A saturation reduction and a complete enumeration give a short finite counterexample to a local compatibility test.\end{abstract}
+\maketitle
+\section{A common decoder across domains}
+Let $X=\mathbb Z/5\mathbb Z$. The concept class $\mathcal C$ consists of all binary words with the pattern $1001$ on four successive cyclic positions. There are ten such words. The class and its compression properties have been studied by Darnstädt et al.\ \cite{ds} and Pálvölgyi and Tardos \cite{pt}. We retain the class and change the question by prescribing which collections of four-point domains must share their decoding rule.
+A labelled sample is $(D,c|_D)$ for $c\in\mathcal C$. Its possible messages are the empty message or one pair $(i,c(i))$ with $i\in D$. The decoder associates one word of $\{0,1\}^5$ to every message; it may output a word outside $\mathcal C$. Success means that for every sample at least one of its messages decodes to a word agreeing throughout $D$. The encoder can choose that message freely and supplies no auxiliary bits.
+\begin{theorem}
+A nonempty collection of four-point domains admits a common successful decoder if and only if it contains at most three domains.
+\end{theorem}
+\begin{proof}
+On each domain $D$, direct restriction of the ten concepts gives nine traces. For example, encode a word by $\sum_{i=0}^4 2^i c(i)$; the nine traces at mask $15$ are listed in the accompanying checker by masking all words that contain the defining pattern. Cyclic symmetry applies to every other face. There are exactly nine available message names on each face: the empty message and eight signed singletons. A fixed name can cover at most one trace. Hence all nine must cover distinct realizable traces, and each singleton prediction must agree with its sent bit. These conditions are also sufficient, by choosing the unique name whose prediction matches each trace.
+The following exhaustive recursion decides the finite constraint problem. Let $A_m$ consist of the faces where message name $m$ participates. Ignore empty $A_m$. Start its candidate set with the words agreeing with the label of $m$ if specified, and having an admissible projection onto every face in $A_m$. Choose an unassigned name with fewest candidates, breaking ties by the order empty, then increasing site and label. For each candidate $w$ assign it to $m$, removing from the list of each unassigned $m'$ all $u$ with $u|_F=w|_F$ for some $F\in A_m\cap A_{m'}$. Reject a branch upon exhausting a list. A complete assignment is a successful decoder by the saturation argument. Induction on the number of unassigned names shows that pruning removes precisely assignments already conflicting with a chosen word; traversing every remaining candidate therefore decides existence.
+The accompanying self-contained implementation, with all inputs given by these definitions, yields the complete counts
+\begin{center}
+\begin{tabular}{r|rrrrr}
+number of faces & 1 & 2 & 3 & 4 & 5\\
+collections tested &5&10&10&5&1\\
+collections feasible &5&10&10&0&0
+\end{tabular}
+\end{center}
+Every recorded successful assignment is also checked directly on each realizable sample. Negative instances are established by exhaustion; across all 31 searches there are 8,536 recursive calls. This completes the finite computational proof.
+\end{proof}
+The obstruction involves labeled messages and specified four-point domains. It does not give a lower bound growing with VC dimension or a result about arbitrary concept classes. Published labeled and unlabeled compression bounds for the pentagon concern different questions; priority for this particular compatibility test remains undetermined.
+\section*{Reproducibility and contributions}
+The exhaustive computation is a constituent of the finite proof. Its correctness requires both the saturation argument and faithful execution of the finite search. The code and expected output are provided; no independent or proof-assistant replay is claimed.
+Rico Brinch Rødgaard directed the research programme. AI assistance was extensive in exploration, proof development, computational checking, literature analysis and manuscript preparation. No independent specialist assessment is claimed.
+\input{references.tex}
+\end{document}
