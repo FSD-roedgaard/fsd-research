@@ -1,0 +1,38 @@
+{
+ "FrontierSegments": [
+  "FlagConvexity"
+ ],
+ "FlagConvexity": [
+  "FlagBlocks"
+ ],
+ "FlagBlocks": [
+  "Embedding"
+ ],
+ "Embedding": [
+  "SharpError"
+ ],
+ "SharpError": [
+  "ExactFrontier"
+ ],
+ "ExactFrontier": [
+  "PauliSharp"
+ ],
+ "PauliSharp": [
+  "Tradeoff"
+ ],
+ "Tradeoff": [
+  "OperationalFrontier"
+ ],
+ "OperationalFrontier": [
+  "BiasedQueries"
+ ],
+ "BiasedQueries": [
+  "OperatorFrontier"
+ ],
+ "OperatorFrontier": [
+  "SpectralTransport",
+  "QubitFrontierScalar"
+ ],
+ "SpectralTransport": [],
+ "QubitFrontierScalar": []
+}

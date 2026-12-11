@@ -1,0 +1,19 @@
+built SpectralTransport
+built QubitFrontierScalar
+built OperatorFrontier
+built BiasedQueries
+built OperationalFrontier
+built Tradeoff
+built PauliSharp
+built ExactFrontier
+built SharpError
+built Embedding
+built FlagBlocks
+built FlagConvexity
+built FrontierSegments
+Built all 13 modules from the published sources.
+'FiniteRecords.Flag.allSegments' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'FiniteRecords.sharpError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteRecords.finiteSharpCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
