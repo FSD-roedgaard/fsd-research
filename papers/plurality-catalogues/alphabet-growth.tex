@@ -1,0 +1,173 @@
+\appendix
+\section{Growth of the two cutoffs}\label{sec:growth}
+Write $M_H$ for the plurality on $H$, $\delta_n=1-\rho_{n,q}$ and $\delta=1-R$. Define
+\[
+ g(x)=\frac{1-e^{-x^2/2}}{x},\quad
+ e^{c^2/2}=1+c^2\ (c>0),\qquad \beta=g(c)=\frac{c}{1+c^2}.
+\]
+The derivative of $g$ has the sign of $1+x^2-e^{x^2/2}$, so $c$ uniquely maximizes it. The birthday limit for collision-free sampling is classical; unequal-probability repeat times are studied in \cite{birthday}. Here the finite-population normalization and all-population implication change the extremal question.
+
+\begin{theorem}\label{th:onset}
+For every integer $q\ge10^{60}$, $E(q)=q+1$. For all $q\ge2$, the tests through $q+1$ suffice when $n\le2q$.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{prop:pair} for necessity. An order $h$ is active if the balanced mean of $(M_H-1)/(h-1)$ equals $\delta_n$. If $n>q$, $h\le q$ is active, and all $h$-tests pass, their means saturate, and every supported column is balanced. To see strictness even when cells have size below $h$, consider the last transfer from $b,a$ with $b\ge a+2$ on the way to a balanced population. The number of collision-free $h$-sets increases by $(b-a-1)e_{h-2}$, where $e_{h-2}$ is the elementary symmetric polynomial of the other cell sizes, all positive at this last step. It is nonzero. Other plurality tails weakly improve by Lemma~\ref{lem:balanced}. Saturation also makes every $h$-set have the same expected plurality.
+
+For $q+1<n\le2q$ every balanced $j$-set with $j\ge q+1$ has plurality two, so some order at most $q+1$ is active. If it is below $q+1$, balanced support gives the result. If $q+1$ is active, passing lists of that size have mean plurality two, the pigeonhole minimum. A supported column with a triple of equal colours would contradict this on a list containing the triple. Larger lists pass. The cases $n\le q+1$ are immediate.
+
+For $n\ge2q$, conditional on $i$ distinct colours in balanced sampling without replacement, the repeat probability is at least $i/(3q)$, since $(\lfloor n/q\rfloor-1)/n\ge1/(3q)$. Taking $j=1+\lceil\sqrt{6q}\rceil$ gives $\delta_n\ge(1-e^{-1})/(\sqrt{6q}+1)>1/(4\sqrt q)$ for $q\ge400$. If $n\le q^{3/2}/4$, the balanced score deficit at $j\ge q+1$ is bounded by $(\lceil n/q\rceil-1)/q<n/q^2$. Thus an active order $h\le q$ forces balance and all larger sets pass.
+
+Now let $q\ge10^{60}$ and $n>q^{3/2}/4$. We first localize an active size. For $j\le3\sqrt q$, put $x=j/\sqrt q$. After $i<j$ distinct draws the repeat hazard $r_i$ lies between $(1-8/\sqrt q)i/q$ and $(1+24/q)i/q$: count the used-colour labels between $i(\lfloor n/q\rfloor-1)$ and $i(\lceil n/q\rceil-1)$ and divide by $n-i$. Summing $\log(1-r_i)$ gives
+\[
+ \big|\log\Prob(\text{no repeat})+x^2/2\big|\le100/\sqrt q.
+\]
+Indeed the hazard approximation sums to at most $36/\sqrt q$, the quadratic logarithm remainder is at most $2\sum r_i^2<40/\sqrt q$, and the diagonal rounding costs at most $1.5/\sqrt q$. A specified triple agrees with probability at most $2/q^2$, by sampling three labels in the balanced cells. Monochromatic triples bound the excess of $M_H-1$ over the indicator of a repeat. On $1/2\le x\le3$ it follows, using $|e^a-e^b|\le|a-b|$ for $a,b\le0$, that
+\[
+ \left|\frac{\sqrt q\,\E(M_H-1)}{j-1}-g(x)\right|\le400/\sqrt q.
+\]
+For $j$ nearest $1.6\sqrt q$, $g(1.6)>0.45$, while $g(1.25)<0.44$ and $g$ increases up to $1.25$. For $x<1/2$ the pair-count bound gives normalized deficit times $\sqrt q$ at most $1.01j/(2\sqrt q)<0.26$. For $3\sqrt q\le j\le q^{3/5}$ we have $\E(M_H-1)\le1+2j^3/q^2\le1+2q^{-1/5}$. For $j\ge q^{3/5}$, if $X_i$ counts colour $i$, then $\E2^{X_i}\le(1+\lceil n/q\rceil/n)^j\le e^{2j/q}$ by expanding in factorial moments without replacement. Thus $\E M_H\le\log_2 q+3j/q$, and the normalized deficit times $\sqrt q$ is at most $2q^{-1/20}+6/\sqrt q<0.01$ (use $\log_2 q\le q^{1/20}$). Hence
+\begin{equation}\label{eq:onsetactive}
+ 1.25\sqrt q<h<3\sqrt q,\qquad \delta_n\sqrt q>0.44 .
+\end{equation}
+In particular $h\le q$ and any passing catalogue has balanced support. The same estimates with independent uniform draws give
+\begin{equation}\label{eq:birthday}
+ \delta\sqrt q\longrightarrow\beta .
+\end{equation}
+Indeed in the bounded window the independent repeat hazards are exactly $i/q$, and the same tail bounds and uniform approximation show that the optimizing mesh converges in value to the maximum of $g$.
+
+Fix a putative failing $k$-set $A$, $k>q+1$. If $k>n/2$ then each balanced column has $(M_A-1)/(k-1)<3/q$, which suffices. Otherwise write $B=[n]\setminus A$. For $s=2,3$ complete any $s$ distinct anchors to a uniform $h$-set. Its catalogue-mean plurality is independent of the anchors. For a single column denote this completion mean by $F_s$. Anchor colours have type zero or one according as their capacity is the more or less frequent of the two adjacent capacities (ties arbitrary; with only one capacity use zero). Put $\epsilon_0=13/q\ge h/(n-s)$. On distinct anchor colours $F_s$ is a symmetric multilinear polynomial $P_s$ in the type indicators, specified by finite differences according to the number of type-one anchors. Its order-$i$ coefficient is at most $(2\epsilon_0)^i$ in modulus. Indeed transfer one unanchored label between paired cells of opposite types to interchange an anchor cell capacity and its partner. Use the same completion labels for every subset of $i$ transfers. The mixed difference vanishes unless all $i$ moved labels are drawn, probability at most $(h/(n-s))^i$; a single transfer changes the maximum by at most one. Common cells are plentiful, and a missing $i$th rare cell means the coefficient is unused and can be set to zero. The corresponding one-transfer estimate for any equality pattern differs from its all-common baseline by at most $s\epsilon_0$.
+
+Denote all-common completion means for distinct, paired and triple anchors by $C_D,C_P,C_T$, separately at each $s$. Write $I_{ij},I_{123}$ for the equality indicators. With $d=C_P-C_D$ at $s=2$, and $b=C_P-C_D$, $a=C_T-3C_P+2C_D$ at $s=3$,
+\begin{align*}
+ F_2&=P_2+d I_{12}+R_2,\\
+ F_3&=P_3+b\sum_{i<j}I_{ij}+a I_{123}+R_3,
+ \qquad |R_s|\le20\epsilon_0\sum_{i<j}I_{ij}.
+\end{align*}
+For distinct colours the remainder is zero; in other cases compare to the all-common pattern and use $|P_s-P_s(0)|\le(1+2\epsilon_0)^s-1\le7\epsilon_0$. Let $p_0=e^{-h^2/(2q)}$. The three baseline means differ from $2-p_0,2,3$ by at most $1000/\sqrt q$. For details, conditioning a uniform $(h-s)$-subset to avoid the anchors changes its expected maximum after inserting the anchors by at most $3h^2/n\le108/\sqrt q$. The no-repeat error in that background is at most $(100+9)/\sqrt q$, including the replacement of $h-s$ by $h$. The excess beyond multiplicity two has expectation at most $2h^3/q^2\le54/\sqrt q$. The background hits an anchor colour with probability $\le3h\lceil n/q\rceil/n\le12/\sqrt q$, with effect at most three. This proves the claimed bound and, by \eqref{eq:onsetactive}, $d>0.01$ and $a>0.07$.
+
+Sample $s$ ordered distinct labels in $A$ and $s$ in $B$, independently. Form the signed $2^s$-term difference over choices of inside or outside at each position. Its expectation for $F_s$ is zero by saturation. Terms missing one position cancel, including the cubic pair terms. Denote marked pair and triple agreement probabilities by $p,t$. A final exterior draw agrees with any specified colour with probability at most $u=\lceil n/q\rceil/(n-k-2)\le3/q$. Write $e=20\epsilon_0$, $m_i=(2\epsilon_0)^i$. The pair identity, whose main term is $d(p-2p_{AB}+p_{BB})$, gives
+\[
+ p\le\frac{2du+m_2+3eu}{d-e}\le8/q .
+\]
+For triples any term containing an exterior label has all-equal probability at most $u\max(p,u)$ by exposing that exterior label last. Across the eight terms each pair slot contributes at most $2p+6u$ in absolute expected pair indicators. Consequently
+\[
+ t\le7u\max(p,u)+\frac{m_3+3e(2p+6u)}{a}
+   \le400000/q^2 .
+\]
+Finally $\E[(M_A-2)_+^3]\le(k)_3t$ by counting ordered equal triples. Jensen's inequality and $(k)_3^{1/3}\le k-1$ bound the deficit by $1/(k-1)+t^{1/3}\le1/q+74/q^{2/3}<\delta_n$. This contradicts failure.
+\end{proof}
+\subsection{Stable recognition}
+For $z\ge1$ set $L(z)=[\lfloor z\rfloor+(z-\lfloor z\rfloor)^2]/z^2$, with $L(\infty)=0$. This function is continuous and strictly decreasing. For $x\ge v\ge0$, $t=\theta v$, put
+\begin{align}
+ B_0&=\exp[-(x^2-Lv^2)/2],\nonumber\\
+ \Phi(x,v,L,\theta)&=t-1+(t+2)e^{-t}-(1+t)e^{-t}B_0.\label{eq:Phi}
+\end{align}
+\begin{theorem}\label{th:limit}
+Let $\alpha_*$ be the supremum of $\alpha\ge1$ for which $\Phi(x,v,L(\alpha),\beta)\le\beta x$ for all $x\ge v\ge0$. Then $U(q)/q\to\alpha_*$ and
+\[
+  3.3843545\le\alpha_*\le3.3843546 .
+\]
+At the critical value the unique contact with $v>0$ occurs at $x=v\in(1.83,1.85)$.
+\end{theorem}
+\begin{proof}
+We first derive the sampling estimate behind the variational problem. Consider $k/q\to\gamma\in[1,\infty)$, with $\gamma$ finite. Give a $k$-mark any colour profile, designate a largest cell of size $M$, and set $\theta_q=M\sqrt q/k$. Draw $a$ marks without replacement and $j-a$ independent uniform exterior colours. Suppose $j/\sqrt q\to x>0$ and $a/\sqrt q\to v\le x$. If $\theta_q\to\theta<\infty$, the number $Y$ of sampled marks in the designated cell tends to $\operatorname{Poisson}(\theta v)$: its factorial moments are $(a)_r(M)_r/(k)_r$, with the degenerate zero-mean case following by Markov. Bounded second moments give uniform integrability. Exterior hits in this cell have mean $O(j/q)=o(1)$ and affect the maximum by at most their number.
+
+Given $Y=g$ fixed, the remaining mark draws are uniform in the other cells. The number of samples without a repeat is maximized by balanced counts on those $q-1$ colours, by the elementary symmetric polynomial transfer used above. Conditional on avoiding repeats and the special colour, the exterior collision-free probability is $(q-1-(a-g))_{j-a}/(q-1)^{j-a}$, independent of the distinct colours drawn. For the balanced remainder with counts $m_i$, interpolation between consecutive integer occupancies gives
+\[
+ \frac1q\sum_i(m_i)_2\ \longrightarrow \lfloor\gamma\rfloor(2\gamma-\lfloor\gamma\rfloor-1)
+ =\gamma^2(1-L(\gamma)).
+\]
+The graph joining equally coloured remaining marks has bounded maximum degree and $O(q)$ edges. For a sample of order $v\sqrt q$, the expected number of selected edges tends to $(1-L(\gamma))v^2/2$. Its factorial moments converge to powers of this number: configurations of $r$ vertex-disjoint edges give the leading term by uniform without-replacement sampling; for each overlapping pattern with $c'$ connected components and $v'$ vertices there are $O(q^{c'})$ placements, each with probability $O(q^{-v'/2})$. Any overlapping pair of distinct edges makes $v'>2c'$. The inclusion--exclusion upper and lower truncations then give the Poisson zero probability. The logarithm of the exterior product contributes $-(x^2-v^2)/2+o(1)$. Together the no-background-collision probability in the balanced case tends to $B_0$ with $L=L(\gamma)$.
+
+A collision in the background gives maximum at least $\max(2,Y)$, and otherwise at least $\max(1,Y)$. The lower bound for the mean maximum minus one is thus $1-\Prob(\text{no background collision},Y\le1)+\E(Y-2)_+$. Since $\E(\operatorname{Poisson}(t)-2)_+=t-2+(t+2)e^{-t}$, this yields \eqref{eq:Phi} as a lower limit. For a balanced remainder the estimate is an equality up to $o(1)$: every excess is bounded by the number of background monochromatic triples, of mean $O(j^3/q^2)$ by bounded capacities and independent exterior sampling. For fixed $v>0$ the lower estimate is uniform over all profiles in terms of the actual ratios $j/\sqrt q,a/\sqrt q,k/q,\theta_q$. On bounded parameters this follows by compactness. Along $\theta_q\to\infty$ use $\E(M_H-1)\ge aM/k-1$ and $\Phi=\theta_q a/\sqrt q-1+o(1)$. Thus averaging the estimate over arbitrary mixtures of profiles is valid. As a function of $t$ the derivative of $\Phi$ is $1-e^{-t}[1+(1-B_0)t]\ge0$ and the second derivative is $e^{-t}[B_0+(1-B_0)t]\ge0$.
+
+\emph{Upper limit.} Fix $\alpha>\alpha_*$ and set $l=\lceil\alpha q\rceil$. For large $q$, Theorem~\ref{th:onset} gives exact recognition at $l$. If stability failed for arbitrarily large $q$, the limiting program of Theorem~\ref{th:decide} would give, for each such fixed $q$, a mark of size $k>l$ with $\E(M-1)>(k-1)\delta$, all local scores passing against $R$, and independent uniform exterior colours. To use compact parameter sets even if $k/q$ diverges, first select a uniform $l$-subset of the mark. Its mean largest occupancy is at least $l\E M/k$ by sampling the original largest cell. Thus its scaled mean largest frequency is at least $\sqrt q\delta$. Subsampling $a$ marks from it gives a uniform $a$-subset of the original mark; adding independent exterior samples preserves every tested inequality. For any fixed $x\ge v>0$, take $j,a$ nearest $x\sqrt q,v\sqrt q$ with $a\le j$. The uniform lower estimate and Jensen's inequality, followed by \eqref{eq:birthday}, imply $\Phi(x,v,L(\alpha),\beta)\le\beta x$. At $v=0$ the condition is $g(x)\le\beta$. This contradicts the choice of $\alpha$.
+
+\emph{Lower limit.} Fix $1<\gamma<\alpha_*$ and $0<d<\gamma-1$. On $k$ marks, $k$ nearest $\gamma q$, give one cell a size chosen from the adjacent integers surrounding $1+(k-1)(\delta+q^{-2})$, with probabilities realizing that mean. Balance the other $q-1$ counts, permute the mark uniformly, and use independent uniform exterior colours. For large $q$ the designated cell is largest. The full mark strictly fails against $R$. We show every $2\le j\le(\gamma-d)q$ and every overlap $a$ pass, i.e. $\E(M_H-1)\le(j-1)\delta$. It suffices to exclude a failing subsequence.
+
+If $j=o(\sqrt q)$, a specified pair agrees with probability $O(1/q)$ in every overlap type, from the one $O(\sqrt q)$ cell, bounded remaining counts and exterior independence. Hence the mean excess is $O(j(j-1)/q)$, smaller than the permitted quantity. If $j/\sqrt q\to x\in(0,\infty)$ and $a/\sqrt q\to v>0$, the balanced sampling estimate is exact, with $\theta\to\beta$. Its value is strictly below $\beta x$, since $\Phi$ decreases strictly with $L$ at positive $v$ and some larger $\gamma'$ is feasible. Feasible multipliers form an initial interval, by the same monotonicity.
+
+If $a=o(\sqrt q)$ in this bounded positive window, the limit is the independent value $1-e^{-x^2/2}$, strictly below $\beta x$ unless $x=c$. To handle that equality, expand \eqref{eq:Phi} at $x=c$ and small $v$:
+\[
+ \Phi=1-p_0+\tfrac12p_0(\beta^2-L)v^2+O(v^3),\qquad p_0=e^{-c^2/2}.
+\]
+Feasibility of a larger $\gamma'$ therefore gives $L(\gamma)>\beta^2$. The agreement probability for two marks satisfies $q p_{AA}\to1-L(\gamma)+\beta^2<1$, by summing the second factorial counts of their balanced background and designated cell. For $a=0,1$ the expected maximum agrees exactly with the uniform experiment by colour symmetry of the exterior. For $2\le a=o(\sqrt q)$, let $F_0,F_1$ be the mean maxima after appending exterior colours to $a$ distinct marks and to a pattern with exactly one duplicate, respectively. Then $F_1-F_0\to p_0$: the exterior has no repeat with limiting probability $p_0$, its expected excess above two tends to zero, and it hits one of the $a$ colours with probability $O(aj/q)=o(1)$. If $J$ counts agreeing pairs in the $a$ positions, the mean is
+\[
+ F_0+(F_1-F_0)\E J+O(\E[J(J-1)]).
+\]
+Indeed a pattern differs from an all-distinct pattern by at most $J$ one-symbol changes, and each changes the maximum by at most one. Under the marked or the independent law the last error is $O(a^3/q^{3/2}+a^4/q^2)=o(a(a-1)/q)$: overlapping pairs require a monochromatic triple, while disjoint pairs have probability bounded by the square of the total ordered pair count divided by $(k)_4$. Since the independent expected pair count is $\binom a2/q$, the marked value is eventually strictly smaller. The exact independent reference passes for every finite $j$ by definition of $R$.
+
+Finally suppose $j/\sqrt q\to\infty$. Let $Y$ now include exterior hits on the special colour and let $M_b$ be the background maximum. For $j\le\sqrt q(\log q)^2$, $\E(M_b-2)_+=O(j^3/q^2)=o(1)$; for larger $j$, background marked counts are bounded and the expected exterior maximum is $O(\log q+j/q)$ by the exponential moment bound. Hence $\E M_b=o(j/\sqrt q)$. If $a<j/2$ then $M_H\le Y+M_b$ gives strict leading slack. If $a\ge j/2$, one has $\E(M_b-Y)_+=o(1)$. In the lower range use $\E(M_b-2)_++2\Prob(Y<2)$: the distinguished marked mean diverges and its hypergeometric variance is at most its mean. Above that range the marked mean exceeds $c_1(\log q)^2$ for some $c_1>0$. Its probability of a drop below half its mean is $e^{-\Omega((\log q)^2)}$, by exponential Markov applied to the negative moment generating function (sampling without replacement bounds that product by its independent-draw value, by the elementary symmetric mean inequality). The exterior maximum exceeds $c_1(\log q)^2/4$ with probability at most $q e^{O(1)}2^{-c_1(\log q)^2/4}$. Multiplying these probabilities by $O(q)$ still gives $o(1)$. In both mixed sizes the estimates hold. The exact difference between $(j-1)\delta$ and $\E Y-1$ is
+\[
+ (\delta-1/q)(j-a)+(1-\delta)(1-a/k)-a(k-1)/(kq^2),
+\]
+bounded below by a positive constant as $a\le(\gamma-d)q$. This handles the last scale. For fixed $q$ the construction on growing populations has vanishing local deficit as $\rho_{n,q}\to R$, with a fixed strict global gap. Sending $d\downarrow0$ and $\gamma\uparrow\alpha_*$ proves the lower limit.
+
+\emph{Evaluating the variational test.} Put $w=x-v$, $t=\beta v$. Test the sign of
+\[
+ F(v,w,L)=(1+\beta w)e^t-(2+t)+(1+t)e^{-[(1-L)v^2+2vw+w^2]/2}
+           =e^t(\beta x-\Phi).
+\]
+For $v\ge3$ or $w\ge9/4$, $(1+\beta w)e^t\ge2+t$, by monotonicity and the endpoint inequalities $e^{3\beta}>2+3\beta$, $9\beta/4>1$. For $v\le1/16$, the Poisson excess beyond two is at most $t^3/6$ and $\log(1+t)\ge t-t^2/2$; thus
+\[
+ \Phi\le1-e^{-x^2/2}+t^3/6-e^{-x^2/2}(L-\beta^2)v^2/2 .
+\]
+Throughout the stated bracket $L-\beta^2>0.07$. For $x\le12/5$ the negative quadratic dominates the cubic ($e^{-x^2/2}>1/20$), and $g(x)\le\beta$. For $x\ge12/5$ use $1+t^3/6<12\beta/5$. These estimates are strict when $v>0$.
+
+The finite certificate \texttt{cutoff\_interval.py} handles $1/16\le v\le3$, $0\le w\le9/4$. It brackets $c$ between 1.58520106524 and 1.58520106525 by the equation defining it. In arithmetic with outward rounding to multiples of $10^{-16}$ it bounds exponentials on $[-24,24]$ by reducing the argument by 32, summing the Taylor polynomial of degree 20 with error less than $2/21!$, then squaring five times. A box is accepted if direct interval evaluation of $F$ is positive or the first-order estimate about its midpoint using interval partial derivatives is positive. The checker verifies the lower endpoint by 1,889 boxes and finds $F<0$ at $v=91957/50000,w=0$ for the upper endpoint. Across this bracket 1,745 outside boxes and the preceding boundary estimates exclude contact except in $1.83<v<1.85$, $0\le w<0.003$ (and the independent boundary $v=0$). On that strip it verifies $F_w>0$ and, at $w=0$, $F_{vv}>0$ and opposite derivative signs at the two ends. The minimum there increases strictly and continuously with $L$, because $F_L$ is strictly positive on this compact interval. Thus the unique nontrivial critical contact has $w=0$. This completes the proof.
+\end{proof}
+\subsection{The slope above the limiting cutoff}
+Let $C(q,l)$ be the least constant with $d_n\le C(q,l)d_l$ at every population and catalogue. This concerns the loss in the bound at a fixed multiplier above $\alpha_*$.
+\begin{theorem}\label{th:slope}
+Fix $\alpha>\alpha_*$ and write $l=\lceil\alpha q\rceil$, $m_0=\lceil\alpha\rceil$, $L_*=L(\alpha_*)$, and
+\[
+ d(\gamma)=\beta\sqrt{(1-L(\gamma))/(1-L_*)}.
+\]
+Then $C(q,l)=1+B(\alpha)/\sqrt q+o(q^{-1/2})$, where
+\[
+ B(\alpha)=\max_{\gamma\in\{m_0,\infty\}}
+        \frac{1/\alpha-1/\gamma}{d(\gamma)-\beta}.
+\]
+Only $m_0=4$ can give a strictly larger value than $\gamma=\infty$.
+\end{theorem}
+\begin{proof}
+At the positive all-mark contact $x_0$ from Theorem~\ref{th:limit}, the margin
+$\Delta_0=\Phi(x_0,x_0,L(\alpha),\beta)-\beta x_0$ is strictly positive. Write $s_A=\E(M_A-1)/(|A|-1)$ and $b_q=\sqrt q\delta_n\le\sqrt q\delta$. If an untested $k$-list has $s_A\ge\delta_n$, first sample a uniform $l$-subset and then an $h$-subset, $h$ nearest $x_0\sqrt q$. The scaled mean largest-cell frequency at the intermediate size is at least $b_q$ by largest-cell sampling. The uniform sampling bound and Jensen from the previous proof apply to all $h$ draws marked. The function $\Phi(x_0,x_0,L(\alpha),b)-bx_0$ decreases in $b$, by its derivative $-x_0e^{-bx_0}[1+(1-B_0)bx_0]$. Thus the local deficit $H=d_l$ satisfies $H\sqrt q\ge\Delta_0/(2x_0)$ eventually, uniformly in $n,k$, whenever such a list exists. No exact balance of the input columns is needed.
+
+Write $G=d_n$. If $G>H$, take an attaining $k>l$ and let $s=s_A$. Expected maximum on a random $l$-subset is at least $l\E M_A/k$. Subtraction gives
+\begin{equation}\label{eq:slope-sampling}
+ 0<G-H\le (k-l)(1-s)/[k(l-1)].
+\end{equation}
+In particular the preceding margin gives a finite uniform slope $1+O(q^{-1/2})$. If $H\sqrt q\to\infty$, the scaled ratio excess $\sqrt q(G/H-1)$ tends to zero. Otherwise pass to a subsequence with $k/q\to\gamma\in[\alpha,\infty]$, $b_q\to b\le\beta$, and $s\sqrt q\to y$. Such subsequences exist because \eqref{eq:slope-sampling} gives bounded $s\sqrt q$ in this regime. We have $H\sqrt q\to y-b>0$. Every all-mark uniform $h$-subset has mean score deficit $s_H\le s$ after averaging over subsets. For $h/\sqrt q\to x>0$ the sampling lower bound yields $\Phi(x,x,L(\gamma),y)\le xy$. At $\gamma=\infty$, first sample any fixed $\lceil gq\rceil$-subset ($g>\alpha$), preserving the lower bound on its mean largest frequency, and send $g\to\infty$.
+
+The diagonal critical contact and nonnegativity of $F$ on the entire critical diagonal prove
+\[
+ \kappa=\frac{1-L_*}{\beta^2}
+ =\min_{t>0,\ e^t<2+t}\frac{2}{t^2}\log\frac{1+t}{2+t-e^t}.
+\]
+Indeed $F(v,0,L)\ge0$, with $t=\beta v$, is precisely the inequality against that logarithmic bound when its denominator is positive, and is automatic otherwise. Substituting $t=xy$ now shows $y\ge d(\gamma)$. From \eqref{eq:slope-sampling},
+\[
+ \limsup\sqrt q(G/H-1)
+   \le (1/\alpha-1/\gamma)/(d(\gamma)-\beta).
+\]
+This applies to near-maximizers of the uniform slope as well.
+
+For the converse fix finite $\gamma>\alpha$ and $D>d(\gamma)>\beta$. On $k=\lceil\gamma q\rceil$ marks take one cell of size $M$ nearest $Dk/\sqrt q$, balance the rest, and use independent uniform exterior colours. Write $p=M/k$. The full mark has $s_A=p-(1-p)/(k-1)$. We claim that the largest tested $s_H$ equals $p-(1+o(1))/(l-1)$ once $n\ge k+l$. At bounded positive scale $j/\sqrt q\to x$ with $a/\sqrt q\to v$ the sampling formula yields $\Phi(x,v,L(\gamma),D)<Dx$. For $v=0$ use $g(x)\le\beta<D$. Otherwise put $X=Dx/\beta$, $V=Dv/\beta$. The inequality
+\[
+ (\beta/D)^2[X^2-L(\gamma)V^2]<X^2-L_*V^2
+\]
+follows by comparing coefficients of $X^2-V^2$ and $V^2$, using $D>d(\gamma)$. Thus the subtraction in \eqref{eq:Phi} is strictly larger for the actual parameters than for $(X,V,L_*,\beta)$, while $t$ is unchanged. Feasibility at the critical value gives the claim on this scale with order $q^{-1/2}$ slack. At $j=o(\sqrt q)$ the pair bound again gives a smaller leading term. For $j/\sqrt q\to\infty$ and $a<j/2$, $\E M_H\le ap+(j-a)/q+o(j/\sqrt q)$ as before. For $a\ge j/2$ the previous proof gives the stronger additive bound $\E M_H=ap+(j-a)/q+o(1)$; its proof used only a bounded background marked count and fixed positive designated strength. Therefore
+\[
+ s_H\le p-\frac{1-p+(j-a)(p-1/q)-o(1)}{j-1}
+    \le p-\frac{1-o(1)}{l-1}.
+\]
+Equality to the stated precision comes from $a=j=l$. The subcases exhaust all subsequences and overlaps.
+
+Now let $n\to\infty$ at fixed $q$, giving $\delta_n\to\delta$, before sending $q\to\infty$. Since $(p-\delta)\sqrt q\to D-\beta>0$, use the full mark as a lower bound on the global score, and the preceding maximum for the local score. The resulting lower bound for $\liminf\sqrt q(C-1)$ is $(1/\alpha-1/\gamma)/(D-\beta)$. Send $D\downarrow d(\gamma)$ and take the supremum over finite $\gamma>\alpha$. Continuity includes the limiting endpoints.
+
+To evaluate the supremum put $z=1/\gamma$. Between consecutive integer endpoints $j\le\gamma\le j+1$, $1-L(\gamma)=2jz-j(j+1)z^2$. Its positive square root is concave in $z$. Thus the inequality $B[d(\gamma)-\beta]-(1/\alpha-z)\ge0$ for a positive $B$ follows from its endpoint values, including the truncated endpoint $\gamma=\alpha$. At integer endpoints $d(\gamma)$ is proportional to $\sqrt{1-z}$, again concave. Only $m_0,\infty$ remain. Rationalizing the two endpoint expressions shows that the finite one is as large precisely when
+\[
+ 1/\alpha\ge(1+\sqrt{1-1/m_0})(1-\sqrt{1-L_*}).
+\]
+For $m_0\ge5$ the right side exceeds $1/4$ by the certified interval in Theorem~\ref{th:limit}, while $1/\alpha<1/4$. This completes the evaluation.
+\end{proof}

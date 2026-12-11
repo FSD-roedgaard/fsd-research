@@ -1,0 +1,34 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{bachoc}
+Christine Bachoc and Gilles Z{\'e}mor, \emph{Bounds for binary codes relative
+  to pseudo-distances of $k$ points}, Advances in Mathematics of Communications
+  \textbf{4} (2010), 547--565.
+
+\bibitem{birthday}
+Michael Camarri and Jim Pitman, \emph{Limit distributions and random trees
+  derived from the birthday problem with unequal probabilities}, Electronic
+  Journal of Probability \textbf{5} (2000), no.~2, 1--18.
+
+\bibitem{resch}
+Nicolas Resch, Chen Yuan, and Yihan Zhang, \emph{Tight bounds on list-decodable
+  and list-recoverable zero-rate codes}, 16th Innovations in Theoretical
+  Computer Science Conference, LIPIcs, vol. 325, 2025, pp.~82:1--82:23.
+
+\bibitem{roth}
+Ron~M. Roth and Krishnamurthy Viswanathan, \emph{On the hardness of decoding
+  the {Gale--Berlekamp} code}, IEEE Transactions on Information Theory
+  \textbf{54} (2008), 1050--1060.
+
+\bibitem{tarski}
+Alfred Tarski, \emph{A decision method for elementary algebra and geometry},
+  RAND Corporation, 1948, Report R-109.
+
+\end{thebibliography}

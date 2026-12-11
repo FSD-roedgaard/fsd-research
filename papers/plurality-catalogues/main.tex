@@ -1,0 +1,262 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title[Local recognition of weighted plurality scores]{Local recognition of extremal weighted plurality scores}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{average radius, plurality, finite exchangeability, extremal combinatorics, local recognition}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+A probability distribution on colourings assigns each list of labels an expected plurality disagreement. We study how many list sizes must be tested to recognize the maximum possible minimum normalized disagreement. For each fixed alphabet we give an explicit uniform linear stability bound, a finite decision procedure for the least exact and stable cutoffs, and a counterexample to testing only through the alphabet size. The least exact cutoff equals $q+1$ for $q\ge10^{60}$, while the least stable cutoff divided by $q$ tends to a constant between 3.3843545 and 3.3843546. We give binary recognition and stability criteria, a sharp truncation inequality and a complexity distinction between recognizing the optimum and evaluating an arbitrary binary catalogue. Finite-alphabet examples distinguish exact and stable testing.
+\end{abstract}
+\maketitle
+\section{Lists, scores and the reference catalogue}
+Fix integers $q,n\ge2$. A catalogue is a probability law on maps $[n]\to[q]$. For a set $S$ of $k\ge2$ distinct labels, let $u_i$ be the number sent to symbol $i$ by a random map. Define
+\begin{equation}\label{eq:ref}
+ D(S)=\E(k-\max_i u_i),\quad z(S)=D(S)/(k-1),\quad
+ \rho_{n,q}=\max_{\rm catalogues}\min_S z(S).
+\end{equation}
+Real probabilities, zero weights and unused symbols are allowed. In coding language $D(S)/k$ is the weighted-coordinate average radius of this list: the closest consensus word chooses a plurality independently in each coordinate. Bachoc and Z\'emor give the binary statistic \cite{bachoc}. Resch, Yuan and Zhang analyze fixed list sizes and zero-rate list decoding and recovery \cite{resch}. Their weighted-list formulation also permits weights on the words; our list itself has uniform weights. The question here is whether inequalities at small orders force inequalities at all orders of the same catalogue, relative to a finite-population optimum.
+
+\begin{lemma}\label{lem:balanced}
+A random permutation of any fixed colouring with all cell sizes differing by at most one attains \eqref{eq:ref}. Its score at each order equals the largest possible mean score over all sets of that order.
+\end{lemma}
+\begin{proof}
+For a fixed population vector, draw a uniform $k$-set and let $M$ be its largest multiplicity. Write $F(v,t)=\sum_{i=0}^t\binom vi x^i$, including zero binomial coefficients. The count of sets with $M\le t$ is the coefficient of $x^k$ in $\prod_i F(v_i,t)$. Equalizing cells $U+1,V$ to $U,V+1$, $U>V$, changes the product of their factors by
+\[
+ x^{t+1}\bigl[\tbinom Ut F(V,t-1)-\tbinom Vt F(U,t-1)\bigr]
+\]
+for $t\ge1$, by Pascal's identity. Every coefficient is nonnegative because $\binom Ut\binom Vi\ge\binom Vt\binom Ui$ for $i<t$ (multiply the ratios of successive factors, or use zero binomials when $V<t$). At $t=0$ the factor is constant. Summing $\Prob(M\le t)$ for $t=0,\dots,k-1$ proves that balancing maximizes the mean disagreement. The balanced orbit realizes this mean on every set simultaneously; an arbitrary catalogue has its minimum at most its average at each order.
+\end{proof}
+
+The reciprocal $C=1/\min_S z(S)$, with $1/0=\infty$, is also an all-prior comparison of Bayes errors. For a random label with any distribution, a reader presented with one random colouring must predict its symbol or, in a separate task, the full label. Both tasks may use the same recorded side information, and the independent colouring is selected after the record. Conditional on the record, order posterior masses $p_1\ge\cdots\ge p_n$, $p_{n+1}=0$. The posterior is a mixture of uniform prefix laws with weights $k(p_k-p_{k+1})$. The label error is affine on this simplex and the expected symbol error is concave, since each symbol error is one minus a maximum of linear functions. On a uniform $k$-list the two errors are $(k-1)/k$ and $D(S)/k$. Thus label error is at most $C$ times symbol error, sharply by a constant record and a minimizing uniform list whenever finite. This operational calculation explains the factor $k-1$.
+
+\section{A uniform local stability theorem}
+Write $d_b=\max_{2\le |S|\le\min(b,n)}(\rho_{n,q}-z(S))_+$. Let $E(q)$ be the least $b\ge2$ such that $d_b=0$ forces $d_n=0$ for every $n$ and catalogue. Let $U(q)$ be the least $b\ge2$ admitting a function $\omega$ with $\omega(0)=0$, $\lim_{t\downarrow0}\omega(t)=0$, and $d_n\le\omega(d_b)$ uniformly in $n$ and the catalogue. The function may depend on $q$ and $b$.
+
+For a probability vector $p$ on $q$ colours, put $f_j(p)=\E[(j-\max_i X_i)/(j-1)]$ for $X\sim\mathrm{Multinomial}(j,p)$. Let $u$ be uniform, $s=1-1/q$, and $R=\inf_{j\ge2} f_j(u)$.
+
+\begin{theorem}\label{th:large}
+Choose $h$ minimizing $f_j(u)$ over $3\le j\le(2q-1)^2$. Then $R=f_h(u)$, $\Delta=s-R>0$. With
+\begin{equation}
+ c=\frac{h}{2q^{h-2}},\quad A=\max\{1,(2c\Delta)^{-1}\},\quad
+ B=\max\left\{h,\left\lceil\frac{2A\binom h2}{\Delta}\right\rceil\right\},
+\end{equation}
+one has $d_n\le A d_B$ for every $n$. In particular $E(q)\le U(q)\le B$.
+\end{theorem}
+\begin{proof}
+For uniform draws, $\E\|X-ju\|^2=js$; the projection of each coordinate basis vector perpendicular to the constant vector has norm $\sqrt{s}$. Hence $\E\max X_i\le j/q+s\sqrt j$ and $f_j(u)\ge s\sqrt j/(\sqrt j+1)$. The three possible occupancy patterns at $j=3$ give $f_3(u)=s-s/(2q)$, while $f_2(u)=s$. Thus the stated range contains a minimizer. Independent uniform colours on every label give $\rho_{n,q}\ge R$ for every $n$.
+
+For $d=\max_i p_i-1/q$, we claim
+\begin{equation}\label{eq:curve}
+  f_h(p)\le R-c d^2.
+\end{equation}
+Averaging any two coordinates of $p$ increases $\Prob(\max X_i\le t)$ for each $t$. Indeed, condition on the counts outside the pair and its total $m$. If all other counts pass, the event for that pair is a binomial count in $[m-t,t]$. A nontrivial such interval is symmetric. Its derivative in the binomial parameter $x$ is $m$ times the difference between the binomial $(m-1,x)$ masses at $m-t-1$ and $t$, hence is nonpositive for $x\ge1/2$. The full and empty intervals are constant. Iterating largest/smallest averaging converges to uniform, since each step reduces squared distance by half the squared range. Every tail of $\max X_i$ is therefore minimized at $u$. The last tail, $\sum_i p_i^h$, exceeds its uniform value by at least $h(h-1)q^{2-h}d^2/2$. Taylor's formula at $1/q$ gives this remainder on a maximal coordinate and convexity supplies the tangent bound on all others. The linear terms sum to zero. Summing the tails and dividing by $h-1$ yields \eqref{eq:curve}.
+
+For a fixed column on a $k$-list take its empirical $p$. Its score is at least $s-d$. The inequality $d\le\Delta/2+d^2/(2\Delta)$ and \eqref{eq:curve} give a lower bound $s-\Delta/2-A(R-f_h(p))$. On averaging over the catalogue, $\E f_h(p)$ is within $\binom h2/k$ of the mean $h$-subset score: couple draws with and without replacement, and use that the score ranges from zero to one. For $k\ge B$ this gives
+\[
+ z(S)\ge s-\Delta/2-A\big(R-\rho_{n,q}+d_B+\tbinom h2/k\big)
+       \ge\rho_{n,q}-A d_B .
+\]
+Here $A\ge1$ and $\rho_{n,q}\ge R$. Smaller lists are tested. The same coupling on the whole population gives $R\le \rho_{n,q}\le R+\binom h2/n$ for $n\ge h$, since $f_h(p)\le R$ for every population profile.
+\end{proof}
+
+\begin{proposition}\label{prop:pair}
+$E(q)\ge q+1$ for every $q\ge2$.
+\end{proposition}
+\begin{proof}
+On $n=q+1$ labels a balanced column has a single repeated pair. Its uniformly permuted law has score $1-j/[q(q+1)]$ at order $j$, since a $j$-set contains the pair with probability $j(j-1)/[q(q+1)]$. Its minimum is $1-1/q$ by Lemma~\ref{lem:balanced}. Dilute this law by using a constant column with probability $1/q^2$. Scores decrease with $j$, equal $1-1/q$ at $j=q$ and fall strictly below it at $j=q+1$.
+\end{proof}
+
+\begin{theorem}\label{th:decide}
+$E(q)$ and $U(q)$ are computable functions of the integer $q$.
+\end{theorem}
+\begin{proof}
+It suffices to decide each $L=2,\dots,B$. Some active size of the balanced orbit is at most $B$: in the proof of Theorem~\ref{th:large}, $d_B=0$ and the last bound is strict at $k>B$. For $n\ge B$ its scores through $B$ are rational in $n$ on each residue class modulo $q$, by multivariate hypergeometric sampling. The minimum is piecewise rational with effectively isolable endpoints.
+
+If exact recognition fails, Theorem~\ref{th:large} supplies a failing set of size $L<k\le B$. Mark it and randomly permute within it and its complement. This preserves its score and every local pass. For fixed $n$, enumerate all colour count profiles inside and outside the mark. A probability weight for each such pair is an unknown. For each local order $j\le L$ and overlap $a$ use a hypergeometric sample of $a$ marks and $j-a$ exterior labels. Passing the resulting finite inequalities and strictly failing the marked test is a rational linear feasibility problem.
+
+For $n\ge qB$, if no order through $L$ is active in the balanced orbit, a small dilution by a constant column passes all those orders and lowers an active score because $R>0$. Otherwise take an active order $h_n\le L$. Every local test passes only if the mean at $h_n$ is the optimum, forcing each supported column to be balanced. Indeed transferring from a largest cell $b$ to a smallest $a\le b-2$ strictly improves the nonunanimity count by $\binom{b-1}{h_n-1}-\binom a{h_n-1}>0$, since $b\ge h_n$. All other maximum-occupancy tails weakly improve by Lemma~\ref{lem:balanced}. Population sizes $M_i$ are now fixed up to permutation. Marked profiles $v$ of size $k$ specify the exterior as $M-v$. For sufficiently large $n$, all such profiles and all overlaps occur. Thus with $n=qm+d$ each entry of the finite feasibility problem is rational in $m$. Clear positive denominators. Real quantifier elimination in the weight variables, followed by univariate root isolation, decides which real $m$ work, then whether any interval or point contains an integer \cite{tarski}. Finitely many remaining populations use the direct finite program. This decides exact recognition.
+
+Assume $L$ passes exact recognition. Along an unbounded sequence of populations an active size through $L$ must recur, by the dilution argument. Balanced sampling there converges to the uniform multinomial law, so some $h'\le L$ satisfies $f_{h'}(u)=R$. For each $L<k\le B$ test another finite linear program: assign weights to marked profiles of size $k$; use independent uniform exterior colours for all local overlap tests, impose local scores at least $R$, and demand marked score strictly below $R$. A feasible distribution produces actual catalogues at increasing $n$ by the described random exterior assignment. Since $\rho_{n,q}\to R$, their local deficits tend to zero with a persistent marked deficit.
+
+Conversely, failure of any vanishing modulus gives a sequence with $d_L\to0$ and $d_n\ge\epsilon>0$. By Theorem~\ref{th:large} there is a mark of some fixed $k\le B$ on a subsequence with deficit at least $\epsilon/A$. Necessarily $k>L$ eventually. A bounded subsequence of populations would yield an exact counterexample by compactness. For $n\to\infty$, symmetrize respecting the mark. Apply the sampling coupling to all $h'$-subsets. The population frequency vector $p$ of the random column then satisfies $\E f_{h'}(p)\ge R-o(1)$. Inequality~\eqref{eq:curve} holds with $h'$ in place of $h$, since its proof uses only the minimizing property. Hence $\max_i p_i-1/q\to0$ in probability. Each coordinate converges to $1/q$, also after deleting the bounded mark. Conditional on a column, the exterior sample differs in total variation from independent uniform colours by at most the collision bound plus $j$ times the one-colour total variation distance. Its mean tends to zero, without requiring independence from the mark. Take a convergent subsequence of the distributions of the finite marked profile. It satisfies the limiting program and its marked score is strictly below $R$. This proves equivalence; in the absence of counterexamples the supremum of global deficits with $d_L\le t$ tends to zero. The finite programs decide stable recognition without an efficiency assertion.
+\end{proof}
+\section{Binary lists}
+Set $M=2\lceil n/2\rceil$, $h=(M-1)/M$ and $p_*=1/(2h)$. Let $p_{ab}$ denote the probability of different colours on $a,b$. Augment the catalogue with a constant column selected with probability $1/M$, using the original catalogue otherwise.
+
+\begin{theorem}\label{th:binary}
+For $q=2$, $n\ge5$, one has $\rho_{n,2}=3/(8h)$. A catalogue is optimal precisely when all $p_{ab}=p_*$ and the following two augmented probabilities are each at least $1/16$ on every applicable set: unanimity on four labels, and unanimity or a tie on six labels. For $5\le n\le16$ the pair condition suffices.
+\end{theorem}
+\begin{proof}
+A cut with $j$ positive signs splits a uniform triple with probability $3j(n-j)/[n(n-1)]\le3/(4h)$. Its score on a triple is half the split indicator. Equality of the average forces balance of all positive columns. Attaining the resulting bound at every triple requires constant triple sums $p_{ab}+p_{ac}+p_{bc}=3/(2h)$, since a split separates two pairs. For $c\ne d$, any two of the numbers $p_{ic}-p_{id}$ for $i\notin\{c,d\}$ sum to zero. There are at least three; all vanish, giving constant pair probabilities and the asserted value.
+
+Under that pair condition, augmented signs have pair products of mean zero. On $k$ labels let $U$ be their absolute sum. Then $\E U^2=k$ and $2hD(S)=k-\E U$. Thus the required list bound is $4\E U\le k+3$. For odd $k$, $(U-1)(U-3)\ge0$ proves it. For $k\ge9$ use $\sqrt{k}\le(k+3)/4$. At $k=2$ use $2U\le U^2$, and at eight use $(U-2)(U-4)\ge0$. At four and six the exact pointwise identities are
+\[
+ 2U=U^2-8\ind_{\{U=4\}},\qquad
+ 6U=U^2+8-8\ind_{\{U\in\{0,6\}\}},
+\]
+respectively. These give exactly the two event tests.
+
+For attainment use a uniform balanced cut on $M=2m$ labels and restrict it to the $n$ labels. It separates each pair with probability $p_*$. For $M\le16$ the augmentation alone meets both event bounds. Otherwise $m\ge9$. The unaugmented four-label unanimity probability is $(m-2)(m-3)/[2(2m-1)(2m-3)]>1/16$, since $4m^2-32m+45>0$. The six-label tie probability is $20(m)_3^2/(2m)_6\ge20(7/18)^6>1/16$, using falling factorial notation. Augmentation preserves the required lower bounds.
+\end{proof}
+
+\begin{proposition}\label{prop:binforward}
+Let $\delta=2h\max_{a\ne b}(p_*-p_{ab})_+$ and let $u_4,u_6$ be the maximal positive shortfalls from the two augmented event bounds (zero for an absent size). Put $b=\max(2\delta+4u_4/3,\delta+4u_6/15)$. Then every score satisfies $z(S)\ge (3/8-b/2)/h$.
+\end{proposition}
+\begin{proof}
+Without exact pair calibration, $V=\E U^2\le k+k(k-1)\delta$. We need $\E U\le(k+3)/4+(k-1)b$. At $k=4,6$ insert the lower bounds for the event probabilities into the two identities in Theorem~\ref{th:binary}. The respective excess divided by $k-1$ is at most $2\delta+4u_4/3$ and $\delta+4u_6/15$. At $k=2$ it is at most $\delta$; at odd $k\le7$ the odd quadratic gives at most $k\delta/4$; at eight the even quadratic gives at most $8\delta/6$. For $k\ge9$, use $a=(k+3)/4\ge\sqrt k$ and $\sqrt V\le a+(V-a^2)/(2a)$ to obtain excess per $k-1$ at most $2k\delta/(k+3)$. Every bound is at most $b$.
+\end{proof}
+
+Two-sided stability of pair separation fails uniformly in $n$. Give $n-1$ labels independent fair signs and set the last sign to the negative of the first. On sets containing the marked pair the two signs cancel. Adding two independent fair signs to a sum cannot decrease its expected absolute value, by conditional Jensen. For independent signs the proof of Theorem~\ref{th:binary} gives $4\E U\le k+3$ directly, since the relevant probabilities are $1/8$ and $11/32$. Thus $\min z\ge3/8$, with equality on an independent triple. The relative deficit $1-\min z/\rho_{n,2}=1/M$ tends to zero while $p_{1n}=1$.
+
+\begin{proposition}\label{prop:design}
+For $M=2^d\ge8$ and $n=M$ or $M-1$, the least number of positive-mass binary cuts in an optimum is $M-1$. For all $n\ge5$ and $0<\epsilon\le1$, equal-weight samples of $O(\epsilon^{-2}\log n)$ binary cuts can achieve $\min z\ge\rho_{n,2}/(1+\epsilon)$.
+\end{proposition}
+\begin{proof}
+On $\mathbb F_2^d$ use the nonzero linear characters at equal weights. With the zero character added, one has the uniform character model. Orthogonality gives zero pair correlations. On four distinct points the unanimity probability is $2^{-r}$ where $r$ is the rank of their differences, at most three. On six points with $r\le4$ it is at least $1/16$. With $r=5$, translate one point to zero; the signs on the remaining five points are independent fair signs. Counting among their $2^5$ possibilities gives a tie on $\binom53=10$ of them. Thus Theorem~\ref{th:binary} applies, also after deletion of one point. Conversely the Gram matrix of the signs in any optimum has diagonal one and off-diagonal $-1/(M-1)$ by pair calibration. It has rank $M-1$ for either $n$. Each supported cut contributes a rank-one matrix.
+
+For the approximation, sample $t$ cuts independently from the balanced optimum. For sets of orders at most $63$, the chance that any empirical score is below its mean by $u=\epsilon\rho_{n,2}/(1+\epsilon)$ is at most $63n^{63}e^{-2tu^2}$ by Hoeffding's inequality. The probability of any empirical pair product exceeding its true mean by $1/32$ is at most $\binom n2 e^{-t/2048}$. The sum is below one for $t=O(\epsilon^{-2}\log n)$. On the resulting event, augmented pair correlations are at most $1/32$. For $k\ge64$, $\E U/k\le\sqrt{1/k+1/32}<1/4$, which gives the optimum score bound there. Finally, finite $C$ already requires distinct answer strings on all labels, hence at least $\lceil\log_2 n\rceil$ binary cuts.
+\end{proof}
+
+\section{Truncation and threshold complexity}
+\begin{theorem}
+Let $C_r=1/\min_{2\le|S|\le r}z(S)$. For $2\le r\le n$,
+\[
+ C_r\le C\le \frac{r(n-1)}{n(r-1)}C_r .
+\]
+The factor is attained at every $n,r$. The same inequality holds when lists are required to contain at most one representative of each of $n$ target classes.
+\end{theorem}
+\begin{proof}
+On a $k$-list $S$ with $k>r$ take a uniform $r$-subset $T$. Using the consensus chosen on $S$ to score $T$ gives mean disagreement $(r/k)D(S)$; optimizing the consensus on $T$ can only decrease it. Some $T$ has $D(T)\le(r/k)D(S)$, and every subset of an admissible list is admissible. Thus the inflation factor for that $k$ is at most $r(k-1)/[k(r-1)]$, increasing in $k$. Equal weights on the binary questions testing each of $n$ singleton labels give $D(S)=|S|/n$ for every $|S|\ge2$, attaining equality.
+\end{proof}
+
+\begin{theorem}
+Given an explicit rational weighted binary catalogue on distinct labels and a rational $c>0$, deciding $C\ge c$ is NP-complete. A deterministic fully polynomial multiplicative approximation scheme for its finite coefficients would imply $\mathrm P=\mathrm{NP}$.
+\end{theorem}
+\begin{proof}
+A list certifies the inequality in polynomial time, including infinite $C$. Reduce from the NP-complete sign-switching problem of Roth and Viswanathan \cite{roth}: given an $m\times m$ sign matrix $A$ and integer $K$, decide whether $\max_{x,y\in\{\pm1\}^m}x^TAy\ge K$. The maximum is at least $m$ by choosing $y$ equal to any row and optimizing $x$; it is at most $m^2$. Trivial cases can be decided before the reduction. Assume $m\ge3$ and $m<K\le m^2$.
+
+Use $2m$ separately named labels $A_i,-A_i$ for the rows. Assign each original coordinate question raw mass two, and each singleton indicator raw mass $K-m$. Let $W=2m+2m(K-m)$ be the total. For $k\ge2$ selected labels, singleton columns contribute exactly $(K-m)k$ to raw disagreement. The other columns contribute twice the minimum sum of Hamming distances to a sign centre $y$. Consequently $C\ge W/K$ exactly when some $y$ and some list of size at least two have
+\[
+  \sum_{v\in S} [m-2d_H(v,y)]\ge K .
+\]
+The paired scores at a given $y$ are $\pm A_i\cdot y$. Gathering positive scores maximizes their sum, and a sum reaching $K>m$ needs at least two terms. This proves the reduction. The singleton masses guarantee finite coefficients. In a no-instance every list has integer raw cost at least $K(k-1)+1$, giving $C\le W/[K+1/(2m-1)]$. With $\epsilon=1/[8K(2m-1)]$, even two-sided factor $1+\epsilon$ estimates separate the yes- and no-intervals. All integer sizes and $1/\epsilon$ are polynomial in the input dimension. This hardness concerns evaluating an arbitrary catalogue; the binary optimality criterion requires only lists through six.
+\end{proof}
+\section{Three and four colours}
+\begin{theorem}\label{th:small}
+$(E(3),U(3))=(12,16)$ and $(E(4),U(4))=(21,22)$. At the displayed stable cutoffs one may take linear moduli $(5/2)\eta$ and $(11/5)\eta$, respectively.
+\end{theorem}
+We give a computer-assisted proof. The rational basis tables, finite enumerations and short verification programs in the supplement specify all the finite sign tests. In binomial expressions a coefficient is zero outside its admissible range.
+
+\begin{proof}
+Write $c(v)=k-\max_i v_i$ for a profile $v$ on $k$ labels. Let $f(v)$ be its mean four-score over a random four-subset. For $k\ge4$ one has
+\begin{equation}\label{eq:fourmean}
+ 3 f(v)=2-\frac{(k-3)\sum_i\binom{v_i}3
+ -2\sum_i\binom{v_i}4-P(v)}{\binom k4},
+\end{equation}
+where $P(v)=0$ for three colours and $P(v)=\prod_i v_i$ for four. Indeed four-set plurality is two plus the number of monochromatic triples, less twice the unanimity indicator and less the all-distinct indicator. Each monochromatic triple has $k-3$ completions.
+
+\emph{Uniform tail and reference.} The following constants specify integer tests. Here $T$ is the proposed stable cutoff, $l$ a terminal order, and $a$ the slope.
+\[
+\begin{array}{c|rrrr}
+q&T&l&a&R_0\\\hline
+3&16&28&5/2&44/81\\
+4&22&40&11/5&5/8
+\end{array}
+\]
+For each $T<k\le l$ enumerate all sorted nonnegative $q$-tuples of sum $k$. Direct substitution of \eqref{eq:fourmean} verifies
+\begin{equation}\label{eq:robtail}
+ \frac{c(v)}{k-1}\ge a(f(v)-R_0)+b_k,\quad
+ b_k=R_0\ (k<l),\qquad b_l=lR_0/(l-1).
+\end{equation}
+There are 661 and 6,413 tuples, respectively. For the balanced global vector $M$, the score at order $k$ is $\sum_{|v|=k}c(v)\prod_i\binom{M_i}{v_i}/[(k-1)\binom nk]$. For $2\le k\le T$ this is at least $f(M)$ when $n\ge\max(k,4)$ for $q=3$, or $n\ge\max(k,7)$ for $q=4$. To verify all populations, write $n=qm+d$, clear the positive factor $3(k-1)\binom nk\binom n4$, and obtain a polynomial of degree at most $k+4$ in $m$. Check the small admissible $m$ and the first $k+5$ forward-difference coefficients at $m=6$ (three colours) or $m=8$ (four). Nonnegativity implies the conclusion for every larger integer by Newton's expansion. These loops are in \texttt{ternary\_reference.py} and \texttt{four\_moments.py}. For three colours $f(M)\ge R_0$ for $n\ge6$: the same test after clearing $243\binom n4$ has degree four at base $m=2$; $n=4,5$ follow directly. For four colours $f(M)\ge R_0$ for $n\ge4$ by Lemma~\ref{lem:balanced}, since the four-score for independent uniform colours is $5/8$. Consequently averaging \eqref{eq:robtail} over the balanced orbit proves the same short-list lower bound $f(M)$ through $l$, with $l f(M)/(l-1)$ at $l$, since $a\ge l/(l-1)$. For $k>l$ a uniform $l$-subset has mean unnormalized disagreement at most $lD(S)/k$, by the consensus argument. Thus all larger scores pass. Four is active for $n\ge4$ at $q=3$ and for $n\ge7$ at $q=4$. Smaller exceptional populations have $n\le T$; the reference there is the direct minimum. In all cases with $n>T$ we have $\rho_{n,q}=f(M)\to R_0$ and $\rho_{n,q}\ge R_0$.
+
+If all tests through $T$ pass within $\eta$, the mean of $f(v)$ on each $k$-set is at least $\rho_{n,q}-\eta$. Equation~\eqref{eq:robtail} gives $z(S)\ge\rho_{n,q}-a\eta$ up to $l$, with $l\rho_{n,q}/(l-1)-a\eta$ at $l$. The same random restriction then handles $k>l$ (a nonpositive lower bound is automatic). This proves both stable upper bounds.
+
+\emph{Exact tests.} We must recover the untested sizes $k=13,14,15,16$ at $q=3$, and $k=22$ at $q=4$. The four-tests pass exactly, so their average equals the balanced maximum. As in Theorem~\ref{th:decide}, strict improvement in the unanimity count under equalization forces balance, since the largest cell has at least four labels. Every four-set has score $f(M)$. Fix a $k$-set. In the following moment constraints on its profile $v$, reorder global colours with the $d$ larger cells first. If $t$ labels in the marked set have colour-count vector $b$ of size $r$, the number of $r$-subsets of that vector is $\prod_i\binom{v_i}{b_i}$. Define
+\[
+ C_r(b)=\sum_{|w|=4-r}(\max_i(b_i+w_i)-2)
+                  \prod_i\binom{M_i-b_i}{w_i}.
+\]
+Only feasible $b$ contribute. Summing $C_r(b)$ over the $r$-subsets in the mark counts all completions to four-sets with their plurality minus two. Its expectation equals $\binom kr\binom{n-r}{4-r}(2-3f(M))$ by the common four-score. Thus all these expected statistics match the uniform balanced orbit. At $r=1$, when $d>0$, the difference between the two singleton completions is positive. For $q=3$ the difference is $(m-1)(n-m-2)$. For $q=4$ use the displayed formula, a polynomial of degree at most three; \texttt{four\_exact.py} verifies a positive value at $m=5$ and nonnegative forward differences through degree three for $d=1,2,3$. Hence the marked count in the $d$ large cells has the balanced expectation $kd(m+1)/n$.
+
+For $q=4$ use the features $a(v)$ consisting of one, that large-cell count if applicable, and the completion sums for $r=2,4$ centered by subtracting $C_r(0,0,0,r)\binom kr$. For $q=3$ the features are one, the large-cell count when applicable, and
+\begin{align*}
+ &\sum_i (M_i-2)(n-M_i-2)\binom{v_i}2,\\
+ &(k-2)\sum_i(M_i-2)\binom{v_i}2+\sum_i(n-2M_i)\binom{v_i}3,\\
+ &(k-3)\sum_i\binom{v_i}3-2\sum_i\binom{v_i}4 .
+\end{align*}
+These are the $r=2,3,4$ sums just computed: expanding \eqref{eq:fourmean} over completions gives the listed expressions, with the $r=2$ sum also containing $(k-1)\sum_i v_i\binom{M_i-1}2$, whose mean is fixed by the singleton statistic. To see the coefficients, count monochromatic triples and fours containing each type of anchor. A monochromatic triple $T$ in a four-set has $n-3$ choices for the fourth point; if $s$ marked points of $T$ are chosen first, the number of ways to choose them is $\binom{|T\cap S|}s$. A monochromatic four has the same counts with weight $-2$. Collecting the coefficients of $\binom{v_i}{j}$ gives the displayed rows. The supplement checks these expansions against direct completion counts for 1,406 small configurations. The target mean $t$ is obtained by replacing each $\binom{v_i}{j}$ by $\binom kj\binom{M_i}{j}/\binom nj$; alternatively use the global completion sums above.
+
+The basis files supply square matrices with rows $a(v)$ at specified profiles. Solve $Ay=c$ at those rows, with right hand side the raw costs $c(v)$. A certificate is a nonsingular matrix satisfying
+\begin{equation}\label{eq:dual}
+ c(v)+(t-a(v))y\ge(k-1)f(M)
+\end{equation}
+for every feasible profile. Its expectation proves the desired exact test. For $m<60$ the verifiers check all admissible profiles directly unless $k-\max M_i\ge(k-1)f(M)$ already proves the test. For $m\ge60$ every listed profile is feasible. Clear denominators of \eqref{eq:dual} by $72\binom n4$ for $q=3$, or $24\binom n4$ for $q=4$, and use Cramer's rule with the verified determinant sign. For $q=3$ the row-column degrees are at most two for the pair statistic, one for the triple statistic and zero otherwise; hence the determinant degree is at most three. The replacement determinant for column $i$ loses that column's degree allowance. For the target terms, $\binom n4/\binom nj=\binom{n-j}{4-j}/\binom4j$ for $1\le j\le4$; after clearing, the degree of each target component is at most four plus its column allowance. All sign polynomials have degree at most seven. For $q=4$ only the pair column varies, with degree at most two, from $C_2$; the same argument gives degree at most six. The four-completion target is constant times $\binom n4$ after clearing, plus its four-subset tail numerator of degree at most four. Thus the differences from eight or seven consecutive evaluations at $m=60$ suffice respectively. Including the determinant with a strict initial sign, certificate counts are 660 and 1,706 sign polynomials, and 662 and 218 finite population/order cases, respectively. Files \texttt{ternary\_cutoff.py} and \texttt{four\_exact.py} carry out these integer checks. This proves exact sufficiency.
+
+\emph{Lower witnesses.} On a distinguished mark of size $k$ permute one of the following profiles uniformly. For an exact witness fill the exterior uniformly up to global balanced totals. For a stable witness colour exterior points independently and uniformly. The listed weights follow the order of the profiles.
+\begin{itemize}
+\item Three colours, exact: $n=300$, $k=12$. Profiles $(5,4,3),\allowbreak(6,3,3),\allowbreak(7,5,0),\allowbreak(12,0,0)$ have masses $49775/534612$, $650375/801918$, $350185/3742284$, $6443/2806713$.
+\item Three colours, stable: $k=16$, $n\ge31$. Profiles $(7,5,4),\allowbreak(8,4,4),\allowbreak(9,4,3)$ have masses $1232/9963$, $14357/16605$, $584/49815$.
+\item Four colours, exact: $n=4000$, $k=21$. Profiles $(8,5,4,4),\allowbreak(9,4,4,4),\allowbreak(13,8,0,0)$ have masses $1266875/2283429$, $12827096/29684577$, $388106/29684577$.
+\item Four colours, stable: $k=22$, $n\ge43$. Profiles $(8,5,5,4),\allowbreak(9,5,4,4)$ have masses $301/3152$, $2851/3152$.
+\end{itemize}
+For completeness, in a test of size $j$ and overlap $a$ sample $a$ from profile $v$ and $j-a$ from the exterior. The respective shape probabilities are $\prod_i\binom{v_i}{b_i}/\binom ka$ and $\prod_i\binom{M_i-v_i}{w_i}/\binom{n-k}{j-a}$ in the exact example; in the stable example use $(j-a)!/[q^{j-a}\prod_i w_i!]$ for the second factor. Multiply and sum $(j-\max_i(b_i+w_i))/(j-1)$ against these probabilities and the displayed masses. For each exact witness the tests through $k-1$ pass, and the marked slacks against $f(M)$ are $-2900/2806713$ and $-17125/277056052$ for three and four colours. For each stable witness the minimum through $k-1$ equals $R_0$ while the marked score is smaller by $44/18225$ and $31/22064$, respectively. All overlap classes are finite and are enumerated in the supplied verifiers. As $f(M)\to R_0$, these last witnesses have vanishing tested deficits and persistent global deficits. This completes the proof.
+\end{proof}
+\section{A converse for binary pair calibration}
+\begin{proposition}
+With $n\ge5$, $q=2$ and $r=1-\min z/\rho_{n,2}$, one has $\max_{ab}(p_*-p_{ab})_+\le24\sqrt r$. The exponent $1/2$ cannot be increased uniformly in $n$.
+\end{proposition}
+\begin{proof}
+Write $e_{ij}=p_{ij}-p_*$ and $b=3p_*r\le9r/5$. Every triangle has sum of edge deviations at least $-b$, since exactly two edges of a split triple separate. The total edge deviation $E$ is nonpositive by the maximum cut-size product, and summing triangles gives $E\ge-\binom n2 b/3$. Let $d_i=\sum_{j\ne i} e_{ij}$. Triangles through $i$ have total $(n-3)d_i+E$, at most $\binom{n-1}3 b$ by bounding the other triangles below and all triangles above by zero. Thus $d_i\le n^2 b$. Those through edge $ij$ sum to $(n-4)e_{ij}+d_i+d_j$, so $-e_{ij}\le12nb$. This gives the assertion if $n\le1/\sqrt r$, including the case $r=0$ by the same inequalities.
+
+Otherwise let $X$ be the full column sign sum, $s_i$ its $i$th sign and $\chi=n\bmod2$. Counting separated pairs gives $\E X^2\le\chi+n(n-1)r/h$ from the lower bound on $E$. Row counting gives $d_i=(\chi/n-\E s_iX)/2\le 1+n\sqrt{r/h}/2$. The same edge inequality now yields
+\[
+ -e_{ij}\le3b+10/n+5\sqrt{r/h}\le24\sqrt r,
+\]
+using $h\ge5/6$, $r\le1$ and $1/n<\sqrt r$.
+
+For sharpness, choose $0<\epsilon\le1/128$. Two fair signs $A,B$ have $\E AB=\epsilon$. Given them, take the other signs independently with common mean $-\epsilon(A+B)/(2(1+\epsilon))$. A marked-to-background correlation is $-\epsilon/2$ and a background pair has $\gamma=\epsilon^2/[2(1+\epsilon)]$. The calibrated separation shortfall of the marked pair is at least $\epsilon/2$. On a list of $k\ge3$ signs the sum of pair correlations is at most $\binom k2\gamma$: if both marks occur their positive term is cancelled by the first background sign. Thus the original absolute sum $U$ satisfies $\E U^2\le k+k(k-1)\gamma$. On at most six signs, total variation from independent signs is at most $(k+1)\epsilon/2$, coupling the marked pair first and each background sign conditionally. Consequently both exceptional event probabilities exceed $1/16$, since their independent values are $1/8$ and $11/32$. At $k=2$, $\E U\le1+\epsilon\le5/4$. Applying the pointwise moment bounds in Proposition~\ref{prop:binforward} to the original signs now gives $\E U\le(k+3)/4+2(k-1)\gamma$ for every $k$. Hence $\min z\ge3/8-\gamma$, giving $r\le1/M+4\epsilon^2/3$. Taking $n\ge\epsilon^{-2}$ and $\epsilon\downarrow0$ proves sharpness.
+\end{proof}
+
+\section{Two design consequences}
+\begin{proposition}
+There are optimal equal-weight binary catalogues with $O(n^2)$ slots at every $n\ge5$. At each of $n=19,20$ an optimal catalogue with 38 slots and at most 33 distinct unordered cuts can be constructed explicitly.
+\end{proposition}
+\begin{proof}
+First consider even $M$. Use the complete graph on $\{\infty\}\cup\mathbb Z_{M-1}$. Matching $a$ pairs $a$ with $\infty$ and $a+i$ with $a-i$, $1\le i<M/2$. Every pair occurs in exactly one matching, since two is invertible modulo $M-1$. In each matching give its $M/2$ oriented edges distinct vector identifiers $v$ in a binary vector space of size $L=2^{\lceil\log_2(M/2)\rceil}$. Assign each edge an independent fair phase $b_v$. For every seed $u$ in that vector space take the cut choosing endpoint $b_v+u\cdot v\pmod2$ of each edge. Matched pairs always separate; endpoints from different edges separate for exactly half the seeds. This calibrates pair separation to $p_*$ for every choice of phases, after averaging over all matchings.
+
+Repeat each matching independently $R$ times with fresh phases. Put $N=R(M-1)$, $H=\binom M4+\binom M6$. For a fixed four-set at most six matchings have an edge internal to it. In every other matching the four phases at a fixed seed are independent, so the expected augmented unanimity is at least $1/M+(M-7)/(8M)>1/8$. For six labels each internal edge contributes a pair of opposite signs; the remaining signs have independent phases. The expected tie probability is at least $\binom63/64=5/16$, by monotonicity of the even central binomial mass as the number of remaining signs decreases. Each augmented test thus has expected margin at least $1/16$. For one test the unaugmented empirical frequency is an average of $N$ independent variables in $[0,1]$, each averaging all $L$ seeds of a matching occurrence. Hoeffding's inequality bounds a failure by $e^{-N/128}$. Take $R=\max(1,\lceil128\log(2H)/(M-1)\rceil)$. With positive probability no test fails. Since $R=O(1)$ and $L\le M$, the size is $O(M^2)$. For odd $n$ delete a label from the $M=n+1$ construction.
+
+For the finite example, in $\mathbb Z_{19}$ let $D$ be the nonzero quadratic residues. Take the 19 cuts with positive side $\{19\}\cup(a+D)$ and their 19 images under the permutation whose successive values on $0,\dots,19$ are
+\[
+ 2,13,0,5,4,3,10,19,8,9,18,11,12,1,15,14,7,17,6,16 .
+\]
+At $n=19$ delete label 19. The verifier \texttt{designs.py} enumerates pairs, four-sets and six-sets. In each case there are 33 cut types, each pair separates in 20 slots, and the least augmented event probabilities are $3/40$ and $1/4$. Apply Theorem~\ref{th:binary}. These constructions give upper bounds on support; the displayed check does not supply a classification of order-20 Hadamard matrices.
+\end{proof}
+
+\section{A posterior example and scope}
+For the even-weight binary code of length $m\ge2$, observe any classical record and query a uniformly random coordinate independently. The optimal whole-word and mean bit errors $e$ and $t$ with that record obey $e\le(m-1)t$ for every prior, sharply. Indeed the prefix argument after Lemma~\ref{lem:balanced} reduces $mt/e$ to the minimum over lists of size $k\ge2$ of their total Hamming distance to a consensus word, divided by $k-1$. At an even centre at most one distance is zero and the others are at least two. At an odd centre there are exactly $m$ neighbours of distance one, and any further word has distance at least three. The minimum is $m/(m-1)$ at the full list of these neighbours. A constant record and uniform prior on that list give equality.
+
+The results use arbitrary coordinate weights and population-dependent benchmarks. The explicit general bound can be very large. The least cutoff for each intermediate alphabet, the best stable slopes for three and four colours, and the least support at order twenty remain open. The computational complexity of testing the optimum given an explicit catalogue differs from that of querying a numerical oracle. Literature comparisons at fixed list order do not by themselves settle priority for the uniform local-to-global statements.
+
+The files in \texttt{reproduce/} include the finite certificate tables, replay instructions and exact expected outputs. Supplementary Lean sources check the binary catalogue inequalities, transfer statements and selected finite arithmetic. The general quantifier-elimination argument and the full three- and four-colour certificate reductions have written, computer-assisted proofs.
+\input{alphabet-growth}
+\section*{Contributions}
+R. B. Rødgaard directed the research programme. AI systems assisted with mathematical exploration, proof development, computation, formal verification, literature comparison and manuscript preparation. The proof and software checks were internal.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
