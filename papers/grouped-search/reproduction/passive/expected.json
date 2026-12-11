@@ -1,0 +1,24 @@
+{
+  "gram_equalities": 5334,
+  "ordered_three_trial_records": 280,
+  "exhaustive_design_instances": 253,
+  "example": {
+    "M": 30,
+    "K": 4,
+    "alpha": "1/4",
+    "optimal_rate_factor_bins": [
+      9,
+      8,
+      7,
+      6
+    ],
+    "e_to_H": 429981696,
+    "balanced_bins": [
+      8,
+      8,
+      7,
+      7
+    ],
+    "balanced_e_to_H": 1280000000
+  }
+}
