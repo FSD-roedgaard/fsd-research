@@ -1,0 +1,7 @@
+Increasing the four-profile integer coefficient 1118 to 4118 makes the proposition false. Lean exited 1.
+MutatedTail.lean:18:40: error: tactic 'decide' proved that the proposition
+  cert = true
+is false
+'Plurality.Four.allProfiles' depends on axioms: [sorryAx]
+'Plurality.Four.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.Four.transfer40' depends on axioms: [propext, Classical.choice, Quot.sound]

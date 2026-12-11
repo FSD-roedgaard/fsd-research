@@ -1,0 +1,159 @@
+Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+
+Module SharpCoefficient
+SharpCoefficient.lean:213:0: warning: automatically included section variable(s) unused in theorem 'Verification.missed_cardinality':
+  [Fintype L]
+  [Nonempty L]
+  [(l : L) → Fintype (E l)]
+  [∀ (l : L), Nonempty (E l)]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] [Nonempty L] [(l : L) → Fintype (E l)] [∀ (l : L), Nonempty (E l)] [Fintype J] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+SharpCoefficient.lean:267:0: warning: automatically included section variable(s) unused in theorem 'Verification.zero_cost_obstruction':
+  [DecidableEq L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Verification.maximum_ratio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.zero_cost_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.margin_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.sharp_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.record_sharp_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.missed_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module Recognition
+'BinaryRecognition.pairRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.localMomentIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module RecognitionBridge
+'BinaryRecognition.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.recognition_given_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module RobustCertificate
+'BinaryRecognition.robust_subset_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.second_moment_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.robust_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module TripleConverse
+TripleConverse.lean:30:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TripleConverse.lean:77:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TripleConverse.lean:79:8: warning: automatically included section variable(s) unused in theorem '_private.TripleConverse.0.BinaryRecognition.splitTriple':
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BinaryRecognition.recognitionUnconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.extremalPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.triangleSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module BinaryBayes
+BinaryBayes.lean:13:0: warning: automatically included section variable(s) unused in theorem 'BinaryRecognition.binary_subset_cost':
+  [Fintype L]
+  [Nonempty L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] [Nonempty L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BinaryRecognition.binary_subset_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.robust_bayes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.exact_bayes_given_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module ExactRecognition
+'BinaryRecognition.global_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.exact_bayes_recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module DenseMass
+'BinaryRecognition.densePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.denseFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.denseSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module DenseAttainment
+DenseAttainment.lean:88:0: warning: automatically included section variable(s) unused in theorem 'BinaryRecognition.denseAmplitude':
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DenseAttainment.lean:95:0: warning: automatically included section variable(s) unused in theorem 'BinaryRecognition.pairEvent':
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DenseAttainment.lean:120:0: warning: automatically included section variable(s) unused in theorem 'BinaryRecognition.emptyAmplitude':
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DenseAttainment.lean:184:0: warning: automatically included section variable(s) unused in theorem 'BinaryRecognition.restrictedAt':
+  [DecidableEq L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq L] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'BinaryRecognition.denseEvenAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.balancedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.restrictedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.denseOccupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.occupancyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module GlobalOptimum
+GlobalOptimum.lean:24:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+GlobalOptimum.lean:32:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BinaryRecognition.scale_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRecognition.binary_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module SubsetAndSwitching
+'SignSwitching.cheapSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.costTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.truncationMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.switchingSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.singletonThresholdAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module SwitchingReduction
+'SignSwitching.centerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.singletonCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.switchingReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignSwitching.normalizedSwitchingThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module DuplicatedPair
+'Plurality.PairColumns.arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.PairColumns.plurality' depends on axioms: [propext, Quot.sound]
+'Plurality.PairColumns.countedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.PairColumns.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.DuplicatedPair.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.DuplicatedPair.normalizedPairLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.DuplicatedPair.shortPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.DuplicatedPair.fullFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module TernaryTail
+'Plurality.Ternary.allProfiles' does not depend on any axioms
+'Plurality.Ternary.localQuantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.Ternary.largeQuantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
+Module TernaryRobustWitness
+'Plurality.RobustWitness.allSmall' does not depend on any axioms
+'Plurality.RobustWitness.designatedScore' does not depend on any axioms
+Exit 0
+
+Module FourTail
+'Plurality.Four.allProfiles' does not depend on any axioms
+'Plurality.Four.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plurality.Four.transfer40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+
