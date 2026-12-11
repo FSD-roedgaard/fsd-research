@@ -1,0 +1,7 @@
+Mutant.lean:25:39: error: tactic 'decide' proved that the proposition
+  False
+is false
+'C03.SixOptimal.all_lengths_three_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C03.SixOptimal.five_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C03.SixOptimal.three_cells_require_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C03.SixOptimal.six_product_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

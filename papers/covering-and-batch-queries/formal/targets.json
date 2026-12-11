@@ -1,0 +1,22 @@
+{
+  "package": "project",
+  "profiles": {},
+  "endpoints": [
+    "SixOptimal",
+    "DomainHelper",
+    "FiberQuad"
+  ],
+  "declarations": [
+    "C03.SixOptimal.six_product_frontier",
+    "C03.SixOptimal.all_lengths_three_cells",
+    "C03DomainHelper.remove_helper_on_domain",
+    "C01.pair_single_cache_iff",
+    "C04FiberQuad.joint_strong_converse"
+  ],
+  "mutation": {
+    "module": "SixOptimal",
+    "old": "theorem six_product_frontier ",
+    "new": "theorem rejected_control : False := by decide\n\ntheorem six_product_frontier ",
+    "description": "inserted false declaration rejected"
+  }
+}

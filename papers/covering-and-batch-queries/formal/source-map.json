@@ -1,0 +1,248 @@
+{
+  "SixOptimal": {
+    "sha256": "ef222734b63cc72ad49b4b41d009d034d23b434f6301ea32df068ddbe49eb10e"
+  },
+  "Cutoff": {
+    "sha256": "889f84ca25a838ed5c31dfe615e586786ca8db2c833eed7856a2ce610cf0f8aa"
+  },
+  "ExactModel": {
+    "sha256": "5ab641cab7959b24d13b72b36c06eb4f8f3664441f77b42ccfde0a9a589b9b5a"
+  },
+  "SixFromFive": {
+    "sha256": "1958536087c748c2bcc25ffd61e3e16af7174b2a5cde0110f79dcb0111144481"
+  },
+  "Pivot": {
+    "sha256": "f1c74de142054d866b88fe0f073a5bc196b0ed1a4a59e1505676beb55cd66e5a"
+  },
+  "ActualCircuits": {
+    "sha256": "2fec7733da44116f6d6724971eafdbc3c60d1a55f6f13dc548f0eef9733c61f3"
+  },
+  "Restriction": {
+    "sha256": "1f3c5f6130ac8c9c34b7da4ba827c08acb00847cf18aa6c2bc606a18406b72bc"
+  },
+  "DecoderCollision": {
+    "sha256": "91c8aa722f6d7693f08e9c92a29eff5df6ba8d458a1b952ae796c06753e4f561"
+  },
+  "Collision": {
+    "sha256": "dad85893deacb6a4d8d1c012c7a84b74ca1996fd8f0f70d8a618189bb9e682d6"
+  },
+  "SliceObstruction": {
+    "sha256": "09dd0732e588885e08aaeb52c08105d71262c477190ed6afab26b61f3a5842ee"
+  },
+  "Lift": {
+    "sha256": "fad51c28368f9261c5e1fae62c31a1bedb1c7c07c7f6d033a00d038adb9b2c1b"
+  },
+  "C01": {
+    "sha256": "0111b5e71b0d266d67c68e77947ed1ba8f21d4ddf59f4ea580719ec27c5ccb72"
+  },
+  "FiveBridge": {
+    "sha256": "7f85c098a060d627b32339c10786448ba715d51f4a9ef07aaa15111cd1d4ef47"
+  },
+  "Flat": {
+    "sha256": "7c0afdacc017d95d414ff2f9a25bf6ac482bed4b6b67379982533c8f56b72620"
+  },
+  "Coordinates": {
+    "sha256": "2e435f7bc9af530b2e2bf5dea33fef903d6387d5ad623032d598e886d7ee9545"
+  },
+  "Canonical": {
+    "sha256": "867c661c1a0bd5e94e6e0038e8745d44c1e42b69c74b9f52498b2a57cd22bca2"
+  },
+  "CompileUpper": {
+    "sha256": "7a95051bde39eb6904aaecc6a1dd05c77bce43c4f50b41fb4cb7fcf1adfe1243"
+  },
+  "Envelope": {
+    "sha256": "1d7b8c5402c9d7013241eb1a6ede03c61531d7e393d242ca96d6953403e02ab7"
+  },
+  "BCHSigned": {
+    "sha256": "67c21ec01ddb413835072830c914ea8b1c0f5b21ab748e8424faf421074828f5"
+  },
+  "Gram": {
+    "sha256": "bed989094d83d87fc45a4405e9e3a7ed031413911fc869cdf29e718bed1935a3"
+  },
+  "BCHConclude": {
+    "sha256": "4c518e7eaa13f777f46ca7ece1f31da8b9a97296f1bec3d356027c023b412257"
+  },
+  "BCHCube": {
+    "sha256": "dc61b7a14923f495e21ab69b189a442caa432669831878fc082bb9c1929897e4"
+  },
+  "BCH": {
+    "sha256": "ce2d3dab051ab0f3a6890cc108a497dcdc550c1f2170c4d0be8fa6067d97aefa"
+  },
+  "HammingUpper": {
+    "sha256": "1e52f4d0ae33e24330c3aa25a4f8b9f8a4ade108a971ba93ab42f9256b406fcf"
+  },
+  "FiveDomain": {
+    "sha256": "c7a48af3fa14c16816eaddb0e25e8d9a2c157294a0a9a41ce20ba8ed3101071b"
+  },
+  "Rectangle": {
+    "sha256": "af3fd4933bda611fc0933a95fa0630f188a778f3f086ff02087fea8fc8e10eff"
+  },
+  "DomainHelper": {
+    "sha256": "bac3365e4696915a8994ce81ed35daa2bb79a2d0943e6ad2731f7de232ad50be"
+  },
+  "CanonicalPure": {
+    "sha256": "6b0cd48419c62fcba3fa53b36b3662071e5a69cac89d54f062dc6f6c94596c03"
+  },
+  "ResidualJoin": {
+    "sha256": "cbcdbfff1c3102bb6e3761956630ac05a32c833c5b41939b54c6727d300594b9"
+  },
+  "ResidualBase": {
+    "sha256": "73d35657c8d316b7145398986427ea3245d24fa007b7602313deba590aaacb9f"
+  },
+  "HardCases": {
+    "sha256": "753eb5d9bb91aac0bf5911bfebc81fc6aa2d0f485ec24abe6bb3424824b9994d"
+  },
+  "Cases200": {
+    "sha256": "505eb503eb9738319adef8ee56599b3e848e6e1be6a0b8caaba6178d04919288"
+  },
+  "Blocks": {
+    "sha256": "6af1b01aa44b3c61391529c993d4995ed4b931bd048af7f3516af13422375a0a"
+  },
+  "Cases201": {
+    "sha256": "b841f97ec7302fd64d9546dd58adada08e12814a452a3f4a6b8cfbc4dca464d1"
+  },
+  "Cases210": {
+    "sha256": "4550c74837990e4f40658778f688bba32b61a1f0e3a5a5134a52a04dd73e9280"
+  },
+  "Cases211": {
+    "sha256": "3c1e1ea8c8a9fe0aaa68755a35eed013be936195d37ff38b700b50766f64fcec"
+  },
+  "Cases220": {
+    "sha256": "9cd0a339d3a4bb1b5a2d4d70f24e9a60ee30d9008736b256f3f58609e3453309"
+  },
+  "Cases221": {
+    "sha256": "f570ad6c7996d359e10c45e3df9fe9d7a0b4cdf2ac8beec7f87a5cec55e97e79"
+  },
+  "Cases230": {
+    "sha256": "9aad4b486b1a1bb377f394f03bf5d8043eb1530134eeb2e5f07f399200e3b3de"
+  },
+  "Cases231": {
+    "sha256": "217ac046d12325ffab1e2363eace4ae2fa1f0a3d7c30637acc41f8db7b5c1511"
+  },
+  "Cases300": {
+    "sha256": "d5f18b67dae893726eddc64a5c4967700dccb68187f5b26eccdd71fe0d00f33e"
+  },
+  "Cases301": {
+    "sha256": "0963fe974b7bef8bdaaf4bb2cc5dbe821a521ac659e5bba5e5167f2508e032bf"
+  },
+  "Cases310": {
+    "sha256": "590a96b9bac4798928a92ad24ec371974581b68af6c7e016d77ec9442a5763e7"
+  },
+  "Cases311": {
+    "sha256": "a95d9086137485269a151b12ad2e2597687e45069d71df76ac4c3a649aff46af"
+  },
+  "Cases320": {
+    "sha256": "d8df20fefd07e0a248f771ef3aede795ef7289d9c6a8672db4784624c20fc175"
+  },
+  "Cases321": {
+    "sha256": "fae9484f17326def0c4d5fb8df10c0438fd85e606f48f009de16125d02850d43"
+  },
+  "Cases400": {
+    "sha256": "c2d10b42a8a3f60f1bfacee1aea9615c74c037f1bc568eb4e1b0f6f9554c91e7"
+  },
+  "Cases401": {
+    "sha256": "f1641c7c7647b4c03387df40bea8ceb5b66a97165113dd2c8fc619c36d20e45a"
+  },
+  "Cases410": {
+    "sha256": "0cb8b6c968d1771ba3e0214535e8276e10218c2066de046f00c32305c64d67c1"
+  },
+  "Cases411": {
+    "sha256": "d59d962331b11213fcc2f843be76931488e66ca4ce1b2a892138308aaafe2d27"
+  },
+  "Cases500": {
+    "sha256": "7353e9bad44029f31cec5f5adf4df9725401656d7dacd412e6a3b4c6cdec02fc"
+  },
+  "Cases501": {
+    "sha256": "91d4547959bc0879e4d1904463f00c3f87038322a3868f5893e2decbe6378e79"
+  },
+  "PolarTransport": {
+    "sha256": "3003e3ca5a2461d3abbb2d10417e5f5fffe578eda570de9daa9f7f1fc950ed02"
+  },
+  "PolarObstructions": {
+    "sha256": "83cfc41ec962f910b9580b7841bbeeef0dafd1439db2a4e013de0548b510de1e"
+  },
+  "PolarSamples": {
+    "sha256": "53c90a4a25a87a9c563a224dda8598447c14b20337a1ed7e08923716112c7353"
+  },
+  "PolarCore": {
+    "sha256": "e7318c83ca11305fae4de6de58e2b690e96c1b4b73075f62a51b55bb418a23bd"
+  },
+  "PolarCase200Q29": {
+    "sha256": "525c42b57c0d9f30d1b0d46383ffa54f5921857c5b0c5dc774665e3b740c7bfd"
+  },
+  "PolarCase201Q29": {
+    "sha256": "4bc737c732c3bf0d38eabf83fbce60cd128885dca1a5e4958e3ce032b9060098"
+  },
+  "PolarCase210Q29": {
+    "sha256": "3dd58741ea925656e9cb1c38cd436635f992b3e156e14ff16cdd85d7f198e87b"
+  },
+  "PolarCase211Q29": {
+    "sha256": "0cf4f20c22c0072814abeb0f27b3ea58e724f5ffa3ba2cf1d2049caf88bcb0ec"
+  },
+  "PolarCase220Q29": {
+    "sha256": "988c9b22c5969fca7474ca3f7e0057959924c980981ec8d970558befd1216712"
+  },
+  "PolarCase221Q29": {
+    "sha256": "9bcfd6a7cc62a31a63f17fdabfdc708126492ec5474e921fd906fba4a27cfa5e"
+  },
+  "PolarCase230Q29": {
+    "sha256": "c31e4148a601df4a7935cff110aa9c477e5d5e8c36333374782d6dad35a24845"
+  },
+  "PolarCase231Q29": {
+    "sha256": "83dada193e932400770d5e53105e9f6a28ae1f00d84552edda923ef96ea0299a"
+  },
+  "PolarCase300Q27": {
+    "sha256": "988ee24e7b51e12f7143d49aa5bd28e1492980192a6406613a565035af55216d"
+  },
+  "PolarCase301Q27": {
+    "sha256": "c80364981e44471129051d0c652bc00c2d5af122cc95df50b9d049eb421fa92d"
+  },
+  "PolarCase310Q27": {
+    "sha256": "3719dfc5ee03b45498ed1fcc366129aded588eef9acea5c89e05a32fbd3dca1b"
+  },
+  "PolarCase311Q27": {
+    "sha256": "4818857c7d079d6362f779488a1ba752430cb5213b5a3d8c94bcedaa75b436e8"
+  },
+  "PolarCase320Q27": {
+    "sha256": "9098e41236cc9d1712ccfaace376f9d09f632ced4a7d17f4a65ca233c6892e84"
+  },
+  "PolarCase321Q27": {
+    "sha256": "b64bbc795dedae953ef0d356bbe9eeccfca2e74580526f3e16ab01f36608e707"
+  },
+  "PolarCase400Q22": {
+    "sha256": "3babacd5818514e4afab7653d9c33434eb0b901188a6c7d38740e018c2b44084"
+  },
+  "PolarCase401Q22": {
+    "sha256": "abaf66ae08c3217ab9ebc51c238885934f7e88918560aa8c51eb9f8dedfedde9"
+  },
+  "PolarCase410Q22": {
+    "sha256": "4b258963478e0818cad6bcc926209142c0d2649c292d43fc8af381497a1666cb"
+  },
+  "PolarCase411Q22": {
+    "sha256": "79c5a1c906ff12ffd3b8f35a4e5a99cac1b937fa5535fe8e1cae08f269d5330b"
+  },
+  "PolarCase500Q6": {
+    "sha256": "f8637f2600e0ff83992d30ff4e8a9fc3136d7fb6022b5e847f84a82f7157f07e"
+  },
+  "PolarCase500Q9": {
+    "sha256": "6eadc669605785f08f81ff1fd733f091d60e26ee0e49cb0484d4055f3e45937e"
+  },
+  "PolarCase501Q6": {
+    "sha256": "1a8fb8adc94f7273575408a46f8678f87b029f92e9f9ae9a540001756f45a258"
+  },
+  "PolarCase501Q9": {
+    "sha256": "288de6788e3aebbc46e971761ebfb3b02aa49f40c9c1ce7d464df0d480bf10a1"
+  },
+  "FiberQuad": {
+    "sha256": "916e8fe109e61f984c558a060f49bcb8a96e93a7c959dcbb03143eaf77572554"
+  },
+  "SixQuadratic": {
+    "sha256": "58007cf59a1ff0c961a7ec290a398566b6f89e136886ff5c77975083ee9c8bd3"
+  },
+  "QuadraticElimination": {
+    "sha256": "a699874fcde13dbb961c4d999e4905d20c9716e5f8929d6bba11b76e27b2e88a"
+  },
+  "FeatureElimination": {
+    "sha256": "024f476432f5ef06bc8f45c0a99be6fb47148e243742a06996e5e58c0b235af9"
+  }
+}

@@ -1,0 +1,23 @@
+C03.SixOptimal.six_product_frontier : (∀ (p q r : C03.Actual.X → Bool),
+    ¬∀ (c : C01.Cube 6), C01.Budget (C01.withCache (C01.Aff 12) [p, q, r]) 1 (C01.pairQ 6 c)) ∧
+  (∀ (c : C01.Cube 6), C01.Budget (C03.ExactModel.space C03.ExactModel.two) 2 (C01.pairQ 6 c)) ∧
+    ∀ (c : C01.Cube 6), C01.Budget (C03.ExactModel.space C03.ExactModel.four) 1 (C01.pairQ 6 c)
+'C03.SixOptimal.six_product_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+C03.SixOptimal.all_lengths_three_cells : ∀ (m : ℕ), C03.Cutoff.Feasible m ↔ m ≤ 5
+'C03.SixOptimal.all_lengths_three_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C03DomainHelper.remove_helper_on_domain : ∀ {X : Type} {n k : ℕ} (π : X → C01.Cube n) (h q : C01.Wire X),
+  C03DomainHelper.HardOn π k q →
+    C01.Can (C01.withCache (C03DomainHelper.RawOn π) [h]) k q → ∃ f, C01.Can (C01.Aff n) k f ∧ C01.pull π f = C01.bx h q
+'C03DomainHelper.remove_helper_on_domain' depends on axioms: [propext, Quot.sound]
+C01.pair_single_cache_iff : ∀ (m : ℕ) (t : C01.Cube m) (p : C01.Wire (C01.Cube (C01.pairN m))) (k : ℕ),
+  C01.Budget (C01.withCache (C01.Aff (C01.pairN m)) [p]) k (C01.pairQ m t) ↔
+    C01.active m t ≤ k ∨ C01.Budget (C01.Aff (C01.pairN m)) k (C01.bx p (C01.pairQ m t))
+'C01.pair_single_cache_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C04FiberQuad.joint_strong_converse : ∀ {m b k : ℕ} (store : C01.Cube (C01.pairN m) → C01.Cube b)
+  (dec : C01.Cube b → C01.Cube m → C01.Wire (C01.Cube (C01.pairN m))) (good : C01.Wire (C01.Cube (C01.pairN m))),
+  (∀ (s : C01.Cube b) (c : C01.Cube m), C01.Budget (C01.Aff (C01.pairN m)) k (dec s c)) →
+    (∀ (s : C01.Cube b) (c : C01.Cube m), C02Quadratic.Quadratic (C01.pairN m) (dec s c)) →
+      (∀ (x : C01.Cube (C01.pairN m)), good x = true → ∀ (c : C01.Cube m), dec (store x) c x = C01.pairQ m c x) →
+        2 ^ m * 2 ^ m * C04FiberQuad.size good ≤
+          2 ^ b * (2 ^ C01.pairN m * C01.total m fun c => C04FiberQuad.kernel m k c (C01.origin m))
+'C04FiberQuad.joint_strong_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
