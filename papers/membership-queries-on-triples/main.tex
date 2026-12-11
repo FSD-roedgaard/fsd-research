@@ -1,0 +1,42 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Recognition of Steiner triples]{One-sided recognition of blocks in a Steiner triple system}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Steiner triple systems, adaptive queries, one-sided error}
+\begin{abstract}An unknown three-element subset of a Steiner triple system can be inspected through individual membership queries. Under a zero false-positive constraint we determine the maximum worst-block probability of recognition for a range of fixed query budgets. An attaining randomized decision tree works on every Steiner triple system in the range, without any transitivity assumption.\end{abstract}
+\maketitle
+\section{A fixed-budget problem}
+A Steiner triple system $(V,\mathcal B)$ has $|V|=n$ and a unique three-point block containing each pair. Write $b=n(n-1)/6$ for its number of blocks. A fixed unknown triple $H\subset V$ answers membership queries truthfully. The algorithm has at most $t$ queries and may report a block or abstain. Its probability of reporting a block must vanish on every nonblock. Its sensitivity is the minimum over $H\in\mathcal B$ of the probability of a report. The input is fixed independently of the algorithm's random coins. This differs from minimizing expected search cost for hidden objects \cite{lidbetter}, or finding certificates of an oracle function \cite{blanc}. Only single-site membership can be queried.
+\section{Exact adaptive sensitivity}
+\begin{theorem}\label{sts}
+For $3\le t\le\min\{n-4,(n+3)/2\}$ the optimum is
+\begin{equation} \binom{t-1}{2}/b.\end{equation}
+A nonadaptive algorithm has sensitivity at most $\binom t2/(3b)$. In the binary projective system on $2^m-1$ points the latter bound is attained for $t=2^j-1$ in this budget range.
+\end{theorem}
+\begin{proof} Remove repeated queries. Since there are finitely many nonblocks, almost every deterministic tree obtained by fixing the coins is sound on all of them. An accepting branch must have seen three hits. Otherwise at least four points are unqueried and one to three hits remain to be assigned. Fix all but the last missing hit; two choices of its location yield distinct consistent triples sharing a pair. At most one is a block.
+
+For a deterministic tree the positions $i<j$ of the first two hits fix the whole prefix up to $j$, hence the two points and their unique block. There must be another query after $j$. Thus at most $\binom{t-1}2$ blocks can be accepted. Average over a uniform block and then over coins to bound worst-case sensitivity. A fixed query set of size $t$ contains at most $\binom t2/3$ complete blocks since their pair sets are disjoint.
+
+For the reverse inequality choose a uniform random permutation and seek the first hit $a$ in positions $i\le t-2$. If there is none, abstain. At $a$ the other sites are matched in $(n-1)/2$ pairs. Discard pairs meeting a previous negative. At least $(n-1)/2-(i-1)\ge t-i-1$ intact pairs remain. Choose $t-i-1$ uniformly without replacement, and query a representative from each in turn. On a hit, query its mate and report precisely when that too is a hit. This is sound and uses at most $t$ queries.
+
+For each fixed choice of permutation and branch selections, precisely $t-i-1$ blocks first hit at position $i$ lead to a report. Summing gives $\binom{t-1}2$ distinct blocks. It remains to check equal performance for each possible block, since the system need not have a transitive symmetry group. Given the first-hit position $i$ and point $a$ on the target block, previous sites are a uniform $(i-1)$-subset of the $n-3$ off-block sites. In the matching at $a$ these sites form a perfect matching apart from the target pair, which is intact. The number $h$ of intact pairs has a distribution depending only on $n,i$, as all matchings of the off-block sites are isomorphic. Conditional detection is $(t-i-1)/h$. The distribution of the first-hit position depends only on $n$ and the triple size. Thus each target attains the average.
+
+In the binary projective example take nonzero elements of a $j$-space and apply a uniform invertible linear transformation of the ambient space. This queries $t$ points spanning exactly $\binom t2/3$ complete triples $\{a,b,a+b\}$. Transitivity on blocks gives equality.\end{proof}
+\section{Finite example and scope}
+At $n=15,t=7$, the projective design has $35$ blocks. The adaptive optimum is $15/35$; the nonadaptive optimum is $7/35$. The result assumes a known design and an input of size exactly three. It gives neither the optimum at arbitrary budgets nor a noise-tolerant guarantee. The improvement is an exact decision-tree calculation. Its priority relative to other fixed-budget recognition models remains open.
+\section*{Contributions and reproducibility}
+R. B. R{\o}dgaard directed the programme and set the research questions. AI systems assisted with mathematical exploration, proof development, checking, literature analysis and writing. These checks were carried out within the programme. Python enumerates the fixed-query optimum for the fifteen-point example. For the seven-point system Lean verifies the block and nonblock counts and the three-query transcript-completion predicate. The general minimax theorem is a written proof.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
