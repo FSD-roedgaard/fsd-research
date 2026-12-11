@@ -1,0 +1,87 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Quadratic decisions and the square-root measurement]{When does the square-root measurement preserve every quadratic Bayes decision?}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Bayesian estimation, square-root measurement, Fisher information}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}For a finite quantum ensemble at fixed prior, suppose the same square-root measurement can estimate every real statistic of its label with minimum mean squared error using statistic-dependent classical postprocessing. We classify all such ensembles. After merging identical states, each orthogonal component is either a single state or an equally weighted pair of distinct nonorthogonal pure qubit states with a common ancillary state. Two support compressions determine whether an edge has the required form. The same criterion describes preservation of symmetric-logarithmic-derivative Fisher information in every mixing-weight direction.\end{abstract}
+\maketitle
+\section{A fixed measurement for every statistic}
+For a finite list of normalized density operators $\rho_x$, fix probabilities $p_x>0$. Put $R_x=p_x\rho_x$, $S=\sum_xR_x$ and work on $\supp S$. For a real function $f$ of the label we estimate $f(X)$ from one copy under squared loss. Which ensembles permit one prescribed quantum measurement to achieve every separately optimized Bayes risk? We use the square-root or pretty-good measurement (PGM) $M_y=S^{-1/2}R_y S^{-1/2}$, with the optimal real posterior estimate chosen after $f$ is specified. The classical result may be processed differently for different functions.
+
+\begin{theorem}\label{classification}
+The PGM attains the separately optimal risk for every $f$ if and only if, after merging identical normalized states, the ensemble is an orthogonal direct sum of single states and equally weighted pairs of distinct nonorthogonal pure qubit states tensored with a common ancillary density operator. Each component may have arbitrary total weight.
+\end{theorem}
+Scalar posterior observables and their optimality are classical Bayesian estimation results \cite{hel,personick}; multiparameter compatibility has been studied in \cite{rubio}. The raw PGM estimator admits a broader factor-two guarantee \cite{mlw}. Here the estimator is optimized over postprocessings and equality is required at a fixed prior for every scalar target. This is a restricted decision problem in the sense of statistical comparison \cite{buscemi}.
+
+\section{The risk and its defect}
+Define $T_f=\sum_x f_xR_x$ and solve $(SL_f+L_f S)/2=T_f$ for the Hermitian $L_f$. In the eigenbasis of $S$ this divides entries by $(s_i+s_j)/2$. For a measurement $N_a$ and real estimates $t_a$, expansion gives its risk as
+\begin{equation}\label{risk}
+ \sum_xp_x f_x^2-\Tr T_fL_f+
+ \sum_a\Tr[S(L_f-t_aI)N_a(L_f-t_aI)].
+\end{equation}
+The last sum is nonnegative, and spectral measurement of $L_f$ attains zero. It vanishes precisely when each effect has range in the corresponding $t_a$ eigenspace. The same bound follows by integration for arbitrary real outcome laws.
+
+Set $q_{xy}=\Tr R_xM_y$, $K_{xy}=q_{xy}/p_x$. The table $q$ is the real Hilbert--Schmidt Gram matrix of $S^{-1/4}R_x S^{-1/4}$, with both marginals $p$. Therefore $K$ is a positive self-adjoint Markov operator in $L^2(p)$ and the PGM posterior estimate is $(Kf)_y$. If $\langle g,Hf\rangle_p=\Tr T_gL_f$, the loss gap equals $\langle f,(H-K^2)f\rangle_p$. In the eigenbasis of $S$ the weights for $H$ are $2/(s_i+s_j)$, those for $K$ are $1/\sqrt{s_is_j}$. Consequently $0\le K^2\le H\le K\le I$. In particular $H=K^2$ is an exact test.
+
+\section{Necessity}
+Two rows of $K$ coincide exactly when the corresponding normalized states coincide. Equality makes the difference of their normalized Gram factors orthogonal to every factor, hence to itself. Conversely identical normalized states have equal rows. Within a merged group, replace $f$ by its conditional mean: the within-group variance adds the same constant to any measurement risk and the PGM effects split in fixed prior shares. We may thus assume distinct rows.
+
+For each $f$, equality in \eqref{risk} places $\supp M_y$ in the $(Kf)_y$ eigenspace of $L_f$. Distinct rows can be separated by some coordinate indicator. Their supports are orthogonal and the effects sum to $I$, so $M_y=P_y$ are orthogonal projections. Write $T=\sqrt S$, $T_{kl}=P_kTP_l$, and similarly for $S$. We have $R_x=TP_xT$, $q_{kx}=\|T_{kx}\|_{\rm HS}^2$, $p_k=\Tr S_{kk}$. Using the indicator of $x$ in the defining equation for $L_f=\sum_y(Kf)_yP_y$ gives
+\begin{equation}\label{eq:block}
+ 2T_{kx}T_{xl}=(K_{kx}+K_{lx})S_{kl}.
+\end{equation}
+In particular $T_{kx}T_{xk}=K_{kx}S_{kk}$. When $q_{kx}>0$, use this identity in both directions: the two block spaces have equal dimension and the block is invertible. For $B_k=S_{kk}/p_k$ polar decomposition therefore gives
+\[
+ T_{kx}=\sqrt{q_{kx}}\sqrt{B_k}\,U_{kx},\qquad U_{kx}B_x U_{kx}^*=B_k .
+\]
+Here $U_{xk}=U_{kx}^*$ and $U_{kk}=I$ by positivity. It follows that $\|T_{kx}T_{xl}\|_1=\sqrt{q_{kx}q_{lx}}$ when both blocks are nonzero.
+
+Join $k,l$ whenever $T_{kl}\ne0$, including loops. For neighbors $k,l$, the case $x=k$ of \eqref{eq:block} gives $S_{kl}\ne0$. Any neighbor $x$ of $k$ then gives a nonzero right hand side, making it a neighbor of $l$ as well. Each connected component is a clique. Inside it, taking norms in \eqref{eq:block} and summing over $x$ shows that for every column $x$
+\begin{equation}
+ 2\sqrt{K_{kx}K_{lx}}=(K_{kx}+K_{lx})b_{kl},\qquad
+ b_{kl}=\sum_z\sqrt{K_{kz}K_{lz}} .
+\end{equation}
+In particular $0<b_{kl}<1$ for distinct rows by strict Cauchy--Schwarz. Since $2\sqrt{uv}/(u+v)=1/\cosh((\log u-\log v)/2)$, the pairwise distances between log entries of any column are independent of the column. Fix one column and write $t_k$ for its log entry in row $k$. These are distinct. Each other column represents the same finite subset of the real line up to translation and reflection (distances to the two extreme points suffice). Thus $\log K_{kx}=c_x+\epsilon_xt_k$ with $\epsilon_x=\pm1$. Row normalization yields $A e^{t_k}+B e^{-t_k}=1$ for common nonnegative $A,B$ not both zero. Clearing the denominator leaves a nonzero quadratic or linear polynomial. There are at most two rows.
+
+For a pair write its rows $(u,1-u),(v,1-v)$. The two likelihood ratios of distinct rows are on opposite sides of one and have equal absolute logs. Hence $u(1-u)=v(1-v)$ and $v=1-u$. Reversibility gives equal masses. Identify the spaces via $U_{12}$. Then $T=J\otimes\sqrt B$ with $J$ a positive definite real two-by-two matrix with equal diagonals $\sqrt{q_{11}}=\sqrt{q_{22}}$ and equal positive off-diagonals $\sqrt{q_{12}}$. Its two columns are independent and nonorthogonal, and $R_x=(J|x\rangle\langle x|J)\otimes B$. This proves necessity.
+
+\section{Converse and a prior-free test on each pair}
+For a pair of equally weighted pure qubit states choose phases so their overlap is positive. Put their subnormalized vectors as columns of an invertible matrix; by polar decomposition a unitary turns it into its positive Gram square root $J$, with equal diagonals $a$ and off-diagonals $b$, $a>b>0$. With the common ancillary state, $T=J\otimes\sqrt B$ and $P_x=|x\rangle\langle x|\otimes I$ are the PGM. The rows have $u=a^2/(a^2+b^2)$ and $v=1-u$. Equation~\eqref{eq:block} holds on diagonal blocks by multiplication and off diagonal both sides equal $2abB$. Thus $L_f=\sum_y(Kf)_yP_y$ for every $f$, attaining equality in \eqref{risk}. Singletons and orthogonal flags cause no loss; splitting identical states adds only conditional variance. This proves Theorem~\ref{classification}.
+
+\begin{corollary}
+For the distinct normalized states join $i,j$ if $\Tr\rho_i\rho_j>0$. A full-support prior satisfying the theorem exists exactly when this graph consists of singletons and isolated edges and, on each edge with support projections $P_i,P_j$, some $0<c<1$ satisfies
+\[
+ P_i\rho_jP_i=c^2\rho_i,\qquad P_j\rho_iP_j=c^2\rho_j .
+\]
+All and only priors with equal grouped masses on each such edge work.
+\end{corollary}
+\begin{proof}
+The classified forms give the two identities. Conversely write $\rho_i=V_iB_iV_i^*$ with $V_i$ an isometry onto its support, and put $D=V_i^*V_j$. The two compression identities make $D$ invertible between equal-dimensional spaces. They imply $(DD^*)B_i(DD^*)=c^4B_i$. Sandwich by $\sqrt{B_i}$ and take the unique positive square root to obtain $DD^*=c^2I$. Hence $D=cU$, $UB_jU^*=B_i$. After this identification the two support isometries have cross Gram $cI$. Their joint Gram equals that of $u\mapsto |0\rangle\otimes u$ and $v\mapsto(c|0\rangle+\sqrt{1-c^2}|1\rangle)\otimes v$; the two pairs differ by a unitary on their spans. The theorem now applies.
+\end{proof}
+
+\section{A statistical interpretation and a limitation}
+For $\sum p_xf_x=0$ vary $p_x(s)=p_x(1+s f_x)$ near zero, keeping the reference-prior PGM fixed. The density derivative is $T_f$, and its symmetric logarithmic derivative is $L_f$. Quantum SLD Fisher information is $\Tr T_fL_f$; classical Fisher information in the outcome is $\sum_y p_y(Kf)_y^2$. Constants give zero defect, proving the claimed equivalence on every mixing-weight direction. This conclusion concerns one local metric.
+
+For example the qubit pair with columns $(2,1)/\sqrt5$ and $(1,2)/\sqrt5$ passes the quadratic test at equal priors. With cost four for deciding 2 when the label is 1, one for the reverse mistake, and zero otherwise, optimal postprocessing of its PGM gives risk $1/2$. The optimal binary risk is $(25-\sqrt{369})/20$ by diagonalizing $4R_1-R_2$. Thus quadratic sufficiency does not imply preservation of every directed decision. Exact examples and a supporting scalar Lean lemma accompany the paper; the structural matrix argument is a written proof.
+
+\section*{Contributions}
+Rico Brinch Rødgaard directed the research programme. AI systems assisted extensively with mathematical exploration, proof development, computational checks, literature analysis and manuscript preparation.
+\input{references.tex}
+\end{document}

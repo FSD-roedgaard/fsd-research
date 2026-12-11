@@ -1,0 +1,5 @@
+PASS exact positive triple families: 8 preserved and 46 strict
+PASS common nonscalar ancillary state and unequal duplicate shares
+PASS symmetric triple: excess scalar risk for first indicator 8/3509
+PASS binary asymmetric cost: postprocessed risk 1/2, optimal risk (25-sqrt(369))/20
+PASS both estimation and discrimination statements are exact finite calculations

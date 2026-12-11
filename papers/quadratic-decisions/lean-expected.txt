@@ -1,0 +1,4 @@
+'QuadraticDecision.Posterior.rowPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDecision.Posterior.twoRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDecision.Posterior.orientedTableTwoRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticDecision.Posterior.twoRowsComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
