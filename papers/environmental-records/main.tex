@@ -1,0 +1,115 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\C}{\mathbb C}
+\title[Recovery and efficient environmental measurements]{Optimal recovery and the loss retained by efficient environmental measurements}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Quantum channels, approximate error correction, complementary channels, diamond norm, Werner--Holevo channel}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+For a finite-dimensional quantum channel we compare its optimal recovery error with that of efficient instruments induced by measurements of its complementary output. If the entire complement records a binary orthogonal decomposition, an appropriate environmental measurement retains all of the original error, which equals one minus a root fidelity. For the complement of the antisymmetric Werner--Holevo channel in dimension $h$, the original error is $1+1/h$, whereas the largest error retained by any such instrument is $2/h$. Thus a single efficient measurement need not retain any dimension-independent fraction of the loss. We also give exact low-dimensional specializations and a counterexample to certification of recoverability by a separable Choi weight.
+\end{abstract}
+\maketitle
+\section{Recovery criterion}
+All spaces are finite dimensional. An isometry $J:S\to B\otimes E$ defines $T(X)=\Tr_E JXJ^*$ and its complement $C(X)=\Tr_B JXJ^*$. Write
+\begin{equation}\label{eq:error}
+ e(T)=\inf_{R}\|RT-\id_S\|_\diamond
+\end{equation}
+for the unhalved diamond norm, with $R:B\to S$ ranging over completely positive trace-preserving maps on matrices. The norm allows an arbitrary reference system. The same $R$ applies to all inputs. Isometric changes on the occupied output support preserve this infimum, since the isometry has a trace-preserving left inverse.
+ 
+For a finite positive operator-valued measure $(M_j)$ on $E$, put $A_j=C^*(M_j)$, $K_j=\sqrt{A_j}$ and
+\begin{equation}\label{eq:instrument}
+ T_M(X)=\bigoplus_j K_j X K_j .
+\end{equation}
+The label and the entire residual quantum system are available for recovery. Indeed $(I\otimes\sqrt{M_j})J=U_j K_j$ by polar decomposition. Applying the partial isometry on its populated support and tracing out $E$ recovers the original channel after summing the branches. Conversely, the polar isometries identify the direct-sum output in \eqref{eq:instrument} with the full residual system on its support. In particular $e(T_M)\le e(T)$. Measuring $E$ and sending only a classical label while discarding its residual state is a different model.
+ 
+Gregoratti and Werner study correction with classical environmental information \cite{greg}; B\'eny and Oreshkov establish general complementary-channel criteria for approximate correction \cite{beny}. Picozzi \cite[Eqs.~(2)--(6) and supplemental Eq.~(S49)]{picozzi} gives a general reduction for a decoder class closed under appending output unitaries: the optimal unhalved diamond error is $2(1-F_*)$, where $F_*$ is the optimal worst-input squared entanglement fidelity. His centered Kraus identity is also the algebra used in \eqref{eq:center}; his variational formula applies to a specified instrument. Comparing the original channel with the supremum over all environmental POVMs in \eqref{eq:instrument} requires a bound uniform in the induced effects. The transpose-depolarizing channel and its complement are established \cite{werner,datta}. Our question is the size of $\sup_M e(T_M)$ relative to \eqref{eq:error} in this specified instrument model. We give direct proofs. Priority for the exact efficient-instrument specialization has not been established.
+ 
+\section{Two sectors}
+\begin{theorem}\label{th:binary}
+Let $Q$ be a rank-one projector on $S$ with nonzero orthogonal complement, and suppose the entire complementary channel has the form
+\begin{equation}
+ C(X)=\Tr(QX)\rho+\Tr((I-Q)X)\sigma .
+\end{equation}
+For any states $\rho,\sigma$, including singular states, $e(T)=1-f$ where $f=\|\sqrt\rho\sqrt\sigma\|_1$. Moreover $\sup_M e(T_M)=1-f$.
+\end{theorem}
+\begin{proof}
+Let $P=I-Q$. For purifications $a,b\in R\otimes E$ of $\rho,\sigma$, one can take $Jv=Qv\otimes a+Pv\otimes b$ with $S\otimes R$ available to the decoder. Tracing that space gives $C$; uniqueness of a minimal dilation gives equivalent recovery on populated supports. By the purification characterization of root fidelity \cite{uhl}, a sector-controlled unitary on $R$ can arrange overlap $f$. Discarding $R$ yields a channel whose difference from identity is $(1-f)(\Ad_{P-Q}-\id)/2$, of diamond norm at most $1-f$.
+ 
+Choose unit $x\in QS$, $y\in PS$. For the two inputs with vectors $(x\pm y)/\sqrt2$, the difference of the accessible output states is a block matrix with off-diagonal block $\Tr_E|a\rangle\langle b|$ and its adjoint. Its trace norm is $2f$, by trace-norm duality and the purification characterization. The input trace distance is two. Contractivity after any decoder and the triangle inequality give $2\le2e(T)+2f$ (first apply this to each decoder). This proves the first assertion.
+ 
+Write $p_j=\Tr M_j\rho$, $q_j=\Tr M_j\sigma$. For the efficient instrument the filter on branch $j$ is $\sqrt{p_j}Q+\sqrt{q_j}P$. Discarding the label gives two-sector dephasing with coherence multiplier $\sum_j\sqrt{p_jq_j}$. The opposite superpositions give the matching trace-distance converse branch by branch. Consequently $e(T_M)=1-\sum_j\sqrt{p_jq_j}$. If $\sigma$ is invertible, measure in an eigenbasis of $H=\sigma^{-1/2}(\sigma^{1/2}\rho\sigma^{1/2})^{1/2}\sigma^{-1/2}$. Then $H\sigma H=\rho$, so $p_j=H_j^2q_j$ with $H_j\ge0$ the eigenvalues, and $\sum_j\sqrt{p_jq_j}=\Tr H\sigma=f$. For singular $\sigma$, approximate by invertible states and take a convergent subsequence of measuring bases in the compact unitary group. Continuity gives the same conclusion.
+\end{proof}
+ 
+An elementary example uses $B=S\oplus\C|\perp\rangle$ and Kraus operators $P+cQ$ (embedded in $S$) and $\sqrt{1-c^2}|\perp\rangle\langle x|$ for $Q=|x\rangle\langle x|$, $0\le c\le1$. Sending $|\perp\rangle$ back to $x$ incoherently leaves a dephasing with multiplier $c$ and error at most $1-c$. For the two superpositions in the proof their output trace distance is $2c$; hence the exact error is $1-c$. This example concerns the channel itself.
+ 
+\section{A transpose-depolarizing complement}
+\begin{lemma}\label{lem:flat}
+Let $D=\dim S$. Suppose both marginals of $J(I/D)J^*$ are uniform on their supports, of ranks $m$ in $B$ and $r$ in $E$. Then $e(T)=2[1-m/(rD)]$.
+\end{lemma}
+\begin{proof}
+Restrict to those supports. Kraus operators $L_i:S\to B$ in an environmental eigenbasis are Hilbert--Schmidt orthogonal of squared norm $D/r$. For a decoder with Kraus $R_a$ the overlap of the decoded maximally entangled state with its target is $D^{-2}\sum_{ia}|\Tr R_a L_i|^2$. Bessel's inequality bounds this by $(rD)^{-1}\sum_a\Tr R_a^*R_a=m/(rD)$. Projecting onto the entangled target gives the lower bound on unhalved norm. Conversely, $\sqrt{m/D}L_i^*$ define a channel on $B$ since $T(I)=(D/m)I_B$. In the composite Kraus representation, a unitary change of coordinates can make its first Kraus operator the normalized sum of the $r$ diagonal composites. This gives $\sqrt{m/(Dr)}I_S$ since $\sum_i L_i^*L_i=I_S$. The remaining completely positive map has effect $(1-m/(Dr))I_S$ and therefore has this scalar times a channel if the scalar is positive. A mixture with an identity component gives the matching upper bound, including the zero remainder case.
+\end{proof}
+ 
+\begin{theorem}\label{th:wh}
+For $h\ge2$, let $T$ be complementary to $C(X)=(\Tr(X)I-X^{\mathsf T})/(h-1)$ on $\C^h$, transpose in a fixed basis. Then
+\begin{equation}
+ e(T)=1+1/h,\qquad \sup_{M\ \text{finite}} e(T_M)=2/h .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The Kraus operators $(|i\rangle\langle j|-|j\rangle\langle i|)/\sqrt{h-1}$, $i<j$, implement $C$ by expansion in matrix units. Orthogonality and squared Hilbert--Schmidt norm $2/(h-1)$ show that the output of $T$ on $I/h$ is uniform on $m=h(h-1)/2$ dimensions. Also $C(I/h)=I/h$. Apply Lemma \ref{lem:flat} with $D=r=h$.
+ 
+For any POVM drop its zero effects and let $t_j=\Tr M_j$, $p_j=t_j/h$, $\alpha=\sqrt{(h-1)/h}$. Then $K_j^2=(t_j I-M_j^{\mathsf T})/(h-1)$. Functional calculus gives $\sqrt{I-U}\ge I-U$ for $0\le U\le I$. Applying this with $U=M_j^{\mathsf T}/t_j$ and summing yields
+\[
+ \sum_j\sqrt{p_j}K_j\ge
+ \frac{\sum_j(t_j I-M_j^{\mathsf T})}{\sqrt{h(h-1)}}=\alpha I.
+\]
+Put $B_j=K_j-\alpha\sqrt{p_j}I$, $\Gamma=\sum B_j^2$. The inequality gives $0\le\Gamma\le(1-\alpha^2)I=I/h$. On discarding the label the channel difference is
+\begin{equation}\label{eq:center}
+ X\mapsto\sum_j B_jXB_j-\tfrac12(\Gamma X+X\Gamma).
+\end{equation}
+Its completely positive term has diamond norm $\|\Gamma\|$: a Stinespring operator of squared norm $\|\Gamma\|$ gives the upper bound using contraction under partial trace, and an eigenstate of $\Gamma$ attains the trace bound. Each multiplication in the second term has norm at most $\|\Gamma\|$ with any reference. Thus $e(T_M)\le2/h$, without any assumption that the POVM effects commute.
+ 
+In a projective basis measurement $K_j=(I-|j\rangle\langle j|)/\sqrt{h-1}$. For any decoder with branch Kraus $R_{aj}$, the entangled overlap is bounded by $h^{-2}\sum_j(\Tr K_j)^2$. Indeed, in an eigenbasis $(u_i)$ of $K_j$ each vector $(\langle u_i,R_{aj}u_i\rangle)_a$ has Euclidean norm at most one by trace preservation on branch $j$. The triangle inequality applied with the eigenvalues of $K_j$ proves the bound. Since $\Tr K_j=\sqrt{h-1}$ this overlap is at most $(h-1)/h$. Projection onto the entangled target gives $e(T_M)\ge2/h$.
+\end{proof}
+Thus the ratio of the supremum to the original loss is $2/(h+1)$. The assertion concerns one POVM on one environment. Collective processing across independent uses is outside its scope.
+ 
+\section{Other limitations of one-number witnesses}
+For qubit efficient instruments there is a direct formula for arbitrary effects $E_j$ summing to identity. Write $\sqrt{E_j}=c_j I+B_j$ with $B_j$ traceless Hermitian, so $B_j^2=b_j^2 I$. From $\sum E_j=I$ one gets $\sum(c_j^2+b_j^2)=1$ and $\sum c_jB_j=0$. Discarding the label leaves an identity component of weight $\sum c_j^2$. The entangled overlap after any decoder is at most $\sum (\Tr\sqrt{E_j})^2/4=\sum c_j^2$ by the argument above. Hence
+\[
+ e\bigl(X\mapsto\bigoplus_j\sqrt{E_j}X\sqrt{E_j}\bigr)
+ =2\sum b_j^2=1-\sum_j\sqrt{\det E_j}.
+\]
+This elementary specialization is included for comparison; no priority is claimed.
+ 
+Finally let $u$ be the largest trace of a positive separable operator dominated by the normalized Choi state of a channel on a $D$-level input, across the reference--receiver cut \cite{separable}. Every decoder preserves separability of that component. Its normalized overlap with the maximally entangled target is at most $1/D$, by Cauchy--Schwarz on pure products and convexity. Projection onto the target gives $e(T)\ge2u(1-1/D)$. The converse fails even at $u=0$. In dimension $D\ge3$ choose a diagonal unitary $U$ with distinct eigenvalues including $1,-1$, and mix $\id$ and $\Ad_U$ equally. The Choi support vectorizes $\operatorname{span}\{I,U\}$. A nonzero member has rank at least $D-1$, so this support contains no product vector. Every nonzero separable positive matrix has a product vector in its range, and domination implies range inclusion. Thus $u=0$. The two opposite equal superpositions of the eigenvectors for $1$ and $-1$ give identical outputs, forcing $e(T)\ge1$.
+ 
+\section{Stability under compression of an output}
+A second limitation concerns approximate support. Let $P$ be an output projection, and compare an experiment to one that compresses its output onto $P$ by the channel $Y\mapsto PYP+\Tr[(I-P)Y]\sigma$, with $\sigma$ any state in $P$. Other registers are retained by the identity. Assume that on every common transcript history the conditional mean probability of $I-P$ on the next state, averaged over fresh exogenous labels, is at most $\mu$. Then after at most $n$ observations the total variation of the two transcript laws is at most $\sqrt{2n\mu}$. Here the two experiments use the same next state and measurement given each common history, apart from the indicated compression. There is no need to bound the tail for each random label separately.
+ 
+To see this, write $L=P\otimes I$, $\rho$ for the state and $F_i$ for the common POVM. Original and compressed probabilities $x_i,y_i$ satisfy $x_i=\|\sqrt{F_i}\sqrt\rho\|_2^2$ and $y_i\ge\|\sqrt{F_i}L\sqrt\rho\|_2^2$, where $\|\cdot\|_2$ is the Hilbert--Schmidt norm. Cauchy--Schwarz and completeness show that $\sum_i\sqrt{x_i y_i}\ge\sum_i\operatorname{Re}\Tr(\sqrt\rho F_i L\sqrt\rho)=\Tr L\rho$. Average over fresh labels; discarding labels can only increase this affinity by Cauchy--Schwarz. Conditional affinities therefore exceed or equal $1-\mu$. Iterating conditional probability kernels gives a transcript affinity at least $(1-\mu)^n$, padding early stops with the same dummy observations. The classical total variation bound $\operatorname{TV}\le\sqrt{1-\mathrm{affinity}^2}$ follows by factoring the difference of squared square roots and applying Cauchy--Schwarz. Bernoulli's inequality completes the proof. A small tail for a single average input does not ensure the conditional premise for repeatedly selected inputs. This is a consequence of standard fidelity inequalities, included as a supporting stability estimate.
+ 
+\section*{Reproducibility and contributions}
+The accompanying standard-library program verifies finite instances of the Kraus expansion, including off-diagonal matrix units, and the stated Bell overlap and loss values. The arguments about arbitrary channels, spectators and POVMs are written proofs. A finite calculation does not certify those quantifiers. R. B. R{\o}dgaard directed the research programme. AI systems assisted extensively with exploration, derivations, code, review of literature and drafting, including formal-verification work in the source programme. Independent specialist verification is pending.
+\begin{thebibliography}{9}
+\bibitem{beny} C. B\'eny and O. Oreshkov, General conditions for approximate quantum error correction and near-optimal recovery channels, \emph{Phys. Rev. Lett.} \textbf{104} (2010), 120501.
+\bibitem{datta} N. Datta and A. S. Holevo, Complementarity and additivity for depolarizing channels, arXiv:quant-ph/0510145 (2005).
+\bibitem{greg} M. Gregoratti and R. F. Werner, Quantum lost and found, \emph{J. Mod. Opt.} \textbf{50} (2003), 915--933.
+\bibitem{picozzi} D. Picozzi, Fidelity determines the minimum error of quantum recovery, arXiv:2611.07344v1 (2026).
+\bibitem{separable} M. Lewenstein and A. Sanpera, Separability and entanglement of composite quantum systems, \emph{Phys. Rev. Lett.} \textbf{80} (1998), 2261--2264.
+\bibitem{uhl} A. Uhlmann, The transition probability in the state space of a $*$-algebra, \emph{Rep. Math. Phys.} \textbf{9} (1976), 273--279.
+\enlargethispage{2\baselineskip}
+\bibitem{werner} R. F. Werner and A. S. Holevo, Counterexample to an additivity conjecture for output purity of quantum channels, \emph{J. Math. Phys.} \textbf{43} (2002), 4353--4357.
+\end{thebibliography}
+\end{document}
