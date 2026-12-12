@@ -1,6 +1,6 @@
 # Publication catalogue
 
-Release v1.1.0 includes all 28 manuscripts. See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
+Version 1.2.0 contains 39 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
 
 | Manuscript | Format | Area |
 | --- | --- | --- |
@@ -32,3 +32,14 @@ Release v1.1.0 includes all 28 manuscripts. See the [reproduction index](../repr
 | [Sharp dimension-independent bounds for three-bit quantum recovery](../papers/three-bit-recovery/main.pdf) | Research paper | Quantum information |
 | [Coercivity of transition forms and recovery of a quantum channel](../papers/transition-forms/main.pdf) | Research paper | Quantum information |
 | [Decision tables and the approximation of transposition for axial qubit experiments](../papers/transpose-of-qubit-experiments/main.pdf) | Mathematical note | Foundational mathematics |
+| [The storage rate for delayed parities of disjoint Boolean products](../papers/storage-capacity/main.pdf) | Research paper | Algorithms and computation |
+| [Entropy bounds for punctured binary flats](../papers/punctured-binary-flats/main.pdf) | Research paper | Discrete mathematics |
+| [The first distinguishing causal order in a smooth family of spacetimes](../papers/causal-order-separation/main.pdf) | Research paper | Foundational mathematics |
+| [Sharp four-bit recovery and stability of extremal quantum records](../papers/quantum-word-recovery/main.pdf) | Research paper | Quantum information |
+| [Recovering a word from incompatible bit tests and a variance inequality on the cube](../papers/quantum-recovery-variance/main.pdf) | Research paper | Quantum information |
+| [Intergate rank, Walsh norm, and multiplicative complexity](../papers/intergate-rank/main.pdf) | Research paper | Algorithms and computation |
+| [Sharp trace distance and Bures angle bounds for inconsistent quantum transcripts](../papers/quantum-transcript-rounding/main.pdf) | Research paper | Quantum information |
+| [Euclidean rigidity from reunion probabilities for symmetric Markov semigroups](../papers/reunion-rigidity/main.pdf) | Research paper | Probability and statistics |
+| [Local limits for random walks selected by agreement under conjugation](../papers/reference-agreement/main.pdf) | Research paper | Probability and statistics |
+| [Absorption times and deadline probabilities on growing chains with rare collective shocks](../papers/collective-shocks/main.pdf) | Mathematical note | Probability and statistics |
+| [Recovering a word when individual tests know the true prefix](../papers/truthful-prefix/main.pdf) | Research paper | Quantum information |
