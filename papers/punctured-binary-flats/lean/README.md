@@ -1,0 +1,13 @@
+# Lean coverage
+
+Use Lean 4.19.0 with compatible built mathlib. Set LEAN to an absolute executable path if needed. Set MATHLIB_DIR to the absolute path of a built mathlib checkout. No packages are downloaded. Run sh replay.sh. The script compiles the source files in order into a temporary directory and excludes previous local compiled artifacts. Compare replay.txt. Platform names and diagnostic formatting may differ.
+
+* Entropy.lean is the algebraic comparison module. It derives the pointwise XOR, comparisons and coset sum conditional on entropy and matching-copy hypotheses.
+* Law.lean constructs a normalized positive expectation on a finite weighted list with nonempty support, in an ordered field. Repeated atoms add their weights. The abstract expectation interface includes a summation interchange law proved for such lists.
+* Shannon.lean defines entropy directly from observation masses. Log.mul and Log.tangent assume the logarithm product identity and log t ≤ t − 1 on positive scalars. These assumptions are satisfied by natural logarithm. That instantiation and change of logarithm base are ordinary analytic steps outside the formalization. Monotonicity and Shannon comparisons used by the imported proof are derived.
+* Coupling.lean uses pairs agreeing on a variable D, with product mass divided by the mass of the shared fiber. It verifies both marginals, the relevant product-of-masses formula and the copied joint entropy identity. General assertions about all possible conditional independence relations are unnecessary.
+* Cube.lean discharges the copy hypotheses using a fresh coupling at each use. Its cube_list proves 35 H(X) ≤ 13 times the sum of the seven entropies, with directions determined by X and pointwise additive in their indices. The string variables are functions from bit positions to binary values. The formalization allows arbitrary index sets of bit positions.
+* Four.lean proves the weaker 35 H(X) ≤ 6 times the sum of fifteen image entropies including averaging. Triple.lean checks the stronger three-offset copy comparison and the local implication from a common cap and four entropy comparisons to 51 H(X) ≤ 131 cap. The maximization and symmetrization arguments connecting this local theorem to a mean are in the written proof.
+* Dictionary.lean includes entropy_max for observations supported by a nonempty duplicate-free finite list. The choice of witnessing bases for a geometric set and the asymptotics are external.
+
+The printed proof dependencies include standard logical principles of Lean. Hypotheses of theorems are distinct from global axioms. No general flag recurrence, asymptotic equivalence, actual natural-log implementation, or machine-verified proof of priority is asserted.

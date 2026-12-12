@@ -1,0 +1,29 @@
+Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+Checking Entropy.lean
+'CubeEntropy.averaged' depends on axioms: [propext, Quot.sound]
+'CubeEntropy.copy_bound' depends on axioms: [propext, Quot.sound]
+'CubeEntropy.coset_bound' depends on axioms: [propext, Quot.sound]
+'CubeEntropy.fixed_direction' depends on axioms: [propext, Quot.sound]
+'CubeEntropy.entropy_cube' depends on axioms: [propext, Quot.sound]
+Checking Law.lean
+Checking Shannon.lean
+'Flats.Law.shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coupling.lean
+'Flats.Law.twinLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.Law.joint_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cube.lean
+'Flats.Law.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.Law.coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.cube_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.cube_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Four.lean
+'Flats.Law.seven_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.Law.four_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.Law.entropy_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.four_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Triple.lean
+'Flats.Law.triple_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flats.Law.triple_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dictionary.lean
+'Flats.Law.entropy_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Flats Lean replay
