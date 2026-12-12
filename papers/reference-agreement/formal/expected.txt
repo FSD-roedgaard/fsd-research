@@ -1,0 +1,9 @@
+'Frames.move_right' does not depend on any axioms
+'Frames.block_product' does not depend on any axioms
+'Frames.reorder' depends on axioms: [propext]
+'Frames.exact_word' depends on axioms: [propext]
+'Frames.control_count' depends on axioms: [propext]
+'Frames.fixed_conjugators' depends on axioms: [propext]
+'Frames.support' depends on axioms: [propext, Quot.sound]
+'Frames.power_cap' does not depend on any axioms
+'Frames.collisions' depends on axioms: [propext]
