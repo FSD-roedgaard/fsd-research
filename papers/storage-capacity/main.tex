@@ -1,0 +1,269 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HH}{H_2}
+\setlength{\textwidth}{405pt}\setlength{\oddsidemargin}{32pt}
+\setlength{\evensidemargin}{32pt}\setlength{\textheight}{636pt}\setlength{\topmargin}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[The storage rate for delayed parities]{The storage rate for delayed parities of disjoint Boolean products}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Boolean circuits, multiplicative complexity, Fourier analysis, covering codes}
+\thanks{Rico Brinch R{\o}dgaard directed the research programme and set
+its questions and verification requirements. OpenAI ChatGPT and Codex
+were used extensively for the mathematical derivations, proofs, programs,
+internal verification, literature analysis and manuscript preparation.
+Independent specialist review remains outstanding.}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+A record consists of $m$ disjoint pairs of bits. Arbitrary preprocessing stores $b$ bits before a mask specifies which pairwise products to sum over $\F$. All raw and stored inputs remain available to a circuit of arbitrary depth with free affine operations. If query $c$ takes $k_c$ binary AND gates, then
+$\sum_c z^{k_c}\le 2^b(1+z)^m$ for every $0<z<1$.
+Consequently the asymptotic storage rate at worst-case gate fraction $\alpha\le 1/2$ is $1-\HH(\alpha)$. The proof evaluates the Walsh expansion of the circuit on the graph of its encoder and uses the sharp norm of a four-variable sign transform. It also gives an exponential bound on the uniform correlation of randomized protocols below the rate. The finite bound extends a previously established fourth-moment inequality to every real exponent above two.
+\end{abstract}
+\maketitle
+
+\section{The model and the finite theorem}
+Which nonlinear computations on a record can be replaced by a
+single stored word, chosen before the query? A linear code on the vector of
+products gives an upper bound by covering the space of queries. The main
+difficulty is a converse when the stored functions can instead depend on all
+raw bits and can themselves be multiplied online. The earlier analysis
+\cite{previous} determined the limiting price at a single interior fraction
+and in sparse and threshold regimes. Here a family of moments gives the entire
+limiting curve. The problem concerns multiplicative complexity in the
+Boolean basis \cite{boyar}.
+
+Write $x=(x_{11},x_{12},\ldots,x_{m1},x_{m2})\in\F^{2m}$, and set
+\[
+ Q_c(x)=\sum_{i=1}^m c_i x_{i1}x_{i2}\quad(c\in\F^m).
+\]
+An encoder $C:\F^{2m}\to\F^b$ is common to all queries. There is no restriction on its Boolean functions or their preprocessing cost. After $c$ is known a fixed straight-line circuit receives $x,C(x)$. A program may be chosen separately for every mask. Each input to a binary AND is an arbitrary affine form of the raw bits, stored bits and preceding gate outputs. The final output is another such affine form. This normal form follows by expanding affine gates only. Correctness is required on every raw input. Stored bits may affect any gate. Free selection of a new circuit by the contents of storage would change the question.
+
+\begin{theorem}[Finite inequality with errors]\label{th:main}
+Let the sign of the answer to $c$ be $G_c(x,C(x))$, and let
+$\beta_c=\E_x(-1)^{Q_c(x)}G_c(x,C(x))$ for uniform $x$.
+For every real $p>2$ and $z=2^{2-p}$,
+\begin{equation}\label{eq:main}
+ \sum_c z^{k_c}|\beta_c|^p \ \le\ 2^b(1+z)^m .
+\end{equation}
+It suffices that, on the full independent raw and stored input cube, each $G_c$ be a sign with at most $4^{k_c}$ nonzero Walsh coefficients.
+\end{theorem}
+
+Exact circuits have $\beta_c=1$. Write $d_C(c)$ for the minimum AND count for $c$ with this encoder. Choosing a minimum-cost circuit independently for each mask therefore proves the proposed finite inequality with $d_C(c)$ in place of $k_c$. The empty bank and the direct circuits $k_c=|c|$ attain it for every $z$. At $p=4$ it recovers the finite inequality of \cite{previous}. This proof uses both the common encoder and the actual dependence of a decoder on its inputs. Pairwise correlations of abstract signs alone do not supply these data.
+
+\section{A sharp four-variable inequality}
+We give the details to specify the constant throughout the noninteger range. For independent uniform signs $\epsilon_i$ and $\sum_{i=1}^4 v_i^2=1$, put $S=\sum_i\epsilon_i v_i$.
+
+\begin{lemma}\label{lem:sign}
+For every real $p\ge2$,
+\[
+ \E |S|^p\ \le\ (2^p+4)/8.
+\]
+For $p>2$ equality holds precisely when all $|v_i|=1/2$.
+\end{lemma}
+\begin{proof}
+First suppose $1<r=p/2\le2$. Put $h=2^{r-1}$. The elementary chord bound
+\begin{equation}\label{eq:chord}
+ \frac{(1+t)^r+(1-t)^r}{2}\ \le\ 1+(h-1)t^2,\qquad |t|\le1
+\end{equation}
+follows from convexity in $t^2$. Indeed, the even binomial coefficients $\binom r{2j}$ for $j\ge1$ are nonnegative. On the open interval use the series, then use continuity at the endpoints. Alternatively the derivative in $t^2$ is $\frac{r(r-1)}4\int_{-1}^1(1+st)^{r-2}\,ds$, increasing with $|t|$ by convexity and symmetry.
+
+Split the four terms in two pairs. Let $X,Y$ be the squares of the two partial sums. They are independent, with laws $A\pm a$ and $B\pm b'$ at equal probabilities, where
+\[
+ A=v_1^2+v_2^2,\quad B=v_3^2+v_4^2,\quad
+ a=2v_1v_2,\quad b'=2v_3v_4,\quad A+B=1.
+\]
+Write $U=X+Y$ and $V=X-Y$. Symmetry of each partial sum, then \eqref{eq:chord} with $t=2\sqrt{XY}/U$, gives
+\begin{align}
+ \E(|S|^{2r}\mid X,Y)
+ &=\tfrac12\big[(\sqrt X+\sqrt Y)^{2r}+|\sqrt X-\sqrt Y|^{2r}\big]\notag\\
+ &\le hU^r-(h-1)V^2 U^{r-2}.\label{eq:pair}
+\end{align}
+A summand $V^2 U^{r-2}$ is defined as zero when $U=0$, since $V=0$ there.
+
+Pair the equally likely sign choices $(\epsilon,\eta)$ and $(-\epsilon,-\eta)$ for the two squared sums. In this pair $U_\pm=1\pm s$ and $V_\pm=A-B\pm t$, with $s=\epsilon a+\eta b'$ and $t=\epsilon a-\eta b'$. The first term of \eqref{eq:pair} is controlled by \eqref{eq:chord}. For the second, weighted Cauchy--Schwarz gives
+\[
+ t^2=\left(\frac{V_+-V_-}{2}\right)^2
+ \le\frac{V_+^2 U_+^{r-2}+V_-^2 U_-^{r-2}}2
+       \frac{U_+^{2-r}+U_-^{2-r}}2 .
+\]
+The last factor is at most one by concavity, with exponent zero treated as the constant one. Zero denominators can also be obtained by continuity. Averaging the two opposite pairs yields
+\[
+ \E U^r\le1+(h-1)(a^2+{b'}^2),\qquad
+ \E V^2 U^{r-2}\ge a^2+{b'}^2.
+\]
+Thus $\E|S|^{2r}\le h+(h-1)^2(a^2+{b'}^2)$. Average over all three pairings. The averaged quadratic term is
+\[
+ \frac43\sum_{i<j}v_i^2v_j^2
+   =\frac23\left(1-\sum_i v_i^4\right)\le\frac12 .
+\]
+Consequently the bound is $(1+h^2)/2$, as claimed. Equality forces $\sum_i v_i^4=1/4$.
+
+For $p>4$, fix the sum $t$ of the terms outside an arbitrary chosen pair. Put $g(u)=(|t+\sqrt u|^p+|t-\sqrt u|^p)/2$. For $u>0$,
+\[
+ g'(u)=\frac{p(p-1)}4\int_{-1}^1 |t+s\sqrt u|^{p-2}\,ds .
+\]
+Pairing $s,-s$ and using strict convexity of $|\,\cdot\,|^{p-2}$ proves strict increase. At fixed $A=v_i^2+v_j^2$, the mean of $g(A+2v_iv_j)$ and $g(A-2v_iv_j)$ is therefore maximized by equal magnitudes. At a maximum on the unit sphere every pair must be balanced. At equal magnitudes $|S|$ takes values $2,1,0$ with probabilities $1/8,1/2,3/8$. This gives equality. At $p=2$ the assertion is simply the second moment.
+\end{proof}
+
+\section{Tensorization and evaluation on the encoder graph}
+For a real function on the record cube define the array
+\[
+ (T_m f)(c,a)=\E_x f(x)(-1)^{Q_c(x)+a\cdot x}.
+\]
+The input norm uses uniform probability. The output norm uses counting measure, including the entire mask index.
+\begin{lemma}\label{lem:tensor}
+For $p\ge2$,
+\[
+ \sum_{c,a}|(T_m f)(c,a)|^p
+ \le (1+2^{2-p})^m(\E_x f(x)^2)^{p/2}.
+\]
+The constant is best possible.
+\end{lemma}
+\begin{proof}
+For one pair, the four affine characters with zero constant term and those four multiplied by $(-1)^{x_1x_2}$ are the eight sign patterns with first entry positive in the order $00,01,10,11$. Thus, when $\E f^2=1$ and $v_x=f(x)/2$, the left side is $8\,2^{-p}\E|\sum_x \epsilon_x v_x|^p$. Lemma~\ref{lem:sign} gives exactly $1+2^{2-p}$. Scaling includes the zero function.
+
+The transform is a tensor product. For completeness let $S,T$ be two transforms with $L_2$-to-$\ell_p$ norms at most $A,B$. For an input $f(x,y)$ write $u_i(y)=(S f(\cdot,y))_i$. Apply $T$ in $y$ and use the triangle inequality in $\ell_{p/2}$ to obtain
+\begin{align*}
+ \|(S\otimes T)f\|_p^2
+ &\le B^2\left\|\E_y |u_i(y)|^2\right\|_{\ell_{p/2}(i)}\\
+ &\le B^2\E_y\|u(y)\|_p^2
+ \le B^2 A^2 \E_{x,y}|f(x,y)|^2 .
+\end{align*}
+Iterating proves the bound. Taking $f=1$ attains it by the one-pair equality and multiplication.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Before substituting the encoder, treat the $b$ stored bits as independent formal input bits $w$. Evaluation of the specified gates defines a sign $G_c(x,w)$ on the entire cube, including unused words. We recall the effective-variable argument of Boyar, Find and Peralta~\cite[Lemma~1]{bfp}, for which the bound on the support is trivial when twice the gate count exceeds the input dimension. In the two operands of each AND, retain only the affine parts in $(x,w)$. By induction, the gate outputs are functions of at most $2k_c$ retained bits. Hence $G_c$ is a function of those bits times the sign of an affine form. Its Walsh spectrum is supported on a translate of the span of their linear coefficient vectors, of size at most $4^{k_c}$. This argument allows repeated inputs, unused gates and any depth.
+
+Use normalized Walsh coefficients $\widehat G_c(a,u)=\E_{x,w}G_c(x,w)(-1)^{a\cdot x+u\cdot w}$. Parseval gives $\sum_{a,u}\widehat G_c(a,u)^2=1$. For each $u\in\F^b$ define the common function $f_u(x)=(-1)^{u\cdot C(x)}$. Substitution of $w=C(x)$ into Fourier inversion gives exactly
+\begin{equation}\label{eq:graph}
+ \beta_c=\sum_{a,u} \widehat G_c(a,u)(T_m f_u)(c,a).
+\end{equation}
+No distributional independence between a record and its actual stored word has been used. If $S_c$ is the support of $\widehat G_c$, Cauchy--Schwarz on $S_c$ and the power mean inequality show
+\[
+ |\beta_c|^p\le\left(\sum_{(a,u)\in S_c}|T_m f_u(c,a)|^2\right)^{p/2}
+ \le |S_c|^{p/2-1}\sum_{a,u}|T_m f_u(c,a)|^p .
+\]
+Since $|S_c|^{1-p/2}\ge 2^{(2-p)k_c}$, summing and applying Lemma~\ref{lem:tensor} to each of the $2^b$ unit functions proves \eqref{eq:main}.
+\end{proof}
+
+\section{Capacity, stability and errors}
+All logarithms in information quantities are to base two. Put $H_2(t)=-t\log_2 t-(1-t)\log_2(1-t)$, continuously at the endpoints. Let $b_{\min}(m,k)$ be the minimum physical storage for exact service of all masks.
+\begin{theorem}\label{th:rate}
+For integers $0\le k\le m/2$ with $m\ge1$,
+\[
+ m[1-H_2(k/m)]\le b_{\min}(m,k)\le m-\log_2 V(m,k)+O(\log(m+2)).
+\]
+Here $V(m,k)=\sum_{j=0}^k\binom mj$ and the error constant is absolute. For any fixed $\alpha\ge0$,
+\[
+ R(\alpha)=\lim_{m\to\infty}\frac{b_{\min}(m,\lfloor\alpha m\rfloor)}m
+ =\begin{cases}1-H_2(\alpha)&0\le\alpha\le1/2,\\ 0&\alpha\ge1/2.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The left side of \eqref{eq:main} is at least $2^m z^k$. Choose $z=k/(m-k)$ for $0<k<m/2$, with endpoint limits. For the upper bound let $B$ be the radius-$k$ Hamming ball and start with no stored checksums. If $U$ is the set of masks still uncovered, a new generator $v$ leaves $U\cap(U+v)$ uncovered. Its mean size over $v$ is $|U|^2/2^m$. Thus $t$ generators suffice once
+\[
+ 2^m(1-V(m,k)/2^m)^{2^t}<1 .
+\]
+One can take $t=\lceil m-\log_2 V(m,k)+\log_2(1+m\ln2)\rceil$. Store the product parity of each generator. Every mask is a sum of some generators and a residual of weight at most $k$. Compute those residual products and add the appropriate stored bits. This uses at most one nonlinear layer. Code selection and the public search for representatives carry no charge in this model.
+
+The binomial probability at its mode with parameter $k/m$ gives $V(m,k)\ge 2^{mH_2(k/m)}/(m+1)$. This proves convergence including floors. At or above half, storing the parity of all products allows the evaluator to choose the smaller of a mask and its complement.
+\end{proof}
+
+\begin{corollary}[Endpoints and sparse budgets]
+The derivative on the open interval is $\log_2(\alpha/(1-\alpha))$. In particular the value at $1/5$ is $\log_2(8/5)-2/5$, with slope $-2$. For $g=1-2\alpha\downarrow0$,
+\[
+ R(\alpha)=\frac{g^2}{2\ln 2}+\frac{g^4}{12\ln 2}+O(g^6).
+\]
+For $k\to\infty$ with $k=o(m)$, the saved storage is $k\log_2(m/k)+k\log_2 e+o(k)$.
+\end{corollary}
+\begin{proof}
+Differentiate or expand the entropy formula. For the sparse assertion the new converse gives the upper bound on savings by expansion of $mH_2(k/m)$. The finite $O(\log m)$ overhead could be too large. Here is the earlier length extension, included for that reason. Put $h=(k+1)^2$. When $m<16h^2$ the greedy and binomial-mode costs are $O(\log(k+1))$. Otherwise choose the largest power of two $q\le m/(2h)$ and put $n=\lfloor m/q\rfloor-k$. Then $2h\le n+k<4h\le q$. A greedy length-$n$ code of radius $k$ has a syndrome matrix of rank at least $\log_2 V(n,k)-O(\log(k+1))$. Append $k$ zero columns, so every syndrome is the sum of exactly $k$ distinct indexed columns.
+
+For each padded column $a_i$ choose a distinct locator $\lambda_i\in\mathbb F_q$ and replace the column by the $q$ columns
+\[
+ (a_i,t,t\lambda_i,\ldots,t\lambda_i^{k-1}),\qquad t\in\mathbb F_q ,
+\]
+using a fixed binary field basis. Having chosen the $k$ positions for the old syndrome, the Vandermonde matrix solves for their labels for every new syndrome. This adds $k\log_2 q$ to the rank at unchanged radius. Pad to length $m$ with zero columns. Since
+\[
+ \frac{V(m,k)}{q^k V(n,k)}\le
+ 2\left(\frac{n+k+1}{n-k+1}\right)^k\le 2e ,
+\]
+the savings are at least $\log_2 V(m,k)-O(\log(k+1))$. The first inequality follows by a geometric bound on the binomial tail at $m\ge3k$ and the last binomial term at $n$. Stirling's formula now gives the claim. The length extension is a standard covering construction \cite{cover}.
+\end{proof}
+
+\begin{corollary}[Finite strictness, partial service and a strong converse]\label{cor:strict}
+For an exact bank with $b>0$, the right side of \eqref{eq:main} can be decreased by $(2^b-1)z^m$. At budget $k=\lfloor\alpha m\rfloor$ and storage $b=\lfloor \rho m\rfloor$, let $P_m$ be the maximum proportion of masks that are correct on every record. For $0\le\alpha\le1/2$ and $\rho\ge0$,
+\[
+ \lim_{m\to\infty}m^{-1}\log_2 P_m
+   =-\max\{1-H_2(\alpha)-\rho,0\}.
+\]
+Below the storage rate, the uniform average success probability of any randomized circuit family with these worst-case budgets is at most $1/2+2^{-\Omega(m)}$.
+\end{corollary}
+\begin{proof}
+Use $k_0=0$ for the zero mask, which only increases the left side. The $u=0$ contribution to $\sum_{a,u}|T_m f_u(0,a)|^p$ is one, and each $u\ne0$ contributes at least $(4^m)^{1-p/2}=z^m$ by Parseval and the power mean. These latter terms can be subtracted before invoking the tensor bound.
+
+For partial service retain just the successful summands. The upper exponent follows by the preceding optimization and the bound $P_m\le1$. Starting from the weight ball and adding $b$ greedy generators covers a fraction at least $1-\exp(-2^b V(m,k)/2^m)$, which has the required exponent, including the endpoints.
+
+For randomized computation fix all random tapes (independent of record and mask) and then average. This permits random preprocessing and shared randomness. Jensen's inequality gives the same bound on the $p$th power of the mean bias. In particular, for each fixed $p>2$ the mean success is at most
+\[
+ \frac12+\frac12\left[2^{b-m} (1+2^{2-p})^m 2^{(p-2)k}\right]^{1/p}.
+\]
+Below the rate one can choose a fixed finite $p$ for which the exponent is negative, including at $\alpha=0$ by taking $p$ large enough.
+\end{proof}
+
+\section{What the argument uses}
+For arbitrary Boolean targets indexed by $c$, replace $Q_c$ in $T_m$ by those targets. The general right side of \eqref{eq:main} becomes $2^b\|T\|_{2\to p}^p$ with the same normalization. For independent blocks, queries formed by adding their targets and a product distribution of records, the best operator constant multiplies. The upper direction is Lemma~\ref{lem:tensor}'s triangle argument. Product functions give the reverse. For a nonuniform input law one uses that law in $T$ and in the bias. Parseval for the decoder still uses the uniform, independent input cube. The operator constants must be evaluated anew.
+
+There is also a gate-independent resource interpretation. A sign of Walsh support size $s_c$ costs the factor $s_c^{1-p/2}$ on the left, even if produced by another architecture. In particular, $r_c$ arbitrary affine measurements of the combined raw and stored vector, followed by any sign table and one affine output offset, suffice for that inequality with $s_c\le 2^{r_c}$. For disjoint products, the exact storage curve in this enlarged model with $r$ measurements is the same formula with $\alpha=r/(2m)$ in the limit. The upper construction reads the two raw bits of every residual product. Choosing the measurements after learning the stored word is a different interface.
+
+Finally, for a sequence attaining the optimum at fixed $0<\alpha<1/2$, almost all masks must use almost all the available raw and stored linear measurements jointly. At the optimizing $p$, let $r_c$ be the rank of the combined direct operand vectors. Then
+\[
+ \E_c 2^{(p/2-1)(2k-r_c)}
+ \le 2^{b-m}(1+2^{2-p})^m\,2^{(p-2)k}=2^{o(m)} .
+\]
+The proportion with $r_c\le2k-\delta m$ is exponentially small for fixed $\delta>0$. This is a necessity for the chosen circuits, not a uniqueness theorem for encoders.
+
+\section{Attribution and limits}
+We retain the circuit model and coding approach of \cite{previous}. The expression $1-H_2(\alpha)$ is familiar from binary rate--distortion theory \cite{shannon}. The distortion interpretation alone does not rule out a nonlinear encoder here. The requirement is exact computation of every query with the raw input still available. Help-function lower bounds for bounded-depth circuits \cite{cai} charge operations that are free here. The remote-point reduction \cite[Theorem~3]{arvind} can select a hard table depending on the help functions. Degree two already represents all our targets. The separate input preprocessors of \cite{filmus} impose a different restriction. These comparisons concern the stated formulations and leave open possible indirect implications. Fourier expansion of low-multiplication circuits, multiplicativity of measurement norms and the underlying power bounds have related precedents \cite{cp,king,ct,mart}. In particular the two local orthonormal bases are mutually unbiased. The power inequality through $p=4$ also follows from the commuting conditional expectation result stated in \cite[Theorems 2.3 and 2.10]{ct}; the proof of the latter result appears in \cite[Sec.~4.10.3]{chen}. Indeed dephasing a pure state in each of the two bases gives two probability vectors, and successive dephasings yield the scalar matrix $I/4$. With power $r=p/2$ the two traces of the powers therefore sum to at most $1+4^{1-r}$, the one-pair transform bound. The calculation here is elementary and independent of that deduction. The fixed-length Rademacher upper comparison for $p\ge3$ is available in greater generality \cite{mart}. The contribution studied here is the use of a common encoder graph to obtain the sharp operational inequality and its consequences. We make no claim of priority for the component norm inequalities.
+
+The mask may choose a nonuniform public program. Runtime, preprocessing complexity, public code search, memory probes, total circuit size, communication, and energy are distinct costs. The proof gives no complexity-class separation or implementation benchmark.
+
+\section*{Verification and scope}
+The accompanying Lean sources check the exact finite bank inequality, the
+limit on $[0,1/2]$ and the leading coefficient at the threshold. They use
+an affine-span semantics. Initially it contains the input bits, constants
+and stored coordinates. Each product of two available forms enlarges it
+by a single generator. Reading gates in topological order gives such a run,
+and each choice in a run can be implemented by affine wiring followed by
+one binary product. This correspondence is an interpretation of the
+definitions. The manuscript's full correlation statement and the
+additional corollaries also use written arguments. The reproduction guide
+details the compiler and a proof substitution in an upstream dependency.
+
+\begin{thebibliography}{99}
+\bibitem{chen} R. Y. Chen, \emph{Concentration Inequalities of Random Matrices and Solving Ptychography with a Convex Relaxation}, Ph.D. thesis, California Institute of Technology, 2017.
+\bibitem{previous} R. B. R{\o}dgaard, \emph{Storage and computation for product parities with arbitrary Boolean preprocessing}, Foundational Scientific Discovery, release v1.1.0 (2026), \texttt{github.com/FSD-roedgaard/fsd-research}, paper \texttt{storage-computation-capacity}.
+\bibitem{bfp} J. Boyar, M. G. Find and R. Peralta, \emph{On various nonlinearity measures for Boolean functions}, Cryptogr. Commun. \textbf{8} (2016), 313--330. DOI 10.1007/s12095-015-0150-9.
+\bibitem{arvind} V. Arvind and S. Srinivasan, Circuit lower bounds, help functions, and the remote point problem, \emph{Innovations in Computer Science}, 2010; arXiv:0911.4337.
+\bibitem{boyar} J. Boyar, R. Peralta and D. Pochuev, On the multiplicative complexity of Boolean functions over the basis $(\wedge,\oplus,1)$, \emph{Theoret. Comput. Sci.} \textbf{235} (2000), 43--57.
+\bibitem{cai} J.-Y. Cai, Lower bounds for constant-depth circuits in the presence of help bits, \emph{Inform. Process. Lett.} \textbf{36} (1990), 79--83; Yale technical report 670, 1989.
+\bibitem{filmus} Y. Filmus, Y. Ishai, A. Kaplan and G. Kindler, Limits of preprocessing, \emph{Comput. Complexity} \textbf{33} (2024), article 5.
+\bibitem{shannon} C. E. Shannon, Coding theorems for a discrete source with a fidelity criterion, \emph{IRE National Convention Record} \textbf{7} (1959), part 4, 142--163.
+\bibitem{cp} A. Chistopolskaya and V. Podolskii, \emph{Parity Decision Tree Complexity Is Greater Than Granularity}, arXiv:1810.08668.
+\bibitem{king} C. King, \emph{Maximal $p$-norms of entanglement breaking channels}, arXiv:quant-ph/0212057.
+\bibitem{ct} R. Y. Chen and J. A. Tropp, \emph{Subadditivity of matrix $\varphi$-entropy and concentration of random matrices}, Electron. J. Probab. 19 (2014), no. 27, DOI 10.1214/EJP.v19-2964.
+\bibitem{mart} G. A. Karagulyan, \emph{On the best constants in Khintchine type inequalities for martingales}, arXiv:2401.16153.
+\bibitem{cover} A. A. Davydov, S. Marcugini and F. Pambianco, \emph{New upper bounds for binary linear covering codes}, arXiv:2511.02542, Section 3.2.
+\end{thebibliography}
+\end{document}

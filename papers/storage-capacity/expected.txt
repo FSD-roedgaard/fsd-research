@@ -1,0 +1,2 @@
+PASS 360 mask circuits; Walsh support, graph, Parseval, four exponents, empty-bank equality
+PASS changed-model negative control: 512 exact answers, 8 > 125/16
