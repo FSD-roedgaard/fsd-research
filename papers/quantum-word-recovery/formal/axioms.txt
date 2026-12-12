@@ -1,0 +1,4 @@
+'FSDV06.Four.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FSDV06.Four.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FSDV06.Four.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FSDV06.Four.price' depends on axioms: [propext, Classical.choice, Quot.sound]
