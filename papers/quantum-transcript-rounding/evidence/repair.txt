@@ -1,0 +1,3 @@
+Unequal noncommuting lift: trace kept 11/24 target 11/24
+Four records: cost 1/6 certified gap 1677001/3577920 above comb g(cost)
+Equal-cost qutrit transcripts: 66 runs, 1661 records

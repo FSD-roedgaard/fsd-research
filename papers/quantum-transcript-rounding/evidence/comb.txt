@@ -1,0 +1,10 @@
+Exact noncommuting blocks, rational projective lift, reset slack: PASS
+sum trace defect 1040/2883 projection loss 2671094/14498607
+Two overlapping prefixes, total projection loss 70319541175280/210209604940449
+Naive Naimark complement fails the required marginal inequality: PASS
+Trigger and Bell probabilities from pure tensors on 120 ordered paths: PASS
+x 1/4 lower rounded down 575686 / 10^6, g upper rounded up 575694 / 10^6
+x 1/2 lower rounded down 809005 / 10^6, g upper rounded up 809017 / 10^6
+x 3/4 lower rounded down 947808 / 10^6, g upper rounded up 947822 / 10^6
+x 1 lower rounded down 999984 / 10^6, g upper rounded up 1000001 / 10^6
+PASS. Finite inequality checks only, no laboratory simulation at large m.

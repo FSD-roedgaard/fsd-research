@@ -1,0 +1,12 @@
+'Rounding.Spectral.nonneg' does not depend on any axioms
+'Rounding.Spectral.rightMul' does not depend on any axioms
+'Rounding.Spectral.addMul' does not depend on any axioms
+'Rounding.Spectral.subMul' does not depend on any axioms
+'Rounding.Spectral.oneMul' does not depend on any axioms
+'Rounding.Spectral.interpolate' does not depend on any axioms
+'Rounding.Spectral.factor' does not depend on any axioms
+'Rounding.Spectral.localStep' depends on axioms: [propext, Quot.sound]
+'Rounding.Spectral.rowSum' depends on axioms: [propext, Quot.sound]
+'Rounding.Spectral.traceBound' depends on axioms: [propext, Quot.sound]
+'Rounding.Spectral.retained' does not depend on any axioms
+'Rounding.Spectral.slackBudget' does not depend on any axioms
