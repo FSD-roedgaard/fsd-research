@@ -1,0 +1,558 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{397pt}
+\setlength{\oddsidemargin}{36pt}
+\setlength{\evensidemargin}{36pt}
+\setlength{\textheight}{630pt}
+\setlength{\topmargin}{6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{12 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{quantum hypothesis testing, quantum random access codes, matrix inequalities, Boolean cube}
+\thanks{Rico Brinch R{\o}dgaard directed the research programme and set
+its questions and verification requirements. OpenAI ChatGPT and Codex
+were used extensively for the mathematical derivations, proofs, programs,
+internal verification, literature analysis and manuscript preparation.
+Independent specialist review remains outstanding.}
+\newcommand{\preprint}[1]{\leavevmode
+ \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (https://arxiv.org/abs/#1) >>}%
+ arXiv:#1\pdfendlink}
+
+\title[The joint cost of incompatible bit tests]{Recovering a word from incompatible bit tests\break and a variance inequality on the cube}
+\begin{document}
+\begin{abstract}
+For a classical word encoded in any finite-dimensional quantum system, let $C_r$ be the sharp multiplier taking mean optimal bit error to optimal whole-word error. We obtain $C_r=2r-1/2+O(r^{-1/4})$. An exact representation identifies word error with a variance of positive matrices and bit errors with directional edge energies. A finite quadratic improvement holds for the entire error vector. Near the limiting factor two its leading constant is sharp, also for nonuniform directions with many near-minimal query weights.
+\end{abstract}
+\maketitle
+\section*{The question}
+A receiver can choose a different measurement for each requested bit.
+How much accuracy is lost if one measurement must recover every bit?
+The prior may be correlated and the states may be mixed. No bound on
+the number of qubits is assumed. Perfect discrimination in orthogonally
+flagged sectors scales all errors equally, so the hard regime includes
+arbitrarily small error probabilities. A common pretty good measurement
+gives a factor two on the sum by the success-square estimate
+\cite{BK,Renes}. A correction depending only on absolute error vanishes
+under this scaling.
+
+The fixed-dimension code literature supplies sharp examples
+\cite{Suzuki,Tan}. The present converse controls the ratio at every
+dimension and every prior. The target differs from minimizing Hamming
+loss \cite{Lin}. We combine the positive-matrix distance in \cite{Bures}
+and a Hilbert-space cube decomposition related to \cite{Matrix}. The
+key step is to retain the error of optimizing edge alignments separately.
+That error controls the fourth moments needed for a sharp first correction.
+An exact formula at each finite length remains open.
+
+\paragraph{Comparison with the binary square law.}
+Write $e$ for optimal whole-word error, $a_i$ for optimal bit errors,
+$S=\sum_i a_i$ and $Q^2=\sum_i a_i^2$. The bitwise pretty good
+measurement argument of \cite[Theorem~2]{Lin},
+\cite[Lemma~1]{Tan} and \cite[Theorem~3]{SuzukiR} gives
+\[
+ e\le \mathbb E\,d_{\rm Ham}(x,\widehat x_{\rm PGM})
+ \le 2S-2Q^2 .
+\]
+Indeed, summing the word effects with a prescribed bit gives the binary
+pretty good measurement for that bit. The binary bias of this measurement
+is at least $(1-2a_i)^2$. Uniform-prior statements apply after the shift
+flag construction below. The resulting $2S-e\ge 2Q^2$ already implies
+$e(2S-e)\ge Q^2$ for $e\ge1/2$. The difficulty is small $e$. When a
+perfectly readable flagged sector has mass $1-t$, the other errors scale by
+$t$ but $Q^2$ by $t^2$. Our bound $e(2S-e)\ge Q^2/900$ is homogeneous
+and complements the preceding estimate. In particular its finite constant
+improves the quadratic correction only for $0<e<1/1800$.
+We do not claim a new attaining code or an improvement to the optimal
+success probability at fixed code dimension.
+
+\section{The order of the gap for arbitrarily many coordinates}
+
+For a word of $r\ge1$ bits let $e$ denote the optimal word error and $a_i$ the optimal error on bit $i$. All measurements act on a single finite-dimensional quantum record. The prior and the state ranks are arbitrary. Here and throughout this section an edge is unordered unless an orientation is specified.
+
+\begin{theorem}\label{thm:allgap}
+For every such record,
+\[
+ \left(1+\frac{1}{3136r}\right)e \le 2\sum_{i=1}^r a_i.
+\]
+If $C_r$ is the optimal multiplier of the mean coordinate error, then
+\[
+ r(1+\sqrt{1-1/r})\le C_r\le\frac{2r}{1+1/(3136r)} .
+\]
+Consequently $2r-C_r=\Theta(1)$, or equivalently the gap below two for the multiplier of the sum is of order $1/r$.
+\end{theorem}
+
+The lower bound is the signed-cube example recalled below. The upper bound also gives the multiplier $2/[(1+1/(3136r))\min_i w_i]$ on $\sum_i w_i a_i$ for any positive query weights. The numerical constant is loose. The argument aims to retain the order of the deficit with no dependence on the record dimension.
+
+\noindent\textit{Proof of Theorem~\ref{thm:allgap}.}
+\emph{Covariance reduction and normalization.}
+
+Use $N=2^r$. All norms without a subscript are Hilbert--Schmidt norms. For positive semidefinite matrices let
+\[
+ d(X,Y)=\min_{U\ {\rm unitary}}\|X-YU\|,
+ \qquad d(X,Y)^2=\|X\|^2+\|Y\|^2-2\|XY\|_1 .
+\]
+This is the Bures distance on the covariances $X^2,Y^2$. We use the following covariance representation, giving its proof to specify the scope of the argument. Write $\mathbb E_s$ for the uniform average over signs $s\in\{-1,1\}^r$. For an edge function use $\mathcal E f=N^{-1}\sum_{\rm edges}f$, and $\mathcal E_i$ for the part in direction $i$. In particular $\mathcal E 1=r/2$. There exist positive semidefinite matrices $X_s$ such that
+\[
+ E:=\min_{M_0\ge0}\mathbb E_s d(X_s,M_0)^2=e,
+ \qquad \tfrac12\mathcal E_i d(X_s,X_t)^2=a_i.
+\]
+
+Indeed, for prior-weighted states $R_x$, replace them by $R'_x=N^{-1}\bigoplus_z R_{x\oplus z}$. The observed shift flag preserves all optimum scores by relabelling in each block. The new family is covariant under flag translations. In the flag Walsh basis translations are diagonal with character blocks indexed by $s$. Write $R'_0=TT^*$ with row blocks $T_s$, and put $X_s=N\sqrt{T_s^*T_s}$. Thus $\mathbb E_s\|X_s\|^2=1$. Averaging a word POVM over translations preserves success and gives a covariant one. Its seed has diagonal blocks $I/N$, hence has the general form $(W_s^*W_t/N)_{st}$ for isometries into a common enlarged space. Its success is $\|\sum_s W_sT_s\|^2$. By polar decomposition the matrices $NW_sT_s$ can independently be any left isometric lifts of $X_s$, extending partial isometries into a sufficiently large common space. The minimum word error is therefore the minimum Hilbert variance of these lifts. Minimizing first over lifts at a fixed center and then over centers gives $E$, since the center can be represented by its positive absolute value and the optimal real trace pairing with each lift is the trace norm. For bit $i$ the signed sum of states has blocks $NT_sT_t^*$ exclusively for $i$-neighbours. Its trace norm is twice the sum over those edges of $\|X_sX_t\|_1/N$. The binary minimum-error formula gives the claimed expression, since every vertex belongs to one $i$-edge.
+
+\subsection{Where the factor two loses information}
+
+Set $M=\mathbb E_s X_s$, $V=\mathbb E_s\|X_s-M\|^2$, $S=\sum_i a_i$ and $D=2S-E$. Write $\widehat X_A$ for Walsh coefficients in the basis $\prod_{i\in A}s_i$ normalized for $\mathbb E_s$. On one edge put $X=X_s$, $Y=X_t$. Choose a unitary $U$ maximizing $\operatorname{Re}\operatorname{tr} XUY$. Write
+\[
+ J=I-U,\qquad F=XU-UY,\qquad G=\sqrt X J\sqrt Y,
+ \qquad g^2=2d(X,Y)^2-\|X-Y\|^2.
+\]
+Expansion gives the identities
+\begin{equation}\label{eq:edgedef}
+ g^2=\|F\|^2+2\|G\|^2,\qquad C:=X-Y=XJ+F-JY .
+\end{equation}
+Parseval and $E\le V$ now give a decomposition into three nonnegative terms,
+\begin{equation}\label{eq:threegaps}
+ D=\tfrac12\mathcal E g^2+
+ \sum_{|A|\ge2}(|A|-1)\|\widehat X_A\|^2+(V-E).
+\end{equation}
+In particular $\mathcal E\|C\|^2\le2(V+D)$, and with $P_s=(X_s+X_{-s})/2$ the surviving nonconstant coefficients all have degree at least two. Thus $\mathbb E_s\|P_s-M\|^2\le D$.
+
+\subsection{Controlling multiplication on both sides}
+
+We construct Hermitian matrices $0\le K_s\le2I$ such that
+\begin{equation}\label{eq:producterror}
+ \mathbb E_s\|X_s-MK_s\|^2=\mathbb E_s\|X_s-K_sM\|^2\le100D .
+\end{equation}
+Fix $s$ and abbreviate $P=P_s$, $X=X_s$. On the support of $P$, in its eigenbasis with eigenvalues $p_j$, put
+\[
+ K_{jk}=\frac{2X_{jk}}{p_j+p_k},\qquad
+ A_{jk}=\frac{p_j-p_k}{(p_j+p_k)^2}X_{jk},\qquad
+ W_s=\sum_{jk}\frac{(p_j-p_k)^2}{(p_j+p_k)^2}|X_{jk}|^2 .
+\]
+Extend by zero on the kernel, which is also killed by $X\le2P$. Integration of $2e^{-tP}Xe^{-tP}$ over $t\ge0$ gives $K$, proving $0\le K\le2I$. Direct calculation gives
+\[
+ A^*=-A,\quad \operatorname{tr} AXP=W_s/2,\quad
+ \|X-PK\|^2=W_s,\qquad \|PA\|^2=\|AP\|^2\le W_s/2 .
+\]
+On $\ker P$ change $K$ to the identity, leaving the other definitions unchanged. This preserves all displayed bounds and gives $K_{-s}=2I-K_s$ since the two supports agree. In particular $\mathbb E_s K_s^2\le 2I$ by $K_s^2\le 2K_s$. The last norm inequality above follows by pairing $j,k$ with $k,j$.
+
+We also have $\|A\|_{\rm op}\le1/\sqrt2$. Indeed $X-P=\sqrt P\,L\sqrt P$ with $L$ a Hermitian contraction. The Schur multiplier taking $L$ to $A$ is the difference of the kernel
+\[
+ \frac{a^{3/2}b^{1/2}}{(a+b)^2}
+ =\int_0^\infty (ta^{3/2}e^{-ta})(b^{1/2}e^{-tb})\,dt
+\]
+and its transpose. The factors have $L^2$ norms $1/2$ and $1/\sqrt2$. In a matrix pairing against two unit vectors apply the corresponding diagonal factors on the left and right of $L$ and integrate by Cauchy--Schwarz. Each kernel has multiplier norm at most $1/(2\sqrt2)$. It follows that
+\[
+ \|AX\|\le \|AP\|\|K\|_{\rm op}+\|A\|_{\rm op}\|X-PK\|
+ \le (3/\sqrt2)\sqrt{W_s}.
+\]
+
+Use the unitary $U_s=(I+tA)(I-tA)^{-1}$ at each vertex and test the common center $M$. This is allowed since $\|U_sX_s-M\|=\|X_s U_s^*-M\|$. Put $W=\mathbb E_s W_s$. The inverse $R=(I-tA)^{-1}$ is a contraction and $U_s-I=2tA+2t^2ARA=2tRA$. In the pairing against $P$ the second-order remainder is bounded using $|\operatorname{tr} ARAXP|\le\|PA\|\|AX\|$. In the pairing against $M-P$ use $\|(U_s-I)X\|\le2t\|AX\|$. Thus for $t\ge0$,
+\begin{align*}
+ D&\ge V-E\ge 2\mathbb E_s\operatorname{Re}\operatorname{tr}(U_s-I)X_sM\\
+ &\ge (2t-6t^2) W-6\sqrt2\,t\sqrt{WD}.
+\end{align*}
+At $t=1/8$ this forces $W\le64D$ (substitute $\sqrt{W/D}=8$ and use monotonicity beyond that value, with $D=0$ immediate). The root-mean-square triangle inequality applied to $X_s-P_sK_s+(P_s-M)K_s$ proves \eqref{eq:producterror}.
+
+\subsection{A common matrix for each direction}
+
+Orient each $i$-edge from $s_i=1$ to $t_i=-1$. Put $H_i=2\widehat K_{\{i\}}$, and write $H=H_i$ on an $i$-edge. Parseval applied to $(K_s-I)v$ for each vector $v$ yields
+\[
+ \sum_i H_i^2\le4I,\qquad \|H_i\|_{\rm op}\le2,\qquad \sum_i H_i^4\le16I .
+\]
+Let $\lambda=\|C-MH\|=\|C-HM\|$. Orthogonality on the other $r-1$ signs gives
+\begin{align}
+ \mathcal E\lambda^2
+ &=2\sum_i\|\widehat X_{\{i\}}-M\widehat K_{\{i\}}\|^2
+   +2\sum_{|A|\ge2}|A|\|\widehat X_A\|^2
+ \le204D .\label{eq:lambdaedge}
+\end{align}
+Here we used \eqref{eq:producterror} and $|A|\le2(|A|-1)$ for $|A|\ge2$. The shared $H_i$ prevent an additional factor $r$ in the fourth-moment estimate that follows.
+
+\subsection{A weighted edge estimate}
+
+Use the local quantities
+\[
+ u=\|CH\|,\quad b_X=\|HXJ\|,\quad b_Y=\|JYH\|,
+ \quad k_X=\|H^2 X\|,\quad k_Y=\|H^2 Y\|.
+\]
+We claim
+\begin{align}
+ b_X^2&\le6gk_X+3g^2,\qquad b_Y^2\le6gk_Y+3g^2,\label{eq:smallb}\\
+ u^2&\le (b_X+b_Y)u+2gu+8\lambda^2 .\label{eq:smallu}
+\end{align}
+For positive $X,Y$ and arbitrary $T$, we use
+\[
+ \|\sqrt Y T\sqrt X\|\le(\|YT\|+\|TX\|)/2 .
+\]
+This follows by comparing $\sqrt{ab}$ with $(a+b)/2$ entrywise in the two eigenbases and using the triangle inequality. From $YU^*=U^*X-U^*FU^*$,
+\[
+ XJ^*X=-XJYU^*-XJU^*FU^* .
+\]
+Since $JJ^*=J+J^*$, we have $b_X^2=2\operatorname{Re}\operatorname{tr} H^2 XJ^*X$. The first term of the identity, paired against $H^2$, has absolute trace at most
+\[
+ \|G\|\,\|\sqrt Y U^*H^2\sqrt X\|
+ \le (g/\sqrt2)(k_X+2g),
+\]
+where $\|YU^*H^2\|\le k_X+4g$. The second term has absolute trace at most $2k_Xg$. This proves the first bound in \eqref{eq:smallb}. Interchanging $X,Y$ and taking $U^*$ proves the second one, with the same $g$.
+
+For the other estimate use the exact identity
+\[
+ u^2=\operatorname{Re}\operatorname{tr} H C H C
+       +\tfrac12\|CH-HC\|^2 .
+\]
+Since $CH-HC=(C-HM)H-H(C-MH)$, the commutator has norm at most $4\lambda$. Insert $C=XJ+F-JY$ only in the last factor of the trace. Cyclicity gives
+\[
+ \operatorname{tr} H C H C
+ =\operatorname{tr}(HXJ)(HC)
+ -\operatorname{tr}(JYH)(CH)+\operatorname{tr} H C H F .
+\]
+The first two terms cost at most $(b_X+b_Y)u$ in absolute value and the last at most $2gu$. This proves \eqref{eq:smallu}.
+
+\subsection{Summation and cancellation}
+
+Write $U_0^2=\mathcal E u^2$, $B_0^2=\mathcal E(b_X^2+b_Y^2)$, $K_0^2=\mathcal E(k_X^2+k_Y^2)$, $A_0^2=\mathcal E\|H^2 M\|^2$, and $d_0^2=\mathcal E g^2\le2D$. Then
+\[
+ A_0\le U_0+2\sqrt{\mathcal E\lambda^2}\le U_0+30\sqrt D .
+\]
+For $K_0$, the two endpoints together give exactly $\mathbb E_s\sum_i\|H_i^2 X_s\|^2$ before taking the root. Substitute $X_s=MK_s+(X_s-MK_s)$. The first part has root at most $2 A_0$ since
+\[
+ \mathbb E_s\sum_i\|H_i^2 M K_s\|^2
+ \le 2\sum_i\|H_i^2 M\|^2=4A_0^2
+\]
+by $\mathbb E_s K_s^2\le 2I$. The second has root at most $40\sqrt D$ by $\sum_i H_i^4\le16I$. Hence $K_0\le2U_0+100\sqrt D$. By \eqref{eq:smallb} and \eqref{eq:smallu},
+\begin{align*}
+ B_0^2&\le6\sqrt2\, d_0 K_0+6d_0^2\le24\sqrt D\,U_0+1212D,\\
+ U_0^2&\le\sqrt2 B_0 U_0+2 d_0 U_0+8\mathcal E\lambda^2\\
+ &\le U_0^2/2+B_0^2+3\sqrt D\,U_0+1632D .
+\end{align*}
+Thus $U_0^2\le54\sqrt D\,U_0+5688D$, which implies $U_0\le120\sqrt D$ and $B_0\le77\sqrt D$ (both rounded up).
+
+Finally pair $C$ with $C=XJ+F-JY$. In $\operatorname{tr} C XJ$ replace $C$ by $MH$, and in $\operatorname{tr} C JY$ replace it by $HM$. The difference of the resulting two traces is exactly
+\[
+ \operatorname{tr} H XJ(M-Y)+\operatorname{tr} H(X-M)JY.
+\]
+Indeed the terms containing $\operatorname{tr} H XJY$ cancel. Also
+\[
+ \|XJ\|^2+\|JY\|^2=\|C-F\|^2+2\|G\|^2\le(\|C\|+2g)^2 .
+\]
+The replacement cost is therefore bounded by $\sqrt2\,\lambda(\|C\|+2g)$. Cauchy--Schwarz over the edges gives
+\begin{align*}
+ 2V\le\mathcal E\|C\|^2
+ &\le (d_0+\sqrt{2\mathcal E\lambda^2})\sqrt{2(V+D)}
+       +2\sqrt{2\mathcal E\lambda^2}\,d_0+B_0\sqrt{rV}\\
+ &\le32\sqrt{D(V+D)}+60D+77\sqrt{rDV}\\
+ &\le109\sqrt{rDV}+92D .
+\end{align*}
+The final inequality forces $V\le56^2rD$, since $2\cdot56^2>109\cdot56+92$. Using $E\le V$ and $D=2S-E$ proves the upper bound.
+
+\subsection{The order cannot improve}
+
+On the real $N$-dimensional sign cube let $Z_i$ be coordinate signs and let $J_i$ flip coordinate $i$ with sign equal to the product of the preceding signs. These symmetric involutions anticommute in pairs. Thus $U=r^{-1/2}\sum_i J_i$ is an orthogonal involution interchanging the parity subspaces. Encode even words as their basis vectors and odd words as $U$ applied to their basis vectors, with uniform prior. The two bases on the even subspace have projector sum $2I$. Half of each projector forms a word POVM with success $1/2$, matching the dual $I/N$. The signed sum for bit $i$ is the even restriction of $(Z_i+UZ_iU)/N$. Its square is $4(1-1/r)I/N^2$ since $Z_iUZ_i=U-2J_i/\sqrt r$. Thus $a_i=(1-\sqrt{1-1/r})/2$, giving the claimed lower bound. These estimates determine the order of the gap. We identify its leading constant below.
+
+\hfill$\square$
+
+\section{A quadratic correction for the full error vector}
+
+The direction count can be eliminated entirely from a companion estimate. Continue to write $S=\sum_i a_i$ and set $Q=(\sum_i a_i^2)^{1/2}$. The argument uses a separate weight for every direction in the last cancellation. This retains information when a long word has only a few difficult coordinates.
+
+\begin{theorem}\label{thm:vector}
+For all finite words and all records as above,
+\[
+ E(2S-E)\ge Q^2/900,\qquad
+ E\le S+\sqrt{S^2-Q^2/900}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $p_i=\mathcal E_i\|C\|^2$ and $q_i=\mathcal E_i g^2$. Then $4a_i=p_i+q_i$ and $\|q\|_2\le\sum_i q_i\le2D$. Multiply the final edge pairing in the previous proof by any $\alpha_i\ge0$ with $\sum_i\alpha_i^2=1$. For the terms involving $g$ and $\lambda$, dropping $\alpha_i\le1$ in their absolute bounds gives the same estimates as before. For the two traces left after cancellation, Cauchy--Schwarz now uses
+\[
+ \mathcal E\,\alpha_i^2\big(\|X-M\|^2+\|Y-M\|^2\big)=V
+\]
+since each direction matches all vertices in pairs. Thus the factor $\sqrt r$ disappears. Maximizing the left side over $\alpha$ gives
+\[
+ \|p\|_2\le 32\sqrt{D(V+D)}+60D+77\sqrt{DV}.
+\]
+Use $V\le E+D$, and $\sqrt{a+b}\le\sqrt a+\sqrt b$ for nonnegative scalars. The result is
+\[
+ 4Q\le109\sqrt{DE}+185D
+\]
+because $32\sqrt2+60+77+2<185$. If $400D\le E$, the last term is at most $(185/20)\sqrt{DE}$, so $Q\le30\sqrt{DE}$. If $400D>E$, use $a_i\le E$ by postprocessing a word decoder. Then $Q^2\le ES=E(E+D)/2\le(401/2)ED$. Both cases give the first assertion including zero-error records. Completing the square gives the second.
+\end{proof}
+
+This is a universal strict quadratic correction. Replacing $1/900$ by $1$ is the unrestricted error-vector conjecture. The signed cube rules out any coefficient larger than $1$. For reference, one operational weighted consequence follows by optimizing over directions. For positive $w_i$ summing to one, let $h_i=1-a_i/(900E)$ for $E>0$. Then $0\le h_i\le1$ and
+$\sum_i h_i^2\le r-1/900$. It follows that
+\[
+ E\le
+ \frac{\sum_i w_i a_i}{900\left(1-\sum_i w_i \min(1,\lambda w_i)\right)},
+ \qquad
+ \sum_i\min(1,\lambda w_i)^2=r-1/900 .
+\]
+Indeed the maximum of $w\cdot h$ over the indicated ball and box is attained at $h_i^*=\min(1,\lambda w_i)$. The left hand side of the equation for $\lambda$ increases continuously from zero to $r$ and is strictly increasing before saturation. Since $w-h^*/\lambda$ is nonnegative and supported on saturated coordinates, its pairing with $h-h^*$ is nonpositive. The same is true of the pairing with $h^*$ by Cauchy--Schwarz. The denominator is positive because at least one coordinate is unsaturated. The bound extends trivially to $E=0$ and makes no assertion of sharpness.
+
+\section{The asymptotically sharp vector law}
+
+The same method gives the exact first correction to the factor two. No relation between the number of coordinates and the state dimension is imposed.
+
+\begin{theorem}\label{thm:sharpasym}
+Uniformly over all finite-dimensional records and all numbers of bits, as $\varepsilon=(2S-E)/E\to0$ with $E>0$,
+\[
+ \sum_i a_i^2\le \big(1+O(\varepsilon^{1/8})\big)E(2S-E).
+\]
+In particular the sharp multiplier $C_r$ of mean bit error satisfies
+\[
+ C_r=2r-\tfrac12+O(r^{-1/4})\qquad(r\to\infty).
+\]
+The constant one in the vector law cannot be decreased.
+\end{theorem}
+
+\begin{proof}
+Use the notation of the preceding estimates. All quantities quadratic in the amplitudes, including the errors, may be scaled together. Normalize $V=1$ throughout this proof. Put $h=D$ after this scaling. Thus $1-h\le E\le1$ and $h\to0$, with $h>0$ by Theorem~\ref{thm:allgap}. All implicit constants below are absolute. The previous vector estimate gives
+\[
+ \max_i p_i\le4\max_i a_i=O(\sqrt h),\qquad
+ p_i=\mathcal E_i\|C\|^2 .
+\]
+We use $\mathcal E\lambda^2\le204h$, $A_0=O(\sqrt h)$, and
+\[
+ T_s=I-K_s,\qquad T_{-s}=-T_s,\qquad
+ \|T_s\|_{\rm op}\le1,\qquad \mathbb E_s K_s^2\le2I .
+\]
+
+\paragraph{Clipping the direction matrices.}
+Let $\tau=h^{1/8}$ and set $L_i=f(H_i)$ by spectral calculus, where $f(x)=\max(-\tau,\min(x,\tau))$. Write $L=L_i$ on each $i$-edge. We have
+\[
+ \sum_i L_i^2\le4I,\quad \sum_i H_i^2 L_i^2\le4\tau^2 I,\quad
+ \mathcal E\|M(H-L)\|^2\le \tau^{-2} A_0^2=O(h/\tau^2).
+\]
+The last inequality follows by comparing $(x-f(x))^2$ with $x^4/\tau^2$. Consequently
+\begin{equation}\label{eq:trunclambda}
+ \mathcal E\|C-ML\|^2=O(h/\tau^2),\qquad
+ \max_i\|ML_i\|^2=O(\sqrt h).
+\end{equation}
+For the second assertion, $\|ML_i\|\le\|MH_i\|$ and
+$\|MH_i\|^2/2\le2p_i+2\mathcal E_i\lambda^2$.
+
+Write $Z_i=H_i L_i$ and $Z=HL$ on the edge. The scalar function $xf(x)$ has Lipschitz constant $2\tau$, so in an eigenbasis of $H$,
+\[
+ \|[Z,M]\|\le2\tau\|[H,M]\|\le4\tau\lambda .
+\]
+Indeed $[H,M]=(C-MH)-(C-HM)$. Since $LC$ differs from $ZM$ by $L(C-HM)$, and $CL$ differs from $MZ$ by $(C-MH)L$, this gives
+\begin{equation}\label{eq:clippedcomm}
+ \|LC-MZ\|\le5\tau\lambda,\qquad \|CL-ZM\|\le5\tau\lambda,\qquad
+ \|LC-CL\|\le6\tau\lambda .
+\end{equation}
+
+Define
+\[
+ \begin{aligned}
+ b'_X&=\|LXJ\|,\qquad b'_Y=\|JYL\|,\qquad
+ B'^2=\mathcal E((b'_X)^2+(b'_Y)^2),\\
+ k'_X&=\|ZX\|,\qquad k'_Y=\|ZY\|,\qquad
+ K'^2=\mathcal E((k'_X)^2+(k'_Y)^2),\qquad A'^2=\mathcal E\|ZM\|^2 .
+ \end{aligned}
+\]
+Each aggregate root is $O(\sqrt h)$ by $L^2\le H^2$ and $Z^2\le H^4$ and the preceding bounds for the unclipped quantities. Also
+\[
+ K'\le 2A'+O(\tau\sqrt h).
+\]
+Indeed substituting $X_s=MK_s+(X_s-MK_s)$, the second part contributes $O(\tau\sqrt h)$ by $\sum_i Z_i^2\le4\tau^2 I$, and the first contributes at most $2A'$ by $\mathbb E_s K_s^2\le2I$.
+
+\paragraph{Recovering the leading fourth moment.}
+Return to the proof of \eqref{eq:smallb}. With $L$ in place of $H$, the two terms give
+\[
+ (b'_X)^2\le\sqrt2\, g(k'_X+\tau^2g/2)+2\tau b'_X g .
+\]
+Indeed $\|YU^*L^2\|\le \|L^2 X\|+\tau^2 g\le k'_X+\tau^2g$, and in the remainder use $\|L^2XJ\|\le\tau b'_X$. The same holds at $Y$. Adding and applying Cauchy--Schwarz gives
+\begin{equation}\label{eq:Bsharp}
+ B'^2\le2d_0 K'+O(\tau h)
+ \le4\sqrt{2h}\,A'+O(\tau h).
+\end{equation}
+To get the reverse control on $A'$, observe that
+\[
+ \mathcal E\,\operatorname{Re}\operatorname{tr} L C L C=A'^2+O(\tau h).
+\]
+In fact $\mathcal E\|CL\|^2=A'^2+O(\tau h)$ by the root-mean-square estimate $\|CL-MZ\|\le\tau\lambda$. The correction for the commutator in the trace identity is $O(\tau^2h)$ by \eqref{eq:clippedcomm}. Insert $C=XJ+F-JY$ only in the last factor. The term containing $F$ costs $O(\tau h)$ since $\|LCL\|\le\tau\|CL\|$. In the two other terms replace $LC$ by $MZ$ and $CL$ by $ZM$, at total cost $O(\tau h)$ by \eqref{eq:clippedcomm} and $B'=O(\sqrt h)$. Thus
+\begin{align*}
+ A'^2&=\mathcal E\,\operatorname{Re}\operatorname{tr}
+ \big[(LXJ) MZ-(JYL) ZM\big]+O(\tau h)\\
+ &=\mathcal E\,\operatorname{Re}\operatorname{tr}
+ \big[(LXJ)(M-Y/2)Z-(JYL)Z(M-X/2)\big]+O(\tau h).
+\end{align*}
+The two subtractions cancel by cyclicity and $LZ=ZL$. The squared norm sum of the two right factors has mean exactly
+\[
+ \mathbb E_s\sum_i\|Z_i(M-X_s/2)\|^2
+ =\tfrac14\mathbb E_s\sum_i\|Z_i X_s\|^2=K'^2/4,
+\]
+using $\mathbb E_s X_s=M$. Cauchy--Schwarz now yields $A'^2\le B' K'/2+O(\tau h)\le B'A'+O(\tau h)$. Hence $A'\le B'+O(\sqrt{\tau h})$. To keep the sharper rate, if $A'\ge \sqrt h$ divide directly to obtain $A'\le B'+O(\tau\sqrt h)$. If $A'<\sqrt h$, \eqref{eq:Bsharp} is already stronger than required. In both cases the positive root bound in \eqref{eq:Bsharp} gives
+\begin{equation}\label{eq:Bfinal}
+ B'\le(4\sqrt2+O(\tau))\sqrt h .
+\end{equation}
+
+\paragraph{A sharper cancellation using opposite vertices.}
+Use nonnegative direction weights $\alpha_i$ with $\sum_i\alpha_i^2=1$. Then
+$\mathcal E\alpha_i^2\|C\|^2=O(\sqrt h)$. In the final pairing of the previous proof, the cost of dropping $F$ and replacing $C$ by $ML$ or $LM$ in the two traces is at most
+\[
+ \mathcal E\,\alpha_i\left[g\|C\|+\sqrt2\,\|C-ML\|(\|C\|+2g)\right]
+ = O(h^{3/4}/\tau)=O(h^{1/8}\sqrt h)
+\]
+by \eqref{eq:trunclambda} and $\mathcal E g^2\le 2h$. The remaining trace difference is
+\[
+ \operatorname{tr} L XJ(M-Y)+\operatorname{tr} L(X-M)JY .
+\]
+Define $R_s=M-X_s-X_sT_s/2$. Replace $M-Y$ by $R_t$ and $X-M$ by $-R_s^*$, where $t$ is the other endpoint. The introduced terms, apart from signs and factors of two, have the forms
+\[
+ \operatorname{tr} L XJY T_t,\qquad \operatorname{tr} L T_s XJY .
+\]
+Their weighted sum in absolute value is $O(\tau\sqrt h)$. For the first term use the bound $\|G\|\|\sqrt Y T_t L\sqrt X\|$. The second factor is at most
+\[
+ \tfrac12(\|Y T_t L\|+\|T_t L X\|)
+ \le \tfrac12(\tau\|Y T_t\|+\tau\|X-M\|+\|L M\|).
+\]
+Its squared mean with weights $\alpha_i^2$ is $O(\tau^2+\sqrt h)=O(\tau^2)$ by \eqref{eq:trunclambda}, $V=1$ and $\mathbb E_s\|X_sT_s\|^2=O(1)$. The last estimate follows from $\|X_sT_s\|\le\|X_s-M\|+\|MT_s\|$ and \eqref{eq:producterror}. Each direction uses each vertex once, so the weighted one-endpoint averages are bounded by the corresponding full vertex averages. The second trace uses $\|\sqrt Y L T_s\sqrt X\|$ and the same estimates with endpoints exchanged. Cauchy--Schwarz proves the stated cost.
+
+Finally, $R_s$ differs from $M(T_s+T_s^2)/2$ by $O(\sqrt h)$ in root-mean-square by \eqref{eq:producterror}. Since $T_s$ is odd under antipodes, the cross term averages to zero. Therefore
+\[
+ \mathbb E_s\|R_s\|^2
+ \le\tfrac14\mathbb E_s(\|MT_s\|^2+\|MT_s^2\|^2)+O(\sqrt h)
+ \le\tfrac12+O(\sqrt h),
+\]
+where $\mathbb E_s\|MT_s\|^2=1+O(\sqrt h)$ by $V=1$ and \eqref{eq:producterror}. The final Cauchy--Schwarz estimate, using \eqref{eq:Bfinal}, is now
+\[
+ \sum_i\alpha_i p_i
+ \le B'(\mathbb E_s\|R_s\|^2)^{1/2}+O(h^{1/8}\sqrt h)
+ \le (4+O(h^{1/8}))\sqrt h .
+\]
+The estimates are uniform in $\alpha$. As $4a_i=p_i+q_i$ and $\sum_i q_i\le2h$, this gives $Q^2\le(1+O(h^{1/8}))h$. Undoing the scaling and using $E/V=1+O(h)$ and $h=D/V\le\varepsilon$ proves the vector assertion.
+
+\paragraph{Conversion to the sharp asymptotic.}
+For each $r$ choose a record with $rE/S\ge C_r-1/r$. By the signed
+cube and the coarse finite inequality, $D/E$ is bounded above and
+below by positive constants times $1/r$. Thus $h$ has the same order.
+We can sharpen the rate for the fair coefficient. Use only
+$\alpha_i=1/\sqrt r$ and redo the clipping with $\tau=h^{1/4}$.
+The bounds through \eqref{eq:Bfinal} use any $0<\tau\le1$,
+with the discarded squared error $O(h/\tau^2)$. Now
+\[
+ \mathcal E\alpha_i^2\|C\|^2=O(1/r)=O(h),\qquad
+ \mathcal E\alpha_i^2\|L M\|^2\le
+ \frac1r \mathcal E\|H M\|^2=O(h)
+\]
+by the variance normalization and the bound on $\mathcal E\lambda^2$.
+Accordingly the cost of the replacements in the last pairing is
+$O(h/\tau)$ instead of $O(h^{3/4}/\tau)$, and the two introduced
+traces cost $O(\tau\sqrt h)$ as before. Consequently
+$4S/\sqrt r\le(4+O(h^{1/4}))\sqrt h$ in this normalization, since
+$\sum_i q_i\le 2h$. Undoing the normalization,
+\[
+ \frac{E^2}{4r}\le\frac{S^2}{r}\le (1+O(r^{-1/4}))ED.
+\]
+It follows that $D/E\ge 1/(4r)-O(r^{-5/4})$, and
+\[
+ C_r\le \frac{2r}{1+D/E}+\frac1r\le 2r-\tfrac12+O(r^{-1/4}).
+\]
+The signed cube attains $r(1+\sqrt{1-1/r})=2r-1/2+O(1/r)$ and
+satisfies $Q^2=ED$ exactly. This proves both sharpness assertions.
+\end{proof}
+
+\section{A uniform weighted limit and the form of near-extremal errors}
+
+Allow any positive weights $w_i$, write $p_i=w_i/\min_j w_j$ in
+this subsection, and put
+\[
+ t=\inf_{e>0}\sum_i p_i a_i/e,\qquad
+ b=\min\{p\cdot y:0\le y_i\le1,\quad
+             2\sum_i y_i-1\ge\|y\|_2^2\}.
+\]
+Thus the sharp weighted coefficient is $1/(t\min_j w_j)$. The proposed
+exact formula is $t=b$. The next result gives the first correction to
+the factor two even with arbitrarily unequal weights.
+
+\begin{corollary}
+Write $\rho=b-1/2$. Uniformly along any family with $\rho\to0$,
+\[
+  0\le b-t=O(\rho^{9/8}).
+\]
+This regime occurs exactly when, for each fixed $\delta>0$, the
+number of indices with $p_i\le1+\delta$ tends to infinity.
+Moreover, if $p\cdot(a/e)\le t+o(\rho)$, then
+$\|a/e-y^*\|_2=o(\sqrt\rho)$ for the optimizer $y^*$ defining $b$.
+\end{corollary}
+
+\begin{proof}
+For $r\ge2$ one has
+$y_i^*=1-\min(1,\lambda p_i)$ with
+$\sum_i\min(1,\lambda p_i)^2=r-1$, and $0<\lambda\le1$.
+This follows by maximizing $p\cdot(1-y)$ on the ball intersected
+with the unit box. For any feasible $y$, pairing
+$p-(1-y^*)/\lambda$ with $y-y^*$ gives a nonnegative result
+because the former is nonnegative and supported on $y_i^*=0$.
+Expanding the ball constraint then yields
+\[
+ p\cdot y-b\ge\|y-y^*\|_2^2/(2\lambda).
+\]
+The signed cube with squared flip amplitudes $1-(1-y_i^*)^2$ has
+$a_i/e=y_i^*$. Indeed the previous involution calculation applies
+with these amplitudes in place of the uniform squared weights.
+Hence $1/2\le t\le b$. A single coordinate gives $t=b=1$.
+
+If $m$ normalized weights are at most $1+\delta$, the fair signed
+cube on those coordinates gives $b\le(1+\delta)/(1+\sqrt{1-1/m})$.
+Conversely, as $b\to1/2$, $\sum_i y_i^*\ge1/2$,
+$\|y^*\|^2\le 2\rho$ and the total mass outside those indices is
+at most $\rho/\delta$. Cauchy--Schwarz gives the required divergence.
+
+Choose $u=a/e$ with $p\cdot u\le t+o(\rho)$.
+Then $d_0=2\sum_i u_i-1\le2\rho+o(\rho)$.
+The asymptotically sharp vector estimate gives
+$z=(\|u\|_2^2-d_0)_+=O(\rho^{9/8})$.
+The vector $y=(1+2z)u$ belongs to the box for small $\rho$ since
+$\|u\|_2=O(\sqrt\rho)$. It satisfies the quadratic constraint, as
+\[
+ 2\sum_i y_i-1-\|y\|_2^2
+ \ge -z+2z(1+d_0)-(4z+4z^2)\|u\|_2^2\ge0 .
+\]
+Taking the infimum using arbitrarily close approximants gives
+$b-t=O(\rho^{9/8})$. For the stated near minimizers the objective
+gap after this adjustment is $o(\rho)$, proving the final assertion.
+\end{proof}
+
+The small parameter is determined by the weights alone. The conclusion
+applies to arbitrarily large untouched coordinates alongside a growing
+group of cheap queries. It neither asserts equality at any fixed
+nonuniform direction nor supplies a sharp finite remainder constant.
+
+
+\section*{Verification and limits}
+The matrix inequalities and uniform asymptotics are written arguments.
+The associated trace checker verifies selected noncommutative polynomial
+identities and contains a counterexample to interchanging left and right
+multiplication in a norm. In particular the endpoint terms above use
+$\|HXJ\|$ and $\|JYH\|$. Three Lean declarations check scalar implications
+of the aggregate estimates. Neither computational procedure establishes
+the operational reduction or the asymptotic theorem. The sharp finite vector
+inequality with constant one remains a conjecture.
+
+\begin{thebibliography}{99}
+\bibitem{SuzukiR} T. Suzuki, \emph{Exact rigidity of optimal $(n,n-1)$ quantum random access codes}, \preprint{2612.05055v1}.
+\bibitem{BK} H. Barnum and E. Knill, \emph{Reversing quantum dynamics with near-optimal quantum and classical fidelity}, \preprint{quant-ph/0004088}.
+\bibitem{Renes} J. M. Renes, \emph{Better bounds on optimal measurement and entanglement recovery, with applications to uncertainty and monogamy relations}, \preprint{1707.01114}.
+\bibitem{Suzuki} T. Suzuki, \emph{Analytical construction of $(n,n-1)$ quantum random access codes saturating the conjectured bound}, \preprint{2601.19190}.
+\bibitem{Tan} S. Tan and S. A. Jafar, \emph{Optimal average success probabilities of binary $(n,n-1)$ and $(n,n-2)$ quantum random access codes}, \preprint{2607.10414}.
+\bibitem{Lin} H.-H. Lin and R. de Wolf, \emph{Getting almost all the bits from a quantum random access code}, \preprint{2506.01903}.
+\bibitem{Bures} R. Bhatia, T. Jain and Y. Lim, \emph{On the Bures--Wasserstein distance between positive definite matrices}, \preprint{1712.01504}.
+\bibitem{Matrix} H.-C. Cheng and M.-H. Hsieh, \emph{Matrix Poincar\'e, $\Phi$-Sobolev inequalities, and quantum ensembles}, \preprint{1506.06801}.
+\end{thebibliography}
+\end{document}

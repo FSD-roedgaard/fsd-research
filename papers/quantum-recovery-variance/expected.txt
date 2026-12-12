@@ -1,0 +1,21 @@
+PASS edge split
+PASS edge gap
+PASS sum of two endpoint energies
+PASS transport reversal
+PASS multiply transport by defect
+PASS first weighted energy
+PASS opposite weighted energy
+PASS endpoint commutator
+PASS fourth moment with commutator
+PASS oriented fourth moment
+PASS clipped fourth moment with commutator
+PASS clipped oriented fourth moment
+PASS clipped substitution residual, Z=HL
+PASS clipped substitution residual, reversed
+PASS half-subtraction cancellation
+PASS centering the second moment
+PASS last pairing
+PASS two residual adjustments
+PASS vertex residual
+PASS opposite average
+PASS negative control: ||HJY||^2 = 1 differs from ||JYH||^2 = 0

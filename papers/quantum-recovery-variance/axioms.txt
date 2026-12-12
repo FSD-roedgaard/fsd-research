@@ -1,0 +1,3 @@
+'FSDV06.Gap.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FSDV06.Gap.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FSDV06.Gap.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
