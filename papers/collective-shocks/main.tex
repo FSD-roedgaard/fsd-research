@@ -1,0 +1,480 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title[Collective shocks on growing chains]{Absorption times and deadline probabilities on growing chains with rare collective shocks}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\date{}
+\keywords{Birth--death chains, absorption times, directed forests, rare transitions, metastability}
+\begin{document}
+\ifdefined\pdfpagewidth\pdfpagewidth=\paperwidth\pdfpageheight=\paperheight\fi
+\begin{abstract}
+For a birth--death chain on $n$ transient states with additional
+transitions of rate at most $e^{-cn}$ per ordered pair, we approximate
+the logarithms of mean absorption times and of the probabilities of
+absorption by time $e^{nh}$. Under a linear budget on the absolute
+logarithms of the ordinary rates the error is $O(\log n)$, uniformly
+in the starting state and for $h$ in compact subsets of $(0,\infty)$. The proof bounds the number of admissible
+forest orientations between successive exceptional edges. A reflected
+walk illustrates a least-cost failure through two collective jumps and
+an ordinary fluctuation. On a general graph one must account for
+the multiplicity of ordinary completions of a forest.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A chain can lose most of its distance from an absorbing boundary
+in a single jump. Smaller fluctuations may then suffice for absorption.
+How does the cost of the jump combine with that of the local motion?
+The question becomes more delicate when the number of states grows
+and a single jump may cross a positive fraction of them.
+
+Finite Markov chains admit exact formulas for occupation and hitting
+probabilities as ratios of sums of directed forest weights
+\cite{shPitman}. Replacing each sum by its largest summand can change
+even the leading exponential rate when there are many ordinary edges.
+We identify a regime in which this replacement has only logarithmic
+cost. Theorem~\ref{thm:shforest} handles both directions of the extra
+jumps, including jumps parallel to ordinary transitions. A comparison
+between a random observation time and a deterministic deadline gives
+the finite-time conclusion without supposing that the law of
+absorption is approximately exponential.
+
+\section{Model and finite optimizations}
+
+Use natural logarithms and fix the unit of time. Let $X$ be a continuous-time
+Markov chain on $\{0,\ldots,n\}$ with absorbing state $0$. Write
+$\tau=\inf\{t\geq0:X_t=0\}$. Ordinary steps from each $1\leq i\leq n$ have rates $d_i>0$
+to $i-1$ and, for $i<n$, $b_i>0$ to $i+1$. No ordinary step goes above $n$.
+Suppose that for constants $C,c>0$ independent of $n$,
+\begin{equation}\label{eq:shbudget}
+ \sum_{i=1}^n |\log d_i|+\sum_{i=1}^{n-1}|\log b_i|\leq Cn,
+ \qquad 0\leq s_{ij}\leq e^{-cn}.
+\end{equation}
+Here $s_{ij}$ is the additional rate of a jump from $i>0$ to $j\ne i$,
+including $j=0$. These jumps may go in either direction. Aggregate all
+additional mechanisms for a given ordered pair into one shock edge.
+If a shock duplicates an ordinary step, retain the two edges separately.
+Absent edges are omitted. All rates may depend on $n$. The first condition
+allows some local rates to be very small. Rescaling the entire clock
+requires the corresponding change of deadline.
+
+For a root set $R$, a directed forest has exactly one outgoing edge at
+each nonroot, none at any root, and no directed cycle. Write $x\leadsto i$
+when the path from $x$ ends at root $i$, allowing the empty path. The
+weight $w(F)$ is the product of the selected rates. For a family $\mathcal A$
+of forests put
+\[
+ Z(\mathcal A)=\sum_{F\in\mathcal A} w(F),\qquad
+ J(\mathcal A)=\min_{F\in\mathcal A}\{-\log w(F)\}.
+\]
+These are numerical weights after fixing units. Some edge costs can be
+negative. Use the families
+\begin{align*}
+ \mathcal T&=\{F:R=\{0\}\},\\
+ \mathcal G_{xi}&=\{F:R=\{0,i\},\ x\leadsto i\},\qquad
+ \mathcal M_x=\bigcup_{i=1}^n\mathcal G_{xi}.
+\end{align*}
+For a deadline exponent $h>0$, add an auxiliary absorbing state $\partial$
+and an edge $i\to\partial$ of rate $e^{-nh}$ at every $i>0$.
+Let $\mathcal D_h$ contain all forests with roots $\{0,\partial\}$ and
+let $\mathcal L_{x,h}$ be its subfamily with $x\leadsto0$.
+These auxiliary edges represent an independent exponential clock in the
+proof. The original process has no such edges.
+
+\begin{theorem}[Uniform forest estimates]\label{thm:shforest}
+Assume \eqref{eq:shbudget} and fix $0<h_0\leq h_1<\infty$.
+For $1\leq x,i\leq n$ let
+$G_{xi}=\mathbb E_x\int_0^\tau {\bf1}_{\{X_t=i\}}\,dt$.
+Uniformly in these levels, in all admissible rate arrays and in
+$h\in[h_0,h_1]$, one has
+\begin{align}
+ \log G_{xi}&=J(\mathcal T)-J(\mathcal G_{xi})+O(\log n),
+ \label{eq:shgreen}\\
+ \log\mathbb E_x\tau&=J(\mathcal T)-J(\mathcal M_x)+O(\log n),
+ \label{eq:shmean}\\
+ \log\mathbb P_x(\tau\leq e^{nh})
+ &=J(\mathcal D_h)-J(\mathcal L_{x,h})+O(\log n).
+ \label{eq:shloss}
+\end{align}
+For sufficiently large $n$, each minimum can be taken over forests
+containing at most a constant number of shock and auxiliary edges in total.
+The constant depends only on $C,c,h_0$. No limiting rate profile,
+uniqueness of optimizer or drift sign is required.
+\end{theorem}
+
+\begin{proof}
+The directed matrix forest identities \cite[Theorem 1.2 and
+equations (1.7)--(1.9)]{shPitman} give
+\begin{equation}\label{eq:shratios}
+ G_{xi}=\frac{Z(\mathcal G_{xi})}{Z(\mathcal T)},\qquad
+ \mathbb E_x\tau=\frac{Z(\mathcal M_x)}{Z(\mathcal T)},\qquad
+ L_x(h)=\frac{Z(\mathcal L_{x,h})}{Z(\mathcal D_h)},
+\end{equation}
+where $L_x(h)=\mathbb E_x\exp(-e^{-nh}\tau)$.
+Indeed, uniformize the finite chain at a rate exceeding every exit rate.
+If irreducibility is required in a forest identity, add outgoing
+transitions from the roots to every state before uniformization.
+They affect neither the process up to reaching a root nor the forests
+in that identity. Self-loops never enter a forest. The occupation formula for the discrete
+chain counts visits. Its numerator has one fewer edge than its denominator,
+so conversion of visits to time cancels the remaining uniformization factor.
+Summing over $i$ gives the mean. For the last identity, failure precedes
+the independent clock with conditional probability
+$\exp(-e^{-nh}\tau)$ given the original path. The two forest families
+in that ratio have equal numbers of edges. Each identity allows parallel
+edges by expansion of their summed rate. Ordinary downward steps guarantee
+absorption almost surely and finite mean for each fixed $n$.
+
+We next control the sums, including for $h\in[h_0/2,h_1]$.
+Call shocks and clock edges exceptional and set
+$\eta=\min(c,h_0/2)$. Every family in \eqref{eq:shratios} has an
+ordinary witness of weight at least $e^{-Cn}$. For the two roots $0,i$,
+direct every positive nonroot towards $i$. For the other families direct
+all positive vertices down, using $i=x$ for the union $\mathcal M_x$
+and omitting the outgoing edge there. A forest with $k$ exceptional
+edges has weight at most $\exp(Cn-\eta nk)$.
+
+There are at most $(n+2)^{3k+4}$ such forests in each family. Choose the
+possible second root, then the $k$ exceptional sources and their destinations.
+These choices cost at most $(n+2)^{2k+1}$. The remaining ordinary sources
+form at most $k+2$ consecutive intervals. On each, an upward arrow followed
+immediately by a downward arrow would close a two-cycle. Hence the arrows
+consist of a run of downward steps followed by a run of upward steps,
+either run possibly empty. At most $n+1$ cuts per interval suffice.
+Discarding further cycles or enforcing the required destination of $x$
+can only reduce this count.
+
+For all large $n$, $(n+2)^3\leq e^{\eta n/2}$. Choose a fixed integer
+$K$ with $\eta(K+1)/2>2C+1$. The total weight of forests with $k>K$
+is bounded by
+\[
+ (n+2)^4 e^{Cn}
+ \sum_{k>K}e^{-\eta nk/2}
+ \leq e^{-Cn-n/2}
+\]
+for all sufficiently large $n$. This is smaller than a single ordinary
+witness. At most $(K+1)(n+2)^{3K+4}$ forests remain. For each family,
+\begin{equation}\label{eq:shlogsum}
+ -J(\mathcal A)\leq\log Z(\mathcal A)
+ \leq -J(\mathcal A)+O(\log n).
+\end{equation}
+The first two conclusions follow. So does the analogous estimate for
+$\log L_x(h)$. The counting argument also gives a polynomial enumeration
+for fixed constants, possibly with a large degree.
+
+To remove the clock, put $u=h-2\log(n)/n$, which lies in
+$[h_0/2,h_1]$ eventually. Direct comparison on the two sides of the
+deadline gives
+\[
+ L_x(u)-e^{-n^2}
+ \leq \mathbb P_x(\tau\leq e^{nh})\leq e L_x(h).
+\]
+Both clock-dependent minima are minima of affine functions of $h$
+with slopes between $0$ and $nK$ after truncation. Each changes by at most
+$2K\log n$ from $u$ to $h$. The witness and weight estimates give
+$L_x(u)\geq\exp(-2Cn-O(\log n))$, so the subtraction changes its logarithm
+by $o(1)$. This proves \eqref{eq:shloss}.
+\end{proof}
+
+The theorem estimates probabilities up to polynomial factors. When the
+exponent of loss is zero it need not distinguish a modest loss probability
+from near certainty. It also does not justify assigning a positive value
+of $c$ to an environmental shock whose frequency stays constant with $n$.
+For instance, an independent reset to $0$ of rate $\lambda>0$ bounds
+survival by $e^{-\lambda t}$ and mean lifetime by $1/\lambda$.
+
+The condition $h\geq h_0>0$ also matters. For the reflected line with
+unit ordinary rates and no shocks, start at $n$. Reaching zero by
+time one requires at least $n$ downward proposals of a unit-rate
+Poisson process. The probability is at most $(e/n)^n$. With an
+independent exponential clock of rate one instead, the probability
+of reaching zero before the clock is at least $3^{-n}$ by taking
+only downward steps. Thus at $h=0$ the two logarithms can differ
+by more than order $\log n$.
+
+\subsection{Survival beyond the mean and the role of the initial state}
+
+\begin{proposition}\label{prop:shupper}
+Put $g_i=G_{ii}$ and $p_{xi}=G_{xi}/g_i$. At every $t\geq0$,
+\begin{equation}\label{eq:shsurvival}
+ \max_i p_{xi}e^{-t/g_i}\leq\mathbb P_x(\tau>t)
+ \leq\min\left\{1,\sum_i p_{xi}e^{-t/(ng_i)}\right\}.
+\end{equation}
+Moreover, writing $M=\max_x\mathbb E_x\tau$,
+\[
+ \max_i g_i\leq M\leq n\max_i g_i.
+\]
+If $x$ attains $M$, then for $t>0$,
+$1-t/M\leq\mathbb P_x(\tau>t)\leq M/t$.
+\end{proposition}
+
+\begin{proof}
+The strong Markov property at the first visit to $i$ identifies $p_{xi}$
+as the probability of that visit before absorption. Conditional on a
+visit, the total occupation time of $i$ is exponential of mean $g_i$.
+Indeed each visit has an independent exponential duration, and after
+departure there is a fixed positive probability of absorption before
+return, independent of that duration. The sum over the geometric number
+of visits has the asserted exponential law. Any single occupation
+exceeding $t$ implies survival. If their sum exceeds $t$, one exceeds
+$t/n$. This proves \eqref{eq:shsurvival}. Summing $G_{xi}=p_{xi}g_i$
+gives the mean bounds. For a maximizing state the Markov property gives
+$M\leq t+\mathbb P_x(\tau>t)M$. Markov's inequality gives the other side.
+\end{proof}
+
+For $t=e^{nh}$ and fixed $\delta>0$, levels with
+$g_i\leq e^{n(h-\delta)}$ contribute at most
+$n\exp(-e^{n\delta}/n)$ in total to the upper bound. Each level with
+$g_i\geq e^{n(h+\delta)}$ gives a lower bound at least
+$p_{xi}\exp(-e^{-n\delta})$. Thus the cost of reaching durable levels
+matters. Near a threshold the bounds need not match. A rare visit to a
+very persistent state can dominate the mean from a specified starting
+state. The mean alone does not imply that a typical trajectory reaches it.
+
+\section{A positive recursion for downward shocks}
+
+Suppose all shocks are downward. For $0\leq k<j\leq n$ set
+\[
+ a_{kj}=\frac{\sum_{\ell=0}^{k}q_{j\ell}}{b_k},
+ \qquad q_{j\ell}=d_j{\bf1}_{\{\ell=j-1\}}+s_{j\ell}
+ \quad(\ell<j),
+\]
+where $b_0$ is any positive normalization and no actual transition
+out of $0$ exists. Let $P(a,b)$ be the sum of path products in the
+directed acyclic graph with weights $a_{kj}$, from level $a$ up to
+level $b$. Thus $P(a,a)=1$ and
+\[
+ P(a,b)=\sum_{j=a+1}^b a_{aj}P(j,b)\quad(a<b).
+\]
+These paths encode cut crossings. A shock from $j$ to $\ell$ crosses
+every cut $k$ with $\ell\leq k<j$. Counting only jumps that land exactly
+at the cut would change the recursion.
+
+\begin{lemma}\label{lem:shcut}
+For $1\leq i\leq n$,
+\begin{equation}\label{eq:shdiag}
+ g_i=\frac{P(i,n)}{P(0,n)}
+       \sum_{k=0}^{i-1}\frac{P(0,k)}{b_k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $v_j=G_{ij}$ for $j>0$ and $v_0=0$. The expected net number of
+downward crossings of the cut between $k$ and $k+1$ equals
+$\mathbf{1}_{\{k<i\}}$. The only upward crossing starts at $k$, so
+\[
+ v_k=\sum_{j>k}a_{kj}v_j-\frac{\mathbf{1}_{\{k<i\}}}{b_k}
+ \qquad(0\leq k<n).
+\]
+Substituting backwards gives $v_i=P(i,n)v_n$ and
+$0=P(0,n)v_n-\sum_{k<i}P(0,k)/b_k$. Elimination proves the claim.
+\end{proof}
+
+\subsection{Two collective losses and an ordinary fluctuation}
+
+Take $d_i=1$ for $1\leq i\leq n$ and $b_i=2$ for $1\leq i<n$. At rate
+$\varepsilon_n=e^{-n/5}$, replace $i$ by $(i-m)_+$, where
+$m=\lfloor 2n/5\rfloor$ and $n\geq3$. Start at $n$. In this example
+all three Poisson event types have order-preserving maps, with $0$
+absorbing. Coupling all starts by their common event times proves
+$M=\mathbb E_n\tau$.
+
+\begin{corollary}\label{cor:shhom}
+Define
+\[
+ B=\min_{r\in\mathbb Z_{\geq0}}
+ \left\{\frac r5+\log(2)\left(1-\frac{2r}{5}\right)_+\right\}
+ =\frac25+\frac{\log 2}{5}.
+\]
+Then $\log\mathbb E_n\tau=nB+O(\log n)$ and, uniformly on compact
+subintervals of $h>0$,
+\[
+ \log\mathbb P_n(\tau\leq e^{nh})=-n(B-h)_++O(\log n).
+\]
+\end{corollary}
+
+\begin{proof}
+Set the dummy $b_0=2$. Translation invariance gives $P(a,b)=R_{b-a}$,
+where $R_0=1$ and
+\begin{equation}\label{eq:shnum}
+ R_j=\frac12 R_{j-1}
+    +\frac{\varepsilon_n}{2}\sum_{\ell=1}^{\min(j,m)} R_{j-\ell},
+ \qquad
+ g_i=\frac{R_{n-i}\sum_{k=0}^{i-1}R_k}{2R_n}.
+\end{equation}
+The sum of the available step weights is at most
+$(1+m\varepsilon_n)/2\leq1$ eventually. Hence $R_j\leq1$ by induction.
+Using $g_n$ for the lower bound and Proposition~\ref{prop:shupper} for
+the upper bound gives
+\[
+ \frac{1}{2R_n}\leq M\leq\frac{n^2}{2R_n}.
+\]
+
+Expand $R_n$ as weighted compositions of $n$. An ordinary part has
+length one and weight $1/2$. A shock part has any length from one to
+$m$ and weight $\varepsilon_n/2$. With $r$ shock parts there are at least
+$(n-rm)_+$ ordinary parts, and at most $(n+1)^{2r}$ choices of positions
+and lengths of the shock parts. For any fixed $r$, the smallest number of
+ordinary parts is attainable for large $n$ by taking the shock lengths
+to sum to $\min(n,rm)$. The contribution of $r\geq4$ is at most
+$\sum_{r\geq4}[(n+1)^2e^{-n/5}]^r$. Comparing $r=0,1,2,3$ proves
+$-\log R_n=nB+O(\log n)$, with the strict minimum at $r=2$.
+
+For the deadline, a cycle starts at $n$, includes the holding time there,
+and ends at the next return after departure or at failure. Before hitting
+$\{0,n\}$ the drift of the level is at least $1-m\varepsilon_n\geq1/2$
+eventually. Applying the stopped drift identity up to time $t$ and then
+letting $t$ increase bounds the mean time to that set from every interior
+level by $2n$. Including the initial holding time gives an expected cycle
+duration $D$ between $1/(1+\varepsilon_n)$ and $2n+1$. The same upper
+bound applies to the conditional remaining duration of an unfinished
+cycle. Markov's inequality in consecutive blocks of length $4n+2$
+therefore gives a tail at most $2^{-k}$ after $k$ blocks.
+
+The failure probability in one cycle is $p=D/M$ by renewal at $n$.
+Generate independent cycles, restarting even after a simulated failure
+solely for this calculation. Put $t=e^{nh}$ and $N=\lfloor t/n^3\rfloor$.
+The probability that any of the first $N$ cycles lasts more than $n^3$
+is at most $N2^{-\lfloor n^3/(4n+2)\rfloor}$, negligible on every
+exponential scale for bounded $h$. Consequently
+\[
+ 1-(1-p)^N-N2^{-\lfloor n^3/(4n+2)\rfloor}
+ \leq\mathbb P_n(\tau\leq t)\leq\min\{1,t/M\}.
+\]
+The upper bound uses the maximizing start. Since $1-(1-p)^N$ lies
+between $(1-e^{-1})\min(1,Np)$ and $\min(1,Np)$, the result follows.
+\end{proof}
+
+Numerically $B\simeq0.53863$. Gradual loss alone costs $\log 2$ per
+unit of system size. Three pure shocks cost $0.6$ at the same scale.
+Two shocks leave about a fifth of the original interval to be crossed
+by ordinary fluctuations. The calculation determines the leading
+exponent under the assumed rates.
+
+\section{Ordinary transitions on a general graph}
+There is a related result when ordinary transitions already form a
+complicated graph. In this case single forests can give the wrong
+exponent. For each family in Theorem~\ref{thm:shforest}, group the
+forests by their exact set of exceptional edges. Define the group
+cost as minus the logarithm of the \emph{sum} of weights within a
+nonempty group.
+
+\begin{corollary}
+Allow any ordinary directed graph on the same vertices, with ordinary
+outgoing rate sums $r_i$ satisfying
+$\prod_i\max(1,r_i)\le\exp(Cn)$. Require each family used in the
+estimate to have an ordinary forest of weight at least $\exp(-Cn)$,
+including $\mathcal T$.
+Retain the shock bound in \eqref{eq:shbudget}. Then
+\eqref{eq:shgreen}--\eqref{eq:shloss} hold with $J$ replaced by
+the minimum group cost. Only bounded numbers of exceptional edges
+are needed.
+\end{corollary}
+\begin{proof}
+For a fixed exceptional set of size $k$ and fixed roots, discard the
+path and cycle restrictions to upper bound its total weight by
+$\exp(Cn-\eta nk)$. Sum over at most $n$ choices of a variable root.
+There are at most $(n+2)^{2k}$ choices of the exceptional set. The
+tail bound, ordinary witness comparison and log-sum estimate thus
+apply to the groups. A fixed group's clock dependence is the same
+for every term, so the deadline argument is unchanged.
+\end{proof}
+
+\subsection{A counterexample to selecting single forests}
+The error from ignoring multiplicity need not cancel in the ratio
+for the mean. Consider $m\geq2$ levels with two states $A_i,B_i$
+per level. Each state jumps to its peer at rate one. Below the top
+each jumps up to $A_{i+1}$ at rate two. Above level one each jumps
+to each of the two states immediately below at rate one. At level
+one the downward rate to zero is two. There are no shock edges.
+The $n=2m$ positive states communicate, every ordinary rate is at
+least one, and outgoing rate sums are bounded by five. For any
+positive root $i$ a directed tree from all positive states toward
+$i$ exists by choosing steps that decrease directed distance to
+$i$. Hence the witness condition holds, as it does for the tree
+to zero by descent.
+
+Ignoring the peer transitions gives the level process with up and
+down rates two, reflected at the top. If $t_j$ denotes its mean
+absorption time from level $j$, then $t_0=0$ and
+$t_j-t_{j-1}=(m-j+1)/2$ by the backward equations. Thus
+$\mathbb E_{A_m}\tau=m(m+1)/4$.
+
+For a tree to zero at least one edge out of each level above one must
+descend, and both top edges have unit weight. At most $m$ edges of
+weight two can occur. This is attained with both bottom states
+pointing to zero, all $A_i$ above them descending, all intermediate
+$B_i$ pointing up and $B_m$ descending. For the mean numerator use
+the second root $A_m$, point every lower state up and let $B_m$
+point laterally. This attains weight $2^{2m-2}$, the maximum since
+at least one top edge has unit weight. The ratio of maximal individual
+weights is $2^{m-2}$, exponentially larger than the true mean.
+Grouping sums all ordinary completions and avoids this error.
+
+\section{Relation to earlier work}
+
+The exact occupation and hitting identities \eqref{eq:shratios}
+are applications of the matrix forest theorem \cite{shPitman}.
+For one-sided jumps, Chen and Zhang \cite[Proposition 2.6]{shChen}
+already solve finite single-birth Poisson equations using cumulative
+downward rates. The cut calculation is a form of that triangular
+structure. Without shocks the effective potential
+$-\int\log(b/d)$ appears in Doering, Sargsyan and Sander
+\cite[equations (11)--(16) in the preprint]{shDoering}.
+Baake et al.\ \cite[Theorem 1.1]{shBaake} link absorption probabilities
+in a killed birth--death chain to stationary tails for a related process
+with catastrophes. Their duality concerns a specific pair of processes.
+Here the additional transition rates in either direction may vary
+independently subject to \eqref{eq:shbudget}.
+
+Wentzell's graph formulation relates eigenvalue exponents to differences
+of optimal rooted forest costs on a fixed finite graph. Gan and Cameron
+\cite[Theorems 2.3--2.4]{shGan} state the logarithmic formula and give
+a prefactor analysis under uniqueness. Taking the exponent of each
+edge separately would discard the cumulative effect of $n$ ordinary
+rate ratios here. In another direction, the exit estimates of
+Agazzi, Dembo and Eckmann \cite[Theorem 1.15]{shAgazzi} use fixed jump
+vectors divided by volume. Shocks spanning a positive fraction of capacity
+lie outside that scaling.
+
+Mixed escape paths also have direct precedents. Baule and Sollich
+\cite[equation (15)]{shBaule} obtain an action whose integrand is the
+smaller of a local gradient cost and a constant jump cost per unit
+distance in a weak-noise limit. Imkeller, Pavlyukevich and Wetzel
+\cite[Theorem 2.3]{shImkeller} minimize the combined cost of bounded
+jumps for a class of L\'evy-driven diffusions. For independent sums with
+Weibull-like tails, Brosset et al.\ \cite[Theorem 3]{shBrosset} optimize
+the split between one large jump and a Gaussian contribution at the
+crossover scale.
+
+The point of the present estimate is the uniform logarithmic error in Theorem~\ref{thm:shforest} for growing lines with arbitrary
+bidirectional rare edges, including the deterministic deadline.
+The proof uses the low number of ordinary forest orientations between
+successive exceptional sources and a clock comparison. The argument rests on established forest identities. An arbitrary graph may have exponentially many
+ordinary orientations. The count in this proof cannot be assumed
+there, nor can it be used for shocks of ordinary frequency.
+
+
+\section*{Reproducibility and contributions}
+The accompanying Python source compares exact forest sums with
+solutions of finite linear systems and checks the cut recursion and the
+two-state-per-level example. The asymptotic results rest on the written
+proofs. The finite tests provide internal checks only. There is no
+proof-assistant certification or independent validation of this paper.
+
+R. B. R{\o}dgaard directed the research programme, set the research
+objectives and required critical verification. Generative AI
+(ChatGPT and Codex) was used extensively for mathematical exploration,
+derivations, proof development, literature analysis, computation,
+verification and writing.
+\begin{thebibliography}{99}
+\input{references}
+\end{thebibliography}
+\end{document}
