@@ -1,0 +1,7 @@
+forest identity tests 40
+diagonal reconstruction 770
+levels, tree sum, tree maximum, mean numerator sum, numerator maximum
+2 96 4 144 4
+3 1152 8 3456 16
+4 13824 16 69120 64
+PASS
