@@ -1,0 +1,5 @@
+Dictionaries checked 65536
+Dictionaries with outside witnesses 22344 anchors 46096
+Maximum outside coverage [(7, 1), (8, 1), (9, 1), (10, 2), (11, 5), (12, 4), (13, 3), (14, 2), (15, 1)]
+Minimum complete cardinality in dimension four 14
+PASS

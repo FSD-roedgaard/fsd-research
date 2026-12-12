@@ -1,0 +1,5 @@
+Trimming inequalities PASS, unconstrained triple systems retained 30
+q 2 directions dimension 3 layouts 4096 whole-space equalities 133 nonzero subspace tests 16384
+q 3 directions dimension 2 layouts 6561 whole-space equalities 536 nonzero subspace tests 32805
+Rational loss identities 70 copied fibers by direction pair 1470
+PASS

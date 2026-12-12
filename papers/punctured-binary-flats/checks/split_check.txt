@@ -1,0 +1,6 @@
+d 2 laws 6 pair / quotient checks (188, 200)
+d 3 laws 6 pair / quotient checks (1338, 1302)
+d 4 laws 6 pair / quotient checks (2152, 2103)
+d 5 laws 6 pair / quotient checks (2085, 2079)
+d 6 laws 6 pair / quotient checks (2113, 2055)
+PASS

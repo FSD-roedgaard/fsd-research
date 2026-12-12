@@ -1,0 +1,5 @@
+transfer_check matches expected output
+audit_check matches expected output
+strict_check matches expected output
+split_check matches expected output
+PASS negative control rejected a false strengthened entropy bound
