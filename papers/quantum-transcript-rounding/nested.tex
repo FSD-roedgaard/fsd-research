@@ -1,0 +1,304 @@
+\section{Nested marginal constraints}
+\label{sec:repair}
+A tree of positive operators describes a family of classical
+branches with quantum registers added along each branch. We allow
+independent estimates at all nodes, with only their local constraints
+imposed in advance. The first step extends the geometric filter of
+Regula, Lami and Datta \cite[Theorem~5]{rld} to a projection that
+can be composed along the tree.
+
+\subsection{A local lift with unequal masses}
+
+Write $D_+(X,Y)=\operatorname{Tr}(X-Y)_+$ for positive operators
+and $T(X,Y)=\frac12\|X-Y\|_1$. These numbers agree for equal
+traces. The maximum of $\operatorname{Tr}M(X-Y)$ over effects
+$0\le M\le\mathbf1$ equals $D_+(X,Y)$, so this last quantity
+contracts under completely positive trace-nonincreasing maps.
+Write
+\[
+ g(u)=\tfrac12(u+\sqrt{4u-3u^2})\quad(0\le u\le1),
+ \qquad g(u)=1\quad(u\ge1).
+\]
+This function is increasing up to one, by differentiation.
+
+\begin{lemma}\label{lem:lift}
+Suppose $X,Y\ge0$ have ranges in a projection $P$.
+There is a fresh finite auxiliary register $A$ and a projection
+$Q\le P\otimes\mathbf1_A$ such that, with $Jx=x\otimes|0\rangle$
+and $W=\operatorname{Tr}_A QJXJ^*Q$,
+\[
+ W\le Y,\qquad \operatorname{Tr}(Y-W)\le D_+(Y,X).
+\]
+For equal traces and $Y\ge c^2 X$, $0\le c\le1$, the last bound
+improves to $T(X,Y)/(1+c)$.
+\end{lemma}
+
+\begin{proof}
+Take $D=X+(Y-X)_+=Y+(X-Y)_+$ and
+\[
+ K=D^{-1/2}(D^{1/2}YD^{1/2})^{1/2}D^{-1/2}
+\]
+on its support, zero elsewhere. The support lies in $P$.
+By operator monotonicity of the square root and $Y\le D$,
+$0\le K\le\mathbf1$ and $KDK=Y$. In particular
+\[
+ \operatorname{Tr} X(\mathbf1-K)
+ \le\operatorname{Tr}D(\mathbf1-K^2)=D_+(X,Y).
+\]
+If $\operatorname{Tr}XK>\operatorname{Tr}Y$, scale $K$
+down to $L$ with $\operatorname{Tr}XL=\operatorname{Tr}Y$.
+Otherwise put $L=K$. Then $LXL\le Y$ and
+\[
+ \operatorname{Tr}Y-D_+(Y,X)\le
+ \operatorname{Tr}XL\le\operatorname{Tr}Y.
+\]
+The first inequality follows from
+$\operatorname{Tr}X-D_+(X,Y)=\operatorname{Tr}Y-D_+(Y,X)$.
+The scaling is necessary in this construction. For scalar $X=1$,
+$Y=1/4$, keeping $K=1/2$ would try to put mass $1/2$ inside
+a budget of $1/4$.
+
+Set $B=L-L^2$, $H=Y-LXL$. Both are positive and
+$\operatorname{Tr}BX\le\operatorname{Tr}H$. Use a density
+operator $\nu$ proportional to $H$ when nonzero, otherwise any
+state on $P$. For $P=0$ just take $Q=0$.
+The map $U\mapsto(\operatorname{Tr}BU)\nu$ has Kraus
+operators $C_i$ with range in $P$ and $\sum_i C_i^*C_i=B$,
+obtained by pairing the two spectral decompositions.
+For distinct labels $i\ne0$ put
+\[
+ Vx=Lx\otimes|0\rangle+\sum_i C_i x\otimes|i\rangle .
+\]
+Then $V^*V=V^*J=L$. Since the range of $J-V$ is orthogonal
+to the range of $V$, the projector $Q$ onto the latter satisfies
+$QJ=V$. Thus $W=LXL+(\operatorname{Tr}BX)\nu\le Y$ and
+$\operatorname{Tr}W=\operatorname{Tr}XL$.
+
+For equal traces no scaling occurs. In a unit eigenvector of $K$
+with eigenvalue $k$ let $r,d$ denote the diagonal entries of $X,D$.
+Then $r\le d$, $c^2r\le k^2d$, so $cr\le kd$.
+Consequently $(1+c)(1-k)r\le(1-k^2)d$. Sum over this basis.
+This step uses no simultaneous diagonalization.
+\end{proof}
+
+\subsection{An extension to independently supplied hierarchies}
+
+Take a finite rooted tree. Each nonroot node $h$ introduces
+a register $B_h$, so $H_h=H_{p(h)}\otimes B_h$ for parent
+$p(h)$, with root space $\mathbb C$. All branches are classical.
+A positive operator $Y_h$ on $H_h$ is supplied at each node,
+with $Y_\varnothing=1$. The leaves have total trace one.
+They form the data state $\bigoplus_l Y_l$. Terminal quantum
+extensions are included in leaf registers. At each internal
+nonroot node $h$ require $Y_h$ to belong locally to a convex
+cone of positive operators $\mathcal K_h(H_{p(h)})$.
+The cone can be specified for any previous space $A$ and must
+satisfy two assumptions.
+\begin{enumerate}
+\item A completely positive map on $A$ with any output space,
+tensored with identity on $B_h$, preserves membership in the
+corresponding cone.
+\item There is a density operator $\omega_h$ on $B_h$ admitting
+$D\otimes\omega_h$ in the cone for every $D\ge0$ on $A$.
+\end{enumerate}
+Use the full positive cone at leaves, with arbitrary $\omega_l$.
+A constraint on the last observed ports can always be placed one
+level above a trivial leaf. The assumptions hold, for instance,
+for replacement of a fresh output by an independent maximally
+mixed state, and for a support requirement on the new register.
+
+For each internal $p$ put
+\[
+ G_p=\sum_{h:p(h)=p}\operatorname{Tr}_{B_h}Y_h,\qquad
+ E=\sum_{p}D_+(Y_p,G_p)=\tfrac12\sum_p\|Y_p-G_p\|_1 .
+\]
+The sums run over internal nodes. The equality follows by
+telescoping the traces from root to leaves. The intermediate
+operators may have unequal traces, and no consistency with
+the raw leaf marginals is assumed. An exact family satisfies
+$G_p=Y_p$ throughout, with the same local constraints and root.
+
+\begin{theorem}[Inconsistent local records]\label{thm:tree}
+The trace distance from the data state to the leaf state of some
+exact family is at most $g(E)$. The dimension-uniform bound
+is sharp, already on chains of comb constraints. There is no
+requirement that the new intermediate operators stay near the
+supplied ones.
+\end{theorem}
+
+\begin{proof}
+Along a branch, let $\mathcal A_p$ append blank auxiliary
+registers from the strict ancestors of $p$ and compress with
+the latest inherited projection, extended by identity on $B_p$.
+At the root it is the identity. Write $\mathcal B_p$ for this
+map followed by forgetting the auxiliary registers. Set
+$W_p=\mathcal B_p(Y_p)$, also at leaves. In particular $W_p$
+is locally admissible since $\mathcal B_p$ acts only on
+the previous space.
+
+At each internal $p$ apply Lemma~\ref{lem:lift} with
+$X=\mathcal A_p(G_p)$ and $Y=\mathcal A_p(Y_p)$, taking $P$
+to be the inherited projection. Pass the resulting $Q$ to all
+children. This projection includes all ports through $p$ and
+acts on no child register. Because $Q$ lies under the inherited
+projection, their product on a blank extension equals $Q$.
+Tracing out the proof registers, summing over children and
+tracing the new child registers therefore gives
+\[
+ L_p=W_p-\sum_{h:p(h)=p}\operatorname{Tr}_{B_h} W_h\ge0,\qquad
+ \operatorname{Tr}L_p\le D_+(Y_p,G_p).
+\]
+Here the trace bound uses contraction of $D_+$ under
+$\mathcal A_p$. The total deficit
+$u=1-\sum_l\operatorname{Tr}W_l=\sum_p\operatorname{Tr}L_p$
+is at most $E$.
+
+For any probabilities $\lambda(h|p)$ on the children of
+each internal node, define $C_\varnothing=1$ and
+\[
+ C_h=W_h+\lambda(h|p)(C_p-W_p+L_p)\otimes\omega_h .
+\]
+Induction proves local admissibility, $C_h\ge W_h$ and exact
+consistency by the defining identity of $L_p$. To see the
+error bound, purify the direct sum of the original leaves with
+a copy of their classical label in the environment and include
+the blank registers. Let $\psi$ denote this unit vector and
+$w$ its orthogonal projection by the block sum of inherited
+leaf projectors. Then $\langle\psi,w\rangle=\|w\|^2=1-u$.
+On the span of the two vectors the difference of rank-one
+operators has trace $u$ and determinant $-u(1-u)$, allowing
+a zero eigenvalue in degenerate cases. Its positive part has
+trace $g(u)$. Partial tracing contracts $D_+$ and adding
+the positive slack $C_l-W_l$ to each projected leaf cannot
+increase it. Both completed and original states have trace one,
+giving the claimed bound. Sharpness follows below.
+\end{proof}
+
+This extension concerns a supplied hierarchy whose local cone
+conditions hold, for instance after separate constrained fits.
+It charges adjacent discrepancies once each. Comparing every
+reconstructed prefix directly to the marginal of a global
+estimate by repeated triangle inequalities could charge one
+error at all earlier levels. The certificate does not make
+the acquisition of a large prefix state or the search for
+a hidden tree inexpensive.
+
+\subsection{The weighted comb estimate}
+
+For a fixed chronological list of input-output pairs $I_jO_j$
+and an arbitrary final register $F$, take a normalized positive
+estimate $\rho$. Write $R_j$ for its marginal through pair $j$
+and $E_j$ for replacement of $O_j$ by an independent maximally
+mixed state. A deterministic comb in this convention has
+$R_j=E_jR_j$ for all $j$. Put $d_j=\dim O_j$. Use a chain with
+internal guides $Y_j=E_jR_j$ and terminal datum $\rho$,
+introducing $F$ last. Then $G_j=R_j$ by tracing the next fresh
+pair or the terminal register, and the root is exact. The
+unequal-trace argument alone gives $g(\sum_j T(R_j,E_jR_j))$.
+
+A dimension-dependent improvement uses two additional facts.
+The inherited compression acts on neither port of pair $j$,
+so $\mathcal A_j(E_jR_j)=E_j\mathcal A_j(R_j)$ has unchanged
+trace. Also $E_jR_j\ge R_j/d_j^2$, since averaging the
+$d_j^2$ clock and shift conjugations on $O_j$ includes the
+identity term. Lemma~\ref{lem:lift} therefore gives the
+sharper bound
+\[
+ g\left(\sum_j \frac{d_j}{d_j+1}T(R_j,E_jR_j)\right).
+\]
+In a corresponding branching model, suppose each local guide
+has the same earlier marginal as its raw descendant sum.
+This ensures $G_j$ is that sum and the traces still agree
+after compression. Comparable total probabilities alone
+would not suffice. Conditional slack preparation is essential,
+as merely adding a square root of $L-L^2$ to the projection
+could put mass outside the available operator slack.
+
+\subsection{Sharpness and choice of order}
+
+\begin{corollary}\label{cor:comb}
+For a prescribed list with total replacement error at most $x$,
+the supremum over dimensions and lengths of the distance to the
+nearest comb for that list is $g(x)$. Allowing the approximating
+comb to choose one list leaves this supremum unchanged. With $n$
+slots and each defect at most $x/n$, the corresponding worst
+distances converge to $g(x)$ as $n\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Use normalized Choi states. In this convention a slot receives
+a system on $I_j$ and sends half of a fresh normalized Bell pair,
+keeping the other half as the record $O_j$. An unmodified wire
+pairs $O_i$ with $I_j$ in the state
+$d^{-1/2}\sum_{r=0}^{d-1}|r,r\rangle$.
+The upper estimates follow from the preceding subsection.
+
+Here is a single construction checking both the sum and
+the asymptotic maximum-defect claims, including competitors
+allowed to choose a different list. Use $n=m+2$ laboratories
+of local dimension $d=\lceil n/x\rceil$ for $0<x\le1$,
+a control $C$ and vertices $1,\ldots,m+1$ of a path. Choose
+uniformly a set $J$ of $\ell=\lfloor\sqrt m\rfloor$
+edges of the path, identified by left endpoint, and keep its
+orthogonal flag in the future. Give $C$ a zero input and
+retain its return coherently. Edges of $J$ always transmit
+forwards. Orient the others backwards and use any topological
+order after $C$. On each backward edge $i$ at distance greater
+than one from every member of $J$, send $O_{i+1}$ into $I_i$
+only on control symbol $i$. Use zero for other unfilled inputs.
+All unused outputs and swap registers are retained in the future.
+This gives a pure Choi vector $\psi_J$ for each fixed choice.
+Adjacent forward wires use different ports, the neighboring
+reverse edges are disabled, and distinct reverse triggers are
+exclusive. Thus no return is copied or used twice.
+
+In the reference list $C,1,\ldots,m+1$, tracing the future
+dephases the triggers. A nonzero defect at vertex $i+1$
+arises only from the backward Bell pair on symbol $i$,
+so its size is at most $(1-d^{-2})/d$ by convexity.
+The maximum defect is at most $x/n$ and the sum at most $x$.
+For a competing list let $B$ be the edges it reverses.
+If $|B|\ge m^{3/4}$, the union of the forward Bell tests on
+these disjoint ports has probability at most $m/d^2$ in
+that comb, because a later output is independent of an earlier
+input. In the supplied state its probability is at least
+$1-(1-|B|/m)^\ell\to1$ by sampling $J$ without replacement.
+
+Otherwise let $T$ be the remaining edge indices, $q=|T|/d$.
+Take $G$ to project onto control symbols outside $T$, and
+$P$ onto the reverse Bell success on edge $i$ conditional
+on symbol $i\in T$, summing these orthogonal alternatives.
+In a competing comb the two probabilities are $1-q,q/d^2$.
+Indeed closing the control by a deterministic preparation of
+one symbol preserves the relative order of the remaining slots,
+and the unscaled projection carries probability $1/d$ even
+if the control lies between the two ports. In each $\psi_J$
+the weights are $1-q$ and at least $q-3\ell/d$. For nonnegative
+$a,b$ with $a^2+b^2=1$, project onto the orthonormal family
+\[
+ a\,G\psi_J/\|G\psi_J\|+b\,P\psi_J/\|P\psi_J\| .
+\]
+The normalizations are positive for all large $m$.
+Cauchy--Schwarz on the two blocks and then the flag sum bounds
+the competitor probability by $(a\sqrt{1-q}+b\sqrt q/d)^2$.
+The supplied probability is at least
+$(a\sqrt{1-q}+b\sqrt{q-3\ell/d})^2$.
+Their limiting difference is $2ab\sqrt{x(1-x)}+b^2x$,
+uniformly over this case. Its maximum is $g(x)$ by the
+two-dimensional eigenvalue formula. The first case gives
+a limit at least as large. This establishes the required
+supremum and the maximum-defect limit. At zero exact consistency
+suffices and above one take the example at one.
+
+For a prescribed list alone, three slots suffice. In the
+list $C,U,V$ reverse the actual visits of $U,V$, using the
+backward pair only on a fraction $q$ of control symbols tending
+to $x$ from below. The only defect is $q(1-d^{-2})$, the
+two sector probabilities on the supplied pure state are exactly
+$1-q,q$, and the preceding argument applies without flags.
+\end{proof}
+
+The examples rely on coherent
+storage and an unrestricted future. Tracing the entire future
+would remove the phase information used by the last test.
+

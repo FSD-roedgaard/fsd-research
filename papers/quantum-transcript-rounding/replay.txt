@@ -1,0 +1,7 @@
+PASS comb.txt
+PASS repair.txt
+PASS rejected the changed separation certificate
+PASS Completion.log
+PASS Nesting.log
+PASS Spectral.log
+PASS supporting lemmas only

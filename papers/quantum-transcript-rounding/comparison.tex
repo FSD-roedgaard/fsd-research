@@ -1,0 +1,63 @@
+\section{Comparison of the two repair laws}
+\label{sec:litrepair}
+
+\paragraph{A direct comparison in the same metric.}
+Gutoski and Wu \cite[Lemma~8]{gw} round a sequence obeying
+approximate equations $\operatorname{Tr}_{B_{i+1}}X_{i+1}
+=\Phi_i(X_i)$. Their upper bound on the terminal Bures angle
+is the sum of the local Bures angles. The same angle bound appears in \cite[Lemma~5.3.4]{wu}. They also keep the first
+state when it is supplied without a preceding equation. To
+require that here, fix the first state and start our chain at
+its image under the first transition. A prescribed initial
+marginal can conversely be represented by a constant channel.
+With local half trace errors $\delta_i$, the published angle sum
+is bounded by $\sum_i\arccos(1-\delta_i)$ using root fidelity.
+Theorem~\ref{thm:transcript-fidelity} gives instead the sharp
+uniform cap $2\arctan\sqrt{\sum_i\delta_i}$ up to total error
+one, then $\pi/2$. At equal small errors the worst-case scaling
+in this conversion improves from order $k\sqrt\delta$ to
+$\sqrt{k\delta}$. With extra fidelity information the antecedent
+may be better on a particular instance. No change to the
+running time of a parallel algorithm follows from the proof.
+
+A useful comparison is the four-record example above.
+At $x=1/6$, the nested cap is approximately $0.4652$ and
+the arbitrary-transition supremum is $1/2$. The finite instance
+already exceeds the former. The upper proof for arbitrary
+transitions caps dual operators by a concave rational function.
+The lower proof chooses the approximate purifications and the
+dual sequence jointly. Replacing a general transition by an
+isometry while retaining a private environment would silently
+change which exact terminal extensions are available.
+
+\paragraph{Comb and marginal antecedents.}
+Regula, Lami and Datta \cite[Theorem~5 and Lemma~6]{rld}
+already supply the geometric filter and the scalar curve
+$g$ for the positive part of a single filter disturbance
+(Eq.~56). Their simultaneous smoothing statement (Eq.~131)
+bounds rescaled one-party marginals on disjoint systems. It
+permits a common denominator $1-\sum_i\epsilon_i$ in the caps.
+Here nested equality constraints on a branching record must hold
+after the addition of positive slack. The extra construction
+for independently supplied records allows unequal masses
+and inconsistent past allocations. The comb specialization instead starts with marginals of a single state.
+
+Bai et al.\ \cite[Supplementary Note~6, Lemma~12]{bai}
+obtain unhalved trace error at most
+$2\sqrt{\delta^{(2)}}+4\sum_{i=3}^n\sqrt{\delta^{(i)}}$ in
+their Eq.~(74). Their local proxies in (73) are within unhalved
+trace norm $\delta^{(i)}$ of a replacement-fixed marginal.
+For such a marginal $R$ and proxy $Y=E_iY$,
+$T(R,E_iR)\le2T(R,Y)\le\delta^{(i)}$ by contraction.
+The Choi channel input convention exchanges the laboratory
+input and output names. Thus the comb bound on a
+supplied list gives unhalved error at most
+$2g(\sum_i\delta^{(i)})$ with the same local budgets, including
+only the nontrivial constraints. This establishes the length
+comparison. The proof supplies no list discovery or rank recovery.
+
+All operators are finite dimensional. The sharp distance laws
+concern the terminal record, or the direct sum of leaves, with
+unrestricted intermediate changes. They neither approximate
+all supplied records simultaneously in trace distance nor bound
+the memory dimension of a realization. The arguments leave open the best guarantees at prescribed length and fixed register dimensions.

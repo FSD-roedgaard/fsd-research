@@ -1,0 +1,346 @@
+\section{Sharp rounding for transcripts with arbitrary transitions}
+\label{sec:transcript}
+
+A channel between two stages can discard an earlier register.
+This prevents the earlier projection from simply being carried
+along. The following calculation permits arbitrary such channels.
+It concerns the error of the last record, allowing all intermediate
+records to change.
+
+\subsection{Model and result}
+
+Let $A_j,B_j$ be finite-dimensional registers, $1\le j\le k$,
+let $\omega$ be a prescribed state on $A_1$ and let
+$\Phi_j:A_jB_j\longrightarrow A_{j+1}$ be completely positive
+trace-preserving maps for $j<k$. The notation for a map specifies
+its input and output registers. Given density matrices $X_j$ on
+$A_jB_j$, set
+\[
+ R_i=\operatorname{Tr}_{B_i}X_i\ (1\le i\le k),\quad
+ S_1=\omega,\quad S_{j+1}=\Phi_j(X_j),
+\qquad j<k,
+\]
+\[
+ e=\sum_{j=1}^k T(R_j,S_j),\qquad T(U,V)=\tfrac12\|U-V\|_1 .
+\]
+Exact transcripts have $R_j=S_j$ throughout. Write $\mathcal F$
+for the compact convex set of attainable final states of exact
+transcripts and $D=\min_{Y\in\mathcal F}T(X_k,Y)$. An unrestricted
+first stage is obtained by omitting the initial constraint.
+Conversely a constant first transition supplies a prescribed
+initial state in that model.
+
+This is the transcript rounding problem of Gutoski and Wu
+\cite[Lemma~8]{gw}, allowing varying register sizes. There are
+no further restrictions on extending a given marginal. This
+choice has a precise physical reading. If a counterparty holds
+the full purification of the exposed marginal, an isometry on
+the purifying system, followed by discarding its spare output,
+can realize any extension. This follows by purifying the desired
+extension and identifying the two purifications by an isometry
+on their Schmidt vectors. To maintain this interpretation, the
+transition environment must be available to that counterparty.
+A private discarded environment or a memory bound can restrict
+the exact set. In that case closeness to $\mathcal F$ alone
+does not certify reachability in the restricted model.
+
+\begin{theorem}[Sharp final-state error]\label{thm:transcript}
+For any budget $x\ge0$ the supremum of $D$ under $e\le x$,
+over all finite lengths, dimensions, initial states and transitions,
+equals
+\[
+ H(x)=
+ \begin{cases}
+ \dfrac{x+\sqrt{x^2+4x}}{2}, & 0\le x\le\sqrt5-2,\\[4pt]
+ \dfrac{4x}{(1+x)^2}, & \sqrt5-2\le x\le1,\\[4pt]
+ 1,& x\ge1 .
+ \end{cases}
+\]
+The same supremum holds with a pure prescribed initial state,
+qutrits for both registers at every stage, pure supplied records
+and binary projective measurements followed by preparation of
+orthogonal states as the transition channels. Further, if each
+of the $k$ individual defects must be at most $x/k$, the supremum
+in this fixed-dimensional model converges to $H(x)$ as
+$k\to\infty$. For $k\ge2$ and $0<x<1$ the shortfall is at
+most $2x/k$, even requiring that every defect equal $x/k$.
+\end{theorem}
+
+The two models have distinct exact
+finite-error laws. In particular the coefficient of $\sqrt x$
+is one in both, even though the worst examples for arbitrary
+transitions need no large local dimension.
+
+\subsection{A bounded transformation of dual operators}
+
+For an effect $0\le M\le\mathbf1$ on $A_kB_k$ let
+\[
+ v=\max_{Y\in\mathcal F}\operatorname{Tr}MY,\qquad
+ y=\operatorname{Tr}MX_k .
+\]
+We prove the inequality
+\begin{equation}\label{eq:transcript-bound}
+ y-v\le\min\{1-v,\ 2\sqrt{e v(1-v)}+(1-v)e\}.
+\end{equation}
+
+For clarity we give the duality and the operator estimates.
+The dual value for $v$ is the infimum of $\operatorname{Tr}L_1\omega$
+over Hermitian $L_j$ acting on $A_j$ with
+\[
+ L_k\otimes\mathbf1_{B_k}\ge M,\qquad
+ L_j\otimes\mathbf1_{B_j}\ge\Phi_j^*(L_{j+1})\quad(j<k).
+\]
+To see this, pair the equations $S_j-R_j=0$ with $L_j$ and
+add to the objective. Maximizing over positive matrices without
+further constraints gives precisely the displayed inequalities.
+Explicit trace constraints are redundant, as the prescribed
+root and the trace-preserving maps imply trace one. Feasibility
+follows by successive product extensions. The dual is strictly
+feasible with $L_j=(k+2-j)\mathbf1$, so finite-dimensional
+semidefinite strong duality applies. Backwards induction gives
+$L_j\ge0$. No attainment of the dual infimum is required.
+
+For $t>0$ put $f_t(u)=tu/(1+tu)$. For positive operators it is
+order preserving by reversal of order under inversion. For a
+unital completely positive map $\Psi$,
+\[
+ f_t(\Psi(L))\ge\Psi(f_t(L)).
+\]
+Indeed with $C=\mathbf1+tL$, the block matrix with diagonal
+$C,C^{-1}$ and off-diagonal identities is positive. Apply
+$\Psi$ entrywise and take the Schur complement to get
+$\Psi(C^{-1})\ge\Psi(C)^{-1}$. Subtract from identity.
+Consequently $Z_j=f_t(L_j)$ obey
+\[
+ 0\le Z_j\le\mathbf1,\quad
+ Z_k\otimes\mathbf1\ge f_t(M)\ge \tfrac{t}{1+t}M,\qquad
+ Z_j\otimes\mathbf1\ge\Phi_j^*(Z_{j+1})\quad(j<k).
+\]
+Each replacement of $R_j$ by $S_j$ in the expectation of
+$Z_j$ costs at most $T(R_j,S_j)$. Telescoping from the last
+stage to the first and applying the same concavity inequality
+to the state functional at the root gives
+\[
+ \frac{t}{1+t} y\le
+ \operatorname{Tr} Z_1\omega+e\le
+ f_t(\operatorname{Tr}L_1\omega)+e.
+\]
+Taking the infimum yields, for every $t>0$,
+\begin{equation}\label{eq:transcript-t}
+ y-v\le\frac{t v(1-v)}{1+t v}+(1+1/t)e .
+\end{equation}
+When $0<v<1$ and $0<e<(1-v)/v$, choose
+\[
+ t=\frac{\sqrt e}{\sqrt{v(1-v)}-v\sqrt e}.
+\]
+Substitution gives the second term of \eqref{eq:transcript-bound}.
+If $e\ge(1-v)/v$ that term exceeds $1-v$.
+For $v=0$ take $t\to\infty$, for $v=1$ use $y\le1$, and for
+$e=0$ the transcript is already exact.
+
+By trace-norm duality and convex minimax,
+$D=\max_{0\le M\le\mathbf1}(y-v)$.
+For $0<x<1$ put $z=1-v$. At budget $x$, the right side of
+\eqref{eq:transcript-bound} is bounded by
+$\min\{z,F_x(z)\}$ with
+\[
+ F_x(z)=xz+2\sqrt{xz(1-z)} .
+\]
+The concave function $F_x$ attains its maximum at
+$z_0=(1+\sqrt{x/(4+x)})/2$, as differentiation confirms.
+Its maximum is $(x+\sqrt{x^2+4x})/2$, with
+$F_x(z_0)/z_0=\sqrt{x^2+4x}$. If $x\le\sqrt5-2$, the minimum
+there equals that maximum. Otherwise $F_x(z_0)>z_0$,
+and the positive intersection $z_1=4x/(1+x)^2$ lies to the
+right of $z_0$. The minimum is then maximal at $z_1$, by
+monotonicity of $z$ and the decrease of $F_x$ past $z_0$.
+This proves the upper bound, including the trivial endpoint cases.
+
+\subsection{Attaining the envelope with two qutrits per record}
+
+We construct dual feasible operators and approximate states
+together. Fix $0<x<1$, choose $z=z_0$ or $z_1$ as above,
+$v=1-z$, and choose $t$ by the displayed formula with $e=x$.
+The denominator is positive because $F_x(z)\le z$ implies
+$x\le z/(4v)<z/v$. Define
+\[
+ a=f_t(v),\quad h(u)=\frac{u}{t(1-u)},\quad
+ \mu_* = a+x,\quad m_*=a^2+x,\quad b_*=\frac{t}{1+t}.
+\]
+Here $h$ inverts $f_t$ on $[0,1)$ and preserves operator order
+there, since $h(U)=((\mathbf1-U)^{-1}-\mathbf1)/t$.
+The choice of $t$ gives
+$x=t^2 v(1-v)/(1+tv)^2$, whence
+\begin{equation}\label{eq:transcript-mom}
+ \frac{m_*}{\mu_*}=b_*,
+ \qquad \frac{\mu_*}{b_*}=v+H(x)\le1,\qquad
+ x(1-2a-x)=m_*-\mu_*^2\ge0 .
+\end{equation}
+
+Use qutrits $A,B$ with basis symbols $0,1,2$. At a given
+stage let $Z$ be a diagonal operator on $A$ with spectrum in
+$[0,1)$ and let $\psi$ be a unit vector on $AB$.
+Suppress the tensor identity on $B$. Write
+\[
+ \mu=\langle\psi,Z\psi\rangle>0,\qquad
+ m=\langle\psi,Z^2\psi\rangle,\qquad
+ b=m/\mu,\qquad P=\frac{Z|\psi\rangle\langle\psi|Z}{m}.
+\]
+Then $P$ is a rank-one projection and $b<1$. Cauchy--Schwarz
+in the quadratic form of $Z$ gives $bP\le Z$. In particular,
+\begin{equation}\label{eq:transcript-P}
+ h(b)P\le h(Z).
+\end{equation}
+For a fixed $a<L<1$ measure $\{P,\mathbf1-P\}$, returning
+symbol $1$ on success and $0$ otherwise. Use next operator
+$Z'=\operatorname{diag}(0,b,L)$. Since the channel never
+returns $2$, its adjoint takes $h(Z')$ to $h(b)P$.
+Thus $h(Z)$ and $h(Z')$ satisfy the original dual inequality.
+
+On the supplied state the computed marginal is
+$\operatorname{diag}(p,1-p,0)$ where $p=1-\mu^2/m$.
+For any $0\le\tau\le p$ choose the next supplied record to
+purify $\operatorname{diag}(p-\tau,1-p,\tau)$, for instance
+with matching basis labels on $B$. This incurs exactly $\tau$
+trace distance at this step. Its first two moments under $Z'$
+are
+\begin{equation}\label{eq:transcript-update}
+ \mu'=\mu+\tau L,\qquad m'=m+\tau L^2 ,
+\end{equation}
+because $(1-p)b=\mu$ and $(1-p)b^2=m$. The channels are
+fixed by the construction before any exact competitor is chosen.
+
+It remains to permit enough transfers. Start with
+$\omega=|1\rangle\langle1|$,
+$Z_1=\operatorname{diag}(0,a,L)$, and a purification of
+$\operatorname{diag}(0,1-\eta,\eta)$ for a small $\eta>0$.
+The initial cost is $\eta$, and
+$\operatorname{Tr}\omega h(Z_1)=v$. After subsequent transfers
+of total size $s$ the moments are
+\[
+ \mu(s)=a+\eta(L-a)+sL,\qquad
+ m(s)=a^2+\eta(L^2-a^2)+sL^2 .
+\]
+For $k\ge2$ take $\eta=x/k$, with $k-1$ transfers each
+of size $\eta$. To check feasibility define
+\[
+ u(s)=(1-\eta)m(s)-\mu(s)^2 .
+\]
+We need $u(s)\ge0$ immediately before every transfer, including
+the last one, since this says $p\ge\eta$. The function is
+concave on $0\le s\le x-2\eta$, so only the endpoints matter.
+At the formal limit $L=1$ they are
+\begin{align*}
+ u(0)&=\eta\,[1-2a-2(1-a)\eta],\\
+ u(x-2\eta)&=(x-\eta)[1-2a-x+2a\eta].
+\end{align*}
+Both are strictly positive since $0<2\eta\le x\le1-2a$
+and $a>0$. Hence the construction works for all $L<1$
+sufficiently close to one at this fixed $k$. No infinite dual
+operator is used.
+
+At the last stage take the effect
+$M=\min(1,h(b))P$ without another transition.
+By \eqref{eq:transcript-P} and the preceding dual inequalities
+its probability on any exact final record is at most $v$.
+Its probability on the supplied record is
+$\min(1,h(b))\mu^2/m$. At $s=x-\eta$ the limiting moments
+as $L\uparrow1$ are $\mu_* -a\eta$ and $m_*-a^2\eta$.
+Their ratio (second over first) is at least $b_*$, since
+$a<b_*=f_t(1)$. This ratio stays below one because the initial
+symbol of price $a$ retains positive weight in the moment
+formula. Since $h(b_*)=1$, the limiting probability satisfies
+\[
+ \frac{(\mu_*-a\eta)^2}{m_*-a^2\eta}
+ \ge \frac{\mu_*^2-2\mu_*a\eta}{m_*}
+ =v+H(x)-2(a/b_*)\eta .
+\]
+This proves the asserted finite-length bound. Letting $k\to\infty$
+proves sharpness. At $x\ge1$ take the limit from below, and
+at zero exact consistency suffices. This completes the proof
+of Theorem~\ref{thm:transcript}.
+
+\paragraph{A finite separation.}
+For $x=1/6$ take $v=2/5$, $t=5/4$, $a=1/3$, $L=49/50$,
+$\eta=1/48$ and three transfers of size $7/144$. This
+example uses unequal errors. The four records have total
+defect $1/6$. Each transfer is feasible by direct substitution
+into $1-\mu(s)^2/m(s)$ at $s=0,7/144,14/144$.
+At the end $b=72593/132225$. The test gives
+\[
+ D\ge\frac{1677001}{3577920}
+   >\frac{1+\sqrt{21}}{12}=g(1/6).
+\]
+The accompanying rational arithmetic checks the unsquared
+signs and squared comparison. Even this small system excludes a
+direct extension of the comb curve to arbitrary transitions.
+The extra probability on symbol $2$ is an explicit inconsistency
+of the supplied estimates. No exact channel is asserted to emit
+that symbol. In particular these errors are measured on the
+records, without a uniform diamond-distance promise on a
+transition implementation.
+
+
+\subsection{Purified distance and Bures angle}
+
+Write $F(X,Y)=\|\sqrt X\sqrt Y\|_1$ for root fidelity.
+The preceding dual calculation applies directly to the metric
+used for transcript rounding in \cite[Lemma~8]{gw}.
+
+\begin{theorem}\label{thm:transcript-fidelity}
+For $0\le x\le1$, the sharp supremum under $e\le x$ of
+$\min_{Y\in\mathcal F}\sqrt{1-F(X_k,Y)^2}$ equals
+$2\sqrt{x}/(1+x)$. Equivalently the supremum of the minimum
+Bures angle $\arccos F(X_k,Y)$ is $2\arctan\sqrt x$.
+For $x\ge1$ the bounds are $1$ and $\pi/2$, respectively.
+The same suprema arise as limits under individual defects at
+most $x/k$, with the same qutrit restrictions as in
+Theorem~\ref{thm:transcript}.
+\end{theorem}
+
+\begin{proof}
+Enlarge $B_k$ by a register $C$ of dimension
+$\dim(A_k B_k)$ and replace $X_k$ by a purification
+$|\psi\rangle\langle\psi|$. This changes no defect.
+Use the effect $M=|\psi\rangle\langle\psi|$ so that $y=1$.
+The enlarged exact final set consists of all extensions
+of exact original final states onto $C$. Tracing $C$ proves
+one inclusion, and every extension preserves the required
+$A_k$ marginal so the reverse holds. By monotonicity of
+fidelity under tracing $C$, an extension of $Y$ has overlap
+with $M$ at most $F(X_k,Y)^2$. By Uhlmann's theorem \cite{uhl} there
+is a purification of $Y$ on this very register $C$ attaining
+that overlap. Thus $v=\max_{Y\in\mathcal F} F(X_k,Y)^2$.
+Taking $y=1$ in \eqref{eq:transcript-bound} gives
+$1-v\le4x/(1+x)^2$ for $x\le1$, by the same positive
+intersection calculation as before.
+
+For every $0<x<1$, use the qutrit construction with
+\[
+ v=\left(\frac{1-x}{1+x}\right)^2,\qquad
+ t=\frac{1+x}{1-x},\qquad a=\frac{1-x}{2}.
+\]
+This selects the intersection even when it does not maximize
+the trace-distance bound. The identities now read
+$\mu_* = b_* = (1+x)/2$, $m_*=\mu_*^2$ and $2a+x=1$.
+The same endpoint calculation gives feasible transfers
+for $k\ge2$ with every defect $x/k$. For each such $k$,
+the limiting ratio $b$ as $L\uparrow1$ strictly exceeds
+$b_*$, since $0<a<b_*$ and $\eta>0$. Hence $L<1$ may be
+chosen so close to one that the terminal effect is a rank-one
+projector $P$ and its probability on the supplied pure state
+is at least $1-3x/k$, by the finite-length estimate with
+$\mu_*^2/m_*=1$. On every exact final state its probability
+is at most the displayed $v$. Thus for every such $Y$,
+\[
+ F(X_k,Y)^2=\operatorname{Tr}X_kY
+ \le\operatorname{Tr}PY+T(X_k,P)\le v+\sqrt{3x/k},
+\]
+using $0\le Y\le\mathbf1$ and the pure-state distance
+formula. Let $k\to\infty$. This proves sharpness with no
+enlargement of the actual example. For any $x\ge1$, first use
+an arbitrary $x'<1$ in this construction and then let
+$x'\uparrow1$. The resulting lower limit is one, and zero
+defect requires no modification. Finally
+$\arcsin(2\sqrt{x}/(1+x))=2\arctan\sqrt{x}$ for $0\le x\le1$.
+\end{proof}
