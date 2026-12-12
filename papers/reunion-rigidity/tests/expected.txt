@@ -1,0 +1,8 @@
+Cauchy defect limit = 1/72
+  n   ratio_plane    ratio_jump     E_plane     E_b=1.5      E_jump
+  2   2.22118645     1.99627208    1.1212e-03  2.5991e-02   0.01391307
+  8   2.03506071     2.00000000    3.6975e-05  2.4216e-02   0.01388889
+ 32   2.00801898     2.00000000    2.0898e-06  2.3906e-02   0.01388889
+128   2.00196564     2.00000000    1.2762e-07  2.3833e-02   0.01388889
+rook A^2=4I+2J, triangles in neighborhood 2
+Shrikhande A^2=4I+2J, triangles in neighborhood 0
