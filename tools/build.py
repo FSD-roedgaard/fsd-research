@@ -12,6 +12,21 @@ import subprocess
 import tempfile
 
 
+ADDITIONS = {
+    "storage-capacity",
+    "punctured-binary-flats",
+    "causal-order-separation",
+    "quantum-word-recovery",
+    "quantum-recovery-variance",
+    "intergate-rank",
+    "quantum-transcript-rounding",
+    "reunion-rigidity",
+    "reference-agreement",
+    "collective-shocks",
+    "truthful-prefix",
+}
+
+
 def run(command, cwd, log, env=None):
     completed = subprocess.run(command, cwd=cwd, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, env=env)
@@ -39,7 +54,7 @@ def build(source, options):
         else:
             command = ["pdflatex", "-no-shell-escape", "-halt-on-error",
                        "-interaction=nonstopmode", "main.tex"]
-        environment = dict(os.environ, TZ="UTC")
+        environment = dict(os.environ, TZ="Etc/GMT+2" if root.name in ADDITIONS else "UTC", FSD_BUILD_DAY="12" if root.name in ADDITIONS else "10")
         run(command, working, out / "pass1.txt", environment)
         aux = (working / "main.aux").read_text(encoding="latin1")
         if r"\bibdata{" in aux:
