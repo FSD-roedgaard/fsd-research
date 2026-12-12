@@ -1,0 +1,375 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{408pt}
+\setlength{\oddsidemargin}{30pt}
+\setlength{\evensidemargin}{30pt}
+\setlength{\textheight}{636pt}
+\setlength{\topmargin}{4pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{12 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Lorentzian geometry, causal order, identifiability, finite sampling, Fourier invariants}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype/Link/A<</S/URI/URI(\pdfescapestring{\detokenize{#1}})>>}#2\pdfendlink}
+
+\title[The first distinguishing causal order]{The first distinguishing causal order\\ in a smooth family of spacetimes}
+\begin{document}
+\begin{abstract}
+We give an explicit compact smooth curve of unit-volume globally hyperbolic
+metrics in each dimension $d\ge3$. Its tangent is everywhere nonzero even
+modulo Lie derivatives. The metrics are analytic in spacetime, have a common
+chronology and satisfy strict dominant and strong energy inequalities.
+For each even $N\ge2$, two members agree on the full order law through
+size $N$, and an $(N+1)$-event star separates them. All members are
+distinguished by the full sequence, yet no single finite sample size
+separates this one-parameter family. Parameter dependence fails to be
+analytic at zero. For smooth one-parameter laws we also characterize
+the best inverse H\"older exponent attainable at a finite size.
+\end{abstract}
+\maketitle
+
+\section{What the conjecture asks}\label{aa:scope}
+Fix a time orientation. The chronological order of a list of events
+records which ordered pairs can be joined by a future-directed
+timelike curve. The observer receives this order without coordinates
+or inter-event distances. Write $P_k$ for the labelled strict chronological order law of $k$
+independent normalized-volume samples. Its marginal on the first $j$
+labels is $P_j$. Exchangeability gives mass $p|\operatorname{Aut}(C)|/k!$
+to each labelling of a poset $C$ with unlabelled probability $p$.
+Thus equality before or after forgetting labels is equivalent. The
+angle of Bombelli \cite[Sec.~III, (10)]{aa:bom}, written for two
+order laws $P_k$ and $Q_k$, is
+\begin{equation}\label{eq:db}
+ d_k=\frac{2}{\pi}\arccos\!\left(\sum_C \sqrt{P_k(C)Q_k(C)}\right).
+\end{equation}
+Here $C$ runs over labelled orders, or equivalently their isomorphism
+classes with the corresponding class probabilities. Thus $d_k=0$ exactly
+when $P_k=Q_k$. Total volume is fixed here, since constant metric
+rescaling is invisible at fixed count.
+
+Conjecture (ii) just before (12) of \cite{aa:bom} asks for
+one separating $k$ on each finitely parametrized family. Assertion (iii)
+concerns each fixed pair separately. As Butterfield
+\cite[Sec.~6.2]{aa:but} emphasizes, the finite-parameter condition
+needs a precise definition. We interpret it to
+include a smooth compact curve with nowhere vanishing tangent even
+modulo infinitesimal changes of coordinates. Theorem~\ref{aa:thm}
+gives a counterexample to (ii) under that interpretation. It leaves
+open the effect of requiring additional structure, such as a specific
+matter model. The construction does not supply an example analytic
+in the parameter across the entire compact interval.
+
+In the common dimension $d\ge3$,
+equal finite volume, smooth globally hyperbolic setting, Braun
+\cite[Theorem 1.4]{aa:braun} gives time-oriented isometry from equality
+for every $k$. The preceding orbit count permits the use of labelled
+orders throughout. A differing $j$-law also gives
+$d_k\to1$ by grouping labels in disjoint blocks of size $j$. Indeed the
+sum of square roots of matching probability products is at most its
+value after grouping and discarding other data, by Cauchy--Schwarz.
+The latter value is the $j$-law affinity, strictly below one, raised
+to $\lfloor k/j\rfloor$. The labelled and unlabelled affinities agree.
+Neither conclusion implies (ii). A full Poisson experiment of known
+positive intensity includes all sizes with positive mass.
+
+\section{An explicit family with an exact threshold}\label{aa:main}
+\begin{theorem}\label{aa:thm}
+For each $m=d-1\ge2$ a compact $C^\infty$ family $g_u$, $-1\le u\le1$,
+on $(0,1)\times\mathbb T^m$ has the following properties.
+\begin{enumerate}
+\item The metrics are real analytic in spacetime, jointly analytic for
+$u\ne0$, globally hyperbolic, unit volume and uniformly conformally
+bounded above and below relative to one flat slab. All derivatives of
+each fixed order are uniformly bounded in its coordinates. Strict
+dominant energy for the Einstein tensor at zero cosmological constant
+and strict timelike convergence hold. No parameter tangent is a Lie
+derivative.
+\item For every even $N\ge2$, set $u_N=\sqrt{2/N}$. The laws at
+$\pm u_N$ agree through size $N$. The probability that all other samples
+lie to the future of the first differs at size $N+1$.
+\item The complete past and future star probabilities separate every
+two parameters. In particular the metrics are pairwise nonisometric.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Metric and regularity.}
+Use the unit torus with coordinates $z$, future given by decreasing $s$,
+$T=1/6$, $C_n(z)=\cos(2\pi n z_1)$, and put
+\[
+ b(s)=e^{-d(s+s^2/8)},\quad V=\int_0^1 b(s)\,ds,\quad
+ J(v)=e^{-v^2}\left(\frac{\sin(\pi v/2)}{\pi v/2}\right)^2,\quad J(0)=1.
+\]
+For fixed small $\epsilon>0$ define
+\begin{align*}
+ w_u(s,z)&=b(s)+\epsilon u\left[C_1(z)+
+ \sum_{n=2,4,\ldots}e^{-n^2}J(2/u^2-n)s^n C_n(z)\right],\\
+ \eta&=-T^2ds^2+|dz|^2,\qquad
+ g_u=(w_u/(TV))^{2/d}\eta .
+\end{align*}
+At $u=0$ set the series following $C_1$ to zero. For $u\ne0$
+it converges locally normally even on complex compacta away from zero,
+since $J$ is bounded on horizontal strips and spatial factors grow at
+most exponentially in $n$ there. On the real line
+$|J^{(j)}(v)|\le C_j e^{-v^2/2}$ by Cauchy's formula on unit circles.
+With $a=2/u^2$ one has $n^2+(a-n)^2/2\ge n^2/2+a^2/4$.
+This absorbs every polynomial in $n$ and $1/u$ from mixed differentiation.
+The sum is therefore smooth and flat in $u$ at zero. Positivity follows
+uniformly for small $\epsilon$. The volume law is $w_u\,ds\,dz/V$.
+The speed bound $|dz|\le T|ds|$ and compact spatial torus make each
+level Cauchy, since a causal curve with an interior limiting time has
+a spatial limit and can be continued.
+
+At $\epsilon=0$ the flat spatial scale is $a_0=(b/(TV))^{1/d}$. Write
+$dt=-Ta_0ds$, $H=\dot a_0/a_0$ and $q=-\dot H/H^2$. Then
+\[
+ H=(1+s/4)/(Ta_0),\qquad
+ q=1+\frac{1}{4(1+s/4)^2}\in(1,m).
+\]
+Indeed the only nonzero connection types in proper time are
+$\Gamma^0_{ij}=a_0\dot a_0\delta_{ij}$ and
+$\Gamma^i_{0j}=H\delta^i_j$ with lower-index symmetry. Contraction
+gives $\operatorname{Ric}_{00}=m(q-1)H^2$ and spatial orthonormal
+entries $(m-q)H^2$. Thus Ricci is positive definite as a bilinear
+form. The Einstein tensor has density $m(m-1)H^2/2$ and pressure ratio
+$2q/m-1$ strictly between $-1$ and $1$. Consequently the negative
+mixed Einstein tensor sends each nonzero future causal vector into the
+future timelike cone. Both properties persist by compactness, normalizing
+test vectors to Euclidean unit length, and uniform $C^2$ smallness.
+No matter equation was used.
+
+If $\partial_u g_u=\mathcal L_Xg_u$, then $X$ is conformal Killing for
+$\eta$. Writing $Y$ for its spatial part, one has
+$\partial_iY_j+\partial_jY_i=2\lambda\delta_{ij}$.
+At each nonzero spatial Fourier frequency, contracting twice in a
+direction perpendicular to that frequency gives $\widehat\lambda=0$.
+The same equation forces $\widehat Y=0$ there. Spatial averaging gives
+$\lambda=0$. The time and mixed equations give
+$\partial_sX^s=0$, $\partial_sY_i=T^2\partial_iX^s$, hence by
+periodicity $X$ is constant. The spatial mean of
+$\partial_u w_u=Xw_u$ forces $X^s b'=0$. A spatial translation
+differentiates cosines into sines, whereas $\partial_u w_u$ has
+fundamental cosine coefficient $\epsilon$. This is impossible.
+The assertion concerns tangent vectors to metrics. The symmetric
+member $u=0$ has a stabilizer, and we assume no smooth structure on
+the isometry quotient.
+
+\smallskip
+\emph{The lower bound on the first separating size.}
+At $u=\pm u_N$, the sole surviving higher harmonic is $N$ because
+$J$ vanishes on nonzero even integers. Write $h=\epsilon u_N$.
+A bounded measurable test of $k$ sampled coordinates invariant under
+simultaneously translating all $z_1$ has the same value in expectation
+at both signs for $k\le N$. Indeed its kernel must be fixed independently
+of the sign. Expand the product of densities
+$b\pm h(C_1+e^{-N^2}s^NC_N)$, then integrate over common translations.
+Surviving signed frequencies must sum to zero. In a term odd in $h$,
+the number of unit frequencies must be even, so the number of
+$N$-frequencies is odd. Their sum has magnitude at least $N$.
+At least $N$ unit frequencies are required. All order indicators are
+such tests by the common speed bound and shortest torus segments.
+
+\smallskip
+\emph{A star detects the first allowed resonance.}
+For $v\in[0,1]$ let $B_j(v)$ be the integral of $C_j$ over the ball
+of radius $Tv$ about zero. With $\kappa_m$ the Euclidean unit ball
+volume, $B_0(v)=\kappa_m T^m v^m$, $|B_j|\le B_0$ and
+$B_1\ge B_0/2$ since $2\pi T=\pi/3$. Define
+\[
+ A(s)=\int_0^s B_1(s-t)\,dt,\qquad
+ D(s)=\int_0^s t^N B_N(s-t)\,dt .
+\]
+The unnormalized future mass of $(s,z)$ has oscillatory part
+$\pm h(A C_1+e^{-N^2}D C_N)$ by convolution. The star probability
+is the integral of the root density times the $N$th power of this
+full unnormalized mass, divided by $V^{N+1}$. In the odd part only
+one high and $N$ low frequencies can contribute, with
+$\int C_N C_1^N\,dz=2^{-N}$. The positive-sign probability minus
+the negative-sign probability is exactly
+\[
+ \frac{2^{1-N}h^{N+1}e^{-N^2}}{V^{N+1}}
+ \int_0^1\!\left[s^N A(s)^N+N D(s) A(s)^{N-1}\right]ds .
+\]
+For $s>0$, integrating the ball bounds gives
+\[
+ \frac{N|D(s)|}{s^NA(s)}
+ \le 2N(m+1)\int_0^1 t^N(1-t)^m\,dt
+ =\frac{2N}{\binom{N+m+1}{m+1}}\le\frac25 .
+\]
+The maximum occurs at $m=N=2$ by successive ratios. Thus the root
+term dominates even if the leaf terms oppose it.
+
+\smallskip
+\emph{Separation of the entire curve.}
+Let $F$ denote the future probability mass of a sampled event.
+Its moments are the future star probabilities, so polynomial
+approximation on $[0,1]$ determines its distribution. Set
+$c_i(z)=w_u(i,z)/V$, $p=1-1/d$, and $K=\kappa_m T^m/d$.
+At fixed $(s,z)$ the future mass equals $K c_0(z)s^d(1+O(s))$
+uniformly near zero by smoothness on the shrinking cone.
+It is bounded away from zero for $s$ bounded away from zero.
+Sandwiching the level sets between the corresponding power-law
+bounds and integrating the root density yields
+\[
+ \lim_{x\downarrow0}x^{-1/d}\Pr(F\le x)
+   =K^{-1/d}\int c_0(z)^p\,dz .
+\]
+The past statistic gives the same expression with $c_1$.
+The first integral is an even strictly concave function of $u$,
+hence determines $|u|$. For $u>0$ write $w_{\pm u}(1,z)=b(1)\pm h_u L(z)$
+with $h_u=\epsilon u$. All Fourier coefficients of $L$ are nonnegative.
+At least one even harmonic $n$ is present, since $2/u^2$ is either
+an even index or avoids all the zeros in the series. Every odd moment
+of $L$ is nonnegative and the $(n+1)$st is positive by the relation
+$n\cdot1-n=0$. In the absolutely convergent binomial expansion,
+all $\binom p{2j+1}$ are positive. Thus the past integral distinguishes
+the signs. Even allowing time reversal, the two boundary statistics
+cannot swap for small $\epsilon$, since their ranges are disjoint
+at $\epsilon=0$ and remain so uniformly.
+\end{proof}
+
+\section{Observable regularity and stability}\label{aa:regular}
+The two metrics at $\pm u_N$ become extremely close. Translating one
+by half a period aligns its fundamental mode. The remaining density
+difference is $2h e^{-N^2}s^NC_N$. In particular no fixed geometric
+gap follows. An observer who additionally receives a common phase
+reference and $z_1$ can instead recover $u$ from
+$\mathbb E C_1=\epsilon u/(2V)$. The reference breaks translation
+symmetry and is extra information. Even giving all relative
+coordinates within each record does not break the lower bound.
+
+A second way to resolve the ambiguity uses no spatial origin.
+Suppose a local instrument supplies $s$ and the density $W=w_u(s,z)$
+relative to the specified flat frame, with common scale calibration.
+Write $Y=W-b(s)$. The exact one-event law of these marks gives
+\[
+ \lim_{s\downarrow0}\mathbb E[Y^2/W\mid s]=\epsilon^2 u^2/2,
+ \qquad \operatorname{sgn}\mathbb E[\sinh(Y)/W]=\operatorname{sgn}u.
+\]
+Indeed division by $W$ cancels sampling density, leaving conditional
+normalization $b(s)$ in the first expression. At each $s>0$ the
+odd-power argument above applies to the entire series for $\sinh$.
+The limit is determined by continuity from almost every $s$.
+The mark depends on the metric, unlike a fixed kernel of coordinates.
+Such a reference frame is additional physical structure in this model.
+Neither test gives a uniform tolerance for distinguishing the signs.
+
+\begin{proposition}\label{aa:jet}
+Suppose the countably many coordinates of the laws $P_k$ are smooth
+functions on a nondegenerate compact parameter interval, with smooth
+local extensions at the ends, and jointly separate points.
+At each point $x$ let $r$ be the least positive order of a nonzero
+derivative among all coordinates, allowing infinity. Set $L(x)=r$
+at endpoints, for odd $r$, and for $r=\infty$. For finite even $r$
+at an interior point, straighten one coordinate attaining $r$ to
+$f(x)+\sigma t^r$ in a smooth local parameter $t$ centered at $x$,
+$\sigma=\pm1$. Set $L(x)$ to the least odd order with a nonzero
+derivative of any coordinate in $t$, or infinity if absent.
+
+Some finite $k$ admits an inverse H\"older bound
+$|u-v|\le C\|P_k(u)-P_k(v)\|_2^\alpha$, $\alpha>0$, exactly when
+$L(x)$ is finite everywhere. In that case the best attainable
+exponent is $1/\max_x L(x)$.
+\end{proposition}
+\begin{proof}
+Straightening follows by factoring the Taylor remainder as
+$(u-x)^r$ times a smooth nonzero unit and absorbing its absolute
+$r$th root into the coordinate. For necessity compare $x$ with
+nearby points in the endpoint, odd or flat cases. In the even
+interior case compare $t,-t$. For any fixed finite list its differences
+are $O(|t|^{L(x)})$, or of every order for $L(x)=\infty$.
+This proves the upper limit on $\alpha$.
+
+For sufficiency the straightened coordinate controls $|t-t'|^r$
+on either half, and also across zero if $r$ is odd, by the elementary
+power inequality. In the even interior case take $t=a,t'=-b$,
+$a\ge b\ge0$, reversing signs if necessary. For a coordinate $g$
+attaining $L=L(x)$ one has $|g(a)-g(-a)|\ge c a^L$ near zero,
+and $|g'|\le C a^{r-1}$ throughout $[-a,a]$ by minimality of $r$.
+Hence
+\[
+ c a^L\le |g(a)-g(-b)|+C a^{r-1}(a-b)
+       \le |g(a)-g(-b)|+C(a^r-b^r).
+\]
+This controls $(a+b)^L$ locally. A finite cover by such neighborhoods
+suffices near the diagonal. Its complementary compact set of pairs
+is separated by finitely many further coordinates by injectivity
+and continuity, with a positive joint gap. All selected coordinates
+are linear marginals of one $P_k$. Taking the largest selected local
+$L$ gives a global bound, and necessity shows that this is the maximum
+over all points, irrespective of the straightening choices.
+\end{proof}
+
+In Theorem~\ref{aa:thm} every observed Taylor series at zero is even
+by half-period translation and flatness of the higher modes.
+The two-event comparison probability has positive quadratic term
+by integrating $A(s)\int C_1^2dz$, so $r=2$ and $L(0)=\infty$.
+The straightening can be taken odd to all Taylor orders. Thus
+an immersed curve of metrics need not induce an immersion of the
+observed laws. If at each point some observed coordinate has a
+nonzero derivative, Proposition~\ref{aa:jet} instead gives a finite
+size with Lipschitz inverse.
+Flatness alone would only rule out H\"older inversion. For example
+the strictly increasing smooth scalar $\operatorname{sgn}(u)e^{-1/u^2}$
+extended by zero separates points. Exact coincidences required the
+frequency argument.
+
+\section{Prior work and computational checks}
+\emph{Scope of novelty.}
+The zero-weight monomial criterion is standard torus invariant theory
+\cite[Proposition 3.1]{aa:burg}. Degree and orbit recovery are linked
+in a different, noisy group-action model \cite{aa:band}.
+The specific candidate contribution here is realizing an unbounded
+sequence of sharp first degrees by chronological stars on one
+regular metric curve. The elementary smooth-curve criterion is
+included for precision. No priority claim is made. 
+
+\emph{Computational evidence.}
+The accompanying \texttt{tests/alias\_certificate.py}
+checks odd Fourier returns for even
+$2\le N\le40$, the leaf bounds for $2\le m\le32$, and the corresponding positive lower
+bounds by exact arithmetic. The Lean file \texttt{formal/Resonance.lean}
+proves the discrete frequency obstruction for arbitrary even $N$:
+any balanced odd word has length at least $N+1$, and only the
+two indicated choices of multiplicities occur at equality. The
+integration, separation and geometric arguments are written proofs
+beyond the scope of those checks.
+
+\section*{Contributions and verification}
+R. B. R{\o}dgaard set the research objectives and constraints and
+directed the investigation. Generative AI was used extensively for
+exploration, derivations, proofs, literature analysis, software, Lean
+formalization, computational checks, critical review and manuscript writing. There has been no independent academic
+validation.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{aa:band} A.~S. Bandeira et al.,
+\href{https://arxiv.org/abs/1712.10163}{Estimation under group actions, recovering orbits from invariants},
+arXiv:1712.10163 (2017, revised 2023).
+\bibitem{aa:bom} L. Bombelli,
+\href{https://arxiv.org/pdf/gr-qc/0002053}{Statistical Lorentzian geometry and the closeness of Lorentzian manifolds},
+\href{https://doi.org/10.1063/1.1288494}{J. Math. Phys. 41 (2000), 6944--6958}.
+Conjecture wording checked against gr-qc/0002053v2, p.~8,
+the revised submission. The typeset journal wording was not verified.
+\bibitem{aa:braun} M. Braun,
+\href{https://doi.org/10.1088/1361-6382/ae456c}{Spacetime reconstruction by order and number},
+Class. Quantum Grav. 43 (2026), 045015, published text.
+\bibitem{aa:but} J. Butterfield,
+\href{https://arxiv.org/abs/2401.15474}{En Route to Reduction: Lorentzian Manifolds and Causal Sets},
+arXiv:2401.15474 (2024).
+\bibitem{aa:burg} P. B\"urgisser et al.,
+\href{https://arxiv.org/pdf/2102.07727}{Polynomial time algorithms in invariant theory for torus actions},
+arXiv:2102.07727 (2021).
+\end{thebibliography}
+\end{document}
