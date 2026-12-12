@@ -1,0 +1,236 @@
+\section{What changes when preceding answers are supplied?}
+\label{sec:pfmodel}
+
+Let $X$ be any binary string of length $n$ encoded into a finite-dimensional
+quantum record. Write $e$ for the optimal whole-string error and $a_i$
+for the optimal error for bit $i$. We change the experimental access.
+Let $b_i$ be the optimal error for bit $i$ when the decoder is given
+the \emph{true} earlier bits $X_1,\ldots,X_{i-1}$, averaged over them.
+Each local test has its own intact copy in the definition of its score.
+The target measurement has one copy, no answers and no extra information.
+Put $A=\sum_i b_i$. In particular $b_i\le a_i$. Fixed binary decision
+trees of bounded depth fit this model by encoding the truthful leaf as
+its path and padding after stopping with known bits.
+
+\begin{theorem}
+Let $K_{\rm pre}$ be the supremum of $e/A$ over $A>0$, all lengths,
+priors, encodings and finite dimensions in this comparison model. Then
+\[
+  2.84674 < \frac{1}{2-\sqrt{\exp(1)}}\le K_{\rm pre}\le 4 .
+\]
+The lower bound is a limit of physical examples. Already at length four,
+five equiprobable pure states in dimension four have $e>2A$.
+For classical records the sharp coefficient is one.
+\end{theorem}
+
+These estimates concern an optimally chosen whole-string decoder. A
+lower bound about disturbance in a specified sequence of measurements
+would not give the claimed lower bound. The examples do not violate a
+factor of two for the unconditioned errors.
+
+\subsection{General upper estimate}
+For a classical record follow the local rules on the predictions already
+made. At the first error all preceding predictions are true, giving the
+union bound $e\le A$, sharp for a single bit. For quantum records choose
+optimal binary projective tests at every true prefix and run them on
+the predicted path. For a given input purify its state to a unit vector
+$v$ and let $P_i$ be the projection for the correct answer on its true
+path, tensored with the identity on the purification. Set $v_0=v$,
+$v_i=P_i v_{i-1}$ and $L=1-\|v_n\|^2$. Orthogonality gives
+$\sum_i\|v_{i-1}-v_i\|^2=L$. Therefore
+\[
+ L\le 2\operatorname{Re}\langle v,v-v_n\rangle
+ \le 2\bigg(\sum_i\|(I-P_i)v\|^2\bigg)^{1/2}\sqrt L .
+\]
+Divide when $L>0$ and average. Here the increment $v_{i-1}-v_i$ belongs to the range of
+$I-P_i$, so only $(I-P_i)v$ contributes to its inner product with $v$.
+This is Gao's quantum union bound \cite[Thm.~1(b)]{Gao} along each
+truthful branch, using the short argument of \cite{OV}.
+
+\subsection{A small obstruction}
+Choose $J$ uniformly in $\{0,\ldots,n\}$ and set $X_i=\mathbf 1_{J=i}$,
+$i=1,\ldots,n$. Encode $J$ by the unit simplex vector $q_J$,
+obtained by projecting the corresponding coordinate vector onto the
+orthogonal complement of the all-ones vector and normalizing.
+Write $Q_j=q_jq_j^*$. Thus $\langle q_i,q_j\rangle=-1/n$ for $i\ne j$
+and $\sum Q_j=(n+1)I/n$. The POVM $n Q_j/(n+1)$ attains the dimension
+bound $n/(n+1)$ for word success, since $Q_j\le I$ and the traces of
+all effects sum to $n$. Hence $e=1/(n+1)$. The unconditioned binary
+contrast $(2Q_i-(n+1)I/n)/(n+1)$ gives
+$a_i=1/[n(n+1)]$, so $\sum_i a_i=e$.
+
+After a positive answer later bits are known. On an all-zero prefix
+let $m=n+2-i$ candidates remain. With the original unnormalized weights
+the binary test compares $Q_i$ against the sum of $m-1$ other projections,
+all divided by $n+1$. The latter sum before division has eigenvalue
+$1+1/n$ on the $(m-2)$-dimensional differences space orthogonal to
+$q_i$ and eigenvalue $s=1-(m-2)/n$ along the normalized sum $u$ of
+the other vectors. Here $s|\langle u,q_i\rangle|^2=(m-1)/n^2$.
+Taking the trace norm of $Q_i-suu^*$ gives
+\[
+ (n+1)b_i=\tfrac12\left(1+s-
+ \sqrt{(1+s)^2-4(m-1)/n^2}\right).
+\]
+For $n=4$, $(n+1)A=(26-\sqrt{60}-\sqrt{41}-\sqrt{24}-3)/8
+<1/2$, since the three radicals exceed $7.74,6.40,4.89$.
+The same scores are attained for a uniform string by adding an
+independent uniform binary mask and disclosing the mask with the record.
+This last operation introduces a classical flag.
+
+\section{A matrix martingale representation of truthful-prefix errors}
+\label{sec:pfmart}
+Use $F(U,V)=\|\sqrt U\sqrt V\|_1$ and
+$d_B^2(U,V)=\operatorname{tr}(U+V)-2F(U,V)$ for positive matrices,
+including unnormalized ones. A dyadic martingale is a binary tree with
+each node equal to the average of its two children, each chosen with
+probability one half. Write $M$ for its terminal matrix and $M_t$ for
+the matrix after $t$ choices. Require $M\ge0$ and $\mathbb E\operatorname{tr}M=1$.
+
+\begin{proposition}
+The possible tuples $(e,b_1,\ldots,b_n)$ are exactly those obtained by
+varying the matrix size and this martingale, with
+\begin{align*}
+  1-e &= \max_{\tau\ge0,\ \operatorname{tr}\tau=1}
+                 (\mathbb E F(M,\tau))^2,\\
+ b_{n-t+1} &= \tfrac14\mathbb E d_B^2(M_{t,+},M_{t,-}),
+                  \qquad 1\le t\le n .
+\end{align*}
+The second expectation averages over the parents at depth $t-1$ and
+$M_{t,\pm}$ are their two children. In particular, an early martingale
+split describes a late question.
+\end{proposition}
+
+\begin{proof}
+An independent uniform mask, disclosed with the record, makes the prior
+uniform and the experiment covariant under translation while preserving
+every score, including the truthful-prefix scores. Diagonalize the
+translation representation into characters $z\in\{0,1\}^n$. The
+conditional state for $x$ has blocks
+$(-1)^{x\cdot(z+z')} B_z^* B_{z'}$, by factoring its positive seed.
+For $N=2^n$ put $M(z)=N B_zB_z^*$. Use the dyadic filtration revealing
+$z_n,z_{n-1},\ldots,z_1$ in that order. Conversely any such tree gives a
+positive unit-trace seed by taking $B_z=\sqrt{M(z)/N}$.
+
+For the whole string, average an optimal measurement over
+translations by conjugating its effects and relabelling the guesses
+together. Covariance preserves the uniform-prior success. Its seed has blocks $V_z^*V_{z'}/N$ with $V_z$ isometries,
+since the diagonal blocks must be $I/N$. The success probability is
+$N^{-1}\|\sum_z B_z V_z^*\|_2^2$ with the Hilbert--Schmidt norm.
+Dualize that norm with a matrix $L$ of Hilbert--Schmidt norm one and
+optimize the isometries separately by polar decomposition. The resulting
+sum is $\sum_z\|L^*B_z\|_1=N^{-1/2}\sum_z F(LL^*,M(z))$.
+The common output space can be enlarged so that the polar factors
+extend to isometries and all densities $LL^*$ occur.
+
+For the test of bit $i$ remove the known phases from the first $i-1$
+positions. Averaging over later bits leaves blocks indexed by the fixed
+suffix $u=z_{>i}$. Within each block concatenate the $B_z$ for each
+value of $z_i$ into $B_{u,0}$ and $B_{u,1}$. The prior-weighted contrast
+has zero diagonal blocks and off-diagonal block $B_{u,0}^*B_{u,1}$.
+Its contribution to the norm is
+$2F(B_{u,0}B_{u,0}^*,B_{u,1}B_{u,1}^*)$, by polar decomposition.
+At $t=n-i+1$ the two arguments are $2^{-t}M_{t,\pm}$.
+The Helstrom error, half of one minus the total norm, gives the formula.
+\end{proof}
+
+\subsection{Sharp curve for a commutative terminal family}
+When all terminal matrices commute,
+\[
+                     e\le 1-\exp(-2A).
+\]
+The upper boundary lies in the closure at every finite $A\ge0$,
+allowing increasing lengths. Commutativity here refers to the
+\emph{dual matrices} $M(z)$, not to the encoded physical states.
+
+Indeed, in a diagonal basis write their entries as $p_j X_j$ where
+$p_j$ are the mean entries, dropping zeros, and $\mathbb E X_j=1$.
+In maximizing fidelity one can dephase $\tau$ in the same basis by
+concavity and diagonal symmetry. Optimization over diagonal $\tau$
+gives $1-e=\sum_j p_j(\mathbb E\sqrt{X_j})^2$. The costs also average
+with weights $p_j$. For a scalar parent $x$ with children $x(1\pm v)$,
+$|v|\le1$, the local cost is $x(1-\sqrt{1-v^2})/2$ and is at least
+one half of the conditional increase of $x\ln x$, with $0\ln0=0$.
+After cancelling the common factor this follows by integrating
+$v/\sqrt{1-v^2}\ge\operatorname{arctanh}v$ on $[0,1)$, itself immediate
+by differentiation. Telescoping and Jensen under the probability
+density $X_j$ give $A_j\ge\mathbb E[X_j\ln X_j]/2
+\ge-\ln\mathbb E\sqrt{X_j}$. A final Jensen inequality proves the claim.
+
+For sharpness fix rational $B>1$, start at $1$ on a lattice of step
+$h$ containing $0,1,B$, and run a fair nearest-neighbour walk stopped
+at $0,B$. First truncate at deterministic depth $k$, then let $k$ grow.
+The stopped walk reaches $B$ with probability $1/B$ by bounded optional
+stopping, so the limiting whole success is $1/B$. To justify convergence
+of costs as $h\downarrow0$, let $j$ denote the current lattice index.
+The one-step excess over half the entropy increase is $O(h/j^3)$
+by the fourth-order Taylor remainder for $j\ge2$ and a direct bound
+at $j=1$. The expected number of visits to $j$ is at most $2j$,
+because each visit starts a probability at least $1/(2j)$ of hitting
+zero before the next visit. The total excess is $O(h)$.
+Absorption has a geometric tail for each fixed lattice, and the limiting
+cost tends to $\tfrac12\ln B$. Approximate arbitrary $B$ by rationals.
+The case $B=1$ uses a constant martingale.
+
+\section{A larger separation by concentrating eigenvalues}
+\label{sec:pflower}
+We finish the lower bound on $K_{\rm pre}$. All trees below have finite
+depth and all matrices are positive semidefinite. We work temporarily
+in units where the root is $I_d$, dividing by $d$ for the representation
+above. At any node choose two eigenvalues $0<x\le y$ and replace their
+diagonal block by either of
+\[
+ \begin{pmatrix}x&\pm\sqrt{h(y-x+h)}\\
+           \pm\sqrt{h(y-x+h)}&y\end{pmatrix},\qquad 0<h\le x.
+\]
+The two children average to the parent and both replace the pair by
+$x-h,y+h$. Their contribution to $dA$ is
+\[
+ c_h(x,y)=\tfrac12\big(x+y-\sqrt{(x+y)^2-4h(y-x+h)}\big).
+\]
+Indeed for two positive $2\times2$ matrices $U,V$,
+$F(U,V)^2=\operatorname{tr}(UV)+2\sqrt{\det U\det V}$.
+Unchanged orthogonal summands cancel. At a step with $y>x$ the two children fail to commute,
+since the off-diagonal of their commutator has magnitude
+$2(y-x)\sqrt{h(y-x+h)}>0$. All nodes are averages of terminal
+matrices, so these terminals cannot commute pairwise.
+The next step uses the eigenbasis
+on each branch, so the entire tree can follow one spectral schedule.
+
+Fix $0<a<1$ and integers $r,k$. Take $d$ a power of two at least
+$r(k+1)+1$. Designate $r$ eigenvalues as donors. Each transfers $1-a$
+in $k$ equal steps $h=(1-a)/k$, each step to a previously untouched
+unit eigenvalue. Then transfer each donor's remaining $a$ in one step
+to the same additional eigenvalue, initially one. In this second stage
+$c_a(a,y)=a$ for every $y\ge1$. Hence
+\[
+ \frac{dA}{r}=a+\sum_{j=0}^{k-1}c_h(1-jh,1)
+ \longrightarrow a+\int_a^1\frac{1-x}{1+x}\,dx
+ =2a-1+2\ln\frac{2}{1+a}.
+\]
+The convergence follows by rationalizing the square root uniformly for
+$x\in[a,1]$.
+
+To compute the whole success, prepend fair choices of a uniform cyclic
+coordinate shift and independent diagonal signs, with the matrix still
+$I_d$ at every such node. Conjugate the entire subsequent tree by this
+chosen unitary. The added splits have zero local cost. The terminal
+distribution is invariant under this finite group and averaging any
+density under it gives $I_d/d$. Concavity of fidelity in its second
+argument therefore makes this density optimal. The terminal spectrum
+in the original units consists of $r$ zeros, $rk$ copies of $1+h$, one
+copy of $1+ra$, and the remaining ones. Thus
+\[
+ \sqrt{1-e}=1-\frac{r+1-rk(\sqrt{1+h}-1)-\sqrt{1+ra}}{d}.
+\]
+Let $r,k$ tend to infinity. Then $de/r\to1+a$ since $r/d\to0$.
+The limiting ratio is
+\[
+ \frac{1+a}{2a-1+2\ln(2/(1+a))}.
+\]
+The sign of its derivative equals the sign of
+$2\ln(2/(1+a))-1$. Thus the maximum over this construction is attained
+at $a=2\exp(-1/2)-1$, giving the stated lower bound. In particular
+both errors may vanish and yet the ratio can exceed two by a fixed
+amount. The term $A$ always counts the tests with supplied answers.
+The construction uses many extra bits and a potentially exponential
+physical dimension. No efficiency claim follows.

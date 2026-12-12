@@ -1,0 +1,47 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style}
+\title[Recovery with true prefixes]{Recovering a word when individual tests know the true prefix}
+\begin{document}
+\begin{abstract}
+A known ensemble encodes a binary string in a finite-dimensional
+quantum system. Each separate bit decoder gets one copy and the true
+earlier bits. The whole-string decoder gets one copy and no earlier
+bits. The ratio of its optimal error $e$ to the sum $A$ of the
+conditional errors can exceed two. A finite simplex already separates the models. A matrix martingale with noncommuting terminal matrices gives the lower bound $1/(2-\sqrt{\exp(1)})$ in the limit. When the terminal matrices commute, the sharp upper envelope in the closure is instead $e\le 1-\exp(-2A)$, and a general sequential upper bound gives $e\le4A$.
+\end{abstract}
+\maketitle
+\input{context-prefix}
+The access rule has an antecedent in the serial encodings of
+Ambainis, Nayak, Ta-Shma and Vazirani \cite[Sec.~4.1]{Serial}.
+Reversing the index order turns their supplied suffix into a prefix.
+Their Theorem~4.1 bounds encoding length at a prescribed worst-case
+success probability. Here we compare the best word guess with the
+sum of prior-averaged conditional bit risks without a dimension cap.
+\input{prefix-body}
+
+\section*{Reproducibility and scope}
+The auxiliary program \texttt{replay.py} bounds the simplex and
+spectral examples by rational arithmetic and encloses the limiting
+constant. Its optional numerical test compares a small tree with
+the corresponding state-discrimination problem. A Lean lemma checks
+only the radical inequality in the four-bit simplex example.
+The representation, inequalities and limiting argument are written
+proofs. The exact supremum remains open.
+
+\section*{Contributions}
+Rico Brinch R{\o}dgaard directed the research programme and set the
+research objectives. Generative AI developed the mathematical arguments,
+computations, verification code, supporting formal lemma and manuscript
+drafts, and assisted with literature analysis. These checks are internal.
+No independent mathematical validation is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Serial} A. Ambainis, A. Nayak, A. Ta-Shma and U. Vazirani,
+\emph{Dense quantum coding and a lower bound for 1-way quantum automata},
+Proc. 31st ACM Symposium on Theory of Computing (1999), 376--383.
+\bibitem{Gao} J. Gao, \emph{Quantum union bounds for sequential projective measurements}, \preprint{1410.5688}.
+\bibitem{OV} R. O'Donnell and R. Venkateswaran, \emph{The quantum union bound made easy}, \preprint{2103.07827}.
+\bibitem{Polar} M. M. Wilde and S. Guha, \emph{Polar codes for classical-quantum channels}, \preprint{1109.2591}.
+\bibitem{Lin} H.-H. Lin and R. de Wolf, \emph{Getting almost all the bits from a quantum random access code}, \preprint{2506.01903}.
+\end{thebibliography}
+\end{document}

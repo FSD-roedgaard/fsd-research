@@ -1,0 +1,7 @@
+PASS simplex n=4, 5A upper bound 98798239614649033671/200000000000000000000 e/A > 101/50
+PASS finite spectral schedule, d = 549755813888 r = 100000000 k = 4096 e/A > 2.845
+PASS limiting ratio 2.84674 < 1/(2-sqrt(exp(1))) < 2.84675
+PASS negative control rejected an inadmissible transfer
+PASS numerical simplex matrix checks n=2..12
+PASS the three-split tree has noncommuting terminal matrices
+PASS numerical matrix martingale, physical Helstrom prefix scores and tight word primal/dual
