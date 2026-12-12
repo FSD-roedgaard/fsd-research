@@ -1,0 +1,17 @@
+{
+  "package": "Intergate rank activation lemma",
+  "profiles": {},
+  "endpoints": [
+    "Activation"
+  ],
+  "declarations": [
+    "C06Activation.estimate",
+    "C06Activation.penalty"
+  ],
+  "mutation": {
+    "module": "Activation",
+    "old": "u^2 ≤ (17/24:ℝ)^r",
+    "new": "u^2 ≤ (1/2:ℝ)^r",
+    "description": "Replacing 17/24 by 1/2 in the squared penalty"
+  }
+}

@@ -1,0 +1,8 @@
+Mutant.lean:83:2: error: type mismatch
+  hp
+has type
+  u ^ 2 ≤ (17 / 24) ^ r : Prop
+but is expected to have type
+  u ^ 2 ≤ (1 / 2) ^ r : Prop
+'C06Activation.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C06Activation.penalty' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

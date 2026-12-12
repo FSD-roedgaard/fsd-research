@@ -1,0 +1,10 @@
+Staged 1 project modules for Intergate rank activation lemma
+Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+BUILT Activation
+@C06Activation.estimate : ∀ {r t : ℕ} {u : ℝ}, C06Activation.Plan r t u → u ≤ (3 / 4) ^ r * C06Activation.q ^ t
+'C06Activation.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C06Activation.penalty : ∀ {r : ℕ} {u : ℝ}, C06Activation.Plan r r u → 0 ≤ u → u ^ 2 ≤ (17 / 24) ^ r
+'C06Activation.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REJECTED Replacing 17/24 by 1/2 in the squared penalty
+PASS 1 project modules and 2 final declaration audits
