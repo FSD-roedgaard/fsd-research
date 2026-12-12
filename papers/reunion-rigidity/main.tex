@@ -1,0 +1,902 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{408pt}
+\setlength{\oddsidemargin}{30pt}
+\setlength{\evensidemargin}{30pt}
+\setlength{\textheight}{633pt}
+\setlength{\topmargin}{4pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{12 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Symmetric Markov semigroup, heat kernel, rigidity, random walk, diffusion distance}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype/Link/A<</S/URI/URI(\pdfescapestring{\detokenize{#1}})>>}#2\pdfendlink}
+
+\title[Reunion probabilities and dimension]{Euclidean rigidity from reunion probabilities for symmetric Markov semigroups}
+\newcommand{\Rds}{\mathbb R}
+\newcommand{\Gds}{\Gamma_b}
+\begin{document}
+\begin{abstract}
+Consider homogeneous symmetric Markov dynamics on countable sets
+without assigned distances. Condition two independent walkers started
+together to finish together. Suppose the distribution of their meeting
+site agrees asymptotically, in normalized mean square, with that of
+one walker run for a fixed shorter fraction of the time. This discrepancy
+uses only coincidences of two, three and four walkers. Under a bound on
+return ratios and a nontriviality condition, this fraction must be one
+half. The logarithms of normalized transitions then define, in the
+limit, Euclidean distances of finite positive integral dimension.
+We prove compactness, rule out loss of mass and identify the whole
+limiting heat semigroup without a prescribed metric, exponential
+profile, dimension or initial convergence hypothesis. The meeting rule
+is a restrictive assumption about dynamics. An explicit nonlocal
+semigroup has the same limiting return ratios as diffusion in the
+plane and fails this rule.
+\end{abstract}
+\maketitle
+
+\section{What is tested}
+\label{ds:test}
+
+Take one or more systems of states, with an external clock. No set of nearest neighbours, embedding,
+volume growth law or finite jump range is required. Our selection
+principle asks whether two operations on a probability distribution
+agree in a scaling limit. The first runs dynamics for less time.
+The second conditions independent copies on the same outcome.
+The discrepancy at each scale is observable from outcome equalities.
+An asymptotic hypothesis still needs control across scales.
+It is much stronger than a claim about a single growth exponent.
+
+For system $i$ let $P_{i,t}=(p_{i,t}(x,y))$ be a strongly continuous
+symmetric stochastic semigroup on $\ell^2(X_i)$, with $P_{i,0}=I$,
+where $X_i$ is finite or countable. Assume that permutations preserving
+the entire semigroup act transitively. This reduces all tests to one
+initial state $o_i$. A change in observation time units can be absorbed
+into $P_{i,t}$. At positive times write, suppressing $i$,
+\[
+ a_t=p_t(x,x),\quad K_t(x,y)=p_t(x,y)/a_t,\quad
+ R_s(x,y)=\frac{p_s(x,y)^2}{a_{2s}}.
+\]
+Indeed $\sum_y p_s(x,y)^2=a_{2s}$. Thus $R_s$ is the conditional common
+endpoint distribution, with no constraint on earlier intersections.
+Let $b>1$ be fixed, $\Gds=\{2^j b^k:j,k\in\mathbb Z\}$, and define
+\begin{equation}\label{ds:err}
+ E_i(t;b)=\frac{1}{a_t}\sum_y \big(p_t(o_i,y)-R_{bt}(o_i,y)\big)^2.
+\end{equation}
+If $C(s_1,\ldots,s_k)$ denotes the probability of a common endpoint
+for independent runs of these durations from $o_i$, then
+\[
+ E_i(t;b)=\frac{1}{a_t}
+ \left(a_{2t}-\frac{2 C(t,bt,bt)}{a_{2bt}}
+       +\frac{C(bt,bt,bt,bt)}{a_{2bt}^2}\right).
+\]
+Even $a_t=C(t/2,t/2)$. The normalization prevents the test becoming
+vacuous as the occupied set grows. This is an ideal population
+criterion. Rare coincidences can be expensive to estimate.
+For example, for $m$ such probabilities estimated separately, $N$
+independent repetitions per probability give simultaneous absolute
+precision $h$ except with probability at most $m/(4Nh^2)$ by the
+variance bound and a union bound. Denominators must also be resolved
+before forming ratios. No fixed $N$ is asserted to suffice.
+
+\subsection*{Geometry to be recovered}
+Write
+\[
+ m_i=a_{i,1}\,\# ,\qquad
+ D_i(x,y)=\sqrt{-\log K_{i,1}(x,y)},\qquad
+ d_i(x,y)=\sqrt{1-K_{i,1}(x,y)},
+\]
+where $D_i=+\infty$ at zeros. The first dissimilarity $D_i$ need not
+be a metric. We call convergence to a pointed measured space
+$(S,D,o,m)$ \emph{local} if on bounded $D_i$-radius neighbourhoods of
+$o_i$ the points admit maps to $S$ with vanishing pairwise $D$-error,
+taking roots to the root, with images becoming dense on each strictly
+smaller ball, and carrying $m_i$ to $m$ against continuous compactly
+supported tests in the interior. Equivalently here one can work on
+increasing radii by a diagonal choice. Points indistinguishable in the
+limit are identified. This concerns the geometry seen by the channel
+$P$, without any assertion about a shortest path on the original
+transition graph.
+
+\begin{theorem}[Reunion criterion]\label{ds:main}
+Suppose, for some finite $C$, that
+\begin{align}
+ &\liminf_i a_{i,1}/a_{i,2}>1,\qquad
+ \sup_{t\in\Gds}\limsup_i a_{i,t}/a_{i,2t}\le C,\label{ds:ratio}\\
+ &E_i(t;b)\longrightarrow0\quad(t\in\Gds).\label{ds:meet}
+\end{align}
+Then $b=2$. Every subsequence has a further subsequence converging
+locally to
+\[
+ (\Rds^d,|\cdot|,0,\pi^{-d/2}\,dx),
+ \qquad 1\le d\le 2\log_2 C,\qquad d\in\mathbb Z.
+\]
+Along it, locally uniformly in pairs of points and in $t$ on
+compact subintervals of $(0,\infty)$,
+\begin{equation}\label{ds:limit}
+ \frac{p_{i,t}(x_i,y_i)}{a_{i,1}}\longrightarrow
+ t^{-d/2}\exp(-|x-y|^2/t)
+\end{equation}
+when the images tend to $x,y$. There is no loss of transition
+probability at infinity from bounded starting sets. The dimension
+is $2\log_2\lim_i (a_{i,1}/a_{i,2})$ along this subsequence.
+If the reference ratio converges, the conclusion holds for the whole
+sequence up to the choice of maps. For a prescribed $b=2$ the common
+bound in \eqref{ds:ratio} may be replaced by a finite bound at each
+fixed scale, with the dimension bound using the reference scale only.
+Conversely, local convergence with \eqref{ds:limit} to the displayed
+Euclidean model in positive dimension implies
+\eqref{ds:ratio}--\eqref{ds:meet} with $b=2$ and $C=2^{d/2}$.
+\end{theorem}
+
+\section{From averaged tests to an exact scaling rule}
+\label{ds:proof}
+The operator $P_t=P_{t/2}^2$ is positive semidefinite and contractive.
+The numbers $a_t$ are positive by stochasticity and the sum of squares
+identity. They are nonincreasing by contraction, and convex by
+$P_{t-h}-2P_t+P_{t+h}=P_{t-h}(I-P_h)^2\ge0$ for $0<h<t$ and continuity.
+The kernel $K_t$ is the Gram matrix of the unit vectors
+$p_{t/2}(x,\cdot)/\sqrt{a_t}$. In particular $0\le K_t\le1$.
+The chordal distance $d_t=\sqrt{1-K_t}$, suppressing $i$, is their
+Hilbert distance divided by $\sqrt2$. Thus
+\begin{equation}\label{ds:lip}
+ |K_t(x,y)-K_t(x,z)|\le\sqrt2\,d_t(y,z),\quad
+ d_s\le\sqrt{a_t/a_s}\,d_t\quad(s\ge t),
+\end{equation}
+where the second inequality uses contraction applied to the two rows.
+With both indices explicit we write $d_{i,t}=\sqrt{1-K_{i,t}}$,
+and $d_i=d_{i,1}$. These chords separate points. In fact $P_s v=0$
+would imply $\|P_{s/2}v\|^2=0$, hence $v=0$ by iteration and strong
+continuity. Apply this to differences of point masses.
+
+\begin{lemma}[Operational lower mass]\label{ds:lower}
+For $0<r<1$, at each fixed $t\in\Gds$ there is an $s=2^{-k}t$
+such that for all sufficiently large $i$ and every $x$,
+\[
+ a_t\,\#\{z:d_t(x,z)<r\}\ \ge\ a_t/(2a_s).
+\]
+The right hand side is bounded away from zero uniformly in $i$.
+\end{lemma}
+\begin{proof}
+For $Z$ drawn from $p_s(x,\cdot)$,
+\[
+ \mathbb E\,d_t(x,Z)^2=1-a_{t+s}/a_t
+ \le (2s/t)(a_{t/2}/a_t-1)
+\]
+by the semigroup law and convexity. Choose fixed $k$ making this less
+than $r^2/2$ eventually. At least half the probability lies in the
+ball, and each point has probability at most $a_s$. Multiply the
+finitely many intervening doubling bounds to finish.
+\end{proof}
+
+Put $c_i(t)=a_{bt}^2/(a_t a_{2bt})$. For fixed $t$, this number
+and $a_t/a_{bt}$ are bounded above by monotonicity and finitely many
+doubling bounds. By \eqref{ds:lip},
+$F_x(y)=K_t(x,y)-c_i(t)K_{bt}(x,y)^2$ has a common Lipschitz bound
+$L$ in $d_t$ for large $i$. If $|F_x(y)|\ge\delta>0$, then on the
+ball of radius $\min(1/2,\delta/(2L))$ around $y$ the absolute
+value is at least $\delta/2$. Transitivity and Lemma~\ref{ds:lower}
+give $E_i(t;b)=a_t\sum_z F_x(z)^2\ge \delta^2 a_t/(8a_s)$,
+a contradiction along any such subsequence. Taking $x=y$ and then
+using $K_{bt}\le1$ proves
+\begin{equation}\label{ds:profile}
+ c_i(t)\to1,\qquad
+ \sup_{x,y}|K_t(x,y)-K_{bt}(x,y)^2|\to0.
+\end{equation}
+
+\subsection*{Why the time factor is two}
+On an arbitrary subsequence extract simultaneous positive finite
+limits $A_t=\lim_i a_{i,t}/a_{i,1}$ on the countable set $\Gds$.
+Such limits are available by comparing to dyadic neighbours of $t$.
+Put $B=\log b$, $H=\log 2$ and $f(u)=\log A_{e^u}$ on the additive
+group $\mathbb Z B+\mathbb Z H$. By \eqref{ds:profile},
+\[
+ 2f(u)=f(u-B)+f(u+H).
+\]
+Under the common bound the function $h(u)=f(u)-f(u+H)$ satisfies
+the same equation and lies in $[0,\log C]$. Iterating $n$ times gives
+$h(u)=\mathbb E h(u-nB+J_n(B+H))$ for $J_n$ binomial $(n,1/2)$.
+The total variation between $J_n$ and $J_n+1$ is the maximum atom
+by unimodality, which tends to zero by the central binomial estimate.
+Hence $h(u)=h(u+B+H)$. The two terms in the harmonic average for
+$h$ coincide, giving invariance under both $H$ and $B$.
+Consequently $h$ is constant, say $q>0$ by nontriviality. The equation
+for $f$ gives $f(u-B)-f(u)=q$ as well. Thus
+$f(nB)=f(nH)=-nq$. If $B>H$ take $nB>(n+1)H$, contradicting
+monotonicity, and reverse the roles for $B<H$. Hence $b=2$.
+When $B=H$ is given, the second difference of $f$ is already zero
+on $\mathbb Z H$, requiring no common bound.
+
+It follows that for some $\alpha>0$ and $t=2^j$, $j\in\mathbb Z$,
+\begin{equation}\label{ds:iterate}
+ A_t=t^{-\alpha},\qquad
+ \sup_{x,y}|K_{i,t}(x,y)-K_{i,1}(x,y)^{1/t}|\to0.
+\end{equation}
+Here $\alpha=q/H$ in the common-bound case. The second assertion
+uses finitely many iterations of \eqref{ds:profile} in either direction
+and uniform continuity of squaring and square root on $[0,1]$.
+
+\section{Compactness without a background metric}
+\label{ds:compact}
+We give details since a Gaussian identity on a space already known
+to converge would leave an important part of the argument open.
+In this section $t$ ranges over powers of two.
+
+\subsection*{Extraction of points}
+For any $r<1$ the closed $d_i$-ball of radius $r$ about the root
+has $m_i$-mass at most $(1-r^2)^{-1}$, because $\int K_{i,1}(o_i,z)
+\,dm_i(z)=1$. For each $\eta>0$ take a maximal $\eta$-separated
+subset in this ball. Balls about its points of radius
+$\min(\eta/3,(1-r)/2)$ are disjoint, have a uniform lower mass by
+Lemma~\ref{ds:lower} and lie in a larger ball of radius less than one.
+This bounds the size of a covering net uniformly for large $i$.
+The same holds at each exceptional index by the mass bound and the
+positive mass per point.
+
+For $r_j=1-1/(j+1)$, $j\ge1$, select these nets with mesh $1/j$,
+padding each to a common finite size with copies of the root.
+List all the selected points as $z_{i,k}$, with $z_{i,0}=o_i$.
+Extract a further subsequence on which all mutual $d_i$-distances
+converge. Quotient the countable limiting array by zero distances,
+complete it, then retain the open ball of radius one about the root
+$o$. Call it $(S,\rho)$. Every closed ball about $o$ of radius $r<1$
+is compact. Indeed, for large $j$ with $r<r_j$, net points limiting
+inside radius $r$ are covered by the $j$th finite net to accuracy
+$1/j$. The same holds for all named points strictly inside $r_j$
+since there are finitely many candidates for their nearest net point.
+Approximation then covers the closed ball of radius $r$. Completeness
+of this closed ball proves compactness.
+
+For clarity, one may map the whole $r_{j(i)}$-ball to its nearest
+$j(i)$th net labels in $S$, sending the root to $o$. Choose $j(i)$
+increasing sufficiently slowly that all the first $j(i)$ nets and the
+root have mutual distances accurate to $1/j(i)$ and that $i$ tends
+to infinity at each required precision. These maps $\phi_i$ distort
+$\rho$ relative to $d_i$ by at most $3/j(i)$. Each fixed named point
+converges under these maps to its own limit. Compactness and density
+give local density of the images, allowing any positive margin at
+the outer radius.
+
+\subsection*{A genuine unbounded metric}
+By \eqref{ds:iterate}, on the limit the functions
+$k_t(x,y)=(1-\rho(x,y)^2)^{1/t}$ are positive semidefinite with
+unit diagonal. This follows by approximating any finite configuration.
+Their chordal distances satisfy the triangle inequality. If
+$\rho(x,y)=1$, those distances between $x,y$ are always one, yet
+the distances to $o$ tend to zero as $t\to\infty$, a contradiction.
+Thus $D=\sqrt{-\log(1-\rho^2)}$ is finite on $S$. Moreover, for any
+real coefficients $c_l$ with $\sum_l c_l=0$,
+\[
+ \sum_{l,m}c_l c_m D(x_l,x_m)^2
+ =\lim_{t\to\infty} t\sum_{l,m} c_l c_m(1-k_t(x_l,x_m))\le0.
+\]
+This is the negative-type argument of Schoenberg~\cite{ds:sch}.
+Explicitly, on finitely supported zero-sum vectors take the bilinear
+form with matrix $-D^2/2$, quotient its null space and complete.
+Sending $x$ to $\delta_x-\delta_o$ yields an isometry into a real
+Hilbert space $\mathcal H$ spanned densely by this image, with $o=0$.
+Thus $D$ is a metric. Its closed bounded balls are compact by the
+corresponding $\rho$ statement, so the image $S$ is closed.
+On compact balls the largest pairwise $\rho$ is strictly below one.
+Consequently the maps just constructed also have vanishing $D$-error
+relative to $D_i$ on every bounded ball.
+
+\subsection*{Extraction of measure and the semigroup identity}
+Push forward $m_i$ restricted to the domains of $\phi_i$.
+On every compact set their masses are uniformly bounded by the
+root ball estimate. After extraction these measures converge against
+continuous compactly supported functions to a Radon measure $m$.
+Indeed, diagonalize the integrals on countable dense families of
+continuous functions supported on successive compact balls and
+use the positive functional representation theorem. The limit has
+full support. For each point choose approximating points and a
+continuous cutoff in its neighbourhood equal to one on a smaller
+ball. The lower bound of Lemma~\ref{ds:lower} for a sufficiently
+small chordal ball around those points gives a positive limit integral.
+
+Write $q_{i,t}=p_{i,t}/a_{i,1}$, $q_t(x,y)=A_t e^{-D(x,y)^2/t}$.
+The kernels converge uniformly under the maps on bounded sets by
+\eqref{ds:iterate}. Cutoffs and positivity imply
+$\int q_t(x,z)\,dm(z)\le1$. For approximating $x_i,y_i$ the identity
+\[
+ q_{i,2t}(x_i,y_i)
+  =\int q_{i,t}(x_i,z)q_{i,t}(z,y_i)\,dm_i(z)
+\]
+passes to the limit. To see the tail estimate, outside
+$D_i(o_i,z)\le R$, for a fixed large power of two $T$,
+\[
+ d_{i,T}(x_i,z)\ge
+ \sqrt{1-e^{-R^2/T}}-\sqrt{1-e^{-M^2/T}}-o(1),
+\]
+where $D_i(o_i,x_i)\le M$, by \eqref{ds:iterate} and the triangle
+inequality for the time-$T$ chord. Choose $T$ large and then $R$
+large so this lower bound is arbitrarily near one. Thus $K_{i,T}$
+is small there. By \eqref{ds:iterate}, $K_{i,t}=K_{i,T}^{T/t}+o(1)$
+uniformly for fixed $T\ge t$. This proves uniform tail smallness of
+the first factor in the iterated limit, and the other integrates to
+one. Local integration with cutoffs proves
+\begin{equation}\label{ds:semi}
+ q_{2t}(x,y)=\int q_t(x,z)q_t(z,y)\,dm(z).
+\end{equation}
+No tightness of a single row was assumed.
+
+\section{Why the limiting space fills a finite Euclidean space}
+\label{ds:rigidity}
+Identify $S$ with its closed image in $\mathcal H$. Completing the
+square in \eqref{ds:semi} yields, for $w=(x+y)/2$, $x,y\in S$,
+\begin{equation}\label{ds:potential}
+ \int_S e^{-2\|z-w\|^2/t}\,dm(z)=A_{2t}/A_t^2=(t/2)^\alpha.
+\end{equation}
+If $\operatorname{dist}(w,S)=\delta>0$, the integral is at most
+$e^{-\delta^2/t}$ times the same integral with $2t$ in place of $t$.
+The ratio in \eqref{ds:potential} is instead $2^{-\alpha}$, impossible
+as $t\downarrow0$. Therefore $S$ contains all its midpoints and is
+convex by closedness. The same identity holds at every point of $S$
+using $x=y$.
+
+Take the probability $d\nu(z)=e^{-\|z\|^2}dm(z)$ from $t=2,w=0$.
+For every $w\in S$, \eqref{ds:potential} gives
+\begin{equation}\label{ds:mgf}
+ \int e^{2\langle z,w\rangle}\,d\nu(z)=e^{\|w\|^2}.
+\end{equation}
+On each finite-dimensional subspace spanned by independent points
+of $S$, the simplex they form with $0$ has interior in that subspace
+and lies in $S$. Thus the projected probability has the Gaussian
+moment generating function on an open set. This determines the
+projection as $N(0,I/2)$. In detail, tilt both laws by the same
+exponential at one interior point, using the common normalizer.
+Their moment generating functions then agree near zero, hence their
+one-dimensional projections agree by uniqueness, giving equal laws,
+and the tilt can be undone. If there were infinitely many independent
+points, orthonormalizing a countable such sequence would produce
+independent $N(0,1/2)$ coordinates. Almost surely their squares have
+divergent sum, contradicting Bessel's inequality for $z\in\mathcal H$.
+Thus $\dim\mathcal H=d<\infty$.
+
+In full dimension $\nu$ is that Gaussian and has full support, so
+$S=\Rds^d$ and $m=\pi^{-d/2}dx$. Equation~\eqref{ds:potential}
+now gives $\alpha=d/2$, including exclusion of $d=0$.
+Integration of $q_t$ gives exactly one, which rules out loss of
+probability. More explicitly, for any convergent sequence of starting
+points, use compact cutoffs whose limiting integrals tend to one.
+Compactness upgrades this to tightness uniformly on bounded starting
+sets.
+
+\subsection*{Remaining times and converse}
+For integer multiples of a fixed power of two, iterate the semigroup
+identity. Local convergence passes through each product integral by
+the tightness of its first factor and the uniform bound by the
+diagonal of its other factor. The Euclidean Gaussian convolution
+gives \eqref{ds:limit} at the new time, and integration again gives
+tightness. These times are dense. For $0<s<t$,
+$P_s-P_t=P_s(I-P_{t-s})$ is positive semidefinite, so
+$|p_s(x,y)-p_t(x,y)|\le a_s-a_t$ by homogeneity. Squeezing between
+nearby times of the dense set proves the formula at all positive
+times, uniformly on compact positive time intervals by taking a
+finite time mesh. For tightness on such an interval, any contrary
+sequence admits convergent times and convergent images of bounded
+starting points, so the same compact cutoff argument applies. If the reference ratio has a limit, all extracted
+spaces and kernels agree up to rooted isometry. Failure to approximate
+them on a fixed bounded ball at some fixed tolerance would persist
+on a subsequence, contradicting extraction. A diagonal choice gives
+the maps for the entire sequence.
+
+Conversely, the limiting diagonal gives the return ratios. With
+$b=2$, $R_{2t}/a_{i,1}=q_{i,2t}^2/(a_{i,4t}/a_{i,1})$ converges on
+compact sets to $q_t$ by the Gaussian formula. Both rescaled rows
+are uniformly bounded at fixed time and integrate to one against
+$m_i$. Their limits also integrate to one. Thus the tails contribute
+arbitrarily little to the squared discrepancy by the cutoff argument
+above. This proves \eqref{ds:meet} and completes
+Theorem~\ref{ds:main}.
+
+\begin{corollary}[One system at late times]\label{ds:one}
+For one fixed semigroup as above suppose that for continuous
+$u\to\infty$
+\[
+ 1<\liminf_{u\to\infty}a_u/a_{2u}
+ \le\limsup_{u\to\infty}a_u/a_{2u}<\infty,
+ \qquad E(u;b)\to0.
+\]
+Then $b=2$ and a single positive integer $d$ is selected.
+At observation times $ut$, the conclusion of
+Theorem~\ref{ds:main} holds as $u\to\infty$, including
+$a_{ut}/a_u\to t^{-d/2}$ for each $t>0$.
+\end{corollary}
+\begin{proof}
+Apply the theorem to $P_{i,t}=P_{u_i t}$ on any sequence
+$u_i\to\infty$. Every cluster value of $a_u/a_{2u}$ belongs
+to the finite set of permitted powers $2^{d/2}$. Yet this ratio
+is continuous. Two distinct cluster values would give every
+intermediate value as a cluster value by the intermediate value
+theorem. Hence the ratio converges and the theorem applies with
+one dimension.
+\end{proof}
+
+\begin{corollary}[Finite tests at fixed resolution]\label{ds:window}
+Fix $b>1$, $C>1$, $\eta>0$, $R>0$, $0<\tau<T$, and
+$0<\epsilon<\min(1,R)$. There are a finite set
+$F\subset\Gds$ and $\delta>0$ with the following implication.
+If one system satisfies $a_1/a_2\ge1+\eta$ and
+\[
+ a_t/a_{2t}\le C,\qquad E(t;b)\le\delta \qquad(t\in F),
+\]
+then $b=2$ and for a positive integer $d\le 2\log_2 C$ its
+reference ratio is within $\epsilon$ of $2^{d/2}$. Its closed
+$D_i$-ball of radius $R$ admits a map to $\Rds^d$ taking the root to
+zero, with pairwise distance error at most $\epsilon$ and image
+$\epsilon$-dense on the ball of radius $R-\epsilon$. The absolute
+error in \eqref{ds:limit} using these images is at most $\epsilon$
+for all pairs there and $t\in[\tau,T]$.
+\end{corollary}
+\begin{proof}
+Otherwise exhaust $\Gds$ by increasing finite sets and take a
+counterexample at each stage with $\delta\downarrow0$. Theorem~\ref{ds:main}
+gives a subsequence satisfying every conclusion eventually. For
+$b\ne2$ it already rules out the sequence.
+\end{proof}
+This is an existence result. Neither a computable test horizon nor a
+sample size for a specified spatial accuracy follows from this proof.
+
+\section{Realizations, failures and checks}
+\label{ds:checks}
+\subsection*{Every positive dimension occurs}
+Use the unit-rate continuous-time simple symmetric walk on $\mathbb Z$
+and let observation at $t$ mean microscopic time $nt$, $n\to\infty$.
+The row $p_{nt}(k)$ is the Fourier coefficient of
+$\exp(-nt(1-\cos\theta))$. On substituting
+$u=\sqrt n\,\theta$, the multiplier extended by zero converges in
+$L^1(du)$ to $e^{-tu^2/2}$ by $1-\cos\theta\ge2\theta^2/\pi^2$
+on the original interval $[-\pi,\pi]$. Fourier inversion gives
+\[
+ \sqrt n\,p_{nt}(k)=(2\pi t)^{-1/2}
+ e^{-k^2/(2nt)}+o(1)
+\]
+uniformly in $k$. For the product of $d$ independent copies,
+the coordinates $x=k/\sqrt{2n}$ therefore give
+\eqref{ds:limit}. Uniform absolute error suffices for local
+$D_i$-convergence since $K_{i,1}$ is bounded away from zero on
+bounded balls and every such ball lies inside a bounded coordinate
+region. Riemann sums give $m_i\to\pi^{-d/2}dx$. The converse proves
+the criterion. These are existence witnesses with dimension built
+into their construction. Alternating between two dimensions explains
+why a subsequence is essential without a convergent ratio.
+
+\subsection*{The same exponent with a different geometry}
+There is a symmetric convolution semigroup on $\mathbb Z$ whose
+Fourier multiplier is $e^{-u|\theta|}$ on $[-\pi,\pi]$. Direct
+integration gives the coefficients
+\[
+ p_u(k)=\frac{u(1-(-1)^k e^{-\pi u})}{\pi(u^2+k^2)}.
+\]
+They are positive, sum to one by absolute Fourier convergence at zero,
+and multiplication of multipliers gives composition and strong
+continuity. Jumps of arbitrarily large range occur, as seen by
+differentiating at zero at odd $k$. At $u=nt$, $a_{nt}/a_{2nt}\to2$
+for every fixed $t>0$, just as for the plane. But at $k/n\to x$,
+$K_{n}(0,k)\to1/(1+x^2)$ whereas
+$K_{2n}(0,k)^2\to16/(4+x^2)^2$. The local limiting dissimilarity
+is $\sqrt{\log(1+|x-y|^2)}$ on a line. It is a metric since this
+increasing function of the ordinary distance vanishes at zero
+and has decreasing ratio to that distance by concavity of the
+logarithm, hence is subadditive. The topology is one-dimensional.
+
+More sharply, for $b=2$ dominated Riemann summation gives
+\begin{equation}\label{ds:cauchy}
+ \lim_{n\to\infty}E_n(1;2)
+ =\frac1\pi\int_{\Rds}\left(\frac1{1+x^2}
+            -\frac{16}{(4+x^2)^2}\right)^2 dx
+ =\frac12-2\cdot\frac59+\frac58=\frac1{72}.
+\end{equation}
+Indeed the exponentially small parity factors tend to one uniformly,
+and the squared integrand is bounded by a constant times
+$(1+x^2)^{-2}$. For the mixed term differentiate
+$\pi^{-1}\int ((1+x^2)(b^2+x^2))^{-1}dx=1/(b(1+b))$
+at $b=2$, obtained by partial fractions. For the pure terms start
+with $J_1(b)=1/b$ and differentiate under the integral to get
+$J_{j+1}(b)=-J'_j(b)/(2jb)$ for
+$J_j(b)=\pi^{-1}\int (b^2+x^2)^{-j}dx$.
+Dropping the normalization $1/a_t$ in the test would falsely accept
+this example.
+
+\subsection*{Dense microscopic connectivity survives the criterion}
+Periodize the one-dimensional simple walk to a cycle of length $n^3$
+and at rate $n^{-2}$ in microscopic time reset to a uniformly chosen
+site. For fixed $t>0$ and representatives $|k|\le n^3/2$, the
+periodization error is uniformly bounded by
+$\Pr(|X_{nt}|\ge n^3/2)\le4nt/n^6$ using the unwrapped variance
+$nt$. The new kernel is the periodized one times $e^{-t/n}$ plus
+the uniform row times $1-e^{-t/n}$. Thus its difference from the
+unwrapped row is $o(n^{-1/2})$ uniformly, preserving the same local
+limit and meeting criterion. Yet the directed rate graph has
+unweighted diameter one for every $n$. The test imposes no strict
+microscopic signalling cone. Even the limiting heat kernel is
+positive everywhere for each $t>0$.
+
+\subsection*{Which assumptions carry information?}
+Full knowledge of a single row of coincidence statistics suffices
+for selection only because of transitivity. Without this, a disjoint
+union of components of different dimensions is indistinguishable
+from the root component by any such experiment. Even with transitivity
+any number of identical disconnected copies is invisible. Without
+the nontriviality inequality a uniformly mixed finite system observed
+after relaxation has $E_i\to0$ for every $b$ and yields a point.
+Without a bound on the reference ratio there cannot be a uniform
+upper bound on dimension, as the product examples show across
+classes. More strongly, choose the $i$th product walk of dimension
+$i$ and its time scale so large that $E_i(2^j;2)\le1/i$ for
+$|j|\le i$ and the reference ratio is at least $2^{i/2}/2$.
+Such choices exist by the fixed-dimension result. The tests then
+vanish at every fixed dyadic time with divergent reference dimension.
+
+\subsection*{Reproducibility}
+The program
+\texttt{tests/dimselect.py} computes the planar row using differences
+of independent Poisson counts and evaluates coincidences by product
+factorization. It checks the fraction in \eqref{ds:cauchy} with
+rational arithmetic and separately evaluates finite-time jump rows.
+Representative floating-point results at $t=1$ are
+\[
+\begin{array}{r|rr|rr}
+ n & a_n/a_{2n}\ (\text{plane}) & a_n/a_{2n}\ (\text{jumps})
+   & E_n\ (\text{plane}) & E_n\ (\text{jumps})\\ \hline
+ 2 & 2.22119 & 1.99627 & 1.1212\cdot10^{-3} & 0.01391307\\
+ 8 & 2.03506 & 2.00000 & 3.6975\cdot10^{-5} & 0.01388889\\
+ 32 & 2.00802 & 2.00000 & 2.0898\cdot10^{-6} & 0.01388889\\
+ 128 & 2.00197 & 2.00000 & 1.2762\cdot10^{-7} & 0.01388889
+\end{array}
+\]
+For the jump sum at $n\ge2$ and $|k|>2000n$, one has
+$p_n(k)\le n/k^2$, $R_{2n}(0,k)\le n/k^2$ by substitution and
+$a_n\ge 1/(4n)$. Thus the omitted contribution is bounded by
+$8/(3\cdot2000^3)$ by integral comparison. The Poisson truncation
+bound is recorded in the script. The deliberately mismatched clock $b=3/2$ gives a further
+control. For the planar walk at $n=128$ the discrepancy exceeds
+$0.01$ for that clock. These deterministic evaluations are checks of examples. They do not certify floating-point rounding
+or prove a universal limit.
+
+\section{Relation to established results and scope}
+\label{ds:scope}
+The Hilbert embedding step is classical~\cite{ds:sch}. Feragen,
+Lauze and Hauberg~\cite{ds:fer} derive flatness from positive
+definiteness of geodesic Gaussian kernels over all bandwidths on
+a geodesic metric space. Here geodesicity follows from midpoint
+saturation after embedding. Diffusion distances and log heat
+dissimilarities have an extensive history, including
+\cite{ds:cl,ds:hug}. Our use of these functions carries no priority
+claim.
+
+The closest rigidity theorem located is Carron and
+Tewodrose~\cite[Theorems 1.1 and 1.2]{ds:ct}. Their exact theorem
+starts with a complete metric measure space and a symmetric
+Dirichlet form admitting the Euclidean heat kernel with a real
+dimensional exponent. It derives integrality and the Euclidean
+space. Their quantitative result assumes two-sided near-Gaussian
+bounds in the given distance at a specified dimension. The metric
+and Gaussian law in that starting point are major conclusions of
+Sections~\ref{ds:proof}--\ref{ds:compact} here. We instead use
+homogeneity, countable approximants and normalized reunion
+statistics at a family of times. Our compactness result supplies
+no explicit global convergence rate. The dyadic rigidity proof
+also allows an initially subprobability limit before proving
+conservativity.
+
+Return ratios concern collision entropy. Results on small Shannon
+entropy doubling such as Blachar~\cite{ds:bl} impose strong algebraic
+restrictions for finitely supported symmetric group walks. That
+hypothesis, conclusion and fixed underlying group differ from the
+coincidence criterion. The candidate contribution is the implication from
+normalized endpoint coincidences to compactness, clock factor,
+finite dimension and the full limiting channel together. Priority
+remains unresolved, particularly for functional equations in other
+formulations.
+
+The theorem assumes a common time parameter,
+independent repeatable probes, an identity test on states, symmetric
+Markov composition, transitivity in the main theorem, bounded return
+growth and multiscale agreement of conditional distributions. This
+last condition is a substantive constraint on shapes. Once uniformized,
+it enforces power scaling of normalized transitions.
+
+The derived geometry is the one accessible to this particular
+channel. Its volume, topological and Hausdorff dimensions equal
+$d$ in the limit and the return exponent gives the same spectral
+dimension. Smoothness, straight geodesics and the local diffusion
+generator $\Delta/4$ follow in the Euclidean limit by the Gaussian
+formula, with the generator understood on smooth compactly supported
+tests. The criterion does not select a particular dimension or
+recover the microscopic graph. In particular,
+coincidence measurements alone determine the limiting isometry
+class within the model when the reference ratio converges. To locate individual states one would also
+need access to pairwise transition likelihoods.
+
+\appendix
+\section{A single geometric progression suffices}
+\label{ds:ratio-note}
+The clock argument can dispense both with the common bound over
+scales and with the second generator of $\Gds$. This also separates
+the observation schedule from the factor two to be deduced.
+
+\begin{proposition}\label{ds:ratio-refine}
+Fix $b>1$, put $t_j=b^j$ for $j\in\mathbb Z$, and retain the
+semigroup assumptions of Theorem~\ref{ds:main}. Suppose
+\[
+ \liminf_i a_{i,1}/a_{i,2}>1,\qquad
+ \limsup_i a_{i,t_j}/a_{i,t_{j+1}}<\infty,\qquad
+ E_i(t_j;b)\to0
+\]
+for every fixed $j$. Then $b=2$ and the forward conclusions of
+Theorem~\ref{ds:main} hold with dimension bounded by
+$2\log_2\limsup_i(a_{i,1}/a_{i,2})$.
+\end{proposition}
+
+\begin{proof}
+Ratios at any fixed positive pair of times are bounded above
+and away from zero by bracketing with powers of $b$ and using
+finitely many adjacent ratios. Thus the lower mass and Lipschitz
+arguments through \eqref{ds:profile} apply at $t=t_j$. The auxiliary
+times in Lemma~\ref{ds:lower} require only these comparisons,
+with no discrepancy test there. After extraction let
+$A_s=\lim_i a_{i,s}/a_{i,1}$ for $s\in\{t_j,2t_j:j\in\mathbb Z\}$,
+and $F(s)=\log A_s$. On this set $F$ is decreasing in the weak sense
+and obeys convex secant inequalities. Indeed,
+$a_{(s+t)/2}^2\le a_s a_t$ follows from Cauchy--Schwarz on the
+rows at $s/2,t/2$. Continuity gives log convexity before extraction.
+By \eqref{ds:profile},
+\begin{equation}\label{ds:increments}
+ g_j:=F(t_{j-1})-F(t_j)=F(t_j)-F(2t_j)\ge0,\qquad g_0>0.
+\end{equation}
+For $b>2$ compare the decreasing secant magnitudes on
+$[2t_j,t_{j+1}]$ and $[t_{j+1},2t_{j+1}]$ to get
+\[
+ g_{j+1}-g_j=F(2t_j)-F(t_{j+1})
+ \ge ((b-2)/b) g_{j+1}.
+\]
+Hence $g_j\le(2/b)g_{j+1}$, so the increments are summable toward
+$-\infty$ and $A_0:=\lim_{j\to-\infty}A_{t_j}<\infty$.
+For $1<b<2$, compare the initial part $[t_{j+1},2t_j]$ with the
+whole interval $[t_{j+1},2t_{j+1}]$. Then
+\[
+ g_j-g_{j+1}=F(t_{j+1})-F(2t_j)
+ \ge ((2-b)/b) g_{j+1}.
+\]
+Now $g_{j+1}\le(b/2)g_j$, giving
+$A_\infty:=\lim_{j\to+\infty} A_{t_j}>0$.
+
+To exclude both alternatives, first repeat the point and measure
+extraction in Section~\ref{ds:compact}. Here the replacement for the
+profile in \eqref{ds:iterate} is
+\[
+ K_{i,t_j}=K_{i,1}^{\,2^{-j}}+o(1)
+\]
+uniformly by \eqref{ds:profile}. No power law for $A_s$ is used.
+The covering argument uses only time one and the lower mass bound.
+The limiting positive semidefinite kernels are now
+$(1-\rho^2)^{2^{-j}}$. Taking $j\to\infty$ in their chordal
+triangles again excludes $\rho=1$ for pairs in $S$. Multiplying
+one minus these kernels by $2^j$ gives the same Hilbert metric
+squared in the limit. We therefore have a proper space $(S,D)$,
+full-support locally finite measure $m$ and locally convergent
+normalized kernels $k_j(x,z)=\exp(-2^{-j}D(x,z)^2)$.
+
+Only the diagonal product integral is needed. For each fixed $j$,
+the tails of $K_{i,t_j}(x_i,\cdot)$ are uniformly small in supremum
+for bounded starting points in the iterated limit. Indeed, in the
+tail estimate of Section~\ref{ds:compact} use the chord at time
+$t_l$, $l>j$, replacing $1/T$ in its exponential by $2^{-l}$.
+Take $l$ large and then the radius large. The profile gives
+$K_{i,t_j}=K_{i,t_l}^{\,2^{l-j}}+o(1)$. As the integrals of
+$K_{i,t_j}$ against $m_i$ stay bounded, the squared rows thus
+converge in integral. For every $x\in S$,
+\begin{equation}\label{ds:row}
+ \int k_j(x,z)\,dm(z)=\int k_{j+1}(x,z)^2\,dm(z)
+ =\frac{A_{2t_{j+1}}}{A_{t_{j+1}}^2}=\frac1{A_{t_j}}.
+\end{equation}
+The last equality follows from \eqref{ds:increments}.
+
+If $b>2$, dominated convergence in \eqref{ds:row} as $j\to-\infty$,
+with dominating kernel $k_0$, gives $m(\{x\})=1/A_0$ for every $x$.
+Local finiteness makes each point isolated. Choose a radius
+$\delta>0$ excluding all other points about $o$. Then for $j<0$,
+\[
+ 0\le 1/A_{t_j}-1/A_0
+ \le e^{-(2^{-j}-1)\delta^2}\int k_0(o,z)\,dm(z)
+ =e^{-(2^{-j}-1)\delta^2}.
+\]
+But convex secants for $A_s$ itself, first on $[t_k,t_j]$ with
+$k<j<0$ and on $[1,2]$, then letting $k\to-\infty$, give
+$A_0-A_{t_j}\ge b^j(A_1-A_2)>0$. The two bounds are incompatible
+as $j\to-\infty$.
+
+If $1<b<2$, monotone convergence in \eqref{ds:row} gives
+$m(S)=1/A_\infty<\infty$. Choose $R$ with
+$e^{-R^2}m(S)<1/2$. Since $\int k_0(x,z)\,dm(z)=1$, every
+radius-$R$ ball has mass at least $1/2$. Unbounded diameter would
+permit infinitely many disjoint such balls. Thus $D$ is bounded.
+Moreover $S$ is not a singleton by \eqref{ds:row} and $g_0>0$.
+Taylor expansion in \eqref{ds:row} at $x=o$ gives
+\[
+ A_{t_j}=A_\infty+c2^{-j}+O(4^{-j}),\qquad
+ c=A_\infty^2\int D(o,z)^2\,dm(z)>0
+\]
+as $j\to+\infty$, using full support. Equation~\eqref{ds:increments}
+now gives $A_{2t_j}=A_{t_j}^2/A_{t_{j-1}}=A_\infty+O(4^{-j})$.
+This contradicts $A_{2t_j}\ge A_{t_{j+k}}$ for fixed $k$ with
+$b^k\ge2$.
+
+Thus $b=2$. The fixed-scale version of Theorem~\ref{ds:main}
+applies directly.
+\end{proof}
+
+\section{A test without transitive symmetries}
+\label{ds:transport}
+The transitive action in the main statement can be replaced by a
+weaker condition involving return probabilities. This refinement
+also changes which experiment must be performed.
+
+\begin{theorem}[Shared starting state]\label{ds:shared}
+Retain symmetry, stochasticity and strong continuity. Assume only
+that for every time $s>0$ the diagonal $p_{i,s}(x,x)=a_{i,s}$
+is independent of $x$, without requiring any permutations.
+Keep the return ratio hypotheses of Theorem~\ref{ds:main}.
+For a fixed root $o_i$ first walk for time one, then start
+all the probes of a coincidence trial from that same random
+endpoint. Suppose for every $t\in\Gds$ that
+\[
+ \overline E_i(t;b)=\sum_x p_{i,1}(o_i,x) E_{i,x}(t;b)\to0,
+\]
+where $E_{i,x}$ uses root $x$ in \eqref{ds:err}. Then all forward
+conclusions of Theorem~\ref{ds:main} hold about $o_i$. Conversely
+the local Euclidean limit with the stated transition convergence
+implies this test for $b=2$. The geometric progression version in
+Appendix~\ref{ds:ratio-note} also holds in the forward direction.
+\end{theorem}
+\begin{proof}
+Suppose the conclusion \eqref{ds:profile} for the row discrepancy
+$F_x(y)$ before dropping $c_i(t)$ fails with $D_i(o_i,x)\le M$
+and $y$ arbitrary. Pass to a subsequence with
+$|F_x(y)|\ge\delta>0$. Fix a power of two $s\le\min(1,t)$.
+The return assumptions give upper and lower bounds for all fixed
+ratios used in \eqref{ds:lip}. The same Gram argument in either
+coordinate now bounds the variation of $F$ by a common constant
+times the sum of $d_{i,s}$ distances. On fixed sufficiently small
+$d_{i,s}$ balls $U,V$ around $x,y$ respectively,
+$|F_z(w)|\ge\delta/2$ for $z\in U,w\in V$. Also
+$K_{i,1}(o_i,z)\ge e^{-M^2}/2$ on $U$, by the same Lipschitz
+bound applied to the time-one kernel. The proof of
+Lemma~\ref{ds:lower} uses just the common diagonal and fixed-time
+ratio bounds, so both $m_i(U)$ and $m_i(V)$ are bounded below.
+Consequently
+\[
+ \overline E_i(t;b)\ge
+ \frac{e^{-M^2}}{2}\frac{\delta^2}{4}
+       \frac{a_{i,t}}{a_{i,1}}m_i(U)m_i(V),
+\]
+a contradiction. Taking $x=y=o_i$ forces $c_i(t)\to1$.
+Thus the profile identity holds uniformly in bounded starts and
+\emph{all} destinations, which need not be bounded.
+
+The diagonal argument forcing the clock factor uses the same
+numbers $a_{i,t}$ as before. The net and measure construction
+uses the common diagonal for the lower mass bound at any center.
+All finite configurations in the limit are obtained with bounded
+starts. In the product-integral tail argument the only kernel
+comparisons involving an exterior point use a row based at the
+root or at a bounded starting point, by symmetry. This is also
+true of the diagonal product estimate of Appendix~\ref{ds:ratio-note}.
+Thus the preceding proofs go through with the stated local
+uniformity. In the converse the tightness and local convergence
+argument for the squared discrepancy applies uniformly at bounded
+starting points by compactness. For all other points
+$E_{i,x}\le 2+2a_{i,bt}^2/(a_{i,t}a_{i,2bt})$ by bounding each
+squared row by its maximum times its sum. This stays bounded, and
+the time-one starting distribution is tight. Averaging proves
+the converse.
+\end{proof}
+
+Equality of diagonal returns is often called walk regularity for
+graph walks. It is an assumption here, not a consequence of one
+observer's data. The three coincidence probabilities in the test
+are each averaged \emph{after} the walkers have shared a start,
+with common denominators. Squaring a row already mixed over
+different starts gives a different expression. The test selects
+the pointed limit around the chosen root. A component never
+visited from it may behave differently.
+
+
+\subsection*{A connected example outside the transitive case}
+Here is a check that the weaker hypothesis really enlarges the
+class. We use the classical rook and Shrikhande graphs and the
+notion of walk regularity of
+Godsil and McKay~\cite{ds:gm}.
+No novelty is attributed to the finite graph ingredients.
+
+Use $\mathbb Z_4^2$ in each of two components. In the first join
+distinct points sharing either coordinate. In the second join
+points whose difference is in
+$\{\pm(1,0),\pm(0,1),\pm(1,1)\}$. Each adjacency matrix $A$
+satisfies $A^2=4I+2J_{16}$, with $J_n$ the all-ones matrix.
+In the first graph every pair has two common neighbours. In the
+second the ordered differences of distinct generators give each
+nonzero element twice, by direct enumeration. A neighbourhood
+in one graph is two disjoint triangles and in the other a six-cycle.
+Both are connected and they are nonisomorphic. For their disjoint
+union with adjacency $B$, the diagonals of $B^j$ are constant by
+the displayed identity and regularity. The complement has adjacency
+$C=J_{32}-I-B$. Its powers also have constant diagonal because
+$BJ_{32}=J_{32}B=6J_{32}$. This complement is connected, and it
+cannot be transitive because permutations preserving it must
+preserve the two types of complementary components.
+
+Run a continuous-time walk at rate one per edge of the complement,
+independently of the product lattice walk in Section~\ref{ds:checks}.
+The finite factor has a common return probability for each time by
+the exponential series. It converges uniformly to the uniform law,
+since its negative generator has quadratic form given by the sum
+of squared differences over edges and thus only the constants
+in its kernel. The product has common diagonal and is connected.
+A symmetry preserves the generator and hence the rate-one edges,
+distinguishable from the lattice edges of rate $1/2$. It cannot
+exchange the two vertex types.
+
+At scale $u\to\infty$ the finite normalized kernel converges uniformly
+to one. Collapsing this factor therefore gives the same local
+dissimilarity limit as the lattice, the $32$ copies cancel its
+return factor $1/32$ in the measure, and all normalized kernels
+converge as required. The converse of Theorem~\ref{ds:shared}
+gives the shared-start criterion. The finite arithmetic in the
+accompanying program independently checks both graph identities.
+
+
+\section*{Contributions and verification}
+R. B. R{\o}dgaard set the research objectives and constraints and
+directed the investigation. Generative AI was used extensively for
+mathematical exploration, derivations and proof development, literature
+analysis, software, computational checks, critical review and manuscript
+preparation. The arguments are written proofs. The examples provide
+limited computational checks. The results have not been independently
+validated or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{ds:bl}
+G. Blachar, \emph{Small entropy doubling for random walks and
+polynomial growth}, \href{https://arxiv.org/abs/2604.08490}{arXiv:2604.08490}
+(2026), preprint.
+\bibitem{ds:ct}
+G. Carron and D. Tewodrose, \emph{A rigidity result for metric
+measure spaces with Euclidean heat kernel}, J. \'Ec. polytech.
+Math. \textbf{9} (2022), 101--154.
+\href{https://doi.org/10.5802/jep.179}{doi:10.5802/jep.179}.
+\bibitem{ds:cl}
+R. R. Coifman and S. Lafon, \emph{Diffusion maps}, Appl. Comput.
+Harmon. Anal. \textbf{21} (2006), 5--30.
+\href{https://doi.org/10.1016/j.acha.2006.04.006}{doi:10.1016/j.acha.2006.04.006}.
+\bibitem{ds:fer}
+A. Feragen, F. Lauze and S. Hauberg, \emph{Geodesic exponential
+kernels: when curvature and linearity conflict}, CVPR (2015).
+\href{https://arxiv.org/abs/1411.0296}{arXiv:1411.0296}.
+\bibitem{ds:gm}
+C. D. Godsil and B. D. McKay, \emph{Feasibility conditions for the
+existence of walk-regular graphs}, Linear Algebra Appl. \textbf{30}
+(1980), 51--61. \href{https://doi.org/10.1016/0024-3795(80)90180-9}{doi:10.1016/0024-3795(80)90180-9}.
+\bibitem{ds:hug}
+G. Huguet et al., \emph{A heat diffusion perspective on geodesic
+preserving dimensionality reduction}, NeurIPS \textbf{36} (2023).
+\href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/16063a1c0f0cddd4894585cf44cebb2c-Abstract-Conference.html}{Conference proceedings}.
+\bibitem{ds:sch}
+I. J. Schoenberg, \emph{Metric spaces and positive definite
+functions}, Trans. Amer. Math. Soc. \textbf{44} (1938), 522--536.
+\href{https://doi.org/10.1090/S0002-9947-1938-1501980-0}{doi:10.1090/S0002-9947-1938-1501980-0}.
+\end{thebibliography}
+\end{document}
