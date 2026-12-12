@@ -1,6 +1,6 @@
 # Foundational Scientific Discovery
 
-Foundational Scientific Discovery is an independent research programme in Nuuk, Greenland. Release v1.1.0 contains 28 manuscripts. The [v1.0.0 release](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.0.0) archives the first three preprints. Each paper is accompanied by the methods and evidence available for reproduction.
+Foundational Scientific Discovery is an independent research programme in Nuuk, Greenland. Version 1.2.0 contains 39 manuscripts, including [11 additions](docs/changes.md) to the [28 in version 1.1.0](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.1.0). The [v1.0.0 release](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.0.0) archives the first three preprints. Each paper is accompanied by the methods and evidence available for reproduction.
 
 - [Publication catalogue](docs/catalogue.md)
 - [Portfolio overview](docs/overview.md)
@@ -14,4 +14,4 @@ Each folder in `papers/` contains the editable manuscript, its bibliography, the
 
 ## Verify the files
 
-From the repository root, verify the release manifest before running a paper's code. On macOS use `shasum -a 256 -c SHA256SUMS.txt`; on systems with GNU coreutils use `sha256sum -c SHA256SUMS.txt`. A hash confirms file identity; the proof scope and validation status are recorded with the individual manuscript.
+From the repository root, verify the release manifest before running a paper's code. On macOS use `shasum -a 256 -c SHA256SUMS.txt`; on systems with GNU coreutils use `sha256sum -c SHA256SUMS.txt`. A hash confirms file identity. The proof scope and validation status are recorded with the individual manuscript.
