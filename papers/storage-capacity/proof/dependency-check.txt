@@ -1,0 +1,9 @@
+Capacity.physical_moment visits Nat.ofDigits_eq_sum_mapIdx = false
+Capacity.exact_bank visits Nat.ofDigits_eq_sum_mapIdx = false
+C06Limit.compile_one visits Nat.ofDigits_eq_sum_mapIdx = false
+C06.finite visits Nat.ofDigits_eq_sum_mapIdx = false
+C06.entropy_rate visits Nat.ofDigits_eq_sum_mapIdx = false
+C06.capacity_limit visits Nat.ofDigits_eq_sum_mapIdx = false
+C06.entropy_coefficient visits Nat.ofDigits_eq_sum_mapIdx = false
+C06.rate_coefficient visits Nat.ofDigits_eq_sum_mapIdx = false
+Nat.ofDigits_eq_sum_mapIdx visits Nat.ofDigits_eq_sum_mapIdx = true

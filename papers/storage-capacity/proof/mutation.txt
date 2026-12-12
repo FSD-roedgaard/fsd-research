@@ -1,0 +1,11 @@
+Mutant.lean:18:2: error: type mismatch
+  C06Limit.capacity_limit Capacity.transform a ha hu
+has type
+  Tendsto (fun m => C03Dense.used a m / ↑m) atTop (𝓝 (1 - C06Limit.binaryEntropy a)) : Prop
+but is expected to have type
+  Tendsto (fun m => C03Dense.used a m / ↑m) atTop (𝓝 (2 - C06Limit.binaryEntropy a)) : Prop
+'Capacity.exact_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.physical_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C06.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C06.entropy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C06.capacity_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

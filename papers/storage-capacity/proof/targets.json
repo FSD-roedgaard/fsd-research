@@ -1,0 +1,21 @@
+{
+  "package": "Delayed parity storage capacity",
+  "profiles": {},
+  "endpoints": ["Coefficient"],
+  "declarations": [
+    "Capacity.physical_moment",
+    "Capacity.exact_bank",
+    "C06Limit.compile_one",
+    "C06.finite",
+    "C06.entropy_rate",
+    "C06.capacity_limit",
+    "C06.entropy_coefficient",
+    "C06.rate_coefficient"
+  ],
+  "mutation": {
+    "module": "Conclusion",
+    "old": "(𝓝 (1-C06Limit.binaryEntropy a))",
+    "new": "(𝓝 (2-C06Limit.binaryEntropy a))",
+    "description": "Replacing 1 by 2 in the asserted capacity limit"
+  }
+}

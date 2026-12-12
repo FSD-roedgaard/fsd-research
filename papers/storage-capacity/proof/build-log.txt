@@ -1,0 +1,65 @@
+Staged 28 project modules for Delayed parity storage capacity
+Lean (version 4.19.0, arm64-apple-darwin27.2.0, Release)
+BUILT CoveringLift
+BUILT TypeTerm
+BUILT C01
+BUILT CompileUpper
+BUILT Pairing
+BUILT CompileCover
+BUILT Lift
+BUILT Smoothing
+BUILT Fiber
+BUILT DirectSum
+BUILT Radial
+BUILT DenseRate
+BUILT Upper
+BUILT Rate
+BUILT Low
+BUILT AnalyticUpper
+BUILT Circuit
+BUILT Binary
+BUILT High
+BUILT Combine
+BUILT Universal
+BUILT EntropyLimit
+BUILT LocalMoment
+BUILT Tensor
+BUILT Bridge
+BUILT Capacity
+BUILT Conclusion
+BUILT Coefficient
+@Capacity.physical_moment : ∀ {m b : ℕ} (C : Capacity.Word (2 * m) → Capacity.Word b) (k : Capacity.Word m → ℕ)
+  (g : Capacity.Word m → Capacity.Word (2 * m) × Capacity.Word b → Bool),
+  (∀ (c : Capacity.Word m), Capacity.Program (Capacity.affine (Capacity.joint (2 * m) b)) (k c) (g c)) →
+    ∀ {r : ℝ}, 1 ≤ r → ∑ c, (4 ^ (1 - r)) ^ k c * (Capacity.bias m b C c (g c) ^ 2) ^ r ≤ 2 ^ b * (1 + 4 ^ (1 - r)) ^ m
+'Capacity.physical_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Capacity.exact_bank : ∀ {m b : ℕ} (C : Capacity.Word (2 * m) → Capacity.Word b) (k : Capacity.Word m → ℕ)
+  (g : Capacity.Word m → Capacity.Word (2 * m) × Capacity.Word b → Bool),
+  (∀ (c : Capacity.Word m), Capacity.Program (Capacity.affine (Capacity.joint (2 * m) b)) (k c) (g c)) →
+    (∀ (c : Capacity.Word m) (x : Capacity.Word (2 * m)), Capacity.phase m c x * Capacity.sign (g c (x, C x)) = 1) →
+      ∀ {z : ℝ}, 0 < z → z ≤ 1 → ∑ c, z ^ k c ≤ 2 ^ b * (1 + z) ^ m
+'Capacity.exact_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@C06Limit.compile_one : ∀ {m k : ℕ} (C : List (C01.Wire (C01.Cube (C01.pairN m)))) (c : Capacity.Word m),
+  C01.Budget (C01.withCache (C01.Aff (C01.pairN m)) C) k (C01.pairQ m (C06Limit.mask m c)) →
+    ∃ j g,
+      j ≤ k ∧
+        Capacity.Program (Capacity.affine (Capacity.joint (2 * m) C.length)) j g ∧
+          Capacity.bias m C.length (fun x => C06Limit.bank C (C06Limit.raw m x)) c g = 1
+'C06Limit.compile_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+C06.finite : C06Limit.FiniteMoment
+'C06.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+C06.entropy_rate : ∀ (a : ℝ) (ha : 0 ≤ a), a ≤ 1 / 2 → C04Rate.rate a ha = 1 - C06Limit.binaryEntropy a
+'C06.entropy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C06.capacity_limit : ∀ (a : ℝ),
+  0 ≤ a →
+    a ≤ 1 / 2 → Filter.Tendsto (fun m => C03Dense.used a m / ↑m) Filter.atTop (nhds (1 - C06Limit.binaryEntropy a))
+'C06.capacity_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C06.entropy_coefficient : Filter.Tendsto (fun g => (1 - C06Limit.binaryEntropy ((1 - g) / 2)) / g ^ 2)
+  (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / (2 * Real.log 2)))
+'C06.entropy_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+C06.rate_coefficient : Filter.Tendsto (fun g => C06.rateAtGap g / g ^ 2) (nhdsWithin 0 (Set.Ioi 0))
+  (nhds (1 / (2 * Real.log 2)))
+'C06.rate_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+REJECTED Replacing 1 by 2 in the asserted capacity limit
+PASS 28 project modules and 8 final declaration audits
