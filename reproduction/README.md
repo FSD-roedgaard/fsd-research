@@ -1,6 +1,6 @@
 # Reproducing this collection
 
-See the [paper-by-paper evidence index](index.md) for the relevant entry point and its proof scope. Each paper is independent. Start with its manuscript and the evidence scope in that paper or its accompanying README. A text proof, a numerical test at selected dimensions, a finite exact certificate and a Lean theorem with named assumptions answer different questions. The internal checks were performed on the same host. Independent replay and specialist assessment remain open.
+See the [paper-by-paper evidence index](index.md) for the relevant entry point and its proof scope. Use separate working directories for each project. Some papers cite results and dependencies in the other folders. Start with its manuscript and the evidence scope in that paper or its accompanying README. A text proof, a numerical test at selected dimensions, a finite exact certificate and a Lean theorem with named assumptions answer different questions. The internal checks were performed on the same host. Independent replay and specialist assessment remain open.
 
 ## Typesetting
 
