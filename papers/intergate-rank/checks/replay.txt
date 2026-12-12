@@ -1,0 +1,8 @@
+Python 3.13.12
+PASS check.py matched expected.json
+PASS sample.py matched sample-expected.txt
+576 32704 5196
+28114776a383bd7a2ae93c225ac9767a94b7fd1b81de233401de0689087eacf4  checks/check.py
+59c32785707a0ebd6cfdf44bd2daf582b8b5560a179ba13ec77118d27e610314  checks/expected.json
+fe78fe456e6154b9de22338c715b75a1461af7919141d64ff72b65cf25440096  checks/sample.py
+7cb5b7d0dc7e5a7b0947eefc7998c1275adaecb358deefe796939d2520c6d06a  checks/sample-expected.txt

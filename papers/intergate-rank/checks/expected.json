@@ -1,0 +1,98 @@
+{
+  "bent_half_dimensions": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "rejected_squared_factor": "1/2",
+  "topologies": {
+    "0": {
+      "by_rank": {
+        "0": {
+          "count": 1,
+          "largest_degree_tested": 0,
+          "largest_normalized_mass": "1"
+        }
+      },
+      "raw_walsh_and_degree_tests": 1,
+      "schedules": 1
+    },
+    "1": {
+      "by_rank": {
+        "0": {
+          "count": 2,
+          "largest_degree_tested": 2,
+          "largest_normalized_mass": "1"
+        }
+      },
+      "raw_walsh_and_degree_tests": 2,
+      "schedules": 2
+    },
+    "2": {
+      "by_rank": {
+        "0": {
+          "count": 4,
+          "largest_degree_tested": 2,
+          "largest_normalized_mass": "1"
+        },
+        "1": {
+          "count": 12,
+          "largest_degree_tested": 3,
+          "largest_normalized_mass": "3/4"
+        }
+      },
+      "raw_walsh_and_degree_tests": 16,
+      "schedules": 16
+    },
+    "3": {
+      "by_rank": {
+        "0": {
+          "count": 8,
+          "largest_degree_tested": 2,
+          "largest_normalized_mass": "1"
+        },
+        "1": {
+          "count": 168,
+          "largest_degree_tested": 3,
+          "largest_normalized_mass": "3/4"
+        },
+        "2": {
+          "count": 336,
+          "largest_degree_tested": 4,
+          "largest_normalized_mass": "5/8"
+        }
+      },
+      "raw_walsh_and_degree_tests": 512,
+      "schedules": 512
+    },
+    "4": {
+      "by_rank": {
+        "0": {
+          "count": 16,
+          "largest_degree_tested": 2,
+          "largest_normalized_mass": "1"
+        },
+        "1": {
+          "count": 1680,
+          "largest_degree_tested": 3,
+          "largest_normalized_mass": "3/4"
+        },
+        "2": {
+          "count": 23520,
+          "largest_degree_tested": 4,
+          "largest_normalized_mass": "5/8"
+        },
+        "3": {
+          "count": 40320,
+          "largest_degree_tested": 5,
+          "largest_normalized_mass": "17/32"
+        }
+      },
+      "raw_walsh_and_degree_tests": 467,
+      "schedules": 65536
+    }
+  }
+}
