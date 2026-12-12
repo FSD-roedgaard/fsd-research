@@ -1,0 +1,61 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style}
+\title[Sharp four-bit recovery]{Sharp four-bit recovery and stability of extremal quantum records}
+\begin{document}
+\begin{abstract}
+The best constant converting the mean of four optimal binary errors to optimal word error is $4+2\sqrt3$, over all finite-dimensional records and arbitrary priors. A positive polynomial identity gives one measurement for all sixteen labels. We continue the formula to an open set of weights and characterize near equality for three and four bits up to isometry, with optimal square-root order in the slack. A separate certificate gives $C_5\le9.7$. Exact data and verifiers accompany the proofs.
+\end{abstract}
+\maketitle
+\input{context-finite}
+\input{four}
+\input{four-open}
+\input{rigidity}
+\input{five}
+
+\section*{Reproducibility and scope}
+The supplementary program \texttt{replay.py} checks the finite data
+above, including a deliberately altered coefficient that must be
+rejected. The integer and modular checks support the written arguments.
+The accompanying Lean file checks scalar consequences of the assumed
+affine scores and contact, together with a quadratic inequality.
+It does not construct the decoder, verify the Gram data or formalize
+the stability proof. We give no sharp value of $C_5$, numerical radius
+for the weight perturbation or complete feasible region for four bits.
+
+\section*{Contributions}
+Rico Brinch R{\o}dgaard directed the research programme and set the
+research objectives. Generative AI developed the mathematical arguments,
+certificate computations, verification code, supporting formal lemmas
+and manuscript drafts, and assisted with literature analysis. These
+checks are internal. No independent mathematical validation is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Magic} I. B. Essayag and A. L. Zabokritskiy, \emph{Self-testing
+$n-1$ Bell pairs with a $2\times n$ magic rectangle}, \preprint{2612.01489v1}.
+\bibitem{Kondo} R. Kondo et al., \emph{Random access codes: explicit
+constructions, optimality, and classical-quantum gaps}, \preprint{2604.21274}.
+\bibitem{Lin} H.-H. Lin and R. de Wolf, \emph{Getting almost all the bits
+from a quantum random access code}, \preprint{2506.01903}.
+\bibitem{Manna} S. Manna, A. Chaturvedi and D. Saha, \emph{Unbounded
+quantum advantage in communication complexity measured by
+distinguishability}, Phys. Rev. Research \textbf{6} (2024), 043269.
+\bibitem{Renes} J. M. Renes, \emph{Better bounds on optimal measurement
+and entanglement recovery, with applications to uncertainty and monogamy
+relations}, Phys. Rev. A \textbf{96} (2017), 042328.
+\bibitem{Three} R. B. R{\o}dgaard, \emph{Sharp dimension-independent
+bounds for three-bit quantum recovery}, Foundational Scientific
+Discovery, release v1.1.0 (2026), \texttt{github.com/FSD-roedgaard/fsd-research},
+\texttt{papers/three-bit-recovery}.
+\bibitem{Approx} R. B. R{\o}dgaard, \emph{Simultaneous decoding
+bounds for finite-valued quantum readouts}, Foundational Scientific
+Discovery, release v1.1.0 (2026), \texttt{github.com/FSD-roedgaard/fsd-research},
+\texttt{papers/approximate-joint-decoding}.
+\bibitem{Rig} T. Suzuki, \emph{Exact rigidity of optimal $(n,n-1)$ quantum
+random access codes}, \preprint{2612.05055v1}.
+\bibitem{Info} A. Tavakoli, E. Zambrini Cruzeiro, E. Woodhead and S. Pironio, \emph{Informationally restricted correlations: a general framework for classical and quantum systems}, \preprint{2007.16145}.
+\bibitem{Suzuki} T. Suzuki, \emph{Analytical construction of $(n,n-1)$ quantum random access codes saturating the conjectured bound}, \preprint{2601.19190}.
+\bibitem{Tan} S. Tan and S. A. Jafar, \emph{Optimal average success probabilities of binary $(n,n-1)$ and $(n,n-2)$ quantum random access codes}, \preprint{2607.10414}.
+\bibitem{NPA} M. Navascu\'es, S. Pironio and A. Ac\'in, \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}, \preprint{0803.4290}.
+\bibitem{Self} M. Navascu\'es, K. F. P\'al, T. V\'ertesi and M. Ara\'ujo, \emph{Self-testing in prepare-and-measure scenarios and a robust version of Wigner's theorem}, \preprint{2306.00730}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,172 @@
+\section{The exact coefficient for four coordinates}\label{sec:exactfour}
+
+Write $a_i$ for the minimum error in guessing coordinate $i$ and $e$ for
+the minimum error in guessing the word. Each of these is a separate
+one-copy experiment on the same ensemble of subnormalized states $R_x$,
+with $\sum_x\operatorname{tr}R_x=1$. We use signs $x_i\in\{1,-1\}$
+for the symbols. There is no constraint on the prior or on the ranks.
+
+\begin{theorem}\label{thm:four}
+In arbitrary finite dimension,
+\[
+ e\leq(1+\sqrt{3}/2)\sum_{i=1}^4 a_i .
+\]
+The least coefficient on the mean error is $4+2\sqrt{3}$. More strongly,
+for any four self-adjoint contractions $U_i$ there is a single POVM
+$(M_x)_x$ satisfying all sixteen inequalities
+\[
+ M_x\ \geq\ -(1+\sqrt{3})I+
+         \frac{2+\sqrt{3}}4\sum_{i=1}^4 x_i U_i .
+\]
+\end{theorem}
+
+\subsection{An attaining ensemble}
+Number the four coordinates from zero through three in this construction.
+On the sixteen-dimensional cube define
+$J_i|b\rangle=(-1)^{\sum_{j<i}b_j}|b\oplus e_i\rangle$.
+These involutions anticommute in pairs. Thus $W=\frac12\sum_iJ_i$
+is an orthogonal involution interchanging even and odd parity.
+Store an even word as $|b\rangle$ and an odd word as $W|b\rangle$
+on the eight-dimensional even subspace, with uniform prior. The sixteen
+rank-one projectors $P_b$ sum to $2I$. The POVM $P_b/2$ attains word
+success $1/2$ and the bound $P_b/16\le I/16$ proves optimality.
+For $Z_i|b\rangle=(-1)^{b_i}|b\rangle$, let
+\[
+ T_i=\sum_b(-1)^{b_i}P_b=(Z_i+W Z_i W)|_{\rm even},\qquad
+ O_i=T_i/\sqrt{3}.
+\]
+Indeed $Z_i W Z_i=W-J_i$ and
+$W(W-J_i)+(W-J_i)W=I$, so $T_i^2=3I$.
+The signed marginal $T_i/16$ has trace norm $\sqrt{3}/2$.
+Hence each optimal bit error is $(1-\sqrt{3}/2)/2$, attaining the
+coefficient. Mixing with a perfectly readable word in an orthogonal
+sector gives equality for every $0\le e\le1/2$.
+
+\subsection{An exact positive polynomial construction}
+
+Use the real group algebra of the free product of four groups of
+order two. A reduced word has no equal adjacent letters, the empty word
+is $1$, and the adjoint reverses a word. Let $u_i$ be the generators,
+$\alpha_x(u_i)=x_i u_i$, and $\mathcal S$ the uniform average over the
+twenty-four coordinate permutations. The certificate gives positive
+Gram polynomials $F_0,J_0$ of degree at most twelve. Set
+$F=\mathcal S F_0$ and $J=\mathcal S J_0$. Its two exact identities are
+\begin{align}
+ F-J&=-(1+\sqrt{3})1+\frac{2+\sqrt{3}}4\sum_i u_i ,
+ \label{eq:4diff}\\
+ \sum_x\alpha_x(F)&=1 .\label{eq:4norm}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+The finite verification of \eqref{eq:4diff}--\eqref{eq:4norm} and
+Gram positivity is specified below. Substitution of arbitrary
+self-adjoint involutions preserves the identities and positivity.
+Taking $M_x=F(x_1 U_1,\ldots,x_4 U_4)$ therefore proves the simultaneous
+operator assertion for involutions. For contractions, substitute the
+involutions on a common doubled space with diagonal blocks $U_i,-U_i$
+and both off-diagonal blocks $(I-U_i^2)^{1/2}$. Compression to the first
+summand gives the desired POVM. For optimal binary tests take $U_i$ to
+be the sign of $\sum_x x_iR_x$, with either sign on its kernel. Multiply
+the sixteen inequalities by $R_x$ under the trace and sum. The resulting
+success is at least
+$-(1+\sqrt{3})+(2+\sqrt{3})\sum_i(1-2a_i)/4$.
+The attaining ensemble proves sharpness.
+\end{proof}
+
+\subsection{Reproducible finite verification}
+
+The accompanying \texttt{four.npz} and \texttt{verify\_four.py}
+are part of the proof. The following specifies the data independently
+of the search. List the $1+4\sum_{j=0}^5 3^j=1457$ reduced words
+$w_k$ of length at most six in length then lexicographic order, indexing
+from zero. The two blocks $h=0,1$ specify $F_0,J_0$ respectively.
+In each block, $p$ lists pivot indices, $q$ is their increasing
+complement, $A,B$ are integer arrays, and $t$ is a positive integer.
+Form the column of polynomials
+\[
+ f_i=w_{q_i}-\sum_j\frac{A_{ji}+\sqrt{3}B_{ji}}t w_{p_j}.
+\]
+The array $G$ lists the lower triangle of a symmetric integer matrix in
+row order. Start the Gram matrix at $G/10^{20}$. For each entry
+$(h,i,j,a,b,d)$ of \texttt{terms} in this block add
+\[
+ \frac{a+b\sqrt{3}}{2d}(E_{ij}+E_{ji}).
+\]
+Write $H$ for the resulting real matrix. The block polynomial is
+$f^*H f$. There are 5496 listed adjustments across the two blocks.
+
+For positivity the verifier proposes an integer triangular $L$ using
+a numerical factorization. Integer arithmetic proves that each row of
+$G/10^{20}-LL^\top/10^{28}$ has diagonal entry exceeding the sum of
+absolute off-diagonal entries by more than $9/10^{11}$. Each row's
+absolute sum of adjustments is less than $1/10^{11}$, using
+$\lfloor10^{70}\sqrt{3}\rfloor$ and the next integer as bounds after
+scaling. The estimate $2|z_i z_j|\le |z_i|^2+|z_j|^2$ proves strict
+positive definiteness. The numerical factorization supplies a witness
+only. Integer checks alone decide acceptance. The verifier splits large
+entries into limbs and bounds the absolute sum of every fixed-width
+dot product before evaluation. Remaining operations use unbounded
+integers.
+
+For the polynomial check, reduce $w_i^*w_j$ by cancelling the common
+prefix and aggregate coefficients in $\mathbb Q(\sqrt{3})$ by permutation
+and reversal orbits. Real symmetry gives reversal invariance. After
+permutation averaging the coefficient on an orbit is its sum divided by
+its cardinality. Among 22451 orbits the difference has only two nonzero
+sums, $-1-\sqrt{3}$ on the empty word and $2+\sqrt{3}$ on the letters.
+Among the 2159 orbits with all letter counts even, $F$ has only the
+empty coefficient $1/16$. The sixteen signs kill every remaining word.
+These checks establish both identities. A second arithmetic check
+in \texttt{audit4.py} retains the two orientations separately.
+\texttt{audit\_faces.py} checks the spaces below and repeats positivity
+using a different ordering, integer factors, and bounds.
+
+\subsection{Full spaces of factors and equality kernels}\label{sec:fourfaces}
+
+Let $P=P_{0000}$ and $V$ be the real span of the 1457 words above.
+The factors of the two \emph{unaveraged} polynomials are bases of the
+following entire spaces:
+\begin{align*}
+ \mathcal B&=\{f\in V: f(s)=0\ (s\ne ++++),\quad
+                     f(O)(I-P)=0\},\\
+ \mathcal C&=\{g\in V: g(++++)=0,\quad g(O)P=0\}.
+\end{align*}
+Here $s$ ranges over scalar signs and $O$ is the displayed attaining
+tuple. The dimensions are $1386$ and $1448$ respectively.
+Indeed the first system has $15+8\cdot7=71$ rows and the second has
+$1+8=9$. The verifier checks the constraints on all basis columns by
+exact substitution using $O_i=T_i/\sqrt{3}$, and checks the square pivot
+matrices have ranks $71,9$ modulo 1009 with $\sqrt{3}\mapsto149$.
+The denominators are invertible there. Full modular rank proves full
+real rank. The free coefficients of the columns form identity matrices,
+which proves the basis assertion. The two denominators $t$ are $5460$
+and $544824$ respectively.
+
+In particular the unaveraged Gram matrices in the full word coordinates
+have ranks $1386,1448$. Their kernels are precisely the spans of the
+transposed constraint rows. For $J_0$ these are the constant vector
+and the eight vectors $((w(O)|0000\rangle)_k)_w$ for even basis
+indices $k$. The nine vectors are linearly independent. Equivalently,
+for an arbitrary tuple of involutions $U$ and a vector $\xi$ one has
+\[
+ J_0(U)\xi=0\quad\Longleftrightarrow\quad
+ g(U)\xi=0\quad(g\in\mathcal C).
+\]
+This follows directly from strict positive definiteness of $H$ in the
+factor basis, and holds also in complex Hilbert spaces by complexification.
+Consequently the same condition is equivalent to the existence of a
+vector $v$ and a linear map $D$ from the eight-dimensional model space
+to the physical space with
+\[
+ w(U)\xi=v+D w(O)|0000\rangle\qquad(|w|\le6).
+\]
+To see this, factor the evaluation map on words through the surjective
+nine-row constraint map. The analogous zero condition for $F_0$ uses
+$\mathcal B$. The spaces are invariant under permutations because a
+permutation of the occupied positions with its exterior-algebra sign
+conjugates the $J_i$ and $Z_i$ to the permuted operators and fixes
+$|0000\rangle$. Thus the permutation averages have the same zero
+conditions. At the attaining tuple, $F_0(O)$ kills $P^\perp$ and
+$J_0(O)$ kills $P$. These are assertions about the factor spaces and
+the resulting common kernels. They require no uniqueness assumption on
+optimal physical POVMs.

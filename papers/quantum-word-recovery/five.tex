@@ -1,0 +1,89 @@
+\section{A certified five-bit bound}
+\label{sec:five-coefficient}
+
+\begin{theorem}
+For five binary questions identifying the desired label, on a single
+quantum record with any prior and arbitrary finite dimension,
+\[
+  e\leq 1.94\sum_{i=1}^{5}a_i,\qquad
+  5+2\sqrt5\leq C_5\leq 9.7.
+\]
+The lower bound concerns the full five-bit domain. The upper bound
+applies also to a set of possible strings restricted by correlations.
+\end{theorem}
+
+\begin{proof}
+The signed-cube encoding with five equal edge weights has
+$e=1/2$ and $a_i=(1-\sqrt{4/5})/2$, giving the lower bound.
+Here is a separate finite certificate for the upper bound. All norms
+on vectors below are Hilbert norms. Take any five self-adjoint
+involutions $U_i$ and put $L=\sum_i(I-U_i)/2$. For
+$x\in\{-1,1\}^5$ let $\alpha_x$ denote the substitution $U_i\mapsto x_iU_i$.
+Use a relative normalization argument, with its estimates reproduced
+here to specify the required numerical precision.
+
+The data file \texttt{five.gz} encodes $76$ rows of integers for each
+of two arrays. Interpret a row as coefficients of a polynomial in the
+$6{,}826$ reduced words of length at most six, starting at the identity,
+then ordered by length and lexicographically. Reduction only cancels
+adjacent identical generators. Write $f_j$ and $b_j$ for the two lists,
+$\epsilon$ for evaluation at all generators equal to $I$ as a scalar,
+and $\mathcal P$ for the uniform average over all generator permutations.
+Define the positive polynomials
+\[
+ A=\frac{\mathcal P\sum_j f_j^*f_j}{\sum_j\epsilon(f_j)^2},\qquad
+ B=10^{-28}\mathcal P\sum_j b_j^*b_j .
+\]
+The denominator of $A$ is positive. In each $f_j$ the coefficient sums
+over the $32$ parity classes are equal, while $\epsilon(b_j)=0$.
+Thus $A$ equals one at the all-positive scalar input and zero at every
+other scalar input. With $c=1.93999$ put
+\[
+ S=\sum_x\alpha_x(A),\quad h=S-I,\qquad R=A-B-I+cL.
+\]
+Both $h$ and $R$ have zero augmentation. After reducing words $v$ set
+\begin{align*}
+ h_0&=\sum_v|h_v|,\qquad s=2\sum_v|v|\,|h_v|,\\
+ d&=\frac25\sum_v |v|^2(|h_v|+|R_v|).
+\end{align*}
+Direct integer calculations on $117{,}765$ permutation and reversal
+orbits give $h_0<10^{-9}$, $s<10^{-8}$ and $d<10^{-7}$. Indeed, in
+each of these two real self-adjoint polynomials the coefficients are
+constant on an orbit, so the modulus of its aggregate equals the sum of
+their moduli. Sign summation retains exactly the even parity words with
+multiplier $32$. The target $I-cL$ has aggregate $1-5c/2$ at the
+identity and $5c/2$ in degree one. These facts specify the full finite
+check. The two implementations use direct wide integer products and
+independent modular reconstruction, respectively.
+
+For a unit vector $u$ write $q_i=\langle u,(I-U_i)u\rangle/2$ and
+$q=\sum_i q_i$. Telescoping a word gives
+$\|(v-I)u\|\leq 2\sum_{i\in v}\sqrt{q_i}$ with repetitions counted.
+For $T=h,R$,
+\[
+ \langle u,Tu\rangle=-\tfrac12\sum_v T_v\|(v-I)u\|^2.
+\]
+Cauchy--Schwarz and permutation symmetry therefore give
+$|\langle u,hu\rangle|+|\langle u,Ru\rangle|\leq dq$,
+and telescoping also gives $\|hu\|\leq s\sqrt q$.
+Since $\|h\|\leq h_0<1/2$, the scalar inequality
+$|t^{-1/2}-1|\leq|t-1|$ on $[1/2,3/2]$ gives
+$\|(S^{-1/2}-I)u\|\leq s\sqrt q$.
+Now $0\leq J=S-A=h-B+cL-R\leq S$, so
+\[
+ \|J^{1/2}S^{-1/2}u\|^2
+ \leq (\sqrt{c+d}+3s/2)^2q
+ \leq (c+d+5s+3s^2)q\leq 1.94\,q .
+\]
+Here $c+d\leq9/4$ and the final inequality is checked over the rationals.
+The effects $M_x=S^{-1/2}\alpha_x(A)S^{-1/2}$ sum to the identity,
+and $S$ is invariant under every sign change. Substituting $x_i U_i$
+proves $I-M_x\leq 1.94\,\alpha_x(L)$ for every $x$.
+Take $U_i$ to be optimal binary signs, trace against the prior-weighted
+states and sum. Any unused string can be reassigned to an allowed
+label without increasing the error.
+\end{proof}
+
+This certificate leaves a gap to $5+2\sqrt5$. The semidefinite search
+used symmetry to propose sums of squares. Neither its convergence nor its
+floating-point eigenvalue estimates are assumptions of the proof.

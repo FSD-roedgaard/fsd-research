@@ -1,0 +1,89 @@
+CHECK certificates/four/verify_four.py
+orbits 22451 corrections 5496
+block 0 dimension 1386 interpolation denominator 5460
+  exact Gram slack > 9/10^11, absolute correction row sums < 1/10^11
+block 1 dimension 1448 interpolation denominator 544824
+  exact Gram slack > 9/10^11, absolute correction row sums < 1/10^11
+PASS all 22451 difference and 2159 even-parity normalization identities
+PASS C_4 <= 4 + 2 sqrt(3), exactly, conditional only on the operator argument
+PASS negative control rejected G0[0] + 1 in an exact coefficient test
+CHECK certificates/four/audit4.py
+SHA256 fbb58771edf5e6ee88e0795ed424091a8a027effcbf9d41dc9fca625ff83726c
+44294 oriented orbits, constructed by all 24 letter permutations
+block 0 specialization 0 checked
+block 0 specialization 1 checked
+block 0 specialization -1 checked
+block 0 specialization 2 checked
+block 1 specialization 0 checked
+block 1 specialization 1 checked
+block 1 specialization -1 checked
+block 1 specialization 2 checked
+PASS 44294 difference and 4163 normalization checks with orientation preserved
+CHECK certificates/four/audit_faces.py
+sqrt(3) mod 1009 = 149
+PASS exact basis, block 1 rank 9 dimension 1448
+PASS alternate integer factor check at dimension 1448
+PASS exact basis, block 0 rank 71 dimension 1386
+PASS alternate integer factor check at dimension 1386
+PASS both complete face descriptions and independent positivity
+CHECK certificates/four/verify_open.py
+prime 1009 sqrt(3) 149
+contact rank 14 [0, 8, 2, 3, 4, 9, 10, 37, 38, 66, 1, 6, 5, 7]
+rows 7290 orbits 348
+irrep 1 348 even 38
+irrep 1 290 even 25
+irrep 3 925 even 83
+irrep 3 869 even 71
+irrep 2 635 even 62
+projected rank at least 346 multiplicity factor 1
+projected rank at least 289 multiplicity factor 1
+projected rank at least 923 multiplicity factor 3
+projected rank at least 868 multiplicity factor 3
+projected rank at least 634 multiplicity factor 2
+PASS image codimension at most 14, matching contact rank at least 14
+CHECK certificates/four/verify_open.py --second-prime
+prime 1033 sqrt(3) 383
+contact rank 14 [0, 8, 2, 3, 4, 9, 10, 37, 38, 66, 1, 6, 5, 7]
+rows 7290 orbits 348
+irrep 1 348 even 38
+irrep 1 290 even 25
+irrep 3 925 even 83
+irrep 3 869 even 71
+irrep 2 635 even 62
+projected rank at least 346 multiplicity factor 1
+projected rank at least 289 multiplicity factor 1
+projected rank at least 923 multiplicity factor 3
+projected rank at least 868 multiplicity factor 3
+projected rank at least 634 multiplicity factor 2
+PASS image codimension at most 14, matching contact rank at least 14
+CHECK certificates/three/verify_optimal.py three_bit_optimal.json
+PASS positive Gram certificate by exact squared-root-field diagonal dominance, rows 75 + 89
+PASS 3070 free-word identities. Degree 5. Arbitrary finite dimension.
+PASS fair three-bit coefficient upper 3+sqrt(6), attained at word success 1/2.
+SHA-256 2d1d40a1d2033cdc080fa22f9d62231121155b6b903f50911f7083eac70c11a9
+CHECK certificates/three/check_face_membership.py three_bit_optimal.json
+PASS Q(sqrt(6)): all 75 success and 89 slack face polynomials annihilate the prescribed signed-cube subspaces at fair weights.
+PASS Q(sqrt(6)): all required deterministic sign evaluations vanish separately on every basis polynomial.
+CHECK certificates/three/verify_weight_neighborhood.py --integer
+bases 75 89
+full map (1847, 6855) computing modular rank
+maprank 1840 codim 7
+PASS face constraints ranks 19 and 5
+compatibility rank 7 annihilator check 0
+PASS exact complementary rank minors over F_1009; symbol sqrt(6) maps to 174
+CHECK checks/rigidity.py
+PASS 3 bits, cyclic rank at length <= 4 5 simultaneous rank at length <= 5 24 prime 1009 root 174
+PASS 4 bits, cyclic rank at length <= 5 9 simultaneous rank at length <= 6 80 prime 1009 root 298
+PASS three-bit residual factors have full rank 89
+CHECK certificates/five/verify.py
+Orbits 117765 nominal coefficient 193999/100000
+Approximate h0, s, d 1.2401021e-11 2.5103725e-10 9.4249895e-09
+Exact repaired coefficient 144540519317896446629931189786094515183405682840744918079914855185567603833527/74505805969186098699659494000215360761339862985512500000000000000000000000000
+Approximate coefficient 1.9399900106801757
+PASS exact bound per sum 97/50 and per mean 97/10
+CHECK certificates/five/crosscheck.py
+PASS modular F
+PASS modular H
+Exact repaired coefficient 144540519317896446629931189786094515183405682840744918079914855185567603833527/74505805969186098699659494000215360761339862985512500000000000000000000000000
+PASS independent CRT check
+PASS requested finite computations. The analytic and operational arguments are written proofs.

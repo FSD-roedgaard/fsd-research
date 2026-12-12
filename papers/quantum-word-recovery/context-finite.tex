@@ -1,0 +1,95 @@
+\section*{One record, two decision problems}
+A sender prepares a quantum system before learning which question will
+be asked. A receiver gets one copy and knows the ensemble. One experiment
+asks for a single specified bit, with a separate optimal measurement
+for each index. A different experiment asks for the entire string.
+If the bit measurements are incompatible, the classical argument that
+one can simply apply all of them need not work.
+
+For a distribution of $r$-bit words write $R_x$ for prior times density
+operator, $e$ for optimal word error, $a_i$ for optimal bit errors,
+$D=1-e$ and $C_r$ for the least multiplier taking the mean of the
+$a_i$ to an upper bound on $e$ over all such experiments in finite
+dimension. A positive operator valued measurement (POVM) is a family
+of positive semidefinite operators adding to the identity. In sign
+coordinates,
+\[
+ D=\max_{(M_x)\,{\rm POVM}}\sum_x\operatorname{tr}R_x M_x,\qquad
+ 1-2a_i=\left\|\Delta_i\right\|_1,\qquad
+ \Delta_i=\sum_x x_i R_x .
+\]
+The maximum equals the minimum trace of an operator $Y\ge R_x$ for all
+$x$, by finite semidefinite duality with strictly feasible points
+$M_x=2^{-r}I$ and $Y=tI$ for large $t$. The bit formula follows by
+taking the spectral sign of $\Delta_i$. Adding a uniform, disclosed
+bit mask and relabelling the states preserves all these optima by
+blockwise optimization. Thus allowing arbitrary priors does not itself
+separate this problem from the uniform case with unrestricted dimension.
+
+\subsection*{Relation to known bounds}
+Guessing probability is an established resource in communication
+problems \cite{Info,Manna}. In particular, Manna, Chaturvedi and Saha
+\cite[Sec.~III and Fig.~1]{Manna} study the random access tradeoff
+numerically for several small alphabets and word lengths. The strategy
+at $D=1/2$ below is a known high-rate construction
+\cite{Suzuki,Kondo}. Tan and Jafar \cite[Theorem~1]{Tan} determine
+the corresponding fixed-dimension optimum. Their argument already
+controls bit errors when whole-word success is at most one half.
+
+Indeed put $\sigma=\sum_x R_x$ and work on its support. The pretty
+good measurement with effects $\sigma^{-1/2}R_x\sigma^{-1/2}$ has
+bit biases at least $(1-2a_i)^2$, by Renes's bound
+\cite[Eq.~(12)]{Renes} applied to binary marginals as in
+\cite{Lin,Tan,Rig}. Pair $\sigma^{-1/4}\Delta_i\sigma^{-1/4}$ with
+$\sigma^{1/4}\operatorname{sign}(\Delta_i)\sigma^{1/4}$ under trace.
+The first squared Hilbert--Schmidt norm is that measurement's bias,
+and the second is at most one. Cauchy--Schwarz and the union bound give
+\[
+ e\le 2\sum_i a_i(1-a_i).
+\]
+For $e\ge 1/2$ this forces $\sum_i a_i^2\le e(2\sum_i a_i-e)$
+and hence $e\le(1+\sqrt{1-1/r})\sum_i a_i$. When one mixes
+a record with a perfectly readable sector, all errors scale by the
+same factor. The quadratic term above then shrinks faster than $e$.
+The issue for the sharp linear converse is $0<e<1/2$. Our four-bit
+certificate covers this interval using a finite positive polynomial
+identity, in the spirit of \cite{NPA}. The earlier bound in \cite{Approx} was
+$1.91501$ on the sum of the four errors. We lower it to
+$1+\sqrt{3}/2$ and show sharpness. The separate ternary and
+quaternary estimates in \cite{Approx} are unaffected.
+
+Exact rigidity at the fair half-success contact has prior explanations.
+Suzuki \cite[Theorems~1 and 3]{Rig} treats the dimension bound
+$2^{r-1}$ and the binary pretty good measurement inequality.
+Essayag and Zabokritskiy \cite[Theorem~5.1]{Magic} classify optimal
+codes hiding the full input parity. To see the connection, at equality
+when $e=1/2$ the above measurement has expected Hamming error $1/2$
+and makes a word error with probability $1/2$. It makes only
+nearest-neighbour mistakes. Its parity correlation is therefore zero.
+This correlation is the squared Hilbert--Schmidt norm of
+$\sigma^{-1/4}(\sum_x(\prod_i x_i)R_x)\sigma^{-1/4}$, proving equality
+of the two prior-weighted parity mixtures. Theorem~5.1 is stated
+for normalized signals with uniform prior. Its proof uses
+\cite[Prop.~4.1 and Lemmas~4.3--4.4]{Magic}, which apply directly to these
+subnormalized operators. Here we treat stability along
+the entire exposed segment, allow nearby nonuniform query weights and
+control the prepared states up to an isometry. We make no claim about
+recovering all apparatus observables, as in other self-testing
+problems \cite{Self}.
+
+\subsection*{The three-bit input}
+Only the three-bit stability assertion uses a previous three-bit
+certificate. It is included as \texttt{three\_bit\_optimal.json}
+from \cite{Three}. Use the 94 reduced words through degree five in length
+then lexical order. Basis triples give a word index and the two
+coefficients in $\mathbb Q(\sqrt6)$. On the two bases take the stored
+symmetric upper triangles divided by their common denominator. Subtract
+the supplied rational lower triangular factors times their transposes.
+Positive diagonal and strict diagonal dominance of the residuals
+give strict positivity. Average each polynomial over the six coordinate
+permutations. Direct expansion with cancellation of adjacent equal
+letters gives $F-J=I-(1+\sqrt{2/3})\sum_i(I-O_i)/2$ and even part
+$F_{\rm even}=I/8$, retaining words with all multiplicities even.
+The two verifiers for positivity, expansion and face membership are
+included with those data. These identities can be checked separately
+from the four-bit calculation.

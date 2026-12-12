@@ -1,0 +1,247 @@
+\section{What a nearly sharp record must contain}
+\label{sec:rig}
+
+Consider $r=3$ or $4$, $N=2^r$, $d=N/2$, and
+$c=1+\sqrt{1-1/r}$. Put $\epsilon=c\sum_i a_i-e$. The word
+$x$ is a sign vector. Let $v_x$ be the two-basis vectors of the fair
+signed cube, $P_x=v_xv_x^*$, and $O_i^0$ their optimal binary
+reflections, so that
+\[
+ O_i^0=\frac{1}{2\sqrt{1-1/r}}\sum_x x_i P_x .
+\]
+The $P_x$ have two useful properties. They sum to $2I$ and the
+overlap graph contains every cube edge with modulus $1/\sqrt r$.
+
+\begin{theorem}[Stability of the whole exposed segment]
+There is a finite constant $L_r$ independent of the prior, physical
+dimension and ranks, such that after an isometry $V$ the record satisfies
+\[
+ \sum_x\left\|V R_x V^*-
+ \left(|x\rangle\langle x|\otimes A_x\ \oplus\ P_x\otimes T\right)
+ \right\|_1 \le L_r\sqrt{\epsilon}.
+\]
+Here $A_x,T$ are positive, and
+$\sum_x\operatorname{tr}A_x+N\operatorname{tr}T=1$.
+At $\epsilon=0$ these and only these records attain equality.
+The estimate concerns prior-weighted states. No dimension or norm
+estimate on unused parts of the measuring apparatus is intended.
+\end{theorem}
+
+In particular, every equality record splits into perfect disclosure
+and a uniform signed cube carrying a common ancillary state. The cube
+has total weight $2e$. For $0<e<1/2$ the smallest support dimension is
+$d+1$ with a free prior and $d+N$ with uniform prior. Indeed every
+nonzero perfect block occupies at least one dimension and a nonzero
+cube block occupies at least $d$. Uniformity forces all perfect blocks
+to be occupied in the interior. Rank-one choices attain both minima.
+This extends the exact half-success classification to a full segment
+and gives a dimension-free stability statement.
+
+\subsection{Finite inputs for the proof}
+
+Let $\mathcal W_l$ be the complex span of words of length at most $l$
+in $r$ formal reflections, with $l=5$ for three and $6$ for four.
+Use the exact positive Gram certificates for the sharp endpoint in
+each case. Write $M_x=F(xO)$ for their decoder and
+\[
+ J(xO)=M_x-L_x,\qquad L_x=I-\tfrac c2\sum_i(I-x_i O_i) .
+\]
+We use three finite facts.
+\begin{enumerate}
+\item Among the positive squares of $J$, the unpermuted summand has
+positive definite Gram matrix on the entire kernel of
+\[
+ p\ \longmapsto\ (p(1,\ldots,1),p(O^0)v_+)
+ \quad\text{on }\mathcal W_l .
+\]
+Here $+$ denotes the all-positive word. This is the second face of the
+certificates, of dimension $89$ or $1448$, respectively. All signs
+are obtained by substitution. Indeed the suffix-signed bit flip
+commutes with each prefix-signed flip, and composed with their
+normalized sum on the even space it flips the corresponding label
+line and conjugates the corresponding observable to its negative,
+fixing the others. Equivalently the signed evaluation kernel for $x$
+is that of $p\mapsto (p(x),p(O^0)v_x)$.
+\item Already on $\mathcal W_{l-1}$ that map has rank $1+d$.
+\item The joint evaluation map on $\mathcal W_l$ to
+$\mathcal A=\mathbb C^N\oplus M_d(\mathbb C)$, using all scalar
+signs and the single matrix tuple $O^0$, is surjective.
+\end{enumerate}
+The first fact uses the exact face checks of \cite{Three} and the four-bit
+certificate. The other two use \texttt{rigidity.py}, with ranks
+$5,24$ and $9,80$. The entries of $O_i^0$ are integers divided by
+$\sqrt{r(r-1)}$, obtained by adding the even and odd signed projector
+sums. Nonzero minors modulo $1009$, sending those radicals to $174,298$
+respectively, are certificates after clearing denominators. The prime
+does not divide the denominators. These are rank lower bounds at the
+maximum possible ranks.
+
+At scalar characters $F$ makes deterministic decisions, by positivity,
+normalization and $L_x(x)=1$. On the model tuple $O^0$, $F(xO^0)=P_x/2$.
+Indeed the optimal scalar dual forces support in $P_x$ at equality,
+and the matrix element of $J(xO^0)$ on $v_x$ vanishes. The value of
+$L_x$ there is $1/2$.
+
+\subsection{From short relations to an isometry}
+
+Choose optimal reflections $O_i$ for the given record and put
+$B_x=\sqrt{R_x}$. For any fixed polynomial $p$ write
+$\pi_x(p)=p(x)\oplus p(O^0)$ and $b_x=1\oplus v_x$.
+In the next estimates the constants may depend on a fixed polynomial,
+on the chosen finite bases and on $r$. They never depend on the
+physical record. The two nonnegative slacks give
+\[
+ \sum_x\operatorname{tr}R_x J(xO)\le\epsilon,\qquad
+ D-\sum_x\operatorname{tr}R_x M_x\le\epsilon ,
+ \qquad D=1-e.
+\]
+For every fixed $p\in\mathcal W_l$ with $\pi_x(p)b_x=0$ it follows
+that $\|p(O)B_x\|_2=O(\sqrt\epsilon)$, with $\|\cdot\|_2$ the
+Hilbert--Schmidt norm. Indeed the first Gram condition controls each
+basis polynomial in squared norm, and complex linear combinations
+follow by the triangle inequality.
+
+The same assertion holds at \emph{any fixed finite degree}. To see this,
+choose a linear section of the map $p\mapsto\pi_x(p)b_x$ into
+$\mathcal W_{l-1}$. Replace the empty word by its representative,
+then multiply from the left one generator at a time. At each step the
+current product of one generator and a representative has degree at
+most $l$ and differs from its next representative by a controlled
+relation. Left multiplication by a reflection preserves the accumulated
+error. Induction and linearity prove the assertion. In particular if
+two fixed polynomials agree in $\mathcal A$ then their difference
+annihilates every $B_x$ up to this bound, also after any fixed right
+polynomial factor.
+
+Index the simple blocks of $\mathcal A$ by $a$, with sizes $d_a=1$
+for the characters and $d_a=d$ for the cube. Choose fixed polynomial
+lifts $p^a_{ij}$ of their matrix units. With the physical space denoted by
+$\mathcal H$, form the operator into
+$\mathcal K=\bigoplus_a(\mathbb C^{d_a}\otimes\mathcal H)$ given by
+\[
+ W h=\bigoplus_a\sum_{j=1}^{d_a}|j\rangle\otimes p^a_{1j}(O)h .
+\]
+Write $\rho(p)$ for joint evaluation in this enlarged space, acting
+trivially on the multiplicity factors. The matrix unit identities
+and the preceding propagation give, for fixed $p,q$,
+\[
+ \|(W^*W-I)q(O)B_x\|_2+
+ \|(Wp(O)-\rho(p)W)q(O)B_x\|_2=O(\sqrt\epsilon).
+\]
+Extend the polar partial isometry of $W$ to an isometry $V$ with
+the same codomain. Since $|t-1|\le |t^2-1|$ for $t\ge0$, the same
+estimates imply $\|(W-V)q(O)B_x\|_2=O(\sqrt\epsilon)$.
+Thus the intertwining estimate holds with $V$ in place of $W$.
+
+Let $G_x$ project onto the character $x$ and the line $v_x$ in the
+cube, with the full multiplicities. A polynomial lifting $I-G_x$
+vanishes on $b_x$. Hence
+$\|(I-G_x)V B_x\|_2=O(\sqrt\epsilon)$. Put $S_x=V R_x V^*$.
+In trace norm $S_x$ differs from $G_x S_x G_x$ by $O(\sqrt\epsilon)$,
+using $\|AB^*\|_1\le\|A\|_2\|B\|_2$.
+
+\subsection{Removing coherence and identifying the common state}
+
+Let $Y$ be an optimal word dual. For an optimal POVM $N_y$ we have
+$Y=\sum_y R_y N_y$ by complementary slackness. The second slack
+above gives
+\[
+ \|(Y-R_x)M_x\|_1
+ \le \sqrt{\operatorname{tr}(Y-R_x)}
+       \sqrt{\operatorname{tr}M_x(Y-R_x)M_x}
+ \le\sqrt\epsilon .
+\]
+For $M_x^0=\rho(F(x\,\cdot))$ the intertwining estimate on every
+$B_y$ gives $\|(M_x^0 V-V M_x)Y\|_1=O(\sqrt\epsilon)$ by the
+displayed decomposition of $Y$. The same holds with $R_x$.
+Taking adjoints yields
+\[
+ \|(VYV^*-S_x)M_x^0\|_1=O(\sqrt\epsilon).
+\]
+On its support $G_x$, $M_x^0$ has eigenvalues $1,1/2$.
+Consequently $\|(VYV^*-S_x)G_x\|_1=O(\sqrt\epsilon)$.
+Compressing this relation from the left by $G_y$ and using the
+adjoint relation for $y$ shows
+$\|G_y(S_x-S_y)G_x\|_1=O(\sqrt\epsilon)$.
+
+Replace $S_x,S_y$ by the supported compressions above. For neighbors
+$x,y$, the block from the perfect $x$ space to the cube line $v_y$
+now gives $\langle v_y,v_x\rangle$ times the perfect-to-cube block
+of $S_x$. The corresponding block from $S_y$ is zero. Thus every
+cross block has trace norm $O(\sqrt\epsilon)$. The cube-to-cube
+block gives the same nonzero overlap times the difference of the
+two ancillary matrices. Connectedness and the bounded diameter give
+a common positive matrix $T$ by averaging those matrices. Retain the
+positive perfect blocks $A_x$. The change in total trace is
+$O(\sqrt\epsilon)$, so rescaling to trace one preserves the stated
+order. If the preliminary trace is zero, the preceding estimate
+bounds one by a fixed multiple of $\sqrt\epsilon$, and any normalized
+model suffices. The converse at zero follows by reading the orthogonal
+sectors and optimizing in each. This proves the theorem.
+
+\paragraph{Extent of the certificate.}
+This argument gives existence of a finite stability constant, without
+a useful numerical estimate. It uses full positivity on the second
+face, beyond feasibility of the affine support alone. It concerns the
+two stated values of $r$. The right side can be uninformative on a
+rare active sector if absolute slack is the only information available.
+
+\subsection{Sharp exponent and a dimension witness}
+
+The square-root exponent cannot be increased. In the signed cube
+replace the first two squared flip amplitudes by $1/r+z,1/r-z$,
+keeping all others fixed. For small $z$ this preserves $e=1/2$.
+With $g=\sqrt{1-1/r}$, the two changed biases are
+$\sqrt{g^2-z},\sqrt{g^2+z}$. Hence
+\[
+ \epsilon=\tfrac c2(2g-\sqrt{g^2-z}-\sqrt{g^2+z})
+          \sim c z^2/(8g^3).
+\]
+Each optimal bias changes by at most the sum of the trace norm
+changes of the substates, even after isometry. Every equality model
+has equal biases. Its distance from this example is at least half
+the bias difference, asymptotic to $|z|/(2g)$. Mixing with any fixed
+positive cube weight and perfect disclosure proves the same exponent
+at each interior point.
+
+For a normalized model at distance $\delta$, its cube mass $m$ satisfies
+$|m-2e|\le2\delta$ by the Lipschitz property of optimal success.
+With uniform prior every perfect mass is at least
+$(1-2e)/N-\delta-2\delta/N$. In the mean model state the cube
+eigenvalues consist of $d$ copies of the ancillary eigenvalues
+scaled to sum $m/d$ within each copy. Concentrating each perfect
+block and each copy to rank one can only increase the largest possible
+mass on a subspace of given dimension, by the eigenvalue variational
+principle. The model mass outside the physical support is at most
+$\delta$. Thus for a uniform prior and support dimension below $d+N$,
+\[
+ \delta\ge \min\{(1-2e)/(2N+2),\ 2e/(d+2)\}.
+\]
+For arbitrary priors, group all perfect blocks into one to get the
+same conclusion with dimension below $d+1$ and first term
+$(1-2e)/3$. These bounds rule out arbitrarily close saturation in
+smaller supports on a closed interior subinterval.
+
+\subsection{Stability for nearby weighted directions}
+
+On a sufficiently small closed ball about the fair weight, the same
+conclusion holds uniformly with the weighted slack
+$K(w)\sum_i w_i a_i-e$ and the corresponding anisotropic projections
+$P_x(w)$. Use the moving positive Grams in the unequal-weight result
+for four bits, or its three-bit predecessor in \cite{Three}. Choose the ball inside
+their open domains. Shrink it to keep the cyclic and simultaneous
+evaluation minors nonzero. The sections and matrix-unit lifts obtained
+from those minors are continuous. The least restricted Gram eigenvalues
+and absolute edge overlaps have positive lower bounds by compactness.
+Every fixed-degree estimate above is then uniform. On the model the
+optimal effects remain $P_x(w)/2$ by the scalar dual and contact
+identities. The rest of the proof is unchanged.
+
+The exponent remains sharp. A transfer of squared flip amplitude $z$
+from one coordinate to another changes the two affected biases by
+opposite signs and order $|z|$. Weighted slack is of order $z^2$
+because $w_i/g_i$ is constant and the square root has strictly negative
+second derivative there. In contrast all exact models have biases
+$1-m(1-g_i)$ for a single mass $m$. Changing this mass moves both
+coordinates in the same direction, so at least one bias discrepancy
+is of order $|z|$.

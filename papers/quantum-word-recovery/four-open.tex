@@ -1,0 +1,191 @@
+\section{Four unequal weights near the fair point}\label{sec:openfour}
+
+\begin{theorem}\label{thm:openfour}
+For a relatively open neighborhood of $(1/4,1/4,1/4,1/4)$ in the
+positive probability simplex, the sharp coefficient on $\sum_i w_i a_i$ is
+\[
+ K(w)=\frac{1}{1-\sqrt{3}\,\|w\|_2}.
+\]
+Throughout this neighborhood the maximum weighted mean bias at exact
+word success $D\in[1/2,1]$ is $1-2(1-D)/K(w)$.
+The proof gives no numerical radius.
+\end{theorem}
+
+\subsection{The moving equality spaces}
+Put $H=\sqrt{3}\|w\|_2$, $g_i=\sqrt{3}w_i/\|w\|_2$,
+$u_i=1-g_i^2$. Near the fair point $u_i>0$, $\sum_i u_i=1$, and
+$H<1$. In the attaining construction replace $W$ by
+$\sum_i\sqrt{u_i}J_i$. Again $W^2=I$ and the projectors $P_x$ give
+word success $1/2$. Now $Z_i W Z_i=W-2\sqrt{u_i}J_i$, whence
+$T_i^2=4g_i^2 I$. Write $O_i=T_i/(2g_i)$. The four biases are $g_i$ and
+$\sum_i w_i g_i=H$. This proves the lower bound on $K(w)$.
+
+We use translation covariance in a fixed real basis. Let $J'_i$ flip
+coordinate $i$ with the suffix sign $(-1)^{\sum_{j>i}b_j}$. Directly
+$J'_i$ commutes with every $J_j$. The orthogonal operator $WJ'_i$
+on the even subspace permutes the stored lines by flipping bit $i$,
+and consequently changes the sign of $O_i$ alone. Compositions implement
+all sign choices. In particular each of the two factor spaces in
+Section~\ref{sec:fourfaces}, now evaluated at $O=O(w)$, satisfies its
+corresponding vanishing condition also at $xO$ with $P$ replaced by $P_x$.
+The same pivot minors stay nonzero near fair. Thus both spaces have
+continuous bases there, of the same dimensions as before.
+
+\subsection{Which coefficient pairs are attainable?}
+
+Use \emph{arbitrary real symmetric} Gram matrices in these two moving
+bases, and write their polynomials as $F,J$, without permutation
+averaging. Let $\mathcal A_w$ map the Gram pair to
+\[
+ (L,N)=\left(F-J,\ \frac1{16}\sum_x\alpha_x(F)\right).
+\]
+The fixed target space consists of real self-adjoint polynomials of degree
+at most twelve, with $N$ supported on words of even multiplicity in every
+letter. The following are linear equations on that target space:
+\begin{enumerate}
+\item $L(++++)=16N(++++)$.
+\item $(I-P)L(O)P=0$.
+\item With $P_x$ held fixed, define
+\[
+ \Psi(Z)=16\operatorname{tr}N(Z)-
+        \sum_x\operatorname{tr}(P_x L(xZ)).
+\]
+Require $\Psi(O)=0$ and all first derivatives at $O$ to be zero when
+one $O_i$ varies by orthogonal conjugation $e^{sA}O_i e^{-sA}$, with
+$A$ real skew-symmetric.
+\end{enumerate}
+Every image satisfies these equations. The first follows from
+the scalar signs and the second from the vanishing factors.
+For the third, expand
+\[
+ \Psi(Z)=\sum_x\operatorname{tr}\big((I-P_x)F(xZ)+P_xJ(xZ)\big).
+\]
+Each term is built from products of two factors vanishing on the
+respective subspace at $Z=O$, so its value and first derivative vanish.
+Neither positivity nor a restriction to the three directions of weight
+variation is needed in this step.
+
+\begin{lemma}\label{lem:fourteen}
+At the fair point the image of $\mathcal A_w$ has codimension fourteen.
+The displayed equations span its annihilator.
+\end{lemma}
+\begin{proof}
+The finite rank checks below are implemented in \texttt{verify\_open.py}
+with \texttt{fixed.npz} and the basis data in \texttt{four.npz}. All
+evaluations for lower bounds on rank use reduction to $\mathbb F_{1009}$
+with $\sqrt{3}\mapsto149$. The relevant denominators are invertible.
+Thus a nonzero minor after reduction gives a nonzero real minor.
+Use the symmetric word coordinate $(v+v^*)/2$ once per reversal class.
+In particular its coefficient is the sum of the two coefficients when
+$v\ne v^*$.
+
+First, the equations already have rank at least fourteen when tested on
+coordinates of length at most four. The calculation uses the scalar row,
+seven off-block entries, the trace row and rotations $A=E_{kl}-E_{lk}$
+in each of the four slots. For verification, the trace coefficient
+of a word $v$ in $L$ uses $Q=-\sum_x (\prod_{i\in v}x_i)P_x$ in
+$\operatorname{tr}(Qv(O))$, counting repeated letters. For $N$ use
+$Q=16I$. Differentiating a term $\operatorname{tr}(Q U O_i V)$
+gives $\operatorname{tr}((O_iVQU-VQU O_i)A)$.
+Trace and derivative are unchanged by reversal since all factors at
+each parameter are symmetric. The off-block entries use the explicit
+symmetrized word.
+
+For the reverse rank bound, first eliminate coordinates of length greater
+than eight. A long even-multiplicity word in $N$ has length ten or twelve.
+Split it as $x^*y$ with equal half lengths. The first basis has a factor
+with leading term $x$ and corrections of length at most four, and likewise
+for $y$, by the verified pivot list. Their symmetric product therefore
+sets this coefficient to one and affects only shorter words in $N$.
+Eliminate these coordinates in descending length. Then eliminate each
+long word in $L$ using the negative of the corresponding symmetric
+product in the second polynomial. Split at the middle into lengths
+between four and six. The second basis has all pivot lengths at most
+three. This step leaves $N$ unchanged. Thus the image projects onto all
+high coordinates. It suffices to produce $7276$ independent low
+directions with zero high part among the $7290$ low coordinates.
+
+Here are details of the symmetry reduction of this last finite check.
+The low part of the image with zero high part is invariant under $S_4$
+by the fair symmetry of the two factor spaces. For each irreducible
+orthogonal representation $\rho$ of dimension $d$, take a nonzero vector
+$v$ and apply the operator
+\[
+ \sum_{\pi\in S_4}\langle v,\rho(\pi)v\rangle\,\pi
+\]
+to the candidate columns. By orthogonality of matrix coefficients this
+is zero on the other irreducibles and a nonzero multiple of the rank-one
+projection onto $v$ on each copy of $\rho$. Thus $r$ independent projected
+columns certify at least $dr$ dimensions of the original invariant space.
+This argument takes place over the reals. Reduction modulo the prime
+is used solely to certify independence. For the trivial and sign
+representations use $v=1$. For the standard representation, its sign
+twist, and the standard representation on the three partitions into
+two pairs, use the difference of the first two coordinate vectors
+of the corresponding permutation model. These irreducibles are distinct
+and have squared dimensions summing to $24$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Representation & $d$ & Projected columns & Contribution\\
+\hline
+Trivial & 1 & 346 & 346\\
+Sign & 1 & 289 & 289\\
+Standard & 3 & 923 & 2769\\
+Sign times standard & 3 & 868 & 2604\\
+Pair partitions & 2 & 634 & 1268\\
+\hline
+Total &&&7276\\
+\hline
+\end{tabular}
+\end{center}
+
+The selected columns are products of factors of degree at most four,
+or permutations of products of higher-degree factors after the preceding
+triangular elimination. Reduction commutes with elimination because
+each eliminated leading coefficient is one. The verifier constructs
+the projections orbit by orbit, keeps independent rows, and checks all
+selected columns by modular elimination. Residues are below 1009,
+projector row entries have absolute value at most 48 with at most
+24 terms, and matrix operations in the derivative test have inner
+dimension at most 16 with reduction between products. Signed 64-bit
+arithmetic suffices. Higher-degree product accumulation uses unbounded
+integers. The two bounds on codimension now coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:openfour}]
+The two rank lower bounds persist by continuity of nonzero minors.
+Inclusion of the image in the kernel holds throughout. Hence the
+equations still characterize the image on some open neighborhood.
+Set $t=1/(2(1-H))$ and prescribe
+\[
+ N=1/16,\qquad L=(1-t)1+t\sum_iw_i u_i^{\rm gen},
+\]
+where $u_i^{\rm gen}$ denotes the free involution generator.
+The scalar condition holds. The projectors $P_x,P_y$ are orthogonal
+for Hamming distance at least two when $x\ne y$. As $w_i/g_i$ is constant,
+\[
+ \Big(\sum_i w_i x_i O_i\Big)P_x
+  =\frac{\|w\|_2}{2\sqrt{3}}
+    \Big(4P_x+2\sum_{d(x,y)=1}P_y\Big)P_x=H P_x.
+\]
+Here the neighboring projectors act in sum as the identity on the line
+$P_x$ because the opposite parity forms a basis and its non-neighbors
+annihilate $P_x$. Hence $L(xO)P_x=P_x/2$, proving the
+off-block and trace conditions.
+The derivative conditions hold since $T_i=2g_i O_i$ commutes with $O_i$
+and $\operatorname{tr}(T_i[A,O_i])=0$.
+
+At fair the strictly positive Gram pair of the preceding section can
+be averaged by the coordinate permutations within the two invariant
+factor spaces. The resulting matrices are still strictly positive by
+invertible congruence and give the prescribed pair without requiring
+averaging at nearby weights. Fix a maximal nonsingular minor of
+$\mathcal A_w$ at fair, hold all other Gram variables at their fair
+values and solve the selected rows. Constant rank and compatibility
+give the remaining rows, and the solutions are continuous. Strict
+positivity therefore survives locally. Substitution into the same
+one-copy argument yields $e\le 2t\sum_i w_i a_i$. The signed-cube
+ensemble and flag mixing prove both sharpness and the asserted interval.
+\end{proof}
