@@ -1,0 +1,33 @@
+\section{The information cost of reusing a direction}
+\label{reuse}
+Here the index dimension is three. Write $a$ for mean image entropy, $h=H(X)$ and
+\[
+ b=h-u_3=H(X\mid U_{e_1},U_{e_2},U_{e_3})
+\]
+for deterministic offsets. If the direction space itself is the resource, choose one ordered basis per space, once for all anchors using it. Then $b$ is precisely the uncertainty left in the anchor when the direction space is known. Arbitrary basis changes cost at most $\log_2 168$ bits for injective triples, since $|\mathrm{GL}(3,2)|=168$.
+
+\begin{theorem}[Storage and reuse]\label{reusebound}
+For the specified layout,
+\[
+      a\ge \max\left\{ b,\frac{5h+2b}{13},\frac{19(h+b)}{50}\right\}.
+\]
+Consequently if $k$ anchors admit punctured three-flats in a dictionary of size $M$ using at most $R$ distinct direction spaces, then
+\[
+    M\ge k/R,\qquad M^{13}R^2\ge k^7,\qquad M^{50}R^{19}\ge k^{38}.
+\]
+\end{theorem}
+\begin{proof}
+Conditioning on all offsets in an image leaves entropy $b$. In a uniform basis $(i,j,l)$, the tuple $(U_i,U_j,Y_l)$ has mean entropy $v_3$ and $(U_i,U_j)$ has mean entropy $u_2$. Its last conditional entropy is at least $b$ by conditioning further on $U_l$. Hence $u_2+b\le v_3\le 2v_2-u_1$. The first transfer inequality gives
+\[
+ 3h+v_2-5a+2b\le2v_3\le4v_2-2h+2a .
+\]
+Thus $3v_2\ge5h-7a+2b$ and $v_2\le2a$ proves the middle bound. Substitution in the left inequality gives $3v_3\ge7h-11a+4b$. The second transfer inequality gives $v_3\le13a-4h-5b$. Combining proves the last bound. For the dictionary take uniform anchors and a fixed basis per direction space. Use $h=\log_2 k$, $u_3\le\log_2 R$ and $a\le\log_2 M$.
+\end{proof}
+
+For example, a family with $\log_2 R\le\beta n+o(n)$ and all anchors covered must have logarithmic size per coordinate at least
+\[
+       \max\{1-\beta,(7-2\beta)/13,19(2-\beta)/50\}-o(1).
+\]
+If a construction approaches the lower exponent $5/13$, the direction space of a uniform anchor must have entropy $n-o(n)$. If the upper exponent $3/7$ is attained or improved, at least $(116/133)n-o(n)$ bits of direction entropy are necessary by the last inequality. This is a requirement on the variation in the selected subspaces. An algorithm can generate these choices from the requested index. There is no associated lower bound of this size on auxiliary program bits or private coins.
+
+The unconditioned three-dimensional inequality alone would miss this constraint. In particular, a small collection of heavily reused subspaces is quantitatively excluded as a route to a better storage exponent. This conclusion concerns the punctured-flat architecture. For a general nonlinear seven-probe encoder the reduction to such an architecture has its own projection, translations and exceptional anchors. A count of directions after that reduction need not equal a count of branches in the original controller.

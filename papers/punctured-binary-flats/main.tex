@@ -1,0 +1,68 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{390pt}
+\setlength{\oddsidemargin}{39pt}
+\setlength{\evensidemargin}{39pt}
+\setlength{\textheight}{621pt}
+\setlength{\topmargin}{9pt}
+\setcounter{tocdepth}{1}
+\newcommand{\href}[2]{#2}
+\newcommand{\url}[1]{#1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{12 December 2026}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Alic}{\mathrm A}
+\newcommand{\Bobb}{\mathrm B}
+\newcommand{\cost}{\mathcal L}
+
+\setlength{\textheight}{632pt}
+\title[Entropy bounds for punctured binary flats]{Entropy bounds for punctured binary flats}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Binary affine flats, conditional copies, Shannon entropy, error-correcting data structures}
+\thanks{Research direction by R. B. R{\o}dgaard. Generative AI performed extensive mathematical exploration, proof development, computation, programming, formal verification, literature analysis and drafting. The checks are internal. Independent academic validation is outstanding.}
+\begin{document}
+\begin{abstract}
+We ask how small a subset of $\mathbb F_2^n$ can be if, through each point, it contains an affine $d$-flat except possibly for that point. Let $X$ be a random vector in $\mathbb F_2^n$ and $U_v$ a function of $X$ that is linear in the index $v$. We prove an entropy inequality by sharing a subspace of offsets between two conditionally independent anchors. A two-term recurrence bounds the mean of $H(X+U_v)$ for $v\ne0$. This gives lower exponents $5/13$ for three-flats, $51/131$ for four-flats and a recursion tending to $0.3900289\ldots$ for higher dimensions. For three-flats we obtain a direction-reuse inequality and the lower bound $(21^{2/13}-o(1))2^{5n/13}$ on the dictionary size. The same lower bound holds for arbitrary binary storage of parity queries with seven fixed probes and one static fault. The three-flat exponent equals $3/7$ when two parties holding an image and its displacement can verify the selected representation with $o(n)$ bits of deterministic communication. The unrestricted exponent remains open.
+\end{abstract}
+\maketitle
+
+For $n\ge d$ write $\gamma_n(d)$ for the minimum size of $A\subseteq\mathbb F_2^n$ such that for every $x$ there is a $d$-dimensional linear space $L$ with $x+(L\setminus\{0\})\subseteq A$. Blokhuis and Lev~\cite[Theorems~3 and~5]{h3bl} bound the three-dimensional exponent between $3/8$ and $3/7$. The exponent $5/13$ below increases that lower bound by $1/104$. The exact exponent remains open. We study how the argument depends on dimension. We use Shannon entropy in bits. Our conditional resampling uses the standard copy lemma~\cite[Lemma~2]{dfz}. The simplex-code construction and existence of the fixed-dimension limit are due to Blokhuis and Lev~\cite[Lemma~1 and Theorem~5]{h3bl}.
+
+The relevant quantifiers are important. Here each point chooses its direction space. Kakeya problems prescribe a direction space and permit a choice of translate. Results on punctured lines over growing prime fields, including~\cite[Theorem~1.1]{chao}, concern a different limit from fixed flat dimension over the binary field. We use the all-point definition even for points in the set. We call a set of available images a \emph{dictionary}.
+
+A second motivation comes from the recovery of any parity of a binary input after one static substitution. The general inner-product estimate of Chen, Grigorescu and de Wolf~\cite[Theorems~2 and~14]{cgw} gives an exponent $1/7$ at seven reads when all masks are allowed. Section~\ref{readout} exploits the stronger distance constraint at fixed addresses. It shows why a common set of masks controls the answer even when stored bits are arbitrary functions of the input.
+
+\input{transfer}
+\input{reuse}
+\input{strict}
+\input{stability}
+\input{readout}
+\input{general}
+\input{affine}
+\input{validity}
+\section*{Reproducibility and scope}
+The proved interval for three-flats is $[5/13,3/7]$. Strictness for each nonconstant finite law does not exclude a sequence approaching the lower endpoint. The affine restriction in Proposition~\ref{affinerank} concerns the query-to-mask rule. It need not hold for a linear encoder. A hardware comparison would also have to account for control, update and addressing costs.
+
+The accompanying files provide a partial Lean formalization and exact finite checks. In particular, \texttt{Flats.cube\_list} proves the non-strict three-direction entropy inequality on finite weighted lists under the logarithm assumptions described in the accompanying instructions. It uses the natural-logarithm convention, which gives the same homogeneous comparison after division by $\ln 2$. The conversion to real logarithms, the general recurrence, the finite counting argument, the seven-read reduction, the affine and split validity bounds and the limiting statements remain written proofs. The finite checks include every dictionary in dimension four, with one witness selected per eligible outside point. They test instances of the calculations. They do not certify the general theorems.
+\clearpage
+\begin{thebibliography}{99}
+\input{references}
+\end{thebibliography}
+\end{document}

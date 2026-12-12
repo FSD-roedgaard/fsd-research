@@ -1,0 +1,65 @@
+\section{Seven fixed reads and one static substitution}
+\label{readout}
+The reader knows the query and may compute any function of its seven replies. The record is shared by all queries. The next lemma identifies a local support on which the geometry of the answers is forced.
+
+\subsection{From separation to a rigid support}
+Let a finite input set carry a probability law. A query asks for a balanced sign $f$ and chooses up to seven fixed binary cells of a deterministic common record. At most one physical cell may be replaced. Remove repeated addresses, since a repeated read of a static location can be answered from the first reply. Pad short lists with constant positions. Opposite labels have addressed distance at least three, since otherwise a received word within one substitution of both would be ambiguous. Conversely this distance suffices. No same-label separation is required.
+
+\begin{lemma}\label{auditrigid}
+Write the addressed signs as $g_i$. Suppose every $\mathbb E[f g_i]$ and $\mathbb E[f g_i g_j]$ for $i<j$ has absolute value at most $\tau=1/128$. After orienting and ordering the columns, the entire labelled support is
+\[
+ \left\{ \left(s,\big(s(-1)^{w\cdot v}\big)_{v\in\mathbb F_2^3\setminus\{0\}}\right)
+       \ \middle|\ s=\pm1,\ w\in\mathbb F_2^3\right\}.
+\]
+This assertion concerns supports only.
+\end{lemma}
+\begin{proof}
+Take independent words $P,N$ from the positive and negative conditional laws. For any sign product $g$ their product means multiply to $(\mathbb E g)^2-(\mathbb E fg)^2$ by balance. Write $\mu_i=\mathbb E g_i$. For $T=P\cdot N$ the possibilities are $1,-1,-3,-5,-7$. Let a pair be bad for $T=-1,-3,-5$. The polynomial $(1-T)(7+T)$ is zero at the two endpoints and at least 12 elsewhere. Expand its expectation by the product identity and discard the nonnegative pair-mean squares on the left to get
+\[
+ 12\Pr(\mathrm{bad})+6\sum_i\mu_i^2
+ \le(6\cdot7+2\cdot21)\tau^2.
+\]
+Thus $\Pr(\mathrm{bad})\le7\tau^2$. Against any fixed sign word the absolute expected inner product of either draw is at most $\sqrt7(\sqrt{14}+\sqrt7)\tau<17\tau$ by Cauchy--Schwarz.
+
+Write $p_x=\Pr(P=x)$, $q_x=\Pr(N=-x)$. Call $x$ good if $p_x>0$ and $\Pr(\mathrm{bad}\mid P=x)\le1/16$. Good positives carry mass at least $1-112\tau^2$. For each good $x$, decompose the expected deficit $1-x\cdot N$ into the antipode of deficit eight and the bad cases of deficits at most six. This gives
+\[
+ q_x\ge (1-17\tau-6/16)/8>3/50.
+\]
+Conditioning the other way gives
+\[
+ (1-17\tau-42\tau^2/q_x)/8\le p_x\le(1+17\tau)/8.
+\]
+In particular $p_x>1/10$. Since $1-112\tau^2>7(1+17\tau)/8$, there are at least eight good positives. For any two good $x,x'$ the pair $(x,-x')$ has probability exceeding $3/500>7\tau^2$. It cannot be bad. For distinct words this forces $x\cdot x'=-1$. Adjoining a leading one makes the words orthogonal in eight dimensions, so there are exactly eight.
+
+Orient by one good word. The other seven good words now have triples of positive positions intersecting pairwise in one position. They account for all 21 pairs without repetition. Choose three noncollinear points $a,b,c$ and label the remaining points on their three pair lines by $a+b,a+c,b+c$. With $a,b,c$ a binary basis the last point is labelled $a+b+c$. Its three lines must join each of $a,b,c$ to the sum of the other two, since all other pairs with that basis point are used. The three pair sums form the last line. The positive triples are therefore precisely the nonzero points of the seven binary planes through zero, giving the displayed words and their antipodes.
+
+The 16 words have minimum distance three. Their radius-one balls are disjoint and exhaust $16\cdot8=128$ words. Any additional word must have the label of its nearest listed neighbor. The single coordinate in which they differ belongs to a line. Flipping that entire line in the neighbor gives a listed word of opposite label, since the indicator of the line on the punctured cube is one plus a linear form. The putative extra word is now at distance two from that opposite word, impossible. This excludes even an arbitrarily small positive mass on an extra word.
+\end{proof}
+
+\subsection{A direct reduction by projection}
+For $n\ge3$ let $N=2^n$, and let $M_7(n)$ be the least number of common physical bits needed for all $N-1$ nonzero binary parity masks, with seven fixed reads per query and one arbitrary static substitution. Cells may be arbitrary functions of the data. A set $A\subseteq\mathbb F_2^n$ is $3$-complete if for every $x$ some three-dimensional linear subspace $L$ satisfies $x+(L\setminus\{0\})\subseteq A$. This includes $x\in A$. Let $\gamma_n(3)$ be the smallest possible size.
+
+A complete set suffices with one stored parity per point. On the seven punctured positions the addressed replies are the values of an affine form with constant term the required parity. Opposite constants give distance three or seven, proving $M_7(n)\le\gamma_n(3)$.
+
+Conversely use the uniform law on $\mathbb F_2^n$. Distinct nonzero parity signs are orthonormal. For each sign cell or pair of cells, the sum of squared correlations of its product against all tasks is at most one by orthogonal projection. Thus at most $16384(m+\binom m2)$ tasks can violate the lemma's correlation condition for a record of length $m$. Padding adds no tests by balance. The remaining tasks have all 16 words, so no constant padding occurs.
+
+Write each cell as a binary truth table $g$. Project by the linear map
+\[
+            g\longmapsto \big(g(e_i)+g(0)\big)_{i=1}^n .
+\]
+This fixes parity masks and annihilates constant shifts. In particular a column and its complement have the same projection. The projected set $A$ has at most $m$ elements. For each retained mask $x$, the seven projected columns are $x+U_v$, linear in $v$ after subtracting $x$, by applying the map to the lemma's pointwise representation. If the direction map has deficient rank then $x\in A$. Count all such anchors as possible holes, along with zero and the discarded tasks. The number of holes is at most
+\[
+              s=1+m+16384\left(m+\binom m2\right).
+\]
+For any fixed positive integer $k$, take $k$ independent random translates of $A$. Their union misses at most $N(s/N)^k$ anchors in expectation, since translating a witnessing flat also translates the covered anchor. Fill each remaining hole using seven points of any flat through it. Thus
+\[
+ \gamma_n(3)\ \le\ km+7s^k/N^{k-1}.
+\]
+For the known upper order partition coordinates into seven nearly equal blocks indexed by $w\ne0$ in $\mathbb F_2^3$. For each $v\ne0$ include the full coordinate subspace supported on the three blocks with $w\cdot v=0$. The seven projections of each $x$ have block multipliers $1+w\cdot v$. If the direction map loses rank, the anchor is in the dictionary. Adding a fixed three-space to the dictionary by set addition handles these cases as well. Thus $\gamma_n(3)\le56\cdot2^{3\lceil n/7\rceil}$. For optimal $m=O(N^{3/7})$, taking $k=4$ costs $4m+O(m^8/N^3)=O(m)$. Thus $M_7(n)=\Theta(\gamma_n(3))$. If $m=o(N^{3/7})$ the upper comparison becomes $(4+o(1))m$.
+
+For two complete sets use the same direction parameter in both blocks and concatenate the injective direction maps. The product is complete. Thus $\log_2\gamma_n(3)$ is subadditive for lengths at least three. For fixed $b\ge3$ take as many blocks of length $b$ as possible while leaving a remainder of length between three and $b+2$. Bounding the remainder by its ambient space gives
+\[
+ \lim_{n\to\infty}\frac{\log_2 M_7(n)}{n}
+ =\lim_{n\to\infty}\frac{\log_2\gamma_n(3)}{n}
+ =\inf_{b\ge3}\frac{\log_2\gamma_b(3)}{b}=\kappa_3 .
+\]

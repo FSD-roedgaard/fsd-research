@@ -1,0 +1,87 @@
+\section{An exact boundary with a split validity test}
+\label{validity}
+Let $X$ have finite support $S$ in a binary vector space $V$. All logarithms in this section are binary. For $v\in\mathbb F_2^d$ let $U_v$ be a function of $X$, linear in $v$ pointwise, and put $Y_v=X+U_v$. We use $h=H(X)$ and $a$ for the mean of $H(Y_v)$ over nonzero indices. No injectivity of the directions is required.
+
+Consider two parties, one holding a possible image $y$, the other a possible displacement $z$. They know the index $v$ and the selected layout. The task is to decide whether this is the selected pair at the anchor $y+z$. For rows and columns indexed by $V$ set
+\[
+ S_v(y,z)={\bf 1}\{y+z\in S,\ Y_v(y+z)=y\},
+ \qquad P_v(y,z)=\Pr(Y_v=y,U_v=z).
+\]
+Here $Y_v(x)$ means evaluation at the anchor $x$. Zero rows and columns can be removed. Unlike the full incidence matrix of all possible flats, each matrix refers to a fixed selection. Define
+\[
+ R_0=\mathbb E_{v\ne0}\log_2\operatorname{rank}_{\mathbb R} S_v,
+ \quad R_1=\mathbb E_{v\ne0}\log_2\operatorname{rank}_{\mathbb R}\sqrt{P_v},
+ \qquad R=\max(R_0,R_1),
+\]
+with entrywise square root. For uniform $X$ these numbers coincide. In that case $R$ is at most the mean deterministic communication cost of the tests, using protocols with a common decision at the leaf. Indeed the accepting leaves partition the ones into disjoint rectangles, each of rank one, and a protocol of worst-case cost $c_v$ bits has at most $2^{c_v}$ leaves. This protocol model allows unbounded local computation and a public description.
+
+\begin{theorem}[Rank cost of escaping the block exponent]\label{rankthm}
+For every fixed $d\ge2$ let
+\[
+ \beta_d=\frac{2^d-1}{2^{d-1}-1},\qquad
+ \lambda_2=0,\qquad
+ \lambda_d=2+4\lambda_{d-1}/\beta_{d-1}\quad (d\ge3).
+\]
+Then
+\[
+                         h\le\beta_d a+\lambda_d R.
+\]
+In particular $3h\le 7a+6R$ at $d=3$. For uniform anchors in $\mathbb F_2^n$ with all images in a common dictionary of size $M$, the optimal limiting exponent under $R=o(n)$ is $(2^{d-1}-1)/(2^d-1)$, even if genuine flats are required. The same holds under an $o(n)$ mean deterministic communication limit for these tests. At three directions, achieving $\log_2 M\le(3/7-\eta)n$ forces $R\ge 7\eta n/6$, hence at least that many bits of communication on average over indices in the worst case over inputs.
+\end{theorem}
+
+\begin{proof}
+We use a standard information bound. It also follows from Lee, Wei and de Wolf~\cite[Fact~6]{psd}, since a real rank factorization of the entrywise square root gives a positive semidefinite factorization of the original matrix by taking outer products. Here is a direct derivation. Let $P$ be any joint probability matrix with marginals $p,q$, omitting zero marginals. Its mutual information is at most $\log_2 \operatorname{rank}_{\mathbb R}\sqrt{P}$. To see this, put $F_{ij}=\sqrt{P_{ij}}$ and $G_{ij}=\sqrt{p_iq_j}$. Jensen's inequality for the logarithm under $P$ gives
+\[
+ \tfrac12 I\le \log_2\sum_{i,j} \frac{P_{ij}^{3/2}}{\sqrt{p_iq_j}}.
+\]
+The sum is the matrix inner product of $F$ with $B_{ij}=P_{ij}/G_{ij}$. The operator norm of $B$ is at most one by applying Cauchy--Schwarz to $u_i/\sqrt{p_i},w_j/\sqrt{q_j}$ under $P$. A singular value decomposition of $F$ therefore bounds the sum by the sum of its singular values. This is at most $\sqrt{\operatorname{rank}F}$ since the squared singular values sum to one.
+
+Write $u$ for the mean of $H(U_j)$ and $q$ for the mean of $H(Y_i,Y_j)$ over ordered distinct nonzero $i,j$. Fix $k=i+j$. For $c$ in the support of $Y_k$ the conditional probability matrix for $(Y_i,Y_j)$ given $Y_k=c$ has entrywise square root
+\[
+ \frac{\sqrt{P_i(s,t+c)}\, S_j(t,s+c)}
+      {\sqrt{\Pr(Y_k=c)}}\qquad \text{at } (s,t).
+\]
+In fact both tests must refer to the same anchor $x=s+t+c$. If they pass, $Y_i(x)=s$ and $Y_j(x)=t$ force $Y_k(x)=x+s+t=c$ by linearity in the index. Conversely a contributing anchor is unique and passes both tests. This is where deterministic selection and the binary index law enter.
+
+Entrywise multiplication of two matrices has rank at most the product of their ranks by expanding rank-one terms. Column permutations and transposition preserve rank. Thus
+\[
+ C:=\mathbb E_{i,j} I(Y_i;Y_j\mid Y_{i+j})=2q-a-h
+ \ \le\ R_0+R_1\ \le\ 2R .
+\]
+The identity uses that the three outputs sum to $X$ and are determined by it. Also
+$D:=\mathbb E_j I(Y_j;U_j)=a+u-h\ge0$.
+
+Fix $j\ne0$ and condition on $U_j=z$ at a positive-probability value. Restrict the indices to any complementary $(d-1)$-space. For each nonzero index $i$ in this complement the conditional support matrix at $(s,t)$ equals
+\[
+                 S_i(s,t)\, S_{i+j}(s+z,t+z).
+\]
+Both tests refer to $s+t$. Their simultaneous validity says exactly that the first pair is selected and $U_j=z$. Replacing the first factor by $\sqrt{P_i(s,t)}$ and dividing by $\sqrt{\Pr(U_j=z)}$ yields the conditional square-root matrix. One can also interchange the roles of the two factors, placing the mass on the second. Thus the conditional log support rank is at most the sum of the two original log support ranks. The conditional log square-root rank is at most the average of the two corresponding mixed sums.
+
+For fixed $j$, each nonzero coset modulo $j$ contributes the same bounds regardless of representative. Average over $j$ and the conditioning value. For uniform anchors the conditional laws are uniform on their fibers and the conditional mean rank cost is at most $2R$. For general laws, to handle the maximum in the definition of $R$, use the following slightly more precise induction. At depth $d$ replace $\lambda_d R$ by $b_d R_0+c_d R_1$, with $b_2=c_2=0$ and
+\[
+ b_d=1+\frac{2(2b_{d-1}+c_{d-1})}{\beta_{d-1}},
+ \qquad c_d=1+\frac{2c_{d-1}}{\beta_{d-1}}.
+\]
+The averaged conditional costs for the two parts are bounded separately by $2R_0$ and $R_0+R_1$.
+
+For $d=2$ the three outputs sum to the anchor, proving the base. For $d\ge3$ write $\beta=\beta_{d-1}$. The averaged conditional anchor entropy is $h-u$. The averaged conditional image entropy is $q-u$, since $(U_j,Y_i)$ is equivalent to $(Y_i,Y_{i+j})$. The induction hypothesis therefore gives
+\[
+ h-u\le\beta(q-u)+2b_{d-1}R_0+c_{d-1}(R_0+R_1).
+\]
+Using $\beta_d=3-2/\beta$, the exact identity
+\[
+ h-\beta_da=\frac{2}{\beta}\big(h-u-\beta(q-u)\big)
+                    +C-2(1-1/\beta)D
+\]
+completes this induction. The two coefficients sum to $\lambda_d$.
+
+For sharpness first split the coordinates into $2^d-1$ balanced blocks labelled by $w\ne0$. Let $Y_v$ retain the blocks with $v\cdot w=0$ and let $U_v$ retain the other blocks. Then the validity relation is a Cartesian product, and the index count gives the claimed upper exponent. One party can send a membership bit to the other, who returns the decision. For genuine flats, choose a fixed linear shift $v\mapsto z_v$ and add $z_v$ to both $Y_v$ and $U_v$. Under a uniformly random linear shift, for each $v\ne0$ the probability that some shifted $U_v$ vanishes is at most $2^{-(2^{d-1}-1)\lfloor n/(2^d-1)\rfloor}$. A union bound suffices for all large $n$ at fixed $d$. This keeps both the cardinalities and the Cartesian-product property. Taking the union of the image sets costs at most a factor $2^d-1$. The lower bound follows from $a\le\log_2 M$.
+\end{proof}
+
+At $d=3$ the quantity $C$ has a useful interpretation without reference to rank. Put $\Delta=3q-h-2u\ge0$, the slack in conditional recovery after one offset. Then
+\[
+                  3h-7a=3C-4D-2\Delta .
+\]
+An improvement over the balanced blocks requires correlations that appear upon conditioning on a third image, in excess of these two penalties. Near $a=5h/13$, the deficit inequality of Lemma~\ref{lem:strictdeficit} forces $D=o(h)$ and $2a-q=o(h)$. Consequently $C=2h/13+o(h)$ and $R\ge h/13-o(h)$. In the uniform dictionary problem, the mutual information of a selected image and its displacement can thus be sublinear even when the exact validity test requires linear communication. This statement is a necessary condition at a hypothetical endpoint. There is no assertion that the endpoint is achievable.
+
+The theorem concerns communication with the specified division of the data. A controller holding the entire anchor can compute the selected pair without simulating this protocol. The rank argument gives no lower bound on the online cost of such a controller. Similarly, small randomized communication error or many overlapping accepting rectangles need not control real rank in the same fashion as a deterministic partition.

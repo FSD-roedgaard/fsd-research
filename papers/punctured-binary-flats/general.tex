@@ -1,0 +1,35 @@
+\section{From image entropy to geometric and computational capacity}
+\label{capacityh}
+For a prime power $q$ and fixed positive $d$, write $\gamma_{n,q}(d)$ for the smallest size of a subset of $\mathbb F_q^n$ supplying all but the anchor of some affine $d$-flat at every anchor. Write $\gamma_n(d)=\gamma_{n,2}(d)$. The product construction uses the same index in both blocks and remains injective. Thus $\kappa_{d,q}=\lim_n n^{-1}\log_q\gamma_{n,q}(d)$ exists by subadditivity with a bounded remainder of length between $d$ and twice $d$. Write $\kappa_d=\kappa_{d,2}$.
+
+\begin{proposition}[Capacity for an anchored flat]\label{qcapacity}
+In finite vector spaces of arbitrary dimension over $\mathbb F_q$,
+\[
+ \kappa_{d,q}=
+ \inf_{H(X)>0}
+ \frac{\sum_{v\ne0}H(X+\sum_i v_i U_i)}{(q^d-1)H(X)}.
+\]
+There is no restriction on the joint law. One can take each $U_i$ to be a deterministic function of the anchor. For every specified set of $k$ distinct anchors with witnesses in a common $m$-element dictionary, including witnesses with deficient rank, $m\ge k^{\kappa_{d,q}}$.
+\end{proposition}
+\begin{proof}
+Choosing uniform anchors and one witnessing basis per anchor proves that the right side is at most the left. To go the other way take a finite law. The earlier change of indices construction over $\mathbb F_q$ makes all the individual nonzero image entropy ratios equal to their mean. Replace the probabilities of the resulting tuples by rational ones on the same support, with arbitrarily small changes in those ratios. Let $h>0$ be the anchor entropy and $a$ the maximum image entropy after this operation.
+
+For a multiple $s$ of the denominator, concatenate all possible sequences of tuples with exactly these frequencies. There are $N=2^{sh+O(\log s)}$ distinct anchor sequences by the multinomial formula. Each ordering of the anchor multiset extends by assigning the required joint counts within each anchor. For each fixed nonzero index there are at most $2^{sa+O(\log s)}$ possible image sequences. Each sequence has the required linear dependence on the index.
+
+Map this entire vector space into $\mathbb F_q^n$ by one uniform linear map with $q^n\le N$. The expected number of ordered anchor collisions including identical pairs is $N+N(N-1)/q^n$. Some map leaves at least $q^n/2$ distinct anchors by Cauchy--Schwarz. The projected dictionary has size at most $(q^d-1)2^{sa+O(\log s)}$. Taking $\lceil n\log_2 q\rceil+1$ independent uniform translates and translating the corresponding witnesses gives expected uncovered count below one. Thus full coverage is possible. If any witnessing map has deficient rank then its anchor already lies in the union, because some nonzero index has zero displacement. Add a fixed $d$-space to the union by set addition. This costs a factor at most $q^d$ and provides a whole flat at every such anchor, preserving all other witnesses.
+
+Take $n=\lfloor\log_q N\rfloor$ and pass to the limit along these lengths. The exponent is at most $a/h$. Now remove the rational approximation. The first direction of the proof used only deterministic choices. The last claim follows by sampling the $k$ anchors uniformly.
+\end{proof}
+
+For $q>2$, two distinct nonzero scalar multiples of the same index give two equations for $X$ and a single offset. Averaging the pair bound gives $\kappa_{d,q}\ge1/2$. This simple argument is absent over the binary field. For $q=3,d=1$ it meets the upper exponent $1/2$ from the two balanced projection blocks: choose complementary coordinate subspaces, form the two scalar evaluations by taking the corresponding projections of $-X$, and use the repair by set addition for deficient rank. For a general field Proposition~\ref{affinerank} gives upper exponent $((q-1)q^{d-1}-1)/(q^d-1)$. The binary recurrence is not being asserted optimal or automatically valid with the same coefficients in other characteristics.
+
+\subsection{What an encoder must actually supply}
+A complete set gives a binary memory for every nonzero linear query by storing the parities at its masks. For a flat the $2^d-1$ addressed evaluations are a punctured affine function. Opposite constant terms have distance at least $2^{d-1}-1$, since a nonconstant binary affine function is one on half its domain. Thus $2^{d-2}-1$ static substitutions are correctable for $d\ge2$. This construction uses distinct physical masks. Degenerate layouts instead need separate physical copies or the geometric repair. An upper bound on the storage exponent does not bound the cost of finding a witness, routing the probes, or updating the record.
+
+Conversely, suppose the selected sign cells for each of $k$ distinct sign tasks, up to orientations, actually have the punctured affine form in their truth tables. Store both orientations of every available column in a mathematical dictionary of size at most $2m$, counting $m$ physical cells. Treat a sign function on the input support as a binary vector by writing its negative positions as ones. The tasks are distinct anchors. Proposition~\ref{qcapacity} gives $2m\ge k^{\kappa_d}$. This is a restriction on the form of the local response. For a family of $K$ balanced orthonormal tasks the seven-read lemma justifies it for all but $O(m^2)$ tasks at $d=3$ with one fault, which is useful when $m^2=o(K)$. Higher-dimensional arbitrary nonlinear decoders are not assumed to satisfy it.
+
+In fact the direct projection of Section~\ref{readout} gives a useful finite sharpening. With $N=2^n$, take a minimum memory of length $m=O(N^{3/7})$. Its projected dictionary has at most $m$ elements and supplies genuine witnesses for at least $N-O(m^2)=N-o(N)$ external anchors. The marked-triple estimate of Theorem~\ref{thm:strictdictionary} therefore gives
+\[
+               M_7(n)\ge (21^{2/13}-o(1))2^{5n/13}.
+\]
+This finite-factor lower bound transfers without dividing by a thickening or translation constant. It remains compatible with any larger limiting exponent.

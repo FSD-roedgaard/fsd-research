@@ -1,0 +1,32 @@
+\subsection{A quantitative obstruction without a common dictionary}
+For a nonconstant finite anchor law let $L=\log_2(1/\min_{x:\,p_x>0}p_x)$ with $p_x=\Pr(X=x)$. Define
+\[
+ \delta=13a-5h,\qquad v=\frac{2h}{13(2L+1/\ln 2)} .
+\]
+Then
+\[
+ \delta\ \ge\ \frac{(\sqrt{1+4v}-1)^2}{\ln 2}.
+\]
+For uniform anchors on at least two points this bounds the unnormalized deficit away from zero even as the dimension increases. Dividing by $h$ loses that uniform improvement.
+
+\begin{proof}
+It suffices by concavity to use deterministic directions. For a line $\ell=\{i,j,k\}$ let $P$ be the joint law of its three images and $Q$ the product of their marginals. Write $V_\ell$ for their total variation distance, defined by the sum of positive probability differences. The map from a triple to its $i$th entry and the sum of its other two entries pushes $P,Q$ to $P_i,Q_i$. If $D_{\rm KL}$ is relative entropy in bits, then
+\[
+ D_{\rm KL}(P_i\|Q_i)\le d_i
+ := I(Y_i;U_i)+I(Y_j;Y_k).
+\]
+Indeed the relative entropy splits into the first mutual information and the divergence of the actual sum law from the sum of independent marginals. The latter is bounded by the second mutual information by the log-sum inequality.
+
+Call $E_i$ the event that the triple sum belongs to the anchor support and the $i$th entry is the image of that sum at index $i$. This event depends only on the projected pair. It has $P$-probability one, so $Q(E_i^c)\le 1-2^{-d_i}\le (\ln 2)d_i$. Also $\|P_i-Q_i\|_{\rm TV}\le\sqrt{(\ln 2)d_i/2}$. For this last estimate, apply the log-sum inequality to the positive-difference event and its complement. The binary relative entropy as a function of its first parameter has second derivative at least $4/\ln 2$ and vanishes with zero derivative at the reference parameter. Degenerate reference laws follow directly.
+
+Any two successful coordinates force the whole triple to equal the prescribed triple of its sum. Let $G$ denote this set of correct triples. Each projection is injective on $G$, since the anchor is the sum of its two projected entries. Therefore
+\[
+ V_\ell\le\|P_i-Q_i\|_{\rm TV}+Q(E_i\setminus G).
+\]
+In fact, when projecting the positive-difference subset of $G$, the only extra $Q$-mass that could be counted comes from $E_i\setminus G$. Outside $G$ at most one coordinate can succeed, so $\sum_i Q(E_i\setminus G)\le \tfrac12\sum_i Q(E_i^c)$ on this line. Average over lines and distinguished entries. Since the mean $d_i$ is $D+J\le\delta/2$ by Lemma~\ref{lem:strictdeficit}, concavity gives
+\[
+ \mathbb E_\ell V_\ell\le\sqrt{(\ln 2)\delta/4}+(\ln 2)\delta/4 .
+\]
+
+Conversely a correct triple with probability $p_x$ under $P$ has probability at least $p_x^3$ under $Q$. Thus $P/Q\le2^{2L}$. On atoms where $P>Q$, use $t\log_2 t\le(t-1)(\log_2 t+1/\ln 2)$ for $t=P/Q$. Discarding the negative terms gives $D_{\rm KL}(P\|Q)\le(2L+1/\ln 2)V_\ell$. This divergence is the sum of the three marginal entropies minus $h$. Its average is $3a-h\ge2h/13$, so $\mathbb E_\ell V_\ell\ge v$. Solving the resulting quadratic proves the claim.
+\end{proof}

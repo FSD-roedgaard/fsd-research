@@ -1,0 +1,53 @@
+\section{Quantitative consequences at three dimensions}
+\label{sec:strict}
+Let $X$ have a finite law on a binary vector space. Use binary three-dimensional direction indices, write $Y_i=X+U_i$, and let $h=H(X)$ in bits. Initially the directions are functions of the anchor. Write $a,u$ for the respective averages of $H(Y_i),H(U_i)$ over $i\ne0$. Write $q,f$ for the averages of $H(Y_j,Y_k),H(U_j,U_k)$ over distinct nonzero $j,k$. Each such pair belongs to a unique line $\{i,j,k\}$ with $i=j+k$. Use $b=H(X\mid U_{e_1},U_{e_2},U_{e_3})$ as above. Set
+\[
+ D=a+u-h,\qquad J=2a-q .
+\]
+These are respectively the mean mutual information $I(Y_i;U_i)$ and the mean mutual information $I(Y_j;Y_k)$. For the first identity use that $Y_i,U_i$ are functions of $X$ and their sum is $X$.
+
+\begin{lemma}[Deficit accounting]\label{lem:strictdeficit}
+The conditional-copy argument gives
+\[
+ 2D+3J+2b\le 13a-5h,\qquad
+ 2(q-u)\ge 3h-7a+2b .
+\]
+\end{lemma}
+\begin{proof}
+Before disposing of any slack, the crossed-pair bound averaged over the ordered distinct directions gives $3h+q-2f\le5a$. Indeed $H(U_i,Y_j)=H(Y_j,Y_{i+j})$. For a uniformly chosen $i,j$ and a uniform $d$ outside their span, the two variables $(U_i,Y_d)$ and $(U_i,Y_{d+j})$ have $U_i$ in common and together determine $(U_i,U_j)$. The entropy of their union is at least $f+b$ on average, since it includes $Y_d$, retaining conditional entropy at least $b$ given the offsets. Thus $f+b\le2q-u$. We obtain $3h+2u-3q+2b\le5a$. Rearrangement proves the first claim. The second follows from $2(q-u)\ge 3h-5a-q+2b$ and $q\le 2a$.
+\end{proof}
+
+\paragraph{What strictness buys.}
+At every fixed ambient dimension $n$ the infimum of $a/h$ is strictly greater than $5/13$. Indeed it suffices to consider deterministic choices and there are finitely many such choices. A convergent sequence of anchor laws with a positive-entropy limit is covered by continuity. Near a point mass at $x_0$ write $\epsilon=\Pr(X\ne x_0)$ and $p_i=\Pr(Y_i\ne Y_i(x_0))$. Every different anchor changes at least three of its seven images, since the equation $U_i(x)+U_i(x_0)=x+x_0$ has at most four solutions in $i$. Hence $\sum_i p_i\ge 3\epsilon$ and $p_i\le\epsilon$. For the binary entropy function $h_2$,
+\[
+ \sum_i H(Y_i)\ge\sum_i h_2(p_i)\ge 3\epsilon\log_2(1/\epsilon),
+ \qquad h\le h_2(\epsilon)+n\epsilon .
+\]
+The limiting lower ratio is therefore at least $3/7$. This compactness argument is dimension dependent. The normalized independence defects tending to zero in growing dimension do not imply that the variables converge in distribution to independent variables.
+
+\subsection{A count using every possible position in a triple}
+\begin{theorem}[Finite dictionary bound]\label{thm:strictdictionary}
+Let $A$ have size $M$ and let $k$ distinct anchors \emph{outside} $A$ have all seven punctured images in $A$. Choose one witness per anchor. With $b$ as above for the uniform law on these anchors,
+\[
+  21 k^{5/2}2^b\le M^{7/2}\big(M(M-1)(M-2)+84k\big).
+\]
+Consequently $\gamma_n(3)\ge(21^{2/13}-o(1))2^{5n/13}$.
+\end{theorem}
+\begin{proof}
+Suppose $k>0$. Fix a witness at each anchor, and take $X$ uniform on those anchors. Its direction map in the index is injective at each anchor, since a nonzero kernel element would put the anchor in $A$. Write $r(z)$ for the number of ordered pairs of members of $A$ with sum $z$. For $i=j+k'$ on any line, conditional on $U_i$ the pair $(Y_j,Y_{k'})$ has at most $r(U_i)$ possibilities. Thus
+\[
+ \mathbb E \log_2 r(U_i)\ge H(Y_j,Y_{k'})-H(U_i).
+\]
+Averaging over lines with a distinguished point and using the mean inequality for logarithms yields
+\[
+ \sum_x\sum_{i\ne0}r(U_i(x))\ge7k\,2^{q-u}.
+\]
+
+Count ordered triples from $A$ summing to a designated anchor $x$, marking one position whose value belongs to that anchor's seven images. The total number of marked triples is exactly three times the preceding sum, by fixing the marked entry and counting the other two. No triple has two equal entries, since the third would then equal $x$. If two entries are images, the third must be the image with their sum of indices. For each anchor precisely $7\cdot6=42$ ordered triples have all three entries in its seven images. Every other triple has at most one possible mark. Since the triple itself determines its sum,
+\[
+  21k\,2^{q-u}\le M(M-1)(M-2)+84k .
+\]
+Apply Lemma~\ref{lem:strictdeficit} with $h=\log_2 k$ and $a\le\log_2 M$. For a minimum complete set $M=o(2^n)$ by the block construction, so $k=2^n-M\sim2^n$. The earlier bound $M\ge k^{5/13}$ gives $k/M^3=o(1)$ as required.
+\end{proof}
+
+Choosing a common ordered basis within each space gives $2^b=\prod_L k_L^{k_L/k}$ over occupied spaces, with $k_L$ the number of the selected anchors assigned to space $L$. This is the geometric mean multiplicity experienced by a uniform anchor. With unrestricted multiplicities the guaranteed improvement in this count is a multiplicative constant. It does not by itself change the limiting exponent. The exclusion of anchors inside the dictionary is essential to the marked-triple proof.
