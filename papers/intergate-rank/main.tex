@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\setlength{\textwidth}{405pt}\setlength{\oddsidemargin}{32pt}
+\setlength{\evensidemargin}{32pt}\setlength{\textheight}{636pt}\setlength{\topmargin}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\mathrm{MC}}
+\title[Intergate rank and Walsh norm]{Intergate rank, Walsh norm, and multiplicative complexity}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\keywords{Multiplicative complexity, Boolean functions, Walsh transform, bent functions}
+\thanks{Rico Brinch R{\o}dgaard directed the research programme and set
+its questions and verification requirements. OpenAI ChatGPT and Codex
+were used extensively for the mathematical derivations, proofs, programs,
+internal verification, literature analysis and manuscript preparation.
+Independent specialist review remains outstanding.}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+Let $A(f)$ denote the sum of the absolute normalized Walsh coefficients
+of the sign of a Boolean function $f$. We prove that any circuit with
+$k$ binary AND gates and free affine operations satisfies
+$A(f)\le 2^k(17/24)^{r/2}$, where $r$ is the rank of the matrix
+of dependencies between gates. Since $\deg f\le r+2$, a bent function
+of $2n$ variables and degree $d\ge 2$ requires at least
+$n+\lceil\frac12\log_2(24/17)\,(d-2)\rceil$ AND gates. We also
+bound the fraction of high-rank circuits in optimal storage schemes
+for delayed parities.
+\end{abstract}
+\maketitle
+\section{The full coefficient matrix}
+The multiplicative complexity $\MC(f)$ of a Boolean function is the
+least number of binary AND gates needed to compute it with free affine
+operations and unrestricted reuse of wires. Two familiar lower bounds
+capture different properties. A degree-$d$ function requires at least
+$d-1$ gates \cite{schnorr}. A circuit with $k$ gates, up to a final
+affine offset, depends on at most $2k$ linear forms in its inputs
+\cite[Lemma~1]{bfp}. This gives bounds via nonlinearity
+\cite[Corollary~1]{bfp} or dimension \cite[Theorem~2]{ctp}.
+We ask how dependencies among AND gates affect the first absolute
+moment of the Walsh spectrum. In particular, the degree and spectral
+costs can contribute additively to the lower bound.
+
+Let the input $x$ range over $\F^N$. Normalize a program with $k$ binary ANDs by collecting affine coefficients over $\F$, so that each gate satisfies
+\[
+ g_i=\prod_{a=1}^2\left(L_{ia}(x)+\sum_{j<i}M_{ia,j}g_j\right).
+\]
+The $L_{ia}$ are affine and the output is $f=L+\sum_j d_jg_j$. In the $2k$ by $k$ matrix $M$, entries with $j\ge i$ are zero. Extracting the matrix requires only forward propagation of affine coefficient vectors up to each new formal gate variable. Let $r$ be its binary rank. It depends on the given program. With uniform $x$ and $u$ ranging over $\F^N$, define
+\[
+ A(f)=\sum_u\left|\E_x(-1)^{f(x)+u\cdot x}\right|,
+ \qquad \gamma=\tfrac12\log_2(24/17)=0.2487498297\ldots .
+\]
+
+\begin{theorem}\label{main}
+Every such circuit satisfies
+\[
+ \deg f\le r+2,\qquad A(f)\le 2^k(17/24)^{r/2}.
+\]
+The degree is the degree of the square-free polynomial over $\F$. The result permits shared wires, affine dependencies, and redundant gates.
+\end{theorem}
+
+\begin{proof}
+Scan the rows in increasing gate order, choosing each row independent of those already chosen. Its evaluated value $h$ is a linear combination of earlier $g_j$. Each such $g_j$ with nonzero coefficient precedes the current gate, so its two rows belong to the span already chosen. It is a product of affine forms of the input and of previously chosen row values. Thus each of the $r$ successive $h$'s is a quadratic polynomial in the inputs and earlier $h$'s. The output is quadratic in the enlarged list. Substitute the $h$'s in reverse order and multilinearize after each step. Each substitution increases degree by at most one.
+
+To bound $A(f)$ expand the sign of each active AND in reverse order using
+\[
+ (-1)^{ab}=\tfrac12(1+(-1)^a+(-1)^b-(-1)^{a+b}).
+\]
+The initial affine offset merely shifts Walsh frequencies and changes their signs. Use independent fair pairs $U_i=(U_{i1},U_{i2})$ to sample the four formal terms. The random coefficient of $g_j$ immediately before its elimination is
+\[
+ \lambda_j=d_j+\sum_{i>j}\lambda_i\sum_{a=1}^2 U_{ia}M_{ia,j}.
+\]
+Here all operations in the recurrence are in $\F$. Interpret $\lambda_j$ as zero or one and write $I_j=1-\lambda_j$ as an ordinary indicator and $T=\sum_j I_j$. A step with $\lambda_j=0$ leaves its phase alone. A step with $\lambda_j=1$ multiplies total absolute branch mass by two. On each active step, each term has absolute coefficient $1/2$ and sampling probability $1/4$. On an inactive step all four coin outcomes give the original phase. Thus the uncollected absolute mass is exactly $\E 2^{k-T}$. Collecting equal affine phases cannot increase this quantity.
+
+Condition only on the values of the later coefficients $\lambda_i$, $i>j$. On any positive-probability history these impose an affine system on the fair coins. Indeed, after fixing the values, each later equation displayed above is linear in the coins, and the triangular recurrence makes those equations sufficient. Conditional coins are uniform on that affine solution space. Set $P_j=1$ if column $j$ restricted to active source rows is independent of the later columns on those rows. Only the activation decisions at indices $i>j$ matter because all other rows are zero in these columns. The earlier constraints on the coins have as their coefficient vectors precisely the later columns restricted to the active rows. If $P_j=1$, translation by a vector in their common kernel flips the new linear form and pairs its two fibers. Otherwise that form is constant on the solution space. Hence $\lambda_j$ is conditionally fair in the first case and deterministic in the second.
+
+Fix $r$ independent rows of $M$ in advance. Let $t_i\in\{0,1,2\}$ count those belonging to $g_i$. On each path, the pivots count the rank of the matrix with inactive source rows deleted. Consequently
+\[
+ \sum_i P_i+\sum_i t_i I_i\ge r,\qquad \sum_i t_i=r.
+\]
+For $R=3/4$ this gives the pathwise inequality
+\[
+ 2^{-T}\le R^r\prod_i R^{-P_i}(2R^{t_i})^{-I_i}.
+\]
+The conditional expectation of the factor at step $i$ is at most
+\[
+ q_{t_i}=\frac{1+(2R^{t_i})^{-1}}{2R}.
+\]
+For a pivot this is equality. For a deterministic step the factor is at most $1$, since $2R^2>1$, and every $q_t\ge1$. Successive conditioning bounds the expected product by $\prod_i q_{t_i}$. Here $q_0=1$, $q_1=10/9$, $q_2=34/27$, and $q_1^2\le q_2$. Therefore
+\[
+ \E 2^{-T}\le R^r q_2^{r/2}=(17/24)^{r/2},
+\]
+as asserted.
+\end{proof}
+
+The terminal-row estimate in \cite[Section~3]{c03} gives a factor $(3/4)^s$ for the dependency rank $s$ of the gates feeding no later AND, after pruning unused gates. It can be stronger when $s=r$. For a chain with a single terminal gate, that rank can be one while the full rank is $k-1$. Every directed path of nonzero coefficients in this representation containing $\ell$ ANDs forces $r\ge\ell-1$ by the triangular submatrix obtained from the successive edges. The rank inequality does not assert an optimal universal constant. For example, the program $ab+(c+ab)d$ has $r=1$, $k=2$, $A=3$. Indeed, at $d=0,1$ the functions of the other variables are $ab$ and $c$, with disjoint Walsh supports of absolute sums two and one. The final transform in $d$ preserves their combined absolute sum. This bounds any universal coefficient in place of $\gamma$ by $\log_2(4/3)$.
+
+\section{Degree and spectral flatness}
+Let $\eta(f)=\max_u|\E_x(-1)^{f(x)+u\cdot x}|$. Parseval implies $1\le A(f)\eta(f)$. Minimizing over programs proves
+\begin{corollary}
+For every Boolean function,
+\[
+ \MC(f)\ \ge\ \log_2 A(f)+\gamma(\deg f-2)_+
+ \ \ge\ -\log_2\eta(f)+\gamma(\deg f-2)_+.
+\]
+For a bent function of $2n$ variables, all Walsh magnitudes are $2^{-n}$. At degree $d\ge2$ this yields $n+\lceil\gamma(d-2)\rceil$ after rounding.
+\end{corollary}
+For an explicit application take $n\ge3$,
+\[
+ f(x,y)=x\cdot y+\prod_{i=1}^n x_i.
+\]
+Summation in $y$ in each Walsh coefficient fixes $x$ to a single value, so the absolute coefficient is always $2^{-n}$. The degree is $n$. Thus $\MC(f)\ge n+\lceil\gamma(n-2)\rceil$. Computing $\prod_{i=2}^n x_i$ first and adding it to $y_1$ inside the first product costs $2n-2$ gates in total. This argument leaves a gap. The standard degree and nonlinearity bounds \cite{bfp} alone give this family a lower bound of at most $n$ before refinements. The nonquadratic bent bound in \cite{c03} gives $n+1$. The new lower bound first exceeds that value at $n=7$, giving nine gates against the explicit upper bound of twelve. We do not assert the optimality of this construction.
+
+\section{Concentration at storage capacity}
+Only this application uses the transform estimate of \cite{c06}.
+Here $H_2(a)=-a\log_2 a-(1-a)\log_2(1-a)$ for $0<a<1$.
+
+Take $m$ independent bit pairs with products $P_i=x_i y_i$. One common $b$-bit bank can be any Boolean function of the raw input. For each mask $c$ choose any exact decoder with $k_c$ ANDs and intergate rank $r_c$. Treat its bank wires as independent formal inputs to get a sign $G_c$. The following application assumes the four-sign transform bound proved in the accompanying capacity paper \cite{c06}.
+
+\begin{corollary}\label{rate}
+For $0<z<1$,
+\[
+ \sum_c z^{k_c-\gamma r_c}\le 2^b(1+z)^m.
+\]
+In particular, for any fixed $0<\alpha<1/2$ and encoders achieving $b/m\to1-H_2(\alpha)$ with $k_c\le k=\lfloor\alpha m\rfloor$, every choice of programs within budget has $k-k_c=o(m)$ and $r_c=o(m)$ in probability over uniform masks. Fixed positive fractional deviations have exponentially small probability.
+\end{corollary}
+\begin{proof}
+Write $C(X)$ for the common bank on a uniform raw record $X$,
+$Q_c=\sum_i c_iP_i$ and $T_u(c,a)=\E_X(-1)^{Q_c(X)+a\cdot X+u\cdot C(X)}$.
+Put $p=2-\log_2 z$ and $p'=p/(p-1)$. The transform estimate in
+\cite{c06} gives $\sum_{c,a}|T_u(c,a)|^p\le(1+z)^m$ for each $u$.
+Substituting the stored word in the Walsh expansion and averaging against the target gives
+\begin{equation}\label{graph}
+ 1=\sum_{a,u}\widehat G_c(a,u)T_u(c,a)
+ \le\|\widehat G_c\|_{p'}\left(\sum_{a,u}|T_u(c,a)|^p\right)^{1/p}.
+\end{equation}
+Parseval and interpolation give
+$\|\widehat G_c\|_{p'}\le A(G_c)^{1-2/p}$, where $A(G_c)$ means the absolute Walsh sum of the sign. By \eqref{graph}, each mask contributes at least $A(G_c)^{-(p-2)}\ge z^{k_c-\gamma r_c}$ to the transform sum. Summing proves the result. At $z=\alpha/(1-\alpha)$, write $\lambda=-\log_2 z$. For every $t\ge0$ the exact tail estimate is
+\[
+ \Pr_c[k-k_c+\gamma r_c\ge t]
+ \le 2^{b-m(1-H_2(\alpha))+\lambda(k-\alpha m)-\lambda t}.
+\]
+This follows by dividing by $2^m z^k$ and applying Markov's inequality.
+\end{proof}
+The rank also has an operational interpretation. For a fixed mask a record holder who knows the input and program may transmit the $r_c$ independent row values in the proof. The recipient, already holding the raw input and the bank, can then implement every original AND simultaneously. Such values depend on the query, and their production is additional work for the holder. No physical one-layer circuit with the same storage budget follows from this simulation.
+
+The exponential tail gives a uniform version if extra checksums are permitted. The mean loss is at most $[b-m(1-H_2(\alpha))+\lambda(k-\alpha m)]/\lambda$ by Jensen. For the stronger uniform conclusion choose thresholds $t_m=o(m)$ such that $\lambda t_m$ exceeds this exponent's numerator by at least $\sqrt m$. Then the fraction of exceptional masks is at most $2^{-\sqrt m}$. Choose $s=\lceil 2\sqrt m\rceil$ random translations of the entire mask set. The expected number of masks missed by all independent uniform translates of the good set is at most $2^{m-s\sqrt m}<1$. Store their $s$ fixed product parities. A public choice of translate for each query now uses one parity and a good decoder. One can instead add $O(\log m)$ checksums by iteratively squaring the uncovered fraction through the full span construction in \cite{c06}. Thus a sublinear storage increase supplies small rank for \emph{every} mask. This observation concerns the structure available from any asymptotically optimal bank.
+
+\section{Evidence and limits}
+The Lean file \texttt{Activation.lean} proves the abstract activation-tree estimate, including the exact squared factor $17/24$. To instantiate that tree, the remaining rank obligation at a node is the nonnegative part of $r$ minus already observed pivots and erased designated rows. A pivot reduces it by one and an inactive gate also removes $t_i$. The pathwise rank inequality makes the terminal obligation zero. The identification with actual circuit histories, the degree lemma and the applications are supported by written proofs. The Python control checks every intergate matrix and output coefficient vector through four ANDs, including unused gates. It also compares direct Walsh transforms and algebraic degrees on lifted examples. These finite checks furnish no asymptotic proof.
+
+For comparison, an explicit two-gate example above rules out replacing the squared factor $17/24$ by $1/2$. No general circuit size bound, depth lower bound or threshold for practical performance is asserted. The comparisons concern the specified results. Priority beyond them remains open.
+
+\begin{thebibliography}{9}
+\bibitem{bfp} J. Boyar, M. G. Find and R. Peralta, On various nonlinearity measures for Boolean functions, \emph{Cryptogr. Commun.} \textbf{8} (2016), 313--330. DOI 10.1007/s12095-015-0150-9.
+\bibitem{ctp} \c{C}. \c{C}al{\i}k, M. S\"onmez Turan and R. Peralta, Boolean functions with multiplicative complexity 3 and 4, \emph{Cryptogr. Commun.} \textbf{12} (2020), 935--946. DOI 10.1007/s12095-020-00445-z.
+\bibitem{c03} R. B. R{\o}dgaard, \emph{Rank distance and joint agreement in circuits for bilinear forms}, Foundational Scientific Discovery, release v1.1.0 (2026), \texttt{github.com/FSD-roedgaard/fsd-research}, paper \texttt{bilinear-cache-and-shared-gates}.
+\bibitem{c06} R. B. R{\o}dgaard, \emph{The storage rate for delayed parities of disjoint Boolean products}, companion preprint, Foundational Scientific Discovery (2026).
+\bibitem{schnorr} C.-P. Schnorr, The multiplicative complexity of Boolean functions, \emph{Applied Algebra, Algebraic Algorithms and Error-Correcting Codes}, Lecture Notes in Computer Science \textbf{357} (1989), 45--58.
+\end{thebibliography}
+\end{document}
