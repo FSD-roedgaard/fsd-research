@@ -1,0 +1,2 @@
+N, active, checks 350000 3500 3256 floors 28270 13952 3442 6808 9792
+PASS appended coordinates, dimension 25016 strict log bound 10716

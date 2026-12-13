@@ -1,0 +1,9 @@
+N 70000 ones 700 checks 638 floors 5649 2786
+projection floors 684 1351 1938 variance upper millionths 8531
+dim 5013 log2 dictionary < 2166 gain in 3m - 7log2(size) > -123
+N 280000 ones 2800 checks 2601 floors 22615 11160
+projection floors 2752 5443 7828 variance upper millionths 6238
+dim 20016 log2 dictionary < 8579 gain in 3m - 7log2(size) > -5
+N 350000 ones 3500 checks 3256 floors 28270 13952
+projection floors 3442 6808 9792 variance upper millionths 10990
+dim 25016 log2 dictionary < 10716 gain in 3m - 7log2(size) > 36

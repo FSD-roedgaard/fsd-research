@@ -1,0 +1,3 @@
+PASS common denominator 7000000000000000000000 ones 73811220000000000000 image ones 31636067973519386384
+Exact floors of lower and upper ratio enclosure times 10^17: 42729823688902954 42729823688902954
+PASS rational verification of the final strict bound

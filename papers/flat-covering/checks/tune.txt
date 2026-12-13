@@ -1,0 +1,4 @@
+start (0.01, 1e-08, 1e-06) status 0 estimate 0.4272982368890 params 0.01054446 1.385961e-08 6.790074e-07
+start (0.005, 1e-05, 1e-05) status 0 estimate 0.4272982368890 params 0.01054445 1.385444e-08 6.790145e-07
+start (0.02, 1e-09, 1e-07) status 0 estimate 0.4272982368890 params 0.01054446 1.385977e-08 6.790139e-07
+PASS local numerical reproduction, no optimality claim
