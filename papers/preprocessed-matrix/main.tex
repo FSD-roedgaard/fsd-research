@@ -1,0 +1,499 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\textwidth}{405pt}\setlength{\oddsidemargin}{32pt}\setlength{\evensidemargin}{32pt}
+\setlength{\textheight}{636pt}\setlength{\topmargin}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Preprocessing a matrix]{The exact cost of applying a preprocessed matrix\\to a new vector}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard directed the research and set its objectives and verification standards. OpenAI ChatGPT and Codex provided extensive AI assistance, including development of central mathematical arguments, proofs, code, literature analysis, internal checks and drafting. Independent academic validation and priority remain open.}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+An arbitrary matrix is available for preprocessing. A later vector
+must be multiplied by it using a fixed program, with field-affine operations
+free. Over any field, an $m$ by $n$ matrix with $m,n\ge1$ requires exactly
+$\max\{m,\lceil n(m+1)/2\rceil\}$ online multiplications, even if preprocessing
+and its output length are unrestricted. A single nonlinear layer and $m$
+additional stored scalars suffice. The lower bound counts translations of
+the live input alongside the matrices. It persists for arbitrary fixed
+two-input gates over finite fields. For randomized computation over a
+finite field, a joint Fourier argument gives uniform bounds on word and
+coordinate accuracy and sharp limiting prices. For even widths
+negligible compared with the number of rows we also determine the
+leading redundancy needed at optimal online cost. We specify precisely which
+operations remain independent of the matrix.
+\end{abstract}
+\maketitle
+
+\section{The quantifier that determines the problem}
+
+Let $K$ be a field. Write $A\in K^{m\times n}$ and $y\in K^n$. The
+matrix holder may compute any finite list of functions of $A$ before $y$
+is known. A single program must output $Ay$ for every $A,y$. Raw entries
+remain available. Each operand of each multiplication is an affine
+combination of $y$, raw and preprocessed cells, and earlier gate values.
+The same is true of each output. The coefficients of all affine
+combinations are fixed field constants, independent of $A,y$. An
+$A$-dependent multiplier on a live variable costs a multiplication.
+Depth and fan-out are unrestricted. Preprocessing may be nonalgebraic.
+
+If a different affine program were selected for each matrix at no cost,
+the answer would already be free. This paper studies a fixed circuit fed
+with data-dependent values. Also, we do not grant free arbitrary
+preprocessing of the new vector. Over $\F_2$ the online model counts ANDs
+with arbitrary XOR and constant wires.
+
+\begin{theorem}\label{th:exact}
+For $m,n\ge1$ the minimum number of online multiplications is
+\[
+           K(m,n)=\max\{m,\lceil n(m+1)/2\rceil\}.
+\]
+A single multiplication layer suffices using at most $m$ extra field
+elements of simultaneous storage in addition to $A$. Over a finite field
+the same optimum holds even if each charged gate can implement any fixed
+function of two field elements. Over an infinite field the converse also
+allows fixed polynomial two-input gates.
+\end{theorem}
+
+\section{A dimension that must be reserved for translations}
+Let $k$ be the number of charged gates. Retain the two direct input
+forms of each gate. There are a fixed $2k$ by $n$ matrix $B$, a map
+$d(A)\in K^{2k}$, a fixed output matrix $D$ and a function $G$ such that
+\begin{equation}\label{eq:fact}
+       F(A,y)=u(A)+Dy+G(d(A)+By).
+\end{equation}
+Indeed, starting from a formal list of the $2k$ direct forms, compute
+each gate by adding the prescribed fixed combinations of earlier gate
+values to its two entries, applying the gate, then proceeding to the next.
+Finally apply the fixed output combinations to these values. This defines
+$G$ on the entire list space, regardless of which lists are attained.
+It is polynomial whenever the individual gates are polynomial.
+
+\begin{lemma}\label{lem:cos}
+For exact service, $B$ has rank $n$ and the cosets
+$d(A)+\mathop{\rm im}B$ are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+If $Bv=0$, the output change from $y$ to $y+v$ is always $Dv$.
+It must also equal $Av$ for every matrix, forcing $v=0$. If
+$d(A)+Bs=d(A')+Bt$, evaluate \eqref{eq:fact} at $y+s$ and $y+t$
+respectively. The difference is independent of $y$. Subtracting the same
+identity at $y=0$ gives $Ay=A'y$ for every $y$, so $A=A'$.
+\end{proof}
+
+For a field with $Q$ elements the lemma gives $Q^{mn+n}\le Q^{2k}$.
+The same proof applies to any collection of distinct linear maps on a
+finite vector space, with $n$ replaced in the translation factor by
+the codimension of
+$\{v:(A-A')v=0\text{ for all }A,A'\}$.
+In particular a joint program for several independent matrix tasks pays
+the sum of their unrounded translation bounds, even with joint preparation.
+
+Over an infinite field choose a linear complement $U$ of $\mathop{\rm im}B$
+and write $d(A)=p_A+Bv_A$, $p_A\in U$. For a standard basis vector $e_j$,
+evaluation at $e_j-v_A$ and $-v_A$ yields
+\[
+          Ae_j=De_j+G(p_A+Be_j)-G(p_A).
+\]
+Thus a polynomial map from $K^{2k-n}$ onto $K^{mn}$ exists. This
+requires $2k-n\ge mn$. Indeed, the monomials of degree at most $L$ in
+the $mn$ coordinate polynomials of maximum degree at most $d$ lie in
+a space of dimension at most $\binom{2k-n+dL}{2k-n}$. If $2k-n<mn$,
+comparison with $\binom{mn+L}{mn}$ for large $L$ gives a nonzero polynomial
+relation, impossible on the entire target over an infinite field. This
+proof needs no regularity of the preprocessing map.
+
+Finally the $m$ output rows are independent modulo the free functions
+$u(A)+Dy$. Any nontrivial fixed row combination of $Ay$ has a slope
+depending on $A$. Each charged scalar adds at most one dimension modulo
+the free functions. Hence $k\ge m$, sharp by direct evaluation for $n=1$.
+
+\section{Constructions including the odd case}
+
+We use a basic device. For linear forms $a,b$ in the live coordinates,
+the shifted product $(a+v)(b+u)$ equals $ab+ua+vb+uv$. We may prescribe
+the linear part $ua+vb$ arbitrarily in the span of $a,b$. The offsets
+will be fixed linear functions of $A$. In all constructions we retain
+only a single correction for the sum of constant terms in each final row.
+Consequently each row needs one precomputed quadratic scalar, irrespective
+of the number of gates. Signs in the following formulas are field signs.
+
+For two columns use the shared product $y_1y_2$ and, for each row, the
+shifted product
+\[
+ (y_1+A_{i2})(y_2+A_{i1})-y_1y_2-A_{i1}A_{i2}.
+\]
+This is the classical pairing of Winograd \cite{pair,win}. The cost is
+$m+1$ per column pair. Even widths attain the lower bound.
+For odd width at least three it suffices to solve three columns. A
+single row is direct, so assume $m\ge2$.
+
+\subsection*{A base for two or three rows}
+Write $a_1,a_2,a_3$ for the live inputs. Use one shifted product per
+edge $\{i,j\}$ of a triangle. Omitting constant terms it has the form
+\[
+        B_{ij}=a_i a_j+p_{ij}a_j+p_{ji}a_i,\qquad B_{ji}=B_{ij}.
+\]
+There are six independently selectable directed coefficients. For
+each base row $i$ use one additional shifted product
+\[
+ T_i=a_i(a_j+a_\ell)+r_i a_i+s_i(a_j+a_\ell),
+ \qquad\{i,j,\ell\}=\{1,2,3\}.
+\]
+The expression $T_i-B_{ij}-B_{i\ell}$ has the three coefficients
+$r_i-p_{ji}-p_{\ell i}$, $s_i-p_{ij}$, $s_i-p_{i\ell}$ in order
+$i,j,\ell$. Choose $s_i=0$ and $p_{ij}=-A_{ij}$ on the directed
+edges from each base row. Use zero on unassigned directed edges. Set
+$r_i=A_{ii}+p_{ji}+p_{\ell i}$. Every base row is now correct after
+its constant correction. The costs are five and six respectively.
+
+\subsection*{Two more rows for three gates}
+Three further shifted products on the same edges, minus their respective
+base products, yield arbitrary pair-supported linear forms $D_{ij}$
+up to constants. For requested row vectors $r,s$ choose
+\[
+\begin{split}
+ D_{12}&=s_1a_1+r_2a_2,\\
+ D_{13}&=(r_1-s_1)a_1+r_3a_3,\\
+ D_{23}&=s_2a_2-r_2a_2+s_3a_3 .
+\end{split}
+\]
+The rows are $D_{12}+D_{13}$ and $D_{12}+D_{23}$. Repeat on disjoint
+pairs of additional rows, using a two-row base when $m$ is even and a
+three-row base otherwise. This gives $\lceil3(m+1)/2\rceil$ gates.
+Adding column pairs proves Theorem~\ref{th:exact}. No multiplication
+requires another gate output as an operand.
+
+\section{Accuracy with a hard gate budget}
+Suppose $K=\F_Q$, and draw $A,y$ independently uniformly. A program
+may use private or shared randomness independent of the inputs. Its
+budget $k$ is a bound on each realization. Random tapes are fixed for
+the proof and averaged at the end. Write $P_{\rm all}$ for the probability
+of full output correctness, and $P_{\rm row}$ for the average fraction of
+correct coordinates.
+
+\begin{theorem}\label{th:approx}
+For every $1\le t\le m$, put $E_t=Q^{(2k-(t+1)n)/(2t)}$. Then
+\begin{align}
+ P_{\rm all}&\le Q^{t-1-m}+E_t,\label{eq:all}\\
+ P_{\rm row}&\le Q^{-1}+(1-Q^{-1})[(t-1)/m+E_t].\label{eq:row}
+\end{align}
+When $t=1$, the term $E_1$ in \eqref{eq:all} can be multiplied by
+$1-Q^{-m}$. For one row and $0\le k\le n$ both prices are sharp,
+with success $Q^{-1}+(1-Q^{-1})Q^{k-n}$.
+\end{theorem}
+\begin{proof}
+Use a fixed nontrivial additive character $\chi$ of $\F_Q$ and let
+\[
+ w_A(c)=\left|\E_y\chi(c\cdot(F(A,y)-Ay))\right|.
+\]
+We first show, for any $t$ independent $K$-linear masks,
+\begin{equation}\label{eq:joint}
+ \E_A\prod_{i=1}^t w_A(c_i)\le Q^{k-(t+1)n/2}.
+\end{equation}
+Write $r=\rank B$ in \eqref{eq:fact}. For a coset of $\mathop{\rm im}B$
+choose one representative $p$ and write $d(A)=p+Bv_A$ when in this
+coset. After shifting $y$, each $w_A(c_i)$ is the magnitude of the
+normalized Fourier coefficient at $c_i A$ of
+$y\mapsto\chi(c_i\cdot(Dy+G(p+By)))$. The factor constant in $y$
+has magnitude one. All $c_i A$ are independent uniform frequencies over
+the full matrix sample. For the contribution from one coset to the
+squared product, drop its membership indicator \emph{after} fixing these
+functions. Parseval gives at most $Q^{-nt}$. Thus
+\[
+       \E_A\prod_i w_A(c_i)^2\le Q^{2k-r-nt}.
+\]
+On the other hand, a nonzero coefficient requires $c_i(A-D)$ to belong
+to the row space of $B$, by translation on $\ker B$. A nonzero field
+linear functional there takes every field value, so the character need
+only be nontrivial. The joint probability of these requirements is
+$Q^{-t(n-r)}$ by independence. Cauchy--Schwarz now gives the exponent
+$k-nt+(t-1)r/2\le k-(t+1)n/2$ in \eqref{eq:joint}.
+
+For each $A$ let $p_A$ be its conditional success on all rows.
+Orthogonality gives $\sum_c w_A(c)\ge Q^m p_A$. In successively
+choosing $t$ independent masks, at most $Q^{t-1}$ terms of size at most
+one are excluded at each step. The sum of products over all ordered
+independent tuples is at least $(Q^m p_A-Q^{t-1})_+^t$ by induction.
+Average, apply \eqref{eq:joint} to at most $Q^{mt}$ tuples, and use
+Jensen's inequality to obtain \eqref{eq:all}. At $t=1$ there are exactly
+$Q^m-1$ admissible masks.
+
+For rows use the $m(Q-1)$ masks $\lambda e_i$, $\lambda\ne0$.
+The total weight is at least $m(Qp_A^{\rm row}-1)$ and at most
+$(t-1)(Q-1)$ weight is excluded at each step. The same argument
+gives \eqref{eq:row}. Finally summing the first $k$ products of a single
+row is exact if the other row entries are zero, and otherwise the residual
+is uniform. This gives the asserted one-row equality.
+\end{proof}
+
+\begin{corollary}\label{cor:steps}
+Fix $Q,m$ and let $n\to\infty$. For $0\le j<m$, budgets at least
+$K(j,n)$ (zero when $j=0$) but at most $((j+2)-\delta)n/2$ for fixed
+$\delta>0$ have optimal full success $Q^{j-m}+O(Q^{-\Omega(n)})$.
+The analogous optimal row success is
+$Q^{-1}+(1-Q^{-1})j/m+O(Q^{-\Omega(n)})$.
+For $m,n$ both tending to infinity and $2k/(mn)\to\rho\ge0$,
+the optimal row success tends to
+\[
+               Q^{-1}+(1-Q^{-1})\min\{1,\rho\}.
+\]
+These statements also hold for optimal worst-input success with
+randomized programs.
+\end{corollary}
+\begin{proof}
+Serve $j$ rows exactly and guess the rest independently uniformly, choosing
+the served set uniformly when needed. For the upper bounds take $t=j+1$.
+For growing dimensions and $\rho<1$, take
+$t=\lceil(\rho+\epsilon)m\rceil$ with $0<\epsilon<1-\rho$, and then
+send $\epsilon$ to zero. One can always serve
+$\min\{m,\max(0,\lfloor2k/n\rfloor-1)\}$ rows for $n\ge2$.
+The uniform-input upper bounds apply to any worst-input guarantee.
+The construction gives its stated success on every input.
+\end{proof}
+The theorem leaves the bounded-distance transition windows between
+the displayed plateaux open. It also gives no corresponding guarantee for
+a circuit allowed to change its wiring without charge after reading $A$.
+
+\section{Storage, nonredundant coding and preparation cost}
+
+The preceding converse grants the evaluator arbitrarily many stored
+functions. We now limit the record passed to the online evaluator.
+This is also a one-way communication problem with local multiplication
+cost. There is no return channel and no uncharged access to the matrix.
+
+\begin{theorem}\label{th:space}
+Over $\F_Q$, any exact description for the matrix needs at least $mn$
+field symbols. With exactly $mn$ symbols, even under arbitrary nonlinear
+encoding, the product count satisfies
+\[
+                    2k\ \ge\ mn+n+m-1.
+\]
+Thus when $m,n\ge2$ and $(m+1)n$ is even, at least one redundant
+symbol is necessary to attain Theorem~\ref{th:exact}. This assertion
+uses field multiplications as the charged gates.
+\end{theorem}
+\begin{proof}
+All matrices differ on some vector. Therefore the description is
+injective. At length $mn$ it is a bijection, so the evaluator must work
+on the full space of pairs $(e,y)$ with target $A(e)y$, where $A$ is
+a bijection of words, possibly nonlinear.
+Write the final output as an affine map of $(e,y)$ plus the sum of
+the products with vector coefficients $w_1,\ldots,w_k\in K^m$. These
+columns span $K^m$, as a nonzero combination of rows cannot be affine.
+
+Consider any final segment of $r$ gates whose columns have rank $p<m$.
+Let $U$ be the joint kernel of the linear parts in $(e,y)$ of the two
+direct forms of each of the first $k-r$ gates. Thus
+\[
+                \dim U\ge mn+n-2(k-r).
+\]
+Translation by any $(a,v)\in U$ leaves those first gates unchanged
+by induction. Take a nonzero row mask $c$ annihilating all final
+columns. The change in the masked output is then constant. At $y=0$
+this requires $c^\top A(e+a)v$ to be constant as $e$ varies. By
+bijectivity $v=0$. Thus $U$ lies entirely in the record coordinates.
+The same argument for the empty segment gives injectivity of the full
+direct map, since once $v=0$ the change in each output is zero at $y=0$,
+and then $A(e+a)y=A(e)y$ for all $y$ forces $a=0$.
+
+On $U$ every prefix gate is constant and the required output is zero.
+Scan the final columns backwards, selecting a column if it increases
+the span. Each unselected column is a combination of strictly later
+selected columns. Expressing the zero-output equations in this basis
+shows that every selected gate value on $U$ is affine in the input
+and the values of earlier unselected gates.
+
+Now process these gates forwards. Every selected gate is automatically
+affine once the preceding gates are affine on the current subspace.
+For an unselected gate, make one operand constant by killing its linear
+part at codimension cost at most one. The resulting subspace has
+dimension at least $\dim U-(r-p)$, and all gates there are affine.
+Both operands of each final product are now affine and their joint
+linear rank is at most one. Otherwise they would attain every pair
+and their product could not be affine, as seen on a rectangle with
+side values zero and one. The combined list of final operand pairs has
+rank at most $r$. It separates points of this subspace because one
+can recover all direct forms by subtracting the contributions of earlier
+products and the full direct map is injective. Hence
+\[
+               mn+n-2(k-r)\le\dim U\le 2r-p .
+\]
+A backwards scan reaches rank $p=m-1$ since adding one column increases
+rank by at most one. For $m=1$ take the empty segment.
+\end{proof}
+
+For even $n$, the construction can be refined to use only $m-1$
+corrections. On a column pair write $x,y$ for live coordinates and
+$a_i,b_i$ for their matrix coefficients. Use the common product
+$(x-b_1)y$ and the row products $(x+b_i-b_1)(y+a_i)$. Their
+difference is
+\[
+              a_i x+b_i y+(b_i-b_1)a_i.
+\]
+The first row correction vanishes, and each other row needs only the
+sum of its corrections. For two rows and even positive $n$, the exact
+minimum storage at optimal multiplication cost is therefore $2n+1$
+field symbols, including the matrix description, over every finite
+field. In particular, for a two-by-two binary matrix four bits of
+storage force four products, while five bits suffice for three.
+
+\begin{theorem}\label{th:tall}
+Suppose a preprocessed description uses $mn+s$ symbols over $\F_Q$,
+$0\le s\le m$, with no other record access. Put
+$\gamma_Q=\min\{1/2,\log_Q(Q^2/(2Q-1))\}$. Then
+\[
+                 2k-mn\ \ge\ (m-s)\gamma_Q .
+\]
+In particular at optimal product cost for even $n$ we need
+$s\ge m-n/\gamma_Q$. If $n=o(m)$ and $n$ is even and positive,
+the minimum extra length divided by $m$ tends to one.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:fact} at $y=0$. The direct list $d$ and output offset $u$
+are affine maps of the description. The $Q^{mn}$ realized direct lists
+are distinct by Lemma~\ref{lem:cos}. Thus the linear part of $d$ on
+the entire description space has rank at least $mn$. Its kernel has
+dimension at most $s$. Project the outputs onto $p=m-s$ independent
+linear combinations annihilating the image of this kernel under the
+linear part of $u$. The projected offset now factors affinely through
+$d$, with an arbitrary affine extension to the entire direct list
+space. Hence on every realized list $z$ the projected combination of
+gate values plus a fixed affine function of $z$ is zero. The projected
+gate columns still span dimension $p$.
+
+Draw $z$ uniformly from the full space of $2k$ direct entries.
+Changing variables to the actual two operands $(a_i,b_i)$ of each
+gate is a triangular bijection. Writing $g_i=a_i b_i$, we have
+$z=(a_1,b_1,\ldots,a_k,b_k)^\top-Tg$ for a fixed matrix $T$.
+Consequently the projected test is an affine constant plus
+\[
+              L(a_1,b_1,\ldots,a_k,b_k)^\top+(W-LT)g
+\]
+where $\rank W=p$. The columns of $[L\mid W-LT]$ span $K^p$.
+
+Group those columns by operand pair. Let $V_i$ be the span of the
+columns for the first $i$ pairs, and put $r_i=\dim V_i-\dim V_{i-1}$.
+Expose the independent uniform pairs in reverse order. At step $i$,
+the contribution of pair $i$ modulo $V_{i-1}$ must take a specified
+value if the test is to vanish. Its distribution is the rank-$r_i$
+linear image of $(a,b,ab)$ for independent uniform $a,b$. At rank
+one any specified value has at most $2Q-1$ preimages, since a
+nonzero product coefficient reduces the equation by translation to
+a fixed product, and a linear equation has $Q$ solutions. At rank
+two the preimage lies on a line in $K^3$ and has at most $Q$ points.
+At rank three it has at most one. Thus the conditional probability is
+at most $Q^{-r_i\gamma_Q}$ in all four cases, including rank zero.
+Independence and $\sum_i r_i=p$ bound the zero probability by
+$Q^{-p\gamma_Q}$. Every realized list passes, giving
+$Q^{mn-2k}\le Q^{-p\gamma_Q}$. The even-width construction with
+$m-1$ corrections proves the limiting assertion.
+\end{proof}
+
+For arbitrary advice length the last result is a lower bound. We
+do not determine the entire finite storage versus product curve.
+
+\begin{lemma}\label{lem:total}
+Without preparation, the cost of multiplying a variable matrix by a
+variable vector is exactly $mn$ over any field in this model. In
+particular $P$ offline multiplications followed by $k$ online
+multiplications require $P+k\ge mn$ if both stages obey the same
+field circuit rules.
+\end{lemma}
+\begin{proof}
+Maintain a substitution $A=T(y)+Lz$ with $L$ an injective constant
+linear map and $z$ the remaining matrix variables. Initially $T=0$
+and $L$ is the identity. In the first gate involving any $z$, set
+one such operand to zero by solving for a coordinate with nonzero
+coefficient. Its offset is an affine combination of the vector and
+earlier gates independent of $z$. Remove that gate and substitute
+throughout. The new direction map is still injective since the other
+coordinates are retained. As long as a direction remains, translating
+$z$ by a nonzero $h$ changes the output by $(Lh)y$, nonconstant in
+$y$. An affine final readout without a remaining gate involving $z$
+cannot do this. So all $mn$ eliminations are possible. Direct evaluation
+attains the bound. Concatenating the stages gives the last assertion.
+\end{proof}
+
+\section{A joint accuracy bound with limited communication}
+In Theorem~\ref{th:approx} suppose only a message of $b$ field symbols
+reaches the evaluator. The same upper bounds hold after replacing $E_t$ by
+\[
+                \min\{E_t,Q^{(b-nt)/(2t)}\}.
+\]
+Indeed there are at most $Q^b$ choices of the function of $y$ supplied
+by a fixed message. Apply the squared-product argument to those choices
+instead of cosets, then take a square root without a support factor.
+This second bound permits arbitrary local decoding. It applies with
+coins fixed and averaged just as before. For $m,n\to\infty$ with
+$b/(mn)\to\beta$ and $2k/(mn)\to\rho$, the optimal average row
+success therefore tends to
+\[
+           Q^{-1}+(1-Q^{-1})\min\{1,\rho,\beta\}.
+\]
+For the upper bound use $t$ just above the smaller normalized resource
+fraction as in Corollary~\ref{cor:steps}. For the lower bound transmit
+the entries and one correction for each served row, serving at most
+$\lfloor b/(n+1)\rfloor$ rows within the earlier gate budget and guessing
+the rest. This loses a vanishing fraction of rows. The matching
+worst-input construction uses shared coins to select rows. We assume
+a single message sent before seeing $y$. Interaction invalidates this
+count. For example with a reverse message of $n$ symbols the holder
+can compute $Ay$ and send the $m$ answers with no evaluator products.
+The work has moved to the holder.
+
+\section{What was paid for}
+For the original pairing in the binary even-width case the preparation of the $m$ corrections
+uses $mn/2$ ANDs, $m(n/2-1)$ XORs and $m$ extra bits. Each fresh
+evaluation uses $(m+1)n/2$ ANDs. A direct realization with a shared XOR
+of all $n/2$ input-pair products uses $mn$ XORs to form shifted operands,
+$n/2-1$ to form that shared XOR and $m(n/2+1)$ to finish the rows.
+It reads all matrix coefficients, all inputs and all corrections, assuming
+local fan-out. The direct comparator uses $mn$ ANDs and $m(n-1)$ XORs
+online with no such setup. Both have one nonlinear layer online.
+Over $L$ evaluations the paired method saves charged products exactly
+when $L(m-1)>m$. A changed row may require a new correction. This is an AND-count comparison with a specified direct
+algorithm. It includes no performance claim about optimized packing,
+memory traffic, control hardware or secret-sharing protocols.
+Vector batching can change the arithmetic problem.
+
+The even-column construction is classical. Winograd studied the distinction
+between unrestricted cost and operations after preconditioning
+\cite{win}. In particular Corollary 6 of \cite{icm} gives $mn/2$
+when computations confined to either argument are free. Our extra
+$n/2$ term reflects the charge on the new vector. The even square
+one-sided upper bound already appears in \cite{zel}. We could not
+check the entire text of \cite{win} for other relevant results.
+Dimension arguments for arithmetic lower bounds with
+preconditioning are discussed in \cite{dem}. The points to check for
+priority are the extra translation term for fixed online wiring, the
+odd-width construction, and the simultaneous approximate converse.
+Small finite-field controls test the actual shifted products and the
+character argument. The accompanying Lean files check the binary
+translation bound for arbitrary initial records and the matching
+even-width binary construction. The extension to other fields, odd-width
+construction, redundancy, error estimates and cost accounting have written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{pair} S. Winograd, \emph{A new algorithm for inner product},
+IEEE Trans. Computers C-17 (1968), 693--694.
+\bibitem{icm} S. Winograd, \emph{On the algebraic complexity of functions},
+Proc. ICM Nice 1970, vol. 3, 283--288, Corollary 6, p. 286.
+\bibitem{zel} P. Zellini, \emph{Complexity in Matrix Computation},
+Rome--Moscow School (2011), p. 6.
+\bibitem{win} S. Winograd, \emph{On the number of multiplications necessary
+to compute certain functions}, Comm. Pure Appl. Math. 23 (1970),
+165--179. DOI 10.1002/cpa.3160230204.
+\bibitem{dem} J. Demmel, \emph{An arithmetic complexity lower bound for
+computing rational functions, with applications to structured and sparse
+linear algebra}, UCB/EECS-2018-82 (2018).
+\end{thebibliography}
+\end{document}
