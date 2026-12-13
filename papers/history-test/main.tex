@@ -1,0 +1,900 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style.tex}
+\title[The cost of interval-shaped pasts]{The entropy cost of interval-shaped pasts\\
+in random causal orders}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\LE}{\mathcal L}
+\newcommand{\dd}{\mathord\downarrow}
+\begin{document}
+\begin{abstract}
+In a sample of $n$ events in a flat spacetime interval, choose
+a uniform linear extension. At how many prefix sizes can one
+event have all but $\lceil n^{1-\alpha}\log^2(n+1)\rceil$ of the prefix in its inclusive
+past? For $0<\alpha\le1/d$, 
+the conditional probability of a fraction at least $\theta$ is
+$\exp[-(\theta\alpha/2+o(1))n\log n]$ on typical samples in
+spacetime dimension $d\ge2$. This also holds for positively curved
+smooth norm spheres. For polyhedral norm spheres the coefficient
+is $\theta\alpha(1-1/d)$. In contrast, a fresh interval sample
+typically passes the test. For any order-invariant growth process
+the mean total variation distance of its size marginals from
+interval samples tends to one. With polyhedral cones, matching
+the full marginals asymptotically consumes all leading conditional
+list entropy. The conclusions concern whole prefixes. Existence on a fixed
+infinite Poisson order remains undecided here.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+
+Discrete general covariance motivates a requirement that, given
+the events already born and their order, their possible birth
+lists be equally likely \cite{rs,bl,fix}. Independent sampling
+from a bounded interval is another standard way of modeling
+a finite piece of a causal set. These can be different operations.
+We quantify the price of requiring a growing record to keep a
+particular feature of such samples. The feature can be read from
+a partial order alone.
+
+Let $P$ be a finite order of size $n$, $\LE(P)$ its linear
+extensions, $e(P)=|\LE(P)|$, and $U_P$ uniform on $\LE(P)$.
+For $\sigma\in\LE(P)$ let $P_m$ be its first $m$ events with
+induced order. Use the inclusive past
+$\dd x=\{y:y\le x\}$ and define
+\[
+ B(P)=|P|-\max_{x\in P}|\dd x|,\quad
+ b_n=\lceil n^{1-\alpha}\log^2(n+1)\rceil,\quad
+ Z_n(\sigma)=\frac1n\sum_{m=1}^n{\bf1}_{B(P_m)\le b_n}.
+\]
+The largest past may belong to an earlier event. In a birth prefix
+every event has its entire past already present.
+
+Use coordinates $(s,x)\in\R\times\R^{d-1}$ solely to specify
+comparison models. For a norm $F$, order distinct events by
+$(s,x)<(t,y)$ when $t-s\ge F(y-x)$. Use the closed interval
+\[
+ \cD=\{(s,x):F(x)\le s,\ F(x)\le1-s\}
+\]
+and a probability density bounded above and bounded away from
+zero on $\cD$ relative to Lebesgue volume. Choose $n$ independent
+events. Write $\mathsf I_n$ for the unlabelled order law. The
+boundary and all null ties have probability zero. In particular
+the Euclidean spatial norm gives the Minkowski interval, with
+uniform sampling equal to Poisson sampling given the count.
+We also allow the following alternatives, recording an exponent
+$\beta$.
+\begin{enumerate}
+\item For $d\ge3$, $F$ is $C^2$ off zero with strictly positive
+second fundamental form on its unit sphere. Set $\beta=1/2$.
+\item The unit ball is a polytope. Set $\beta=1-1/d$. This
+includes $d=2$, when the exponents coincide.
+\end{enumerate}
+For example in at least two spatial dimensions a small smooth
+centrally symmetric perturbation of a sphere with a nonzero
+degree-four spherical harmonic can have everywhere positive
+curvature while failing to be an ellipsoid. More explicitly one
+can take $F(x)^2=|x|^2+\eps x_1^4/|x|^2$ off zero. For sufficiently
+small $\eps>0$ the Hessian is uniformly positive there by compactness
+on the sphere, and the convex even sublevel body has this gauge.
+Its restriction to the unit circle in two coordinates is not
+quadratic. Thus the exponent alone cannot select a Lorentz cone.
+
+\begin{theorem}[Typical conditional cost]\label{th:main}
+Fix $0<\alpha\le1/d$ and $0<\theta\le1$. For $P$ of law
+$\mathsf I_n$, in probability,
+\begin{equation}\label{rate}
+ \frac{-\log U_P\{Z_n\ge\theta\}}{n\log n}\ \longrightarrow\
+                     \theta\alpha\beta .
+\end{equation}
+The same limit holds with the numerator replaced by
+$\inf_{\E_Q Z_n\ge\theta}D(Q\Vert U_P)$, where $Q$ is any law
+on the extensions of the observed $P$. An empty infimum or the
+negative log of zero is infinite. Natural logarithms are used.
+\end{theorem}
+
+\begin{theorem}[A growth obstruction]\label{th:growth}
+Suppose a sequence of finite orders grows by adding one maximal
+event at a time, preserving the induced order on all earlier events.
+Let $G_n$ denote the unlabelled marginals. If conditionally on
+each size-$n$ order the birth list has law $U_P$, then
+\begin{equation}\label{tv}
+             \frac1N\sum_{n=1}^N\TV(G_n,\mathsf I_n)\to1 .
+\end{equation}
+The conclusion also holds if the expected conditional relative
+entropy from uniform at size $n$ is $o(n\log n)$. For arbitrary such growth, without assuming uniform lists,
+if $\TV(G_n,\mathsf I_n)\to0$, that expected relative entropy
+divided by $n\log n$ has lower limit at least $\gamma$, where
+$\gamma=1/d$ for smooth cones and $\gamma=1-1/d$ for polyhedral
+cones. In the latter case the limit equals $1-1/d$.
+Theorem~\ref{intrinsic} gives a single separating test requiring no
+cone, density or dimension as input.
+\end{theorem}
+
+The conditional law on an unlabelled shape uses a uniformly random
+identification with a fixed representative, independently of any
+birth information. Equivalently compare modulo automorphisms.
+A permutation preserving a full list is the identity, so all
+list orbits have the same size. Order-invariance on a fixed
+infinite causal set, conditional on the set of the first $n$
+vertices, implies the uniform assertion after forgetting names.
+Extra latent information is unnecessary.
+
+The coefficient in Theorem~\ref{th:main} concerns the test $Z_n$, not the
+minimum cost of realizing the full sequence of exact marginals.
+Theorem~\ref{th:growth} states a density-one conclusion and allows
+exceptional sizes. It makes no assertion about arbitrary small
+intervals inside a larger history. Order-invariant growth can nevertheless match all limiting
+fixed-size induced suborder frequencies of the uniform diamond,
+as shown by the companion construction \cite{tree}.
+
+\section{Height and width estimates}
+
+Height is the maximum size of a chain and width the maximum size
+of an antichain. All constants may depend on the fixed cone and
+the density bounds. We give details for thin regions because a
+fixed-domain estimate with an unspecified shape-dependent
+constant would not suffice.
+
+\begin{lemma}[Bounded window]\label{box}
+In linear coordinates $(t,z)\in\R\times\R^{d-1}$ take $n$ independent draws
+whose common density inside a fixed bounded box is bounded above by $C v$
+per draw, allowing draws outside the box. Put $M=(nv)^{1/d}\ge1$.
+If $a<b$ implies
+$\Delta t\ge c|\Delta z|$, height there is at most $C' M$
+except with probability $O(e^{-c'M})$. If instead
+$\Delta t\ge C_0|\Delta z|$ suffices for comparability, width
+there is at most $C'M^{d-1}$ except with probability
+$O(e^{-c'M^{d-1}})$. Constants are uniform with the indicated
+bounds fixed.
+\end{lemma}
+\begin{proof}
+For a chain of length $j$, in the prescribed order, integrate
+over increasing times in a bounded interval of length $L$. After
+the first point the spatial volumes are bounded by a constant
+times each consecutive time gap to power $d-1$. Integrating over
+the time simplex gives an expected number at most
+\[
+ \frac{(C_1 nv)^j}{(1+d(j-1))!}.
+\]
+Indeed the first time gap has exponent zero, the next $j-1$
+have exponent $d-1$ and the unused last gap has exponent zero.
+The Dirichlet integral contributes powers of $L$ and factors
+$(d-1)!$ absorbed into $C_1^j$. There are at most $n^j$
+ordered tuples. Taking $j$ a sufficiently large multiple of $M$
+and using the factorial lower bound gives the claim.
+
+For an antichain, time is a $C_0$-Lipschitz function on its spatial
+projection. Extend it by the infimum of the corresponding cones
+and clip to the time interval. Subdivide the spatial box into
+$m^{d-1}$ cubes with $m=\lceil M\rceil$, enlarging the box to a
+cube if needed. Round the values at their centers to multiples
+of $1/m$. Adjacent rounded indices differ by a bounded amount.
+Along a spanning tree there are at most
+$C_2 m C_3^{m^{d-1}}$ possible arrays. Each covers a region of
+volume $O(1/m)$ by allowing bounded multiples of $1/m$ in time
+at each cube. Its expected count is $O(m^{d-1})$. The binomial
+tail bound $(e\lambda/j)^j$ at $j\ge\lambda$ for mean $\lambda$
+and a union bound finish the proof.
+\end{proof}
+
+For $q=(q_0,q')$ put $A(q)=\cD\cap\{z:z\le q\}$ and write
+\[
+ S_h(q)=\{(s,x)\in\cD:0\le q_0-s-F(q'-x)\le h\}.
+\]
+Values of $q$ outside the sampled set are permitted. The relevant
+estimates are as follows.
+
+\begin{lemma}[Boundary layers]\label{layer}
+For $h=h_n\to0$ with $h\ge c n^{-1/d}$ the following hold with
+probability tending to one, uniformly over $q\in\cD$.
+\begin{align}
+ \operatorname{width}(P\cap S_h(q))&\le C n^{1-1/d} h^\beta,\label{w}\\
+ \operatorname{height}(P\cap S_h(q))&\le C n^{1/d} h^{1-\beta}.\label{ht}
+\end{align}
+Multiplying $h$ by a fixed positive constant is harmless.
+\end{lemma}
+\begin{proof}
+For a point of a layer use coordinates $(t,y)=(q_0-s,q'-x)$.
+Orient chains from the tip outwards. The possible apexes admit
+a net of mesh $h$ and size $O(h^{-d})$. In the estimates for
+a net point allow errors $O(h)$ in $t$ and $y$. This enlargement
+only affects constants. All transformed boxes below have uniformly
+bounded size after rescaling.
+
+First consider a smooth sphere. For a unit vector $u$ in this
+norm let $\ell=DF(u)$, write $a=\ell(y)$ and $z=y-au$.
+There are uniform constants such that
+\begin{equation}\label{convex}
+ F(y)-a\ge c |z|^2/F(y)\quad(y\ne0),\qquad
+ F(y)-a\le C |z|^2/a\quad(a>0,\ |z|\le c_0a).
+\end{equation}
+On the unit sphere Taylor expansion and positive tangent
+curvature give the lower estimate near $u$, and strict support
+separation gives it away from $u$. The upper estimate is the
+tangent Taylor bound at $u$ after division by $a$. Compactness
+makes these uniform.
+
+Use the coordinates
+\[
+                 s'=t,\qquad b=(t-a)/h,\qquad w=z/\sqrt h.
+\]
+The inverse Jacobian is comparable to $h^{d/2}$, with orthonormal
+coordinates in the tangent hyperplane. The transformed future
+cone is contained in a fixed proper cone with time $s'+b$.
+In fact $s',b\ge0$ there and $|w|^2\le C s'b$ by
+\eqref{convex}. It contains a fixed narrower cone about
+$(s',b,w)=(1,1,0)$ for small $h$. If $s',b$ are positive and
+comparable and $|w|$ is a sufficiently small multiple of $s'$,
+then $a=s'-hb$ is comparable to $s'$ and
+$F(y)-a\le C h |w|^2/s'\le hb$. Thus Lemma~\ref{box}
+applies with time $s'+b$ and the remaining coordinates
+$(s'-b,w)$.
+
+Cover the unit sphere by $O(h^{-(d-2)/2})$ caps of diameter
+$O(\sqrt h)$ using finitely many regular charts. For each point
+of the layer choose $u$ from the cap containing the direction
+of $y$, or any direction at zero. Then $|z|=O(\sqrt h)$
+and $t-a=O(h)$ by the tangent expansion on that cap. The net
+error does not change boundedness of the transformed box.
+Summing the width bound over caps gives
+\[
+ O\big(h^{-(d-2)/2}(n h^{d/2})^{1-1/d}\big)
+          =O(n^{1-1/d}\sqrt h).
+\]
+For height we must avoid summing over caps. Choose the cap for
+the \emph{last} displacement in the chain. Every preceding
+displacement has $t\ge0$, $0\le t-a\le C h$ in these same
+coordinates because both linear functionals are nonnegative on
+cone increments. The first estimate of \eqref{convex} then
+gives $|z|\le C\sqrt h$ throughout. One transformed box contains
+the whole chain, proving the height estimate.
+
+For a polytope write $F(y)=\max_j\ell_j(y)$ over facets.
+On a facet achieving the maximum choose a fixed relative interior
+point $u$ with $\ell_j(u)=1$ and use the decomposition above for
+$\ell=\ell_j$. Use $s'=t$, $b=(t-a)/h$ as before but $w=z$.
+The inverse Jacobian is comparable to $h$. The cone still has
+$s',b\ge0$ and $|w|\le C s'$ inside. A narrow cone about
+$(1,1,0)$ is included because the active inequality holds and
+every other facet has uniform slack there for small $h$.
+A finite number of these boxes covers the layer, which gives
+both bounds with $\beta=1-1/d$. In all cases the smallest
+effective $M$ in Lemma~\ref{box} grows as a positive power of
+$n$, so the polynomial-size unions preserve the claims.
+\end{proof}
+
+Applying Lemma~\ref{box} directly to $\cD$, with probability
+tending to one we also have
+\begin{equation}\label{whole}
+ H(P)\le C n^{1/d},\quad W(P)\le C n^{1-1/d},\quad
+          \log e(P)=(1-1/d)n\log n+O(n).
+\end{equation}
+Indeed at each rank at most $W(P)$ minimal points can be chosen.
+Partitioning into layers of longest-chain depth and freely
+permuting each layer gives $e(P)\ge(n/(eH(P)))^n$ by convexity
+and the factorial bound.
+
+
+\section{Counting histories with many nearly principal prefixes}
+
+A principal ideal is the past of a single event including itself.
+To bound the number of histories we first control how far the
+witnessing event can move as the prefix grows. Write $\mu$ for
+the sampling probability.
+
+\begin{lemma}[Variation of witnesses]\label{movement}
+Fix $a_0>0$. With probability tending to one, for every extension
+and increasing list of good prefix lengths $m_i\ge a_0n$
+(those with $B(P_{m_i})\le b_n$), witnesses $q_i$ covering all
+but $b_n$ points satisfy
+\begin{equation}\label{var}
+        \sum_{i=2}^k |q_i-q_{i-1}|\le C_{a_0}(1+k b_n/n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With high probability all possible witnesses lie in a compact
+region $K\subseteq\cD$ separated from $s=F(x)$. Their past
+has at least $a_0n-b_n$ points. Conditioning on each candidate
+and using binomial tails gives simultaneously
+$\mu(A(q))\ge a_0/2$. This function is continuous by dominated
+convergence and vanishes on that lower boundary. Even for
+a polytope, at such a null point all earlier displacements
+must saturate one common supporting linear inequality.
+
+Write $q=(s,x)$, $r=(s+\Delta,x+v)$. For $q\in K$, $r\in\cD$,
+\begin{equation}\label{geo}
+ \Delta\le F(v)/2\quad\Longrightarrow\quad
+ \mu(A(q)\setminus A(r))\ge c_{a_0}(F(v)+(-\Delta)_+).
+\end{equation}
+Choose directions $u$ on the norm sphere of uniformly positive
+cone measure admitting a supporting functional $\ell_u$ with
+$\ell_u(v)\ge3F(v)/4$. In the smooth case use a small cap around
+$v/F(v)$ and uniform continuity. In the polyhedral case use one
+maximizing facet. At $v=0$ use any patch. For small fixed $\rho_0>0$
+and $\rho\in[\rho_0,2\rho_0]$, points
+$(s-\rho-h,x-\rho u)$ belong to $A(q)$ for $0<h\le\rho_0$ by
+the lower-boundary margin. They are outside $A(r)$ for
+$h<3F(v)/4-\Delta$ by the support inequality. Integrating over
+$\rho,h,u$ proves \eqref{geo} since displacements are bounded.
+Cone measure is the angular law of a uniform point of the norm
+ball, with radius density proportional to $\rho^{d-2}$.
+
+Condition on each ordered pair of sample points. Except with
+probability $O(n^2 e^{-c b_n})$, every difference
+$A(q)\setminus A(r)$ with sample count at most $b_n$ has
+measure at most $4b_n/n$. For consecutive witnesses the count
+condition is automatic. The earlier past lies in the later
+prefix, where at most $b_n$ events are outside the later past.
+Thus when $\Delta\le F(v)/2$ the entire step is $O_{a_0}(b_n/n)$.
+All other steps have positive time increase and length bounded
+by a constant times that increase. Summing positive increases
+costs at most one plus the sum of negative drops, proving
+\eqref{var}.
+\end{proof}
+
+\begin{proof}[Upper probability bound in \eqref{rate}]
+Fix $0<\eps<\alpha/3$. Split the ranks from $\lceil a_0 n\rceil$
+through $n$ into $O(n^{\alpha-\eps})$ blocks of length at most
+$\lceil n^{1-\alpha+\eps}\rceil$. In each block containing good
+ranks select its first and last good ranks and witnesses. The
+variation of the resulting list is $O_{a_0}(1)$ by
+Lemma~\ref{movement}. At a repeated rank use the same witness.
+For $h=n^{-\alpha+2\eps}$ at most $O_{a_0}(1/h)$ blocks have
+witness separation greater than $h$. Together they contain $o(n)$
+ranks.
+
+In every other selected block, the segment after its first good
+rank through its last good rank lies, with at most $b_n$ exceptions,
+in the past of the last witness and outside the past of the first.
+This difference lies in $S_{C h}(q_{\rm last})$ by the triangle
+inequality. The exceptional ranks and first good ranks have total
+count $O(n^{\alpha-\eps}(1+b_n))=o(n)$. Thus at least
+$(\theta-a_0-o(1))n$ ranks of a successful extension have a
+prescribed boundary layer from which to choose.
+
+Record selected endpoints, witness names and block types in
+$\exp(O(n^{\alpha-\eps}\log n))$ possibilities. Record the
+restricted positions with at most $2^n$ masks. At such a position
+the eligible elements in the specified layer are an antichain,
+of size at most $C n^{1-1/d} h^\beta$ by \eqref{w}. At other ranks
+use \eqref{whole}. These bounds hold simultaneously on one
+high-probability event. Dividing by the lower bound on $e(P)$
+gives, for $a_0<\theta$,
+\[
+ \frac{\log U_P\{Z_n\ge\theta\}}{n\log n}
+ \le-(\theta-a_0-o(1))(\alpha-2\eps)\beta+o(1).
+\]
+Take $a_0,\eps$ arbitrarily small before letting $n$ grow.
+This is a typical conditional estimate. An additive exceptional
+probability for atypical orders cannot be placed inside the logarithm.
+\end{proof}
+
+\begin{proof}[Lower probability bound in \eqref{rate}]
+The coordinate $r=s+F(x)$ is monotone. The region $r\le u$
+is $A((u,0))$ for $0\le u\le1$, of volume proportional to $u^d$.
+Set $h=n^{-\alpha}\log(n+1)$ and split $[0,1]$ into bands of
+length $h'=1/\lceil1/h\rceil$ with endpoints $u_j=jh'$.
+With high probability every band contains at most $Cnh$ points
+by bounded density and binomial tails. For each $j\ge2$ the
+preceding band contains a point above $(u_{j-2},0)$. Indeed
+the diamond with that bottom and top $(u_{j-1},0)$ has mass
+at least $c(h')^d$. The simultaneous empty-set bound is
+$O(h^{-1}e^{-c n(h')^d})=o(1)$ including at $\alpha=1/d$.
+
+Complete bands in order. During band $j\ge2$ the witness from the
+previous band covers the record through band $j-2$. The deficit
+is at most $2Cnh\le b_n$ for large $n$. The first band also
+satisfies the bound. For $\theta<1$ allow an unrestricted initial
+segment ending at the greatest grid endpoint with sampling mass
+at most $1-\theta-1/\log n$. By concentration and the band
+mass estimate its count $m_0$ is $(1-\theta+o(1))n$ and at most
+$(1-\theta)n$ with high probability. Use any extension of this
+entire initial ideal. Thereafter all ranks are still good since
+witnesses in completed bands are available. For $\theta=1$ take
+$m_0=0$.
+
+The initial ideal contributes at least
+$(m_0/(e C n^{1/d}))^{m_0}$ choices for $m_0>0$. Each remaining
+band lies in $S_{h'}((u_j,0))$ and has height at most
+$C n^{1/d}h^{1-\beta}$ by \eqref{ht}. If the remaining counts
+are $m_j$, layer factorials give at least
+\[
+ \prod_j\left(\frac{m_j}{e C n^{1/d}h^{1-\beta}}\right)^{m_j}
+ \ge
+ \left(\frac{(n-m_0)h}{2 e C n^{1/d}h^{1-\beta}}\right)^{n-m_0}
+\]
+choices by convexity and at most $2/h$ bands, omitting empty
+factors. These lists are valid by monotonicity of $r$. The
+upper bound on $e(P)$ in \eqref{whole} gives the other side
+of \eqref{rate}.
+\end{proof}
+
+\begin{proof}[Relative entropy in Theorem~\ref{th:main}]
+For fixed $J$ round $Z_n$ down to the nearest multiple of $1/J$,
+keeping $1$ as its own bin. The probability of a bin at $u>0$
+is at most the tail at $u$. Applying the log-sum inequality to
+the bins gives simultaneously for all $Q$
+\[
+ D(Q\Vert U_P)\ge-\log(J+1)
+       +\big(\alpha\beta(\E_Q Z_n-1/J)-o(1)\big)n\log n
+\]
+on high-probability sets, using \eqref{rate} at finitely many
+thresholds. Let $J$ grow after $n$. Conversely mix $U_P$
+conditioned on $Z_n=1$ with weight $\theta$ and $U_P$ with
+the remaining weight. The lower counting argument ensures this
+is possible with high probability. Convexity of relative entropy
+gives the matching upper bound.
+\end{proof}
+
+
+\section{Consequences for a single growing history}
+
+\begin{proof}[First argument for Theorem~\ref{th:growth}, with weaker coefficient]
+Here we obtain $\beta/d$ in place of $\gamma$. The full result
+will follow in Section~\ref{sec:second} independently.
+Use $\alpha=1/d$. A fresh sample has $B(P)\le b_n$ with
+probability tending to one by the final bands above. Choose
+isomorphism-invariant sets $\mathcal T_n$ of orders of size $n$
+with $\mathsf I_n(\mathcal T_n)\to1$ such that $P\in\mathcal T_n$
+implies both
+\[
+ B(P)\le b_n,\qquad
+ \E_Q Z_n\le o(1)+\frac{D(Q\Vert U_P)}{n\log n\,\alpha\beta}
+                  \quad\text{for all }Q.
+\]
+For the last property use the uniform finite-grid lower bound
+with a grid refining sufficiently slowly. Small sizes are immaterial.
+
+On the actual process put $Y_m={\bf1}_{P_m\in\mathcal T_m}$.
+For a realized history of size $n$, $n^{-1}\sum_{m\le n}Y_m\le Z_n$
+since $b_m\le b_n$. If the expected conditional relative entropy
+is $o(n\log n)$, conditioning at size $n$ gives
+$\E[Y_n\sum_{m\le n}Y_m]=o(n)$. Consequently
+\[
+ \E\left(\sum_{m\le N}Y_m\right)^2
+       \le2\sum_{n\le N}\E\left[Y_n\sum_{m\le n}Y_m\right]=o(N^2).
+\]
+Hence $N^{-1}\sum_{m\le N} G_m(\mathcal T_m)\to0$ by
+Cauchy--Schwarz, which proves \eqref{tv}. It even holds uniformly
+over exactly order-invariant laws, including families of finite
+histories up to their stated horizons.
+
+Conversely if the marginals approach $\mathsf I_n$ in total
+variation, $\E Y_n\to1$ and $\E Z_n\to1$. Apply the same
+conditional inequality on $\mathcal T_n$ and average to get
+the lower limit $\alpha\beta=\beta/d$. Independence between
+prefixes was never used.
+\end{proof}
+
+The separating event involves two questions. Does the order have
+a nearly full past? Would a uniform birth list often have nearly
+full pasts? Both can in principle be tested on the terminal
+order alone by enumerating extensions. This need not be cheap.
+
+\subsection*{The distinction from an infinite Poisson order}
+On the future cone of the origin in Minkowski space take a
+homogeneous Poisson process. Reveal the points in increasing
+$r=s+|x|$. Every bounded $r$-sublevel has finite volume and is
+a past set. Given the $(n+1)$st value of $r$, the preceding
+$n$ points as a set are independent uniform samples in the
+corresponding diamond. This follows from the ordinary Poisson
+arrival law in the volume coordinate with independent angular
+marks. Dilation therefore gives exactly $\mathsf I_n$ at every
+size for uniform volume. Our theorem forces an expected birth-list
+entropy deficit of at least $(1/(2d)-o(1))n\log n$ for this rule.
+The rule refutes any inference from these marginals alone to
+uniform histories.
+
+Conversely, if one can choose an order-invariant enumeration on
+almost every infinite Poisson cone and mix the choices measurably,
+its initial records must be distinguishable from fresh bounded
+diamond samples in the sense of \eqref{tv}. It need not enumerate
+nested diamonds. We neither prove nor disprove that such an
+enumeration exists. In particular this result does not determine
+the probability for a specified minimal event to be first in
+large squares.
+
+\section{A second obstruction from maximal elements}\label{sec:second}
+
+Here is a shorter, independent route to the growth obstruction.
+It strengthens the coefficient for full marginals and gives a
+simple test involving only three statistics. It does not give
+the sharp cost in Theorem~\ref{th:main}, which allows other
+statistics to be atypical.
+
+Write $M(P)$ for the number of maximal elements and put
+\[
+ w=1-1/d,\qquad
+ \gamma=\begin{cases}
+ 1/d&\text{smooth positive-curvature case},\\
+ 1-1/d&\text{polyhedral case}.
+ \end{cases}
+\]
+For a suitable fixed $C$ define a set $\mathcal T_n$ by
+\begin{equation}\label{test}
+ H(P)\le C n^{1/d},\qquad W(P)\le C n^w,\qquad
+ M(P)\le n^{w-\gamma}\log^{d+1}(n+1).
+\end{equation}
+
+\begin{lemma}\label{maxima}
+$\mathsf I_n(\mathcal T_n)\to1$. More precisely,
+$\E M(P)=O(n^{1-2/d})$ in the smooth case $d\ge3$ and
+$O(\log^{d-1}(n+1))$ in the polyhedral case.
+\end{lemma}
+\begin{proof}
+The first two tests follow from \eqref{whole}. The maximal-element
+estimate uses a familiar empty-region calculation, related to
+the area scaling of \cite{rz} and classical sample maxima
+\cite{max}. Let $(s,y)$ be the displacement from a sampled
+event to the top and let $V$ be the volume of the interval
+between those two events. The conditional chance of maximality
+is at most $e^{-c n V}$ for $n\ge2$ by the density lower bound.
+
+In the smooth case put $b=s-F(y)$. Then $V\ge c(sb)^{d/2}$.
+For $F(y)<s/2$ use a ball of radius $c s$ at the midpoint.
+Otherwise write $u=y/F(y)$ and split the displacement into
+\[
+           (\lambda s+z,\lambda y+v),\qquad
+           ((1-\lambda)s-z,(1-\lambda)y-v)
+\]
+where $1/3\le\lambda\le2/3$, $|z|\le c b$, $DF(u)v=0$ and
+$|v|\le c\sqrt{sb}$. By \eqref{convex} both vectors are causal
+for sufficiently small $c$. The volume of the first vectors is
+bounded below by a constant times
+$s b(\sqrt{sb})^{d-2}$ since the longitudinal spatial Jacobian
+is comparable to $s$. Polar integration gives
+\[
+ \E M\le C n\int_0^1 s^{d-2}\int_0^s
+ e^{-cn(sb)^{d/2}}\,db\,ds
+ \le C' n^{1-2/d}\int_0^1 s^{d-3}\,ds .
+\]
+
+For a polyhedral cone triangulate its time-one section into
+finitely many simplices. On each resulting simplicial cone
+write the displacement as $\sum_{j=1}^d t_j v_j$ in the
+generating rays of time one. The coefficients are in $[0,1]$.
+The entire box of coefficients from zero through these values
+lies in the interval, giving $V\ge c\prod_j t_j$. The
+expectation is bounded by
+\[
+ Cn\int_{[0,1]^d}e^{-cn\prod t_j}\,dt
+ =\frac{Cn}{(d-1)!}\int_0^1 e^{-cnx}(-\log x)^{d-1}\,dx .
+\]
+The equality follows by summing the independent exponential
+variables $-\log t_j$. Substitution of $nx$ gives the asserted
+order. Markov's inequality proves the third test.
+\end{proof}
+
+\begin{proposition}[Cost for the full laws]\label{full}
+For growth as in Theorem~\ref{th:growth}, let $K_n$ be the
+expected conditional relative entropy and put
+$Y_m={\bf1}_{P_m\in\mathcal T_m}$. For large $n$,
+\begin{equation}\label{quant}
+ (\gamma\log n-O(\log\log n))\,\E\Big[Y_n\sum_{m=1}^n Y_m\Big]
+                         \ \le\ K_n+O(n).
+\end{equation}
+In particular, if $\TV(G_n,\mathsf I_n)\to0$,
+\[
+          \gamma\le\liminf\frac{K_n}{n\log n}
+              \le\limsup\frac{K_n}{n\log n}\le w .
+\]
+Thus the coefficient is exact for polyhedral cones, including
+spacetime dimension two. If lists are uniform at each size, almost
+surely only $O(N/\log N)$ sizes through $N$ pass \eqref{test}.
+In this case the mean in \eqref{tv} is at least $1-O(1/\log N)$.
+\end{proposition}
+\begin{proof}
+Given $P=P_n\in\mathcal T_n$, describe its extension under
+any law $Q$ by deleting the last element repeatedly. At a
+backward step the remaining order $P_m$ is determined by
+the previous deletions. The next choice has at most $M(P_m)$
+possibilities. By the conditional entropy chain rule,
+\[
+ \operatorname{Ent}(Q)\le \E_Q\sum_{m=1}^n\log M(P_m).
+\]
+Each number of choices is at most $W(P)\le C n^w$, and at a
+passing size it is at most $n^{w-\gamma}\log^{d+1}(n+1)$.
+Subtract from $\log e(P)\ge wn\log n-O(n)$ from the height
+test and average, using nonnegativity off $\mathcal T_n$.
+This proves \eqref{quant}. If the marginal distances vanish,
+$\E Y_n\to1$, so $\E[Y_n\sum_{m\le n}Y_m]/n\to1$. The upper
+bound follows from $K_n\le\E\log e(P_n)$, using the width test
+on $\mathcal T_n$ and $\log(n!)$ elsewhere. For $K_n=o(n\log n)$,
+the second-moment argument above again proves \eqref{tv}.
+
+For the almost sure claim, the number of extensions with at
+least $j$ passing sizes is at most
+\[
+  2^n(C n^w)^n\left(n^{-\gamma}\log^{d+1}(n+1)\right)^j
+\]
+for large $n$, increasing $C$ if needed. Record a mask of passing
+steps and count backwards. In fact $2^n$ can be omitted.
+If a separate reference process deletes a uniformly chosen
+maximal event repeatedly, its list probabilities are
+$\prod_m 1/M(P_m)$ and sum to one. Every counted list then
+has probability at least the reciprocal of the displayed
+bound without $2^n$. This reference process need not produce
+uniform extensions. After division by $e(P)$, for
+$j=\lceil A n/\log n\rceil$ with sufficiently large $A$ this
+is at most $e^{-n}$. The bound applies conditionally when $P$
+passes. Summability excludes all but finitely many passing
+terminal sizes with that many earlier successes. Use the last
+passing size through $N$, if any, and monotonicity of $n/\log n$
+for large $n$ to finish the almost sure assertion. In expectation
+the same count bound holds, since exceptional last sizes contribute
+at most a constant plus $\sum_n n e^{-n}$. The fresh failure
+probability is $O(1/\log^2(n+1))$ by Lemmas~\ref{box} and
+\ref{maxima}. Testing \eqref{test} and averaging gives the rate.
+The constant $C$ in the test can be replaced by $\log(n+1)$
+if parameters are unknown, at a cost of $O(n\log\log n)$ in
+the entropy bound. We use fixed calibrated constants for the
+stated rate.
+\end{proof}
+
+The proof only needs the three tests and their powers. It excludes
+growth with typical full records even if all other statistics are
+ignored. The test is computable in polynomial time. Height follows
+by dynamic programming and width by bipartite matching, or one
+may use a supplied chain cover for the width upper bound. A
+typical record is permitted at any one chosen size. For example,
+sample a terminal order and reveal a uniform extension up to that
+size, then append a chain above it. The resulting process is
+order-invariant at every size. Conditional on any concrete prefix
+ideal, suffix counts do not depend on its internal list. Hence a
+claim uniform in growth laws at a single size would be false.
+
+\subsection*{An intrinsic test with no dimension or cone as input}
+The comparison can be made entirely within the recorded order.
+Write $H_m,W_m,M_m$ for its three statistics at size $m$ and put
+\[
+       A_n=\log(e H_n W_n/n),\qquad
+       J_n=\sum_{m=1}^n\log(W_m/M_m).
+\]
+These quantities use natural logarithms. In particular $A_n\ge1$.
+
+\begin{theorem}[Frontier size in a growing order]\label{intrinsic}
+For every finite order and every law on its extensions,
+\[
+  \E_{U_P}e^{J_n}\le e^{n A_n},\qquad
+  \E_Q J_n\le D(Q\Vert U_P)+n A_n .
+\]
+Along any order-invariant process, almost surely
+$J_n\le n A_n+2\log n$ for all sufficiently large $n$.
+Consequently the following event, evaluated on a single order
+at its own size $m$, occurs at a fraction tending to zero of
+the sizes through $N$:
+\begin{equation}\label{dimfree}
+      H_mW_m/m\le \log(m+1),\qquad
+      W_m/M_m\ge\exp\sqrt{\log(m+1)} .
+\end{equation}
+For each fixed target of this paper the same test passes with
+probability tending to one for a fresh sample. More generally
+it suffices that $H_mW_m/m$ be tight and $M_m/W_m$ converge
+to zero in probability to make the mean total variation distance
+from order-invariant growth tend to one, even without rates.
+\end{theorem}
+\begin{proof}
+For each extension, $e^{J_n}\le W_n^n\prod_m 1/M_m$ by inclusion
+of antichains. The product is a probability distribution over
+extensions, as in the preceding proof. Divide its sum times
+$W_n^n$ by $e(P)\ge(n/(eH_n))^n$. Jensen's inequality applied
+under $Q$ to $e^{J_n}U_P/Q$ on its support gives the entropy
+claim. Markov's inequality conditional on the order bounds the
+probability of violating the path estimate by $n^{-2}$.
+Summability proves the assertion.
+
+At a large passing size $n$, $J_n\le n(1+\log\log(n+1))+2\log n$,
+while each preceding pass after $\sqrt n$ costs at least
+$\sqrt{(\log n)/2}$. Use the last pass through $N$ to get zero
+density. Fresh success follows from $H_m W_m\ge m$,
+\eqref{test} and $\gamma>0$.
+For the final statement fix $C\ge1$ and $b>0$ and instead test
+$H_mW_m/m\le C$ and $W_m/M_m\ge e^b$. The same last-pass
+argument bounds the almost sure upper frequency by
+$(1+\log C)/b$, also an upper bound on the limiting upper
+mean by boundedness. Given any positive error tolerance, choose
+$C$ for tightness, then $b$ large. Fresh samples eventually
+pass with probability as close to one as specified. Comparing
+the mean passing probabilities proves the last statement.
+\end{proof}
+
+Thus if $H_nW_n/n$ stays bounded along a realized growing order,
+the geometric mean of $M_m/W_m$ through $n$ is bounded away
+from zero almost surely under uniform lists. This concerns
+fractions across sizes. A single thin set of maximal elements
+is allowed. Chains and antichains both have $J_n=0$, which
+also shows the limitation of the condition as a selector.
+
+
+\subsection*{Radial reveal has maximal leading cost}\label{radial}
+For uniform volume the Poisson construction above works for every
+norm here, replacing $|x|$ by $F(x)$. In fact this particular
+rule has
+\[
+                         K_n=(w+o(1))n\log n .
+\]
+For polyhedral cones this follows already from Proposition~\ref{full}.
+For smooth cones we give a separate information bound. In the
+normalized terminal sample, independently assign uniform names
+to the $n$ vertices. This naming convention leaves the conditional
+relative entropy unchanged. Give as side information the positions
+of the first $m=\lceil n/\log^2 n\rceil$ names rounded to a grid
+of mesh $n^{-3}$. This costs $O(m\log n)=o(n\log n)$ nats.
+The named order reveals the past comparisons of every other
+vertex with these landmarks.
+
+Fix $\delta>0$ and take a compact set $K$ at positive distance
+from the lower null boundary with mass at least $1-\delta$.
+On $K$, the symmetric difference of two pasts has mass at least
+$c_K$ times the distance between their tips. Apply \eqref{geo}
+in the direction of decreasing time, using its proof with the
+lower-boundary margin of $K$. Use a deterministic $n^{-3}$-net
+of $K$ of polynomial size, taking net points in $K$.
+When checking a candidate net point against rounded landmarks,
+ignore comparisons within $C n^{-3}$ of a null margin, for
+a fixed sufficiently large $C$. A point of $K$ always has a
+consistent candidate. Two candidates farther apart than
+$A_K\log n/m$ have, with probability tending to one simultaneously
+over all such pairs, at least one landmark giving opposite
+unignored answers. Indeed a band of thickness $O(n^{-3})$ at
+either cone has mass $O(n^{-3})$ by integration in time, and
+the absence probability in the remaining difference is at most
+$\exp(-c_K A_K\log n/2)$. Take a union bound with $A_K$ large.
+
+Record the membership mask in $K$ and, on success, use the
+first consistent candidate to predict the radial coordinate of
+each nonlandmark in $K$ within $O_K(\log n/m)$. The radial law
+has bounded density. With high probability every interval of
+this length up to any fixed multiple contains $O_K(\log^3 n)$
+values, by binomial tails on a regular grid. Thus each such
+vertex has only $O_K(\log^3 n)$ possible ranks among its
+predicted peers: only predicted ties within twice the error
+can change their order. Record the ranks among all good vertices,
+then insert the remaining vertices by their exact full ranks.
+With probability tending to one at most $2\delta n+m$ vertices
+need full ranks. Use a failure flag and a full permutation on
+the exceptional event. This gives conditional list entropy at
+most $(2\delta+o(1))n\log n$ by counting messages, including
+side information. Let $\delta$ decrease to zero and use
+\eqref{whole}. We have not shown whether a different reveal
+rule lowers this cost for smooth cones when $d>2$.
+
+
+\subsection*{Adaptive observers with nested pasts}
+The same maximal leading cost holds in the following wider
+experiment. Draw the terminal sample uniformly. Choose, even
+adaptively from the sample and auxiliary randomness, a future
+causal path in the diamond from bottom to top, parametrized by
+coordinate time. Reveal each event when it enters the inclusive
+past of the moving tip. Resolve simultaneous entries by any legal
+rule. This assertion concerns the list law conditional only on
+the terminal order. Such experiments need not have interval
+marginals at earlier sizes.
+
+Indeed use the preceding landmark description on $K$. Fix
+$0<\epsilon<1$ and put $b=n^{-1+\epsilon}$. Divide time into
+$\lceil1/b\rceil$ equal steps. Record the tip positions rounded
+to mesh $b$ at grid points, and the counts revealed there. This
+costs $O(b^{-1}\log n)=o(n\log n)$ nats. The spatial path is
+one-Lipschitz in $F$. Thus every point first entering during
+a step has absolute cone margin at the rounded right tip at
+most $C b$, by continuity at first entry. Almost surely no
+sample point enters at time zero.
+
+Uniformly over grid tips, at most $C'nb$ sample points have
+absolute margin at most any required fixed multiple of $b$,
+with high probability. Use integration in time, a binomial
+tail and a polynomial number of grid tips. For each retained
+vertex the landmark error is $o(b)$. Make its list of candidate
+steps by the rounded margin test, enlarging the constant to
+include the true step. Since every such candidate still has
+true margin $O(b)$ at that grid tip, the sum of list lengths
+over retained vertices is $O(b^{-1}nb)=O(n)$. The step choices
+thus take $O(n)$ nats by the arithmetic-geometric mean inequality
+(or $\log l\le l$). Within each step each vertex has at most
+$C'nb$ ranks. Exceptional vertices and failure flags are encoded
+as before. This bounds the conditional entropy by
+$(\epsilon+2\delta+o(1))n\log n$. Let both parameters tend to
+zero. In particular supplying a moving observer and allowing
+arbitrary dependence of its path on the data cannot recover
+a positive fraction of the leading list entropy in this model.
+An arbitrary nested sequence of ideals need not admit such tips.
+
+
+\section{Scope and antecedents}
+Rideout and Sorkin \cite{rs} and Brightwell and {\L}uczak
+\cite{bl,fix,survey} motivate the distinction between a growth
+law with no preferred natural labelling and a sample of a
+spacetime interval. Brightwell and Georgiou \cite[Theorems
+1.5--1.6]{bg} give a different and powerful obstruction for
+classical sequential growth. In the specified family of precursor
+rules a typical large order is close in pair discrepancies to a
+semiorder, and induced continuum limits are almost semiorders.
+Here the law of which past is chosen is unrestricted. Our test
+is stronger in resolution and concerns an evolving family of
+entire prefixes. Neither result subsumes the other. The
+fixed-infinite-order questions of \cite[Section 11, Problems 3
+and 4]{fix} are distinct.
+
+Classical height and extension estimates include
+\cite{box,random}. In two dimensions the isomorphism-invariant
+transfer in \cite[Theorem 1]{bhs}, crediting El-Zahar, Sauer and
+Winkler, also transfers the high-probability conditional conclusions
+for uniform samples to the stated uniform unlabelled two-dimensional order
+model. Apply it to the shape property of satisfying a fixed
+tolerance on the logarithmic probability in \eqref{rate}, then
+to the separating sets. We need no such transfer in the proof.
+The deterministic grid surfaces of Pittel and Romik \cite{pr}
+have different microscopic sampling. Cooper \cite[Section 5]{co}
+already compares available extension entropy with the number of
+possible next elements. We claim no novelty for this strategy,
+the full-box powers or the log-sum inequality.
+
+The maximal-element estimates are inputs, not claims of priority.
+The proposed increment lies in controlling many adapted past
+witnesses, bounding shrinking layers in both directions, matching
+the conditional history cost, and obtaining a separation of the
+marginals of any one growth law. The normalization $n\log n$
+is essential to the coefficient. For spacetime dimension four
+at $\alpha=1/4$, the smooth-cone cost for all good prefixes is
+$1/8$ of that normalization and the polyhedral cost is $3/16$.
+Even an information preference between these two costs leaves
+all smooth positive-curvature alternatives at the same leading
+coefficient. A selection interpretation would additionally require
+a reason to impose near-principal pasts on entire prefixes and to
+minimize this particular cost. Neither follows from covariance.
+
+\subsection*{Finite checks}
+For the uniform square the inclusive past sizes in first-coordinate
+order are independent uniform insertion ranks on
+$\{1,\ldots,i\}$ at step $i$. Successive insertion ranks specify
+the permutation bijectively. Thus for $0\le b<m$,
+$\Prob\{B(P_m)\ge b\}=(m-b)!(m-b)^b/m!$ in a fresh sample.
+For a fixed order the last vertex of a uniform extension is a
+maximal $v$ with probability $e(P\setminus v)/e(P)$.
+The accompanying exact computation recurses on this deletion,
+averaging over permutations only after dividing by the appropriate
+extension count. At eight events the variation of $B(P_4)$
+between a uniform extension prefix and a fresh square lies between
+$0.184711873$ and $0.184711874$. Sorting by the maximum coordinate
+instead agrees exactly with the fresh law. The script also counts
+all coordinate interleavings at small sizes. These checks are
+separate from the continuum argument. A separate exact check on all 5,231 naturally labelled orders
+through size six verifies the reverse path weights, the width
+identity and the reciprocal count bound for each integer cutoff
+and visit threshold. The finite formal checks have the limited
+scope recorded in the reproduction notes. Priority and outside
+validation are unresolved.
+
+\begin{thebibliography}{99}
+\bibitem{box} B. Bollob\'as and G. Brightwell,
+\href{https://digitalcommons.memphis.edu/facpubs/4321/}{Box-spaces and random partial orders}, Trans. Amer. Math. Soc. 324 (1991).
+\bibitem{random} G. Brightwell,
+\href{https://doi.org/10.1007/BF00420352}{Random $k$-dimensional orders: width and number of linear extensions}, Order 9 (1992).
+\bibitem{bg} G. Brightwell and N. Georgiou,
+\href{https://nicholasgeorgiou.webspace.durham.ac.uk/wp-content/uploads/sites/199/2021/04/contlim.pdf}{Continuum limits for classical sequential growth models}, Random Structures Algorithms 36 (2010).
+\bibitem{bhs} G. Brightwell, J. Henson and S. Surya,
+\href{https://arxiv.org/abs/0706.0375}{A 2D model of causal set quantum gravity: the emergence of the continuum}.
+\bibitem{bl} G. Brightwell and M. {\L}uczak,
+\href{https://arxiv.org/abs/0901.0240}{Order-invariant measures on causal sets}.
+\bibitem{fix} G. Brightwell and M. {\L}uczak,
+\href{https://arxiv.org/abs/0901.0242}{Order-invariant measures on fixed causal sets}.
+\bibitem{survey} G. Brightwell and M. {\L}uczak,
+\href{https://arxiv.org/abs/1510.05612}{The mathematics of causal sets}.
+\bibitem{co} J. Cooper, \href{https://arxiv.org/abs/math/0602509}{Random linear extensions of grids}.
+\bibitem{pr} B. Pittel and D. Romik,
+\href{https://arxiv.org/abs/math/0405190}{Limit shapes for random square Young tableaux and plane partitions}.
+\bibitem{max} O. Barndorff-Nielsen and M. Sobel,
+\href{https://doi.org/10.1137/1111020}{On the distribution of the number of admissible points in a vector random sample}, Theory Probab. Appl. 11 (1966).
+\bibitem{rz} D. Rideout and S. Zohren,
+\href{https://arxiv.org/abs/gr-qc/0606065}{Evidence for an entropy bound from fundamentally discrete gravity}.
+\bibitem{rs} D. Rideout and R. Sorkin,
+\href{https://arxiv.org/abs/gr-qc/9904062}{A classical sequential growth dynamics for causal sets}.
+\bibitem{tree} R. B. R{\o}dgaard, \emph{Order-invariant growth with prescribed macroscopic cones}, companion preprint, 2026.
+\end{thebibliography}
+\end{document}
