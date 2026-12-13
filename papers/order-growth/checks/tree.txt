@@ -1,0 +1,27 @@
+R=5, levels=[1, 2, 2, 4, 4]. Each (r,j) indexes the j-th dyadic cell from 0.
+pair = comparable probability for a random distinct pair.
+B = deficit m - largest inclusive past size, shown as value:probability.
+extra precedences []
+  P(success)=1, ideals=122, nonterminal ideals with skips=84
+  compressed completions=33264, conditioned min=1/98304, max=1/2304
+  m=2, ideals=2, histories=2, max e(I)=1, pair=1, B=0:1
+  m=3, ideals=3, histories=4, max e(I)=2, pair=5/6, B=0:1/2,1:1/2
+  m=4, ideals=6, histories=10, max e(I)=3, pair=3/4, B=0:1/4,1:3/4
+  m=5, ideals=11, histories=30, max e(I)=6, pair=111/160, B=0:1/16,1:9/16,2:3/8
+extra precedences [((2, 0), (3, 1))]
+  P(success)=3/4, ideals=113, nonterminal ideals with skips=79
+  compressed completions=25704, conditioned min=1/73728, max=1/1728
+  m=2, ideals=2, histories=2, max e(I)=1, pair=1, B=0:1
+  m=3, ideals=2, histories=3, max e(I)=2, pair=7/9, B=0:1/3,1:2/3
+  m=4, ideals=4, histories=7, max e(I)=3, pair=7/9, B=0:1/2,1:1/2
+  m=5, ideals=8, histories=21, max e(I)=5, pair=181/240, B=0:5/24,1:19/24
+extra precedences [((2, 0), (3, 1)), ((3, 1), (4, 0)), ((4, 3), (5, 1)), ((4, 2), (5, 0))]
+  P(success)=233/768, ideals=82, nonterminal ideals with skips=52
+  compressed completions=13702, conditioned min=1/29824, max=1/1398
+  m=2, ideals=2, histories=2, max e(I)=1, pair=1, B=0:1
+  m=3, ideals=2, histories=3, max e(I)=2, pair=502/699, B=0:36/233,1:197/233
+  m=4, ideals=3, histories=6, max e(I)=3, pair=1075/1398, B=0:277/466,1:189/466
+  m=5, ideals=4, histories=13, max e(I)=5, pair=1791/2330, B=0:80/233,1:153/233
+PASS equal cylinder probabilities through m=5 in all three laws.
+PASS forward and backward checks with skip correction for eventual success.
+Skipped-ray compression is only for continuation, not an order-invariant law.
