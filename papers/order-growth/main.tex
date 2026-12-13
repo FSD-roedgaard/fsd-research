@@ -1,0 +1,362 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style.tex}
+\setlength{\textheight}{616pt}
+\title[Growth with prescribed cones]{Order-invariant growth with prescribed\\ macroscopic cones}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathord\downarrow}
+\begin{document}
+\begin{abstract}
+We construct a countable past-finite order and an order-invariant random
+enumeration whose growing prefixes approximate any specified finite-dimensional
+norm cone in a bounded interval. The approximation holds almost surely at
+all large sizes. It controls causal comparisons uniformly away from the
+null boundary and all fixed-size induced order statistics. The exponents of
+height and width can nevertheless be chosen independently of the cone
+dimension, with their sum constrained to equal one.
+Even with the expected exponents, the deficit of the largest inclusive
+past can have a continuum of different powers. The construction gives
+counterexamples to selection by birth-order symmetry and to inferring
+microscopic sampling from macroscopic agreement.
+\end{abstract}
+\maketitle
+
+\section{Which limit is being tested?}
+Consider a history in which each new event is maximal and existing
+comparisons are unchanged. Call its law \emph{order-invariant} on a
+fixed countable partially ordered set if, given any possible set of
+the first $n$ events, all its linear extensions have equal probability.
+We require an enumeration of the entire set almost surely. Past-finiteness
+means each event has only finitely many predecessors. These are the
+fixed-order conventions of \cite{fix}, with the exhaustion requirement
+made explicit. We use no independent precursor rule.
+
+Let $d\ge2$, $p=d-1$, $F$ any norm on $\R^p$, and set
+\[
+ \D=\{(t,x): F(x)\le t,\ t+F(x)\le1\},\qquad
+ L((s,x),(t,y))=t-s-F(y-x).
+\]
+The model order has $a<b$ when $a\ne b$ and $L(a,b)\ge0$.
+The target measure $\mu$ is normalized volume on $\D$. For an order
+$P$ let $H,W$ be its height and width and
+$B(P)=|P|-\max_v|\dd v|$, using inclusive pasts.
+
+\begin{theorem}\label{t}
+Choose an arbitrary real $h>1$ and
+\[
+ 0<\eta<\min\{1/2,(h-1)/p,h/d\}.
+\]
+There is a deterministic past-finite order and an order-invariant
+law on its enumerations with the following properties almost surely.
+For each prefix $P_n$ there are locations $x_n(v)\in\D$ such that
+\begin{enumerate}
+\item The empirical measures converge weakly to $\mu$ and the locations
+become dense in $\D$.
+\item For some $\epsilon_n\downarrow0$, for all distinct $v,w\in P_n$
+with $L=L(x_n(v),x_n(w))$,
+\[
+        L>\epsilon_n \ \Longrightarrow\ v<w
+                  \ \Longrightarrow\ L\ge-\epsilon_n .
+\]
+\item Quantitatively, as $n\to\infty$,
+\[
+ H(P_n)\asymp n^{1/h},\quad W(P_n)\asymp n^{1-1/h},
+       \quad B(P_n)\asymp n^{1-\eta/h}.
+\]
+\end{enumerate}
+In particular every fixed induced order frequency tends to its
+probability under independent volume sampling.
+\end{theorem}
+
+Taking $h=d$ even matches the usual powers of height and width.
+The deficit still exceeds that of a fresh sample by a power of
+$n$. In four spacetime dimensions, $h=4$ and $\eta=1/3$ give
+deficit of order $n^{11/12}$, whereas a fresh sample typically
+has deficit at most $n^{3/4}\log^2(n+1)$. One may replace the
+Euclidean norm by a polyhedral norm, or a smooth nonellipsoidal
+one, without changing the construction. In particular the law of
+birth lists does not select a quadratic light cone. The target
+enters the definition of the order itself.
+
+\section{Uniform rays in a refining tree}
+Write $a=(h-1)/p$. At level $r\ge1$ partition $[0,1]^p$ into
+dyadic cubes of side $2^{-\lfloor a\log_2 r\rfloor}$. Use a
+consistent assignment of boundaries and closures for geometric tests.
+There are
+\[
+ k_r=2^{p\lfloor a\log_2 r\rfloor}\asymp r^{h-1},
+             \qquad S_r=\sum_{j\le r}k_j\asymp r^h
+\]
+vertices at level $r$ and through level $r$, respectively.
+Each cube has the unique parent containing it at the previous
+level. Even equal cubes at different levels represent different
+vertices. Ancestors come first.
+
+At each tick take a fresh uniform mark in the unit cube and fill
+the shallowest unfilled vertex on its ray. Given the past, each
+available vertex of level $r$ has probability $1/k_r$ of being
+the next fill. Its entire cube reaches it, and these cubes form
+a partition up to null sets. A finite ideal $I$ of the tree
+therefore has probability
+\begin{equation}\label{cyl}
+             \prod_{v\in I} k_{r(v)}^{-1}
+\end{equation}
+for \emph{each} specified linear extension as a prefix. In particular
+the law is order-invariant. This is the elementary flow construction
+for a rooted tree, related to the forest examples in \cite{fix}.
+
+\begin{lemma}\label{clock}
+Write $T_v$ for the fill time of vertex $v$ at level $r$.
+Simultaneously all vertices are filled almost surely, and
+\[
+      \max_{v:\ r(v)=r}|T_v-S_r|=o(r^{h-\eta})\quad\text{a.s.}
+\]
+\end{lemma}
+\begin{proof}
+Along a given ancestral line the successive waiting times after
+the parent is filled are independent geometric variables with
+success parameters $1/k_j$, counting the successful trial.
+Indeed the unused marks after any such stopping time are fresh
+independent uniforms. Each waiting time is finite, which suffices
+by countability. If $G$ has success probability $1/k$, then
+\[
+ \frac{d^2}{d\lambda^2}\log \E e^{\lambda G}
+ = \frac{(1-1/k)e^\lambda}{(1-(1-1/k)e^\lambda)^2}
+ \le C k^2,\quad |\lambda|\le1/(4k).
+\]
+The formula includes $k=1$. Taylor's formula for the centered
+sum gives a log moment generating function bounded by
+$C'\lambda^2 r^{2h-1}$ for $|\lambda|\le c r^{1-h}$.
+For fixed $b>0$ take $|\lambda|$ a sufficiently small multiple
+of $b r^{1-h-\eta}$. Both tails at $b r^{h-\eta}$ are bounded
+for large $r$ by $2\exp(-c'b^2 r^{1-2\eta})$ in total.
+A union bound over $k_r$, summability and then countably many
+$b\downarrow0$ give the assertion.
+\end{proof}
+
+Fix a deterministic $A>0$ so large that
+\[
+  |T_v-S_{r(v)}|\le b_{r(v)}\quad\text{for all }v,\qquad
+  b_r=A r^{h-\eta},
+\]
+has positive probability. This is possible by Lemma~\ref{clock}.
+We will add comparisons across levels only when their time
+windows are disjoint. We do \emph{not} condition on these windows,
+which would distinguish ranks in a given ideal.
+
+\section{Mapping the marks to a null face}
+We need a continuous map $z$ sending uniform marks to normalized
+volume on $K=\{x:F(x)\le1/2\}$. We will use the following mild
+extra property. For a cube of side $\delta$ containing a fixed
+mark $u_*$ with $z(u_*)=0$, the maximum of $F(z)$ on it is
+$O(\delta^\xi)$ for any fixed $\xi<1$ with $\xi>0$.
+
+Here are details for arbitrary norms. On $[-1,1]^p$ take a density
+proportional to $f(v)=(\|v\|_\infty/(2F(v)))^p$ off the origin.
+It is bounded above and away from zero. The radial map
+$v\mapsto f(v)^{1/p}v$ extended by zero maps this law to uniform
+volume on $K$. Along each direction it multiplies radius by a
+constant and the radial volume element by $f(v)$. This proves the
+claim by polar integration without differentiating the norm.
+The radial map is Lipschitz by norm equivalence and the Lipschitz
+bound for $f$ on the unit sphere, comparing vectors first at the
+smaller radius.
+
+Generate $v$ by taking the successive conditional quantiles of
+this density at the independent uniform coordinates of the mark.
+To check regularity, each unnormalized conditional distribution
+function with earlier coordinates $w$ fixed is an integral of
+$f(w,y)$ over the remaining coordinates restricted by one upper
+limit. A change $|w-w'|\le\delta$ changes the integrand by at most
+$C\min(1,\delta/|y|)$ off zero, by homogeneity and the Lipschitz
+bound on the sphere. Integrating in at least one free coordinate
+gives $O(\delta\log(e/\delta))$ for $0<\delta\le1$ uniformly
+in the upper limit. Denominators are bounded away from zero and
+the normalized distribution functions have slopes bounded above
+and away from zero in the sense of differences. Thus the inverse
+quantiles have the same modulus in earlier coordinates and are
+Lipschitz in the uniform coordinate. Iterating finitely often gives
+a continuous surjection with modulus $O_\xi(\delta^\xi)$ for
+each $\xi<1$ (use per-step exponents sufficiently close to one).
+The successive one-dimensional change of probability verifies
+the required joint law. Composing with the radial map proves
+the assertion about $z$.
+
+Put $w(u)=(1-F(z(u)),z(u))$. This point is in the forward cone
+and has radial coordinate $t+F(x)=1$. For $V$ uniform on $[0,1]$
+and $U$ an independent uniform mark,
+\begin{equation}\label{polar}
+                         V^{1/d}w(U)\sim\mu .
+\end{equation}
+Indeed the variables $(\rho,x)=(t+F(x),x)$ preserve volume by
+translation in $t$ at fixed $x$. For fixed $\rho$, the section
+is $\rho K$, of volume proportional to $\rho^{d-1}$.
+
+\section{Adding comparisons without biasing birth lists}
+To each vertex $v$ of level $r$ and cube $C_v$ attach the compact set
+\[
+                 D_v=S_r^{1/d}w(\overline C_v).
+\]
+Retain all tree edges. Add an edge $v\to v'$ from level $r$ to $s$
+whenever
+\begin{equation}\label{cross}
+ S_s-S_r>b_s+b_r,\qquad
+       \min_{x\in D_v,\,y\in D_{v'}} L(x,y)>0 .
+\end{equation}
+Take transitive closure. All edges increase level, so the result
+is a past-finite order. Let $E$ be the event that the infinite
+tree enumeration respects all added comparisons. It contains
+the simultaneous window event, so has positive probability.
+Under conditioning on $E$, exhaustion and Lemma~\ref{clock}
+continue to hold.
+
+For any finite ideal $I$ of the new order and any legal list
+of $I$, the new cylinder probability is \eqref{cyl} times
+$g(I)/\Prob(E)$. The continuation probability $g(I)$ depends
+only on the filled vertices. Comparisons internal to $I$ were
+honored, no incoming edge from outside is possible, edges to
+later vertices are automatic, and the unused marks are fresh.
+This proves order-invariance. Conditioning on additional
+comparisons is already used in \cite[Sections 10--11]{fix}.
+Here the window argument ensures that infinitely many added
+comparisons are simultaneously feasible with positive probability.
+
+\section{Proof of the limit and the three exponents}
+Work on the almost sure event of Lemma~\ref{clock} under the
+conditioned law. Put $R=n^{1/h}$, $D=R^{h-\eta}$.
+Membership in $P_n$ agrees with $S_r\le n$ except for levels
+with $|S_r-n|=o(D)$, in the sense that a single such window
+contains every exception. Indeed $S_r$ is asymptotic in order
+to $r^h$, and $T_v/S_r\to1$ uniformly. Only levels $r\asymp R$
+can disagree, and the fill-time bound there is uniform.
+In a window of length $\ell$ near $n$ the total number of
+vertices is $\ell+O(R^{h-1})$ by consecutive differences
+$S_r-S_{r-1}=k_r$. Thus the number of exceptional vertices
+is $o(D)$.
+
+Represent $v$ by the image of its cube center in $n^{-1/d}D_v$.
+If the radius exceeds one, clamp it to one along the same ray.
+This changes points by $o(1)$ uniformly. The largest scaled
+cell diameter tends to zero since bounded levels shrink after
+scaling and the mark mesh tends to zero at large levels.
+Each full level gives an equal-weight Riemann sum over marks.
+The weights $k_r/n$ are the increments in the radial variable
+$S_r/n$, with maximal mesh tending to zero. Uniform continuity
+of a test function, omission of bounded initial levels of
+vanishing mass, and \eqref{polar} give weak convergence. Positive
+mass in every relative open ball and compactness give density.
+
+Any directed path can be cut at the added edges into runs of
+tree edges, allowing single vertices. In each run use the same
+mark in the smallest cube. The resulting locations are causally
+ordered along their common ray. At the added edges the choices
+fit by the all-pairs condition. Transitivity therefore gives the
+forward comparison between path endpoints up to the two endpoint
+diameters and clamping errors, independently of the path length.
+In the other direction, positive margin at least $\delta$ between
+representatives implies a radial increment at least $\delta$
+by the reverse triangle inequality for the norm. Before clamping
+this is at least $\delta/2$ for large $n$, giving
+$S_s-S_r\ge n(\delta/2)^d\gg b_s+b_r$. Every pair of locations
+has positive margin by the uniform diameter estimate. Thus the
+edge is present. Taking a decreasing envelope of errors proves
+the second assertion.
+
+By weak convergence of product measures, empirical pairs with
+$|L|\le\delta$ have limiting upper fraction at most
+$(\mu\times\mu)\{|L|\le\delta\}$, which tends to zero by
+integration in one time variable. The same argument for any
+fixed tuple, with a union bound and negligible repeats, proves
+the induced order assertion. In fact normalized predecessor and
+successor counts converge uniformly to their volume profiles
+at the representing points. Otherwise pass to a subsequence
+of bad vertices with converging representatives. Squeeze each
+test by fixed positive and negative margins at the limit point
+and use its null section of zero volume. The argument works for
+any fixed Boolean combination of such tests at a bounded number
+of anchors.
+
+All levels up to $cR$ are full and none beyond $CR$ is present
+for some fixed positive constants. A long ancestral path gives
+the height lower bound and levels the upper bound. A full level
+gives the width lower bound. Any antichain uses disjoint mark
+cubes up to boundaries, each of volume at least $1/k_{\lceil CR\rceil}$,
+giving the upper bound.
+
+Finally, take the band $n-\lambda D\le S_r\le n-\lambda D/2$,
+with a fixed sufficiently small $\lambda>0$. It is full for
+large $n$ and contains $\asymp D$ vertices. No added edge can
+start there or later and end in the prefix, because the available
+gap is at most $\lambda D+o(D)$ and $b_r$ there is at least
+a fixed positive multiple of $D$. Among vertices in the band only tree ancestors can reach a given
+event, including the event itself if present, with at most one per level. The
+number of levels in the band is $O(1+D/R^{h-1})=o(D)$. Thus
+$B(P_n)\gtrsim D$.
+
+Conversely choose a level $s$ with $S_s=n-D+o(D)$, available
+since $k_s=o(D)$, and the cell at that level containing $u_*$.
+Choose $\xi<1$ with $a\xi>\eta$. After scaling, its entire
+image differs from $((S_s/n)^{1/d},0)$ by $O(R^{-a\xi})=o(D/n)$.
+Every vertex with $S_r\le n-KD$ for sufficiently large fixed $K$
+satisfies the gap test to this cell. Its whole image also has
+positive margin to the cell since the difference of the scaled
+radii is at least $(K-1+o(1))D/(dn)$. This bound follows from
+the derivative of $x^{1/d}$ on $(0,1]$. The margin between $(t,x)$ and
+$(s,y)$ is at least $(s+F(y))-(t+F(x))-2F(y)$. Thus one past misses
+only $O(D)$ vertices. This completes the proof of Theorem~\ref{t}.
+\hfill$\square$
+
+\section{Separating experiments}
+For independent volume draws, the final subdiamond of radial
+height $\ell=n^{-1/d}\log(n+1)$ above $(1-\ell,0)$ has
+probability $\ell^d$. It is occupied with probability tending
+to one. The past of such an occupant includes the sublevel of
+radius $1-\ell$, leaving at most $O(n\ell)$ draws outside with
+high probability by the binomial bound. Since $\eta/h<1/d$,
+the event $B\le n^{1-1/d}\log^2(n+1)$ separates the two full
+laws in total variation at every large size. Removing $o(D)$
+vertices arbitrarily from the tree prefix still leaves a deficit
+of order at least $D$, since deletion reduces it by at most the
+number removed. The distinction need not rely on the unique
+root. This is consistent with the much more general mean separation
+in \cite{cost}.
+
+The fixed-size comparison is the usual sampling perspective on
+poset limits \cite{jan}. The construction supplies a single
+exhaustive growth law with that limit, with separate controls on
+global chain statistics and on the past deficit. It does not
+satisfy a stipulated classical sequential growth prescription
+\cite{bg}. For example, a uniform diamond contains two mutually
+incomparable two-element chains with positive probability, by
+choosing small neighborhoods of two spacelike-separated timelike
+pairs. This excludes a semiorder limit. The fixed Poisson order
+question of \cite[Section 11]{fix} remains open here. In
+particular, no embedding with independent Poisson counts, no
+Lorentz invariance of microscopic statistics and no fundamental
+source of the cross-comparisons have been shown.
+
+\subsection*{Finite audit}
+The attached exact calculation uses five levels, of sizes
+$1,2,2,4,4$. It checks prefix probabilities through size five
+under three choices of added edges. For one additional comparison
+the conditioning event has probability $3/4$. For four specified
+comparisons the probability is $233/768$. Repeated marks in a
+ray already filled through the last tracked level correspond
+to later vertices. They may be skipped in computing the probability
+of eventual success on tracked edges. Skipping them in the
+prefix experiment changes cylinder probabilities. The script
+records this failed shortcut. These calculations do not verify
+the continuum limit. Priority is unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{bg} G. Brightwell and N. Georgiou,
+\href{https://nicholasgeorgiou.webspace.durham.ac.uk/wp-content/uploads/sites/199/2021/04/contlim.pdf}{Continuum limits for classical sequential growth models}, Random Structures Algorithms 36 (2010).
+\bibitem{fix} G. Brightwell and M. {\L}uczak,
+\href{https://arxiv.org/abs/0901.0242}{Order-invariant measures on fixed causal sets}.
+\bibitem{jan} S. Janson,
+\href{https://arxiv.org/abs/0902.0306}{Poset limits and exchangeable random posets}.
+\bibitem{cost} R. B. R{\o}dgaard, \emph{The entropy cost of interval-shaped pasts in random causal orders}, companion preprint, 2026.
+\end{thebibliography}
+\end{document}
