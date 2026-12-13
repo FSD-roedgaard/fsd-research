@@ -1,0 +1,7 @@
+n 1 natural orders 1 extensions 1 threshold tests 1
+n 2 natural orders 2 extensions 3 threshold tests 6
+n 3 natural orders 7 extensions 20 threshold tests 42
+n 4 natural orders 40 extensions 260 threshold tests 388
+n 5 natural orders 357 extensions 6105 threshold tests 5060
+n 6 natural orders 4824 extensions 245877 threshold tests 93360
+PASS 5231 natural orders, path weights, width, forward and reverse counts
