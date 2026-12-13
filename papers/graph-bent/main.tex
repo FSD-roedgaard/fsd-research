@@ -1,0 +1,464 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\textwidth}{399pt}\setlength{\oddsidemargin}{36pt}
+\setlength{\evensidemargin}{36pt}
+\setlength{\textheight}{633pt}\setlength{\topmargin}{7pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\raggedbottom
+\title[Explicit cubic bent functions]{Exact multiplicative complexity of explicit cubic bent functions}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard directed the research and set its objectives and verification standards. OpenAI ChatGPT and Codex provided extensive AI assistance, including development of central mathematical arguments, proofs, code, literature analysis, internal checks and drafting. Independent academic validation and priority remain open.}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+For $q$ vertex bits $v$, $s$ edge bits $u$ of a simple graph,
+$x=(v,u)$ of length $N=q+s$, and a second $N$-bit vector $y$, we prove
+that the multiplicative complexity of
+$x\cdot y+\sum_{ij}u_{ij}v_i v_j$ equals $N+s$.
+These are scalar bent functions. Complete graphs give degree three
+and optimal AND count $2N-\Theta(\sqrt N)$ on $2N$ variables.
+For each fixed $j\ge1$ we also exhibit bent functions on $2N$
+variables of degree $\Theta_j(N^{1/j})$ whose exact complexity is
+$2N-j-2$. The proof eliminates the $y$ variables, paying one AND per variable,
+then bounds the cost remaining even with a free quadratic readout.
+We derive extensions for higher degrees, a restriction bound for
+coefficient families, and direct-sum results with an arbitrary residual function.
+\end{abstract}
+\maketitle
+
+\section{The main result}
+
+All functions in the circuit model are Boolean. We count binary AND gates
+in an arbitrary acyclic circuit with unrestricted fan-out, free affine
+operations over $\F$ and no precomputed advice. Write $\MC(f)$ for the
+minimum count. Write $\deg f$ for the degree in the unique square-free
+polynomial representation over $\F$. We permit a circuit of zero gates.
+
+For $h:\F^N\to\F$ let $B_h(x,y)=x\cdot y+h(x)$. This is in the
+Maiorana--McFarland class. Its normalized sign Walsh coefficient at $(a,b)$
+is $2^{-N}(-1)^{h(b)+a\cdot b}$ by summing in $y$ first, so $B_h$ is bent.
+The degree bound $\MC(f)\ge\deg f-1$ and the dimension and maximum
+Walsh-coefficient bounds give at most $N$ here for $N\ge2$
+\cite{BFP,CST,Turan}. The spectral penalty from \cite{C06} gives $N+1$
+in degree three. We identify exact values substantially above these floors.
+
+\begin{theorem}\label{main}
+Let $E$ be any set of $s$ distinct unordered pairs of $q$ indices and set
+$N=q+s$, $x=(v,u)\in\F^q\times\F^s$. Then
+\[
+ \MC\left(x\cdot y+\sum_{\{i,j\}\in E}u_{ij}v_i v_j\right)
+ = N+s.
+\]
+If $E$ is nonempty the degree is three. For every $N\ge3$, choose the
+least $q$ with $q(q+1)/2\ge N$ and take the first $N-q$ pairs in
+lexicographic order. The exact complexity on $2N$ bits is then
+\[
+ 2N-\left\lceil(\sqrt{1+8N}-1)/2\right\rceil .
+\]
+\end{theorem}
+
+For example $q=15$ and $s=105$ give exactly $225$ gates on $240$ bits. The upper circuit first forms the $s$ products $P_{ij}=v_i v_j$. It then
+takes the inner product with the $u$-partners of $y$ shifted by $P$.
+The lower bound must allow arbitrary cancellations, including the use of
+both $u$ and $y$ inside earlier gates.
+
+\section{Elimination and the free quadratic readout}
+
+Let $\tau_r(h)$, $r\ge1$, be the least number of AND gates after which
+$h$ is some polynomial of total degree at most $r$ in the input bits and
+the AND outputs, at no further charge. Thus $\tau_1=\MC$. At any
+point, the available wires form the affine span of the input variables
+and the gate outputs seen so far. Reversing a single AND substitution
+in the final polynomial, then making it square-free, raises degree by
+at most one. Hence $\deg h\le\tau_r(h)+r$.
+
+\begin{lemma}[Eliminating one variable]\label{one}
+Split the input into $(v,u)$. If a gate uses $u$ in either operand,
+choose the first such gate. One may solve an operand for a coordinate
+of $u$ by fixing it to either bit, and remove the gate. The old $u$
+is then $S(v)+Du'$ with $D$ a constant full-column-rank binary matrix,
+$u'$ the remaining coordinates, and $S$ in the affine span of $v$ and
+the earlier $u$-independent gate outputs. This transformation preserves
+any degree-$r$ final readout, including all later uses of previous outputs.
+\end{lemma}
+\begin{proof}
+Expand only the affine operations. The chosen operand equals
+$u_j+\ell(u')+H(v)$ with $H$ available before the gate. Substitute
+$u_j=\epsilon+\ell(u')+H(v)$. Its product is either zero or the other
+operand. The remaining circuit is acyclic since $H$ is already available.
+The identity rows for $u'$ give full column rank. All replacements of
+formal wires in the final readout are affine, which cannot raise its
+degree there. On iteration the preceding gates in the span of $S$
+stay independent of the remaining variables and need never be removed.
+The matrices compose by multiplication and stay injective.
+\end{proof}
+
+\begin{lemma}\label{lift}
+For every $h$, $\MC(B_h)\ge N+\tau_2(h)$.
+More precisely the excess above $N$ equals the least AND count
+producing wires whose affine span contains $H_0,\ldots,H_N$ with
+$h(x)=H_0(x)+\sum_i x_i H_i(x)$.
+\end{lemma}
+\begin{proof}
+Eliminate the $y$ variables by Lemma~\ref{one}, always setting the
+operand to zero. At each stage $y=T(x)+Dy'$ and the coefficients of
+$y'$ in the target are the entries of $D^\top x$. Each is nonconstant.
+If no remaining gate used $y'$, the final affine output would have
+constant $y'$ coefficients. Thus all $N$ eliminations are possible.
+The output on the resulting substitution is $H_0=h+x\cdot T$.
+Both $H_0$ and the entries $H_i=T_i$ are available affine combinations.
+Conversely $N$ additional ANDs implement
+$H_0+\sum_i x_i(y_i+H_i)$. Allowing an arbitrary quadratic readout
+only weakens the resulting lower bound.
+\end{proof}
+
+\begin{theorem}[Coefficient bound]\label{coeff}
+For arbitrary Boolean functions $P_i(v)$ and $g(v)$, let
+\[
+ h(v,u)=g(v)+\sum_{i=1}^s u_iP_i(v),\qquad
+ d=\dim\langle P_i+\Aff(v)\rangle ,
+\]
+where the dimension is taken in the vector space of functions modulo
+affine functions. Then $\tau_2(h)\ge d$.
+\end{theorem}
+\begin{proof}
+Fix unneeded $u$ coordinates to zero, retaining $d$ coefficients
+independent modulo affine functions. Suppose a circuit uses $k$
+ANDs and a quadratic readout. Apply Lemma~\ref{one} until no gate
+uses any remaining $u'$. After $t$ eliminations, the coefficient
+vector of $u'$ is $D^\top P(v)$, of dimension $d-t$ modulo affine
+functions. Exactly $k-t$ ANDs remain if all other gates are retained.
+
+A quadratic readout \emph{can} use $u'$ to multiply a precomputed nonlinear
+wire. To account for this, difference its values at $u'=0$ and
+$u'=e_j$. Each difference is affine in $v$ and the surviving AND
+outputs because those wires are independent of $u'$. This span has
+dimension at most $k-t$ modulo affine functions. Thus $d-t\le k-t$,
+as required. This includes the case that no $u'$ remains.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The distinct edge monomials are independent modulo affine functions by
+uniqueness of the square-free representation. Apply Lemma~\ref{lift}
+and Theorem~\ref{coeff}, then use the circuit following the statement.
+\end{proof}
+
+The bound needs a single output, and does not assume that the circuit
+computes the components separately. By applying it to
+$B_{h}(x,y)$ with $g$ arbitrary it also survives arbitrary perturbations
+depending only on the vertex variables. Exact attainment for those
+perturbations requires a separate upper circuit.
+
+\section{Higher degrees and persistent coefficients}
+
+\begin{corollary}\label{stair}
+Let $\mathcal S$ be a list of distinct subsets of $[q]$ of size at
+least two, such that every nonsingleton in the list arises by adjoining
+one element to a singleton or to a previous set. For $s=|\mathcal S|$
+put $x=(v,u)$ and $N=q+s$. Then
+\[
+ \MC\left(x\cdot y+\sum_{S\in\mathcal S}u_S\prod_{i\in S}v_i\right)
+ =2N-q .
+\]
+\end{corollary}
+\begin{proof}
+The coefficients are independent modulo affine functions and can all
+be computed in $s$ gates by the prescribed ordering. Use the argument
+of Theorem~\ref{main}.
+\end{proof}
+
+For any fixed $D\ge3$ take $q$ least with
+$\sum_{j=1}^{D-1}\binom qj\ge N$ and list the first $N-q$ subsets of
+sizes $2$ through $D-1$ in order of size. For sufficiently large $N$
+the degree is $D$ and the exact gate count is $2N-\Theta_D(N^{1/(D-1)})$.
+With all subset sizes allowed, $q=\lceil\log_2(N+1)\rceil$ suffices
+for complexity $2N-q$ and degree at most $q+1$.
+
+\begin{theorem}[Persistence on affine subspaces]\label{robust}
+In Theorem~\ref{coeff} let $s\ge1$. Suppose every nonzero linear
+combination of the $P_i$ has degree at least $D\ge2$ on every
+affine subspace of the $v$ variables of codimension at most $c$.
+Then
+\[
+ \tau_2(h)\ge s+D-2+c .
+\]
+\end{theorem}
+\begin{proof}
+Stop the elimination either when one variable $u'$ remains or earlier
+if no gate uses $u'$. Thus $t\le s-1$ eliminations have been made.
+In the latter case all remaining gates depend only on $v$.
+In the former case at most one $u'$ bit occurs. Take the first gate
+of the entire residual circuit, including any retained $v$-only prefix.
+Its two operands are affine on the current raw domain. At least one of
+the operands or their sum is independent of $u'$. If this form is
+nonconstant, impose its vanishing on $v$. Either the product vanishes
+or the operands become equal. If the form is already constant, the
+product is affine for either constant value. Thus one gate is removed
+at codimension cost at most one. Replace its output everywhere by the
+resulting affine form, preserving the readout degree. The coefficient
+vector remains the restriction of $D_0^\top P$ for the same injective
+matrix $D_0$ produced by the first $t$ eliminations.
+
+Repeat $c$ times. If gates run out sooner, differencing the quadratic
+readout in a remaining $u'$ coordinate gives an affine function of the
+restricted $v$, contrary to degree persistence. Thus $c$ removals
+are possible.
+
+When one $u'$ remains, the target has degree at least $D+1$ and at least
+$D-1$ more gates are needed. The total is at least
+$(s-1)+c+(D-1)$. Otherwise let $k'$ gates remain. The $s-t$ coefficients
+of $u'$ lie in their affine wire span by the same difference calculation
+as in Theorem~\ref{coeff}. They are independent modulo all functions
+of degree less than $D$. The first $D-2$ gate outputs have degree at
+most $D-1$ by the reverse substitution bound. Therefore
+$s-t\le\max(0,k'-(D-2))$, also proving the claim.
+\end{proof}
+
+\begin{corollary}
+Let $P$ be a vector of $s$ quadratic forms all of whose nonzero combinations
+have polar rank at least $2r$. Then the bent lift with $g=0$ has
+complexity at least $N+s+r-1$. Equality holds whenever the vector
+$P$ admits a circuit with $s+r-1$ ANDs.
+\end{corollary}
+\begin{proof}
+Restriction to a hyperplane removes at most two from the polar rank,
+by deleting one row and one column in adapted coordinates. Take $c=r-1$
+and $D=2$ in Theorem~\ref{robust}. Precomputing $P$ gives the upper bound.
+\end{proof}
+
+For example take $v=(a,b,c,d)$ and $P$ the coordinates of multiplication
+of $a+b\omega$ and $c+d\omega$ in $\mathbb F_4$ with
+$\omega^2=\omega+1$. Each nonzero combination is a nonsingular bilinear
+pairing, since multiplication by any nonzero field element permutes the
+field. Three ANDs suffice, giving $ac+bd$ and $(a+b)(c+d)+ac$.
+Here $N=6$, $s=r=2$, and the resulting twelve-input scalar function
+needs exactly nine ANDs.
+
+\section{Constant gap below the input count}
+
+With $c=0$, selecting $s\le\binom qj$ distinct monomials of degree
+$D=q-j\ge2$ immediately gives a lower bound $2N-j-2$ from
+Theorem~\ref{robust} and Lemma~\ref{lift}. Computing all these
+monomials may take more than $s+D-2$ gates. We next build a different
+coefficient family that attains this price.
+
+\begin{theorem}\label{near}
+Take $j,m\ge1$, $q=j(2m+1)$, $D=2mj$, $1\le s\le (2m+1)^j$
+and $N=q+s$. There is an explicit bent function on $2N$ inputs of
+degree $D+1$ and multiplicative complexity exactly $2N-j-2$.
+For each fixed $j$ and every sufficiently large $N$, the degree
+can be taken to be $\Theta_j(N^{1/j})$.
+\end{theorem}
+
+\begin{proof}
+Split the $q$ coordinates of $v$ into $j$ disjoint blocks. In one
+block with variables $z,t_1,\ldots,t_{2m}$ define
+\[
+ L=\prod_{a=1}^m(t_{2a-1}t_{2a}+z),\qquad
+ U=\prod_{i=1}^{2m}t_i.
+\]
+The degree-$2m$ part of $L$ is $U$. For $i\in[2m]$ write $i^*$ for
+the index paired with $i$. The degree-$2m$ part of $t_iL$ is
+\[
+ U+z\prod_{k\ne i^*}t_k.
+\]
+Indeed $t_iU=U$. Replacing the pair containing $i$ by $z$ and keeping
+all other pairs gives the second term. Replacing a different pair by
+$z$ leaves $t_i$ present already. Choosing two or more copies of $z$
+lowers degree further since $z^2=z$. This also proves that no term
+of higher degree survives. Thus the $2m+1$ top forms from $L,t_iL$
+are independent.
+
+Let $G$ be the product of the block polynomials $L_b$. Use as
+coefficients $P$ the first $s$ functions of the form
+\[
+ G\prod_{b=1}^j e_b,\qquad
+ e_b\in\{1,t_{b,1},\ldots,t_{b,2m}\},
+\]
+ordered by increasing number of nonunit choices and lexicographically
+within each size. Their top forms have degree $D$ and are independent.
+Indeed in the product monomial basis these are tensor products of the
+independent top forms on the separate blocks. Every nontrivial
+combination therefore has degree $D$. Put $h(v,u)=u\cdot P(v)$.
+Distinct $u$ coordinates prevent cancellation of the leading terms,
+so $B_h$ has degree $D+1$.
+
+Computing $G$ needs $jm$ pair products and $jm-1$ further ANDs to
+multiply the shifted factors, for $D-1$ gates in all. Each subsequent
+coefficient needs only one gate, since deleting one nonunit choice
+gives an earlier coefficient. The resulting $D+s-2$ gates and $N$
+shifted inner-product gates match the lower bound. The count is
+$N+s+D-2=2N-j-2$.
+
+For fixed $j$, take the least $m\ge1$ with
+$N\le j(2m+1)+(2m+1)^j$. As $N$ increases, $m=\Theta_j(N^{1/j})$.
+For sufficiently large $N$ we have $1\le N-j(2m+1)\le(2m+1)^j$,
+by minimality and growth of the preceding polynomial. This proves the
+last assertion.
+\end{proof}
+
+For $j=2,m=2,s=25$ this gives degree nine and exact cost $66$ on
+$70$ inputs. For $m=1$ and variable $j$ it gives logarithmic degree
+and deficiency $j+2$ at $N=3j+3^j$. These counts describe unrestricted
+circuits. Neither the quadratic readout nor any external advice is free
+in the final computation.
+
+\section{Direct sums with an arbitrary residual}
+
+\begin{theorem}\label{direct}
+Let $F(u,w)$ have $s\ge1$ inputs $u$ and any number of additional
+inputs $w$. Suppose $F(u,w_0)$ is affine in $u$ and the difference
+$F(u,w_1)+F(u,w_0)$ has degree $s$ in $u$. For every $h(x)$ on
+disjoint inputs and $1\le r\le s$,
+\[
+ \tau_r(h(x)+F(u,w))\ge \tau_r(h)+s-r+1.
+\]
+\end{theorem}
+\begin{proof}
+Subtract the fixed affine function $F(u,w_0)$ freely so the first slice
+is zero. Preserve full degree in the current $u$ coordinates at the anchor
+$x=0,w=w_1$. For $l$ remaining coordinates and a gate involving them,
+Lemma~\ref{one} gives two substitutions whose images at the anchor
+partition the $l$-cube into affine halves. Full degree on $l\ge1$ variables
+is equivalent to odd truth-table weight. One half has odd weight, and
+choosing the corresponding constant preserves full degree on $l-1$
+coordinates. Simultaneously the output on $w=w_0$ is still $h(x)$.
+
+Whenever $l\ge r$, some gate must involve a remaining coordinate.
+Otherwise every gate is independent of the remaining $u$ and the
+degree-$l$ coefficient is zero for $l>r$, or a constant independent
+of $x,w$ for $l=r$. Both conclusions contradict the two slices.
+We may thus remove $s-r+1$ gates. Fix $w=w_0$ and all remaining $u$
+arbitrarily. The residual implements $h$ with the same readout rule.
+\end{proof}
+
+For a monomial of degree $d$ use $w$ for its last variable and $s=d-1$.
+A matching upper circuit precomputes a product of $d-r+1$ inputs and
+multiplies it by the remaining $r-1$ inputs in the readout, when $d>r$.
+For $d\le r$ include the monomial freely. The result is
+\[
+ \tau_r\left(h(x)+\prod_{i=1}^d z_i\right)
+ =\tau_r(h)+(d-r)_+ .
+\]
+At $r=1$ this proves exact additivity with an arbitrary residual and
+any sequence of disjoint monomial blocks. It also gives additivity with
+any disjoint quadratic by reducing its alternating polar to pairs and
+discarding the affine part. More generally $r=1$ in Theorem~\ref{direct}
+gives exact additivity whenever $F$ meets the lower bound $s$. This
+does not settle the unrestricted two-function direct-sum question.
+
+Combining the $r=2$ formula with Lemma~\ref{lift} gives another exact
+family. If $h$ is an XOR of disjoint monomials on the $N$ coordinates
+of $x$, of positive degrees $d_i$, then
+\[
+ \MC(B_h)=N+\sum_i(d_i-2)_+.
+\]
+For the upper bound absorb each product of all but one factor into the
+inner-product partner of the remaining factor. Distinct blocks use
+distinct partners. The single degree-$N$ monomial thus gives $2N-2$
+for $N\ge2$, closing the example in \cite{C06}.
+
+\section{An integer coefficient check}
+
+An alternative lower bound applies to overlapping terms. Lift a Boolean
+function $h$ to its unique integer multilinear polynomial with values
+zero and one on the cube. For each nonzero coefficient $a_S$ of
+$\prod_{i\in S} x_i$, write $\nu_2(a_S)$ for its two-adic valuation.
+Then
+\[
+ \tau_r(h)\ge |S|-r(1+\nu_2(a_S)).
+\]
+Indeed the XOR of Boolean monomials of degrees at most $r$ expands
+over the integers as a sum over nonempty selections of $j$ terms,
+each product weighted by $(-2)^{j-1}$. Thus each degree is at most
+$r$ times one plus its coefficient valuation. Adding contributions
+cannot lower the minimum valuation. A single gate is the product
+of two affine XORs and every nonzero coefficient of its lift has
+degree at most two plus its valuation, by the same expansion with
+$r=1$ on each operand. Substituting for a gate variable in reverse
+order raises the degree by at most one plus the added valuation.
+Square-free reduction never increases degree. As $r\ge1$, iteration
+proves the bound.
+
+If $S$ has an odd number of minimum covers by $j$ ANF monomials contained
+in $S$, the coefficient has valuation $j-1$. This supplies an alternative
+proof of the disjoint formula with no residual by selecting the union of
+all blocks longer than $r$. For the elementary symmetric Boolean function
+$\sigma_d$ on $N$ variables with $d\ge2$ a power of two and
+$j=\lfloor N/d\rfloor\ge1$, take $|S|=jd$. The minimum covers have
+count $(jd)!/((d!)^j j!)$, odd since $\nu_2(l!)=l-\wt(l)$ and
+$\wt(jd)=\wt(j)$, with $\wt$ binary weight. Consequently
+\[
+ \MC(B_{\sigma_d})\ \ge\ N+\lfloor N/d\rfloor(d-2).
+\]
+This addresses the bent extension of $\sigma_d$, leaving the
+unextended scalar symmetric problem separate.
+
+\section{Checks and scope}
+
+The synthesis control exhausts quadratic readouts with one fewer
+AND than the claimed optimum for the first one, two and three edge
+terms on three vertices. It tests $1$, $155$ and $1{,}736{,}217$
+formal gate schedules respectively. A separate enumeration of $100{,}905$
+two-gate schedules checks all three-variable residuals against a fresh
+two-variable monomial. Constants can be omitted in gate operands, since
+they change a product only by a preceding affine wire. Independent
+pairs of forms spanning the same plane give equivalent products modulo
+the preceding span, and dependent pairs may be removed. These wire
+changes are affine and preserve the degree of the free readout.
+Membership is checked on entire truth tables by binary elimination.
+Further exact checks cover Walsh spectra, small affine restrictions,
+the anchor argument and integer coefficients. These are finite controls.
+The arguments in this paper are written proofs. The separate formal
+inventory specifies which underlying statements are machine checked.
+
+A full-degree restriction is essential to the simple direct-sum test.
+For example the two balanced halves of an even-weight truth table may
+both have even weight. Likewise a quadratic readout can express $uP(v)$
+if a wire already equals $P$. Counting only gates touching $u$ would
+give an incorrect proof of Theorem~\ref{coeff}. An example is
+$P=v_1v_2$ computed first and multiplied freely by $u$ at the end.
+
+Known dimension and nonlinearity lower bounds, and cubic upper
+methods \cite{BFP,CST,Turan}, supply comparisons for the scalar problem.
+The vector-valued perspective in \cite{BF} uses different output
+requirements. For a disjoint XOR of monomials alone, a Walsh denominator
+argument suffices. The identity
+$(-1)^{ab}=(1+(-1)^a+(-1)^b-(-1)^{a+b})/2$
+expands the output sign backwards one gate at a time. Thus every
+normalized coefficient is an integer multiple of $2^{-k}$ for $k$
+gates. A degree-$d$ monomial has a nonconstant coefficient of magnitude
+$2^{1-d}$ by flipping a single value of the constant function. On disjoint
+products these coefficients multiply. Theorem~\ref{direct} retains the
+actual cost of an arbitrary residual even when its denominator bound is
+weak. These results make no claim to a literature-wide record, a superlinear
+explicit lower bound, runtime acceleration or a separation of complexity
+classes.
+
+\begin{thebibliography}{9}
+\bibitem{BFP} J. Boyar, M. G. Find and R. Peralta, \emph{On various
+nonlinearity measures for Boolean functions}, Cryptogr. Commun.,
+DOI 10.1007/s12095-015-0150-9.
+\bibitem{CST} {\c C}. {\c C}al{\i}k, M. S\"onmez Turan and R. Peralta,
+\emph{Boolean functions with multiplicative complexity 3 and 4},
+Cryptogr. Commun., DOI 10.1007/s12095-020-00445-z.
+\bibitem{Turan} M. S\"onmez Turan and R. Peralta, \emph{On the multiplicative
+complexity of cubic Boolean functions}, IACR ePrint 2021/1041.
+\bibitem{BF} J. Boyar and M. G. Find, \emph{Multiplicative complexity
+of vector valued Boolean functions}, Theor. Comput. Sci. 720 (2018),
+36--46, DOI 10.1016/j.tcs.2018.02.023.
+\bibitem{C06} R. B. R{\o}dgaard, \emph{Intergate rank, Walsh norm, and
+multiplicative complexity}, Foundational Scientific Discovery, v1.2.0, 2026.
+\end{thebibliography}
+\end{document}
