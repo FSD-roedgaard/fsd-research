@@ -1,0 +1,5 @@
+PASS exact trace identity and 22 contact coefficients
+PASS all 16 truth tables on three flagged contacts with only parity and its complement tight at 2 bits
+PASS all 256 truth tables on three flagged contacts with only parity and its complement tight at 3 bits
+PASS numerical arbitrary-prior pure and mixed tests 12240
+PASS exact failure of the two-group trace relaxation without the two-group premise
