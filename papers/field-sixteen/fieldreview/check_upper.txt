@@ -1,0 +1,6 @@
+PASS 256 full products with nine AND, 128 restricted products with eight AND
+Six-bit example, packed row masks in decimal
+Input index x + 8y. Each pair of masks specifies one AND of two parities.
+AND masks [(1, 8), (4, 32), (7, 56), (27, 46), (29, 43), (30, 45)]
+Output bits 0 through 3, parities of input bits followed by six ANDs [192, 3333, 1795, 2886]
+PASS all 19 accepted local spans yield six raw-factor gates on all 64 inputs

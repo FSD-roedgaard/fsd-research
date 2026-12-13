@@ -1,0 +1,8 @@
+two-space orbit sizes 30 5
+normals tested 119
+agreement assignments by dimension [(13, 96), (14, 1776), (15, 290), (16, 100)]
+survivors by (dimension, generated rank, generated with targets) [((15, 11, 14), 2), ((15, 12, 15), 288), ((16, 14, 16), 32), ((16, 15, 16), 8), ((16, 16, 16), 60)]
+15-subspaces by (parent dimension, generated rank) [((15, 11), 2), ((15, 12), 288), ((16, 9), 16), ((16, 10), 56), ((16, 11), 244), ((16, 12), 256), ((16, 13), 68), ((16, 14), 60)]
+nonzero truth tables scanned, multiplicities included [(15, 9502430), (16, 6553500)]
+survivors 390 tested 15-subspaces 990
+PASS
