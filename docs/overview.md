@@ -4,6 +4,18 @@ Foundational Scientific Discovery is an independent research programme in Nuuk, 
 
 The research received extensive AI assistance in exploration, mathematical derivation, formal proof work, computation, literature analysis, and manuscript preparation. The verification records describe internal checks.
 
+## New in version 1.3.0
+
+- [Smaller sets for punctured binary flats via common linear checks](../papers/flat-covering/main.pdf). The unrestricted binary three-flat exponent is below 0.42729823688903. An entropy infimum over all block lengths characterizes the exponent. The exact numerical value stays open.
+- [Robust self-testing and optimal moments for two-row magic rectangles](../papers/magic-rectangles/main.pdf). The proposed error bound for the two-row game is of order n^(9/2) times the square root of the score deficit. Optimal first-level moments with cross terms are unique only for two or three columns.
+- [The exact cost of applying a preprocessed matrix to a new vector](../papers/preprocessed-matrix/main.pdf). With a fixed online program and free matrix-only preprocessing, the exact multiplication cost is max(m, ceil(n(m+1)/2)). The historical comparison with Winograd remains incomplete.
+- [Exact multiplicative complexity of explicit cubic bent functions](../papers/graph-bent/main.pdf). A graph with q vertices and s edges gives a bent function on 2(q+s) inputs with exact cost q+2s binary AND gates.
+- [The multiplicative complexity of symmetric quartic Boolean functions and truncated Hamming weight](../papers/symmetric-quartics/main.pdf). The exact AND count for a symmetric quartic differs from the usual two carry levels by at most one. The lowest bits of Hamming weight attain the column-compression bound.
+- [Nine AND gates are necessary and sufficient for unrestricted Boolean multiplication in the field of order sixteen](../papers/field-sixteen/main.pdf). All four product bits together need nine binary ANDs with free affine operations and unrestricted reuse. Every affine hyperplane restriction needs eight.
+- [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf). A sharp coefficient of 1 + sqrt(1 - 1/k) controls any Boolean decision on k bits. With positive error only parity and its complement attain it.
+- [Order-invariant growth with prescribed macroscopic cones](../papers/order-growth/main.pdf). A fixed past-finite order can reproduce all fixed-size statistics of a supplied cone while height and width exponents vary. The construction takes the cone as an input.
+- [The entropy cost of interval-shaped pasts in random causal orders](../papers/history-test/main.pdf). Uniform birth lists have a sharp conditional cost for frequent near-full pasts. Under order-invariant growth, mean total variation distance from fresh interval samples tends to one.
+
 ## Quantum information
 
 - [Recovering a word when individual tests know the true prefix](../papers/truthful-prefix/main.pdf). Giving true earlier bits to each separate decoder can raise the ratio of word error to summed conditional errors above 2.84674. The limiting construction uses noncommuting terminal matrices. Four is an upper bound.

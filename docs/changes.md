@@ -1,10 +1,26 @@
-# Changes in version 1.2.0
+# Changes in version 1.3.0
 
-The earlier twenty-eight manuscript directories are unchanged. The current catalogue contains 25 research papers, 12 mathematical notes and two technical reports. These are author preprints. Review of proofs, bibliographic priority and independent reproduction is welcome.
+Nine papers join the 39 unchanged manuscript folders in [version 1.2.0](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.2.0). The new flat construction improves the unrestricted upper bound. The split-validation restriction in the earlier paper remains relevant. The Boolean decision theorem concerns one function and leaves general word recovery open. The two growth papers compare fixed-size samples with complete growing prefixes. The [evidence index](../reproduction/index.md) distinguishes formal components, computational evidence and written arguments. Priority and independent validation are open.
+
+- [Smaller sets for punctured binary flats via common linear checks](../papers/flat-covering/main.pdf). The unrestricted binary three-flat exponent is below 0.42729823688903. An entropy infimum over all block lengths characterizes the exponent. The exact numerical value stays open.
+- [Robust self-testing and optimal moments for two-row magic rectangles](../papers/magic-rectangles/main.pdf). The proposed error bound for the two-row game is of order n^(9/2) times the square root of the score deficit. Optimal first-level moments with cross terms are unique only for two or three columns.
+- [The exact cost of applying a preprocessed matrix to a new vector](../papers/preprocessed-matrix/main.pdf). With a fixed online program and free matrix-only preprocessing, the exact multiplication cost is max(m, ceil(n(m+1)/2)). The historical comparison with Winograd remains incomplete.
+- [Exact multiplicative complexity of explicit cubic bent functions](../papers/graph-bent/main.pdf). A graph with q vertices and s edges gives a bent function on 2(q+s) inputs with exact cost q+2s binary AND gates.
+- [The multiplicative complexity of symmetric quartic Boolean functions and truncated Hamming weight](../papers/symmetric-quartics/main.pdf). The exact AND count for a symmetric quartic differs from the usual two carry levels by at most one. The lowest bits of Hamming weight attain the column-compression bound.
+- [Nine AND gates are necessary and sufficient for unrestricted Boolean multiplication in the field of order sixteen](../papers/field-sixteen/main.pdf). All four product bits together need nine binary ANDs with free affine operations and unrestricted reuse. Every affine hyperplane restriction needs eight.
+- [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf). A sharp coefficient of 1 + sqrt(1 - 1/k) controls any Boolean decision on k bits. With positive error only parity and its complement attain it.
+- [Order-invariant growth with prescribed macroscopic cones](../papers/order-growth/main.pdf). A fixed past-finite order can reproduce all fixed-size statistics of a supplied cone while height and width exponents vary. The construction takes the cone as an input.
+- [The entropy cost of interval-shaped pasts in random causal orders](../papers/history-test/main.pdf). Uniform birth lists have a sharp conditional cost for frequent near-full pasts. Under order-invariant growth, mean total variation distance from fresh interval samples tends to one.
+
+## Previous additions
+
+### Version 1.2.0
+
+The earlier twenty-eight manuscript directories are unchanged. The catalogue at that version contains 25 research papers, 12 mathematical notes and two technical reports. These are author preprints. Review of proofs, bibliographic priority and independent reproduction is welcome.
 
 The [storage rate paper](../papers/storage-capacity/main.pdf) answers the fixed-density question in [the earlier treatment](../papers/storage-computation-capacity/main.pdf) for the same fixed-program, common-encoder model. The finite integer optimum in general does not follow. The [sharp four-bit result](../papers/quantum-word-recovery/main.pdf) replaces the earlier numerical gap in the binary four-bit case of [simultaneous decoding](../papers/approximate-joint-decoding/main.pdf). [The variance estimate](../papers/quantum-recovery-variance/main.pdf) concerns the large-length limit. Neither result settles all finite alphabets and lengths. These advances do not alter the original papers or their recorded evidence.
 
-## Additions
+### Additions in 1.2.0
 
 - [The storage rate for delayed parities of disjoint Boolean products](../papers/storage-capacity/main.pdf). A single arbitrary Boolean encoder and a fixed circuit for each mask give the exact limiting storage rate for delayed parities of disjoint products. The integer optimum at general finite length is open.
 - [Entropy bounds for punctured binary flats](../papers/punctured-binary-flats/main.pdf). For binary three-flats the lower exponent increases from 3/8 to 5/13. The upper value 3/7 is exact with a separate sublinear split-validation communication bound. The unrestricted gap remains.

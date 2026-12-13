@@ -1,6 +1,6 @@
 # Publication catalogue
 
-Version 1.2.0 contains 39 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
+Version 1.3.0 contains 48 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
 
 | Manuscript | Format | Area |
 | --- | --- | --- |
@@ -43,3 +43,12 @@ Version 1.2.0 contains 39 manuscripts. See [changes and superseded questions](ch
 | [Local limits for random walks selected by agreement under conjugation](../papers/reference-agreement/main.pdf) | Research paper | Probability and statistics |
 | [Absorption times and deadline probabilities on growing chains with rare collective shocks](../papers/collective-shocks/main.pdf) | Mathematical note | Probability and statistics |
 | [Recovering a word when individual tests know the true prefix](../papers/truthful-prefix/main.pdf) | Research paper | Quantum information |
+| [Smaller sets for punctured binary flats via common linear checks](../papers/flat-covering/main.pdf) | Research paper | Combinatorics |
+| [Robust self-testing and optimal moments for two-row magic rectangles](../papers/magic-rectangles/main.pdf) | Research paper | Quantum information |
+| [The exact cost of applying a preprocessed matrix to a new vector](../papers/preprocessed-matrix/main.pdf) | Research paper | Computational complexity |
+| [Exact multiplicative complexity of explicit cubic bent functions](../papers/graph-bent/main.pdf) | Research paper | Computational complexity |
+| [The multiplicative complexity of symmetric quartic Boolean functions and truncated Hamming weight](../papers/symmetric-quartics/main.pdf) | Research paper | Computational complexity |
+| [Nine AND gates are necessary and sufficient for unrestricted Boolean multiplication in the field of order sixteen](../papers/field-sixteen/main.pdf) | Research paper | Computational complexity |
+| [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf) | Research paper | Quantum information |
+| [Order-invariant growth with prescribed macroscopic cones](../papers/order-growth/main.pdf) | Research paper | Probability |
+| [The entropy cost of interval-shaped pasts in random causal orders](../papers/history-test/main.pdf) | Research paper | Probability |
