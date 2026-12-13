@@ -1,0 +1,58 @@
+\section{A second proof using only the information in the checks}
+\label{second}
+We can bypass the search for a good zero syndrome. This gives another
+way to understand the precise coefficient of $H(U\mid X)$. First
+observe that \emph{every} vector law satisfies
+\begin{equation}\label{weak}
+    \kappa_I H(X)\le\max_v H(Y_v).
+\end{equation}
+Indeed for a rational law take the entire anchor type and all image
+types as in the first paragraph of Proposition~\ref{rates}. This
+argument needs no lower bound on projected entropies. Pass to real
+laws by continuity. Transitivity alone replaces the maximum by the
+mean using concatenation. This last inequality can be conditioned
+on any finite observation by averaging it separately on every fiber.
+
+Take a rational law and use a uniform pair $(\mathbf X,\mathbf U)$
+of its joint type on $n$ letters. Choose a random matrix $M$ as before
+but take $r=\lfloor ns/\log_2 Q\rfloor$, with no slack. Write $J(W)$
+for all the syndromes $WM^\top$ of the rows of $W$. For a fixed
+$\mathbf X=x$ take two independent conditional arrays $T,T'$.
+If $\mathrm{rank}(T-T')\le d-j$, then $ET=ET'$ for some rank-$j$
+matrix $E$. The expected collision probability of $J(T)$ given $M,x$
+is therefore at most
+\[
+ Q^{-rd}\E_{T,T'} Q^{r(d-\mathrm{rank}(T-T'))}
+ \le Q^{-rd}\left(1+\sum_{j=1}^d L_j Q^{rj}/P_j\right)
+ =Q^{-rd}\,2^{O(\log n)} .
+\]
+The first expression gives equality, since one random check
+annihilates a fixed difference of rank $i$ with probability $Q^{-i}$.
+Shannon entropy dominates minus log collision probability by Jensen,
+and another application of Jensen averages over $M$. Thus
+\[
+ H(J(\mathbf U)\mid M,\mathbf X)\ge dr\log_2Q-O(\log n).
+\]
+Let $Z=(M,J(\mathbf X),J(\mathbf U))$. The information about
+$\mathbf X$ in $Z$ is at most $(d+1)r\log_2Q$ minus the preceding
+conditional entropy, since $M$ was independent. Consequently
+\[
+ H(\mathbf X\mid Z)\ge n(h-s)-O(\log n).
+\]
+On the other side $Z$ supplies $J(\mathbf Y_v)$ for every $v$.
+For a uniform word of a class of size $B_v$ the expected syndrome
+collision probability is at most $Q^{-r}+1/B_v$, by testing the
+difference of two words. Each marginal here is uniform on its type
+by permutation symmetry, $B_v=2^{n A_v+O(\log n)}$, and $A_v\ge s$.
+Hence $H(J(\mathbf Y_v)\mid M)\ge r\log_2 Q-O(\log n)$, so
+\[
+ H(\mathbf Y_v\mid Z)\le n(A_v-s)+O(\log n).
+\]
+Apply the mean form of \eqref{weak} conditionally and let $n$ tend to
+infinity. This proves $A_*-s\ge\kappa_I(h-s)$ for transitive patterns.
+Symmetrizing as in Theorem~\ref{capacity} and approximating by rational
+laws finishes the second proof. The method requires neither independence
+between the syndromes of the different images nor success for a
+particular target syndrome. The common checks reveal almost their
+full length about each image while their additional leakage about the
+anchor beyond its own checks is only $O(\log n)$ bits.

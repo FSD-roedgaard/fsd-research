@@ -1,0 +1,43 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style}
+\title[Smaller sets for punctured binary flats]{Smaller sets for punctured binary flats\\via common linear checks}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard directed the research and set its objectives and verification standards. OpenAI ChatGPT and Codex provided extensive AI assistance, including development of central mathematical arguments, proofs, code, literature analysis, internal checks and drafting. Independent academic validation and priority remain open.}
+\begin{document}
+\begin{abstract}
+For every point of a binary vector space require a three-flat through
+it whose other seven points lie in a prescribed set. We give sets
+with limiting exponent below $0.42729823688903$, improving on
+the simplex-code exponent $3/7$ of Blokhuis and Lev. The same
+method strictly improves the balanced exponent for every fixed flat
+dimension $d\ge3$. A shared random linear check reduces both the
+number of anchors and the size of the image sets. Counting the
+remaining distinct anchors yields an exact entropy characterization
+that credits the conditional entropy of the directions. We give two
+proofs, an equivalent mixed quasi-norm inequality for the Gowers
+dual function, and a finite certificate in dimension $25016$.
+\end{abstract}
+\maketitle
+\input{capacity}
+\input{examples}
+\input{second}
+\input{dual}
+\input{binart}
+\section{Scope and provenance}
+The original existence of the exponent, its simplex-code upper bound
+and the lower comparison $3/8$ are due to Blokhuis and Lev~\cite{p5bl}.
+In earlier work~\cite{earlier} we used the type argument, completion lemma and
+the mean version of \eqref{weak} for binary flats. The step studied here
+is the quantitative use of conditional choice in a common code.
+The previous lower bound $5/13$ in~\cite{earlier} plays no part in proving the upper
+bounds. The results leave the exact exponent open. They provide no
+efficient algorithm for finding the directions in the final space.
+The literature comparison is provisional.
+\begin{thebibliography}{10}
+\bibitem{earlier} R. B. R{\o}dgaard. Entropy bounds for punctured binary flats. Foundational Scientific Discovery, v1.2.0 (2026).
+\input{mainbib}
+\input{binbib}
+\input{dualbib}
+\end{thebibliography}
+\end{document}

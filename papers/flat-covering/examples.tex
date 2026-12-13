@@ -1,0 +1,160 @@
+\section{Sparse binary letters}
+We prove Theorem~\ref{main}. Put $b=2^{d-1}$, $a=b-1$, $m=2^d-1$,
+$\theta=a/m$. In the balanced construction split the ambient space
+into $m$ equal blocks indexed by nonzero column tags $z$. In block $z$
+let the direction rows equal $z$ times the anchor block. For each
+$v\ne0$ only the $a$ blocks with $vz=0$ remain. This gives exponent
+$\theta$ by taking the union of the resulting coordinate subspaces
+and appending identity coordinates if needed. We now allow every
+active position to choose its tag subject to common checks.
+
+Let $X$ be a bit of mean $p$. Given $X=1$, take $U=0$ with
+probability $\epsilon$. Given $X=0$, take $U\ne0$ with probability
+$\beta$. In each case distribute nonzero mass uniformly among the
+$m$ nonzero columns. With $h_2$ binary entropy define
+\begin{align*}
+ q&=p(1-b(1-\epsilon)/m)+(1-p)b\beta/m,\\
+ t&=\{p[h_2(\epsilon)+(1-\epsilon)\log_2 m]
+                  +(1-p)[h_2(\beta)+\beta\log_2 m]\}/d.
+\end{align*}
+There are exactly $b$ tags on which any fixed nonzero linear form
+equals one. By Theorem~\ref{capacity}, whenever $h_2(p)>t$,
+\begin{equation}\label{bound}
+       \kappa_d\le R_d(p,\epsilon,\beta)
+                   :=\frac{h_2(q)-t}{h_2(p)-t}.
+\end{equation}
+
+\subsection{Strict improvement in every fixed dimension at least three}
+Take $\epsilon=\beta=0$. Then $q=\theta p$ and
+$t=p(\log_2m)/d$. The numerator of \eqref{bound} minus $\theta$
+times its denominator equals
+\[
+    \frac{p}{m}\left(a\log_2(m/a)-\frac bd\log_2m\right)+O_d(p^2)
+\]
+by expanding $h_2(x)=x\log_2(1/x)+x/\ln 2+O(x^2)$.
+The bracket is strictly negative. In fact $m=2a+1$ gives
+\[
+ a\log_2(m/a)<b-1+\frac1{2\ln2},\qquad
+ \frac bd\log_2m\ge b-\frac{1}{2d(1-2^{-d})\ln2}
+\]
+by $\ln(1+x)<x$ and $\ln(1-x)\ge-x/(1-x)$ for $0<x<1$.
+Now $1/2+1/(2d(1-2^{-d}))\le29/42<56/81<\ln2$ for $d\ge3$,
+where the last comparison follows from the first two terms of the
+positive expansion $2\sum_{j\ge0}3^{-2j-1}/(2j+1)$.
+Thus a sufficiently small fixed $p>0$ works. The denominator
+is positive for such $p$. Taking only the limit $p\downarrow0$
+would lose strictness. At $d=2$ the bracket is zero, consistent
+with the exact exponent $1/3$ obtained by adding the three images
+and by the balanced construction.
+
+\subsection{Two numerical witnesses in dimension three}
+For $p=1/100$, $\epsilon=\beta=0$ we have $q=3/700$,
+$t=(\log_2 7)/300$. This already gives
+$R_3<50/117<3/7$. Indeed $h_2(p)>t$ follows just from
+$p\log_2(1/p)>t$. Applying
+$700 h_2(j/700)=700\log_2 700-j\log_2 j-(700-j)\log_2(700-j)$,
+the comparison with $50/117$ reduces to the integer inequality
+\[
+       700^{201\cdot700}7^{581}693^{150\cdot693}
+                 <3^{1053}697^{351\cdot697}.
+\]
+A kernel-checked integer proof accompanies this calculation.
+
+The stronger numerical result uses
+\[
+ p=0.01054446,\quad \epsilon=1.38596\cdot10^{-8},\quad
+ \beta=6.79007\cdot10^{-7}.
+\]
+These decimals are exact rationals. They give
+\[
+ q=\frac{282464892620708807}{62500000000000000000}.
+\]
+Exact rational enclosures give
+\[
+\begin{array}{c@{\quad}c@{\quad}c}
+0.08438133382894 &<h_2(p)<& 0.08438133382895\\
+0.04171021608547 &<h_2(q)<& 0.04171021608548\\
+0.00987288895935 &<t<&0.00987288895936\\
+0.42729823688902 &<R_3<&0.42729823688903.
+\end{array}
+\]
+Only the last interval is used for the claimed decimal. It is computed
+before rounding the other rows. To reproduce it use natural entropy
+throughout the ratio. For each positive mass $z$ write $z=2^{-k}y$
+with $1/2\le y\le1$. Bound $-\ln z$ by $k\ln 2-\ln y$, evaluating
+both terms by
+\[
+ 0\le-\ln y-\sum_{j=1}^{72}\frac{(1-y)^j}{j}
+                 \le\frac{(1-y)^{73}}{73y}.
+\]
+The upper bound follows by comparison with a geometric series.
+Use the eight conditional masses directly for each value of $X$.
+Subtract upper endpoints from lower endpoints for the two lower
+differences, reverse for upper differences, and divide a lower
+numerator by an upper denominator or conversely. The script
+\texttt{kernel\_check.py} gives the strict comparisons using fractions.
+These rational parameters are witnesses. Optimality even among scalar
+parameters is unnecessary and is left open.
+
+\section{A finite certificate independent of the rate limit}
+\label{finite}
+Use length $N=350000$, with anchors of weight $3500$. Write
+$C=\binom N{3500}$ and $D=\binom N{1500}$. On the active positions
+use exactly $500$ copies of each nonzero three-bit tag. Use the zero
+tag elsewhere. Every image has weight $1500$ and every rank-$j$
+projection of the tag array has conditional class size
+\[
+ P_j=\frac{3500!}
+ {(500(2^{3-j}-1))!\,\big((500\cdot2^{3-j})!\big)^{2^j-1}}.
+\]
+This holds because zero has one fewer preimage among nonzero tags.
+The rank condition modulo the anchor follows from every nonzero
+form taking both values on active tags.
+
+Take $r=3256$ checks. With $L_1=7,L_2=42,L_3=168$ set
+\[
+       V=\sum_{j=1}^3 L_j^2 2^{j(r+1)}/P_j,\qquad
+       \mu=C2^{-r}.
+\]
+The exact tests in \texttt{finite.py} give
+\begin{align*}
+ \lfloor\log_2(C,D,P_1,P_2,P_3)\rfloor
+      &=(28270,13952,3442,6808,9792),\\
+ V&<10990/10^6,\qquad D<5\cdot 2^{13950}.
+\end{align*}
+Here floors act componentwise. For example, each multinomial can
+be evaluated by starting with $s=0,P=1$ and for each part $u$ replacing
+$P$ by $P\binom{s+u}{u}$ and then increasing $s$ by $u$.
+Even the floors alone give $V<1/64$ by direct substitution.
+
+By \eqref{variance} the expected missed count among retained anchors
+is at most $V\mu$. The union bound for retaining fewer than $3\mu/4$,
+missing more than $\mu/4$, or having more than $4D2^{-r}$ dictionary
+words is at most
+\[
+                    16/\mu+4V+1/4<1 .
+\]
+This uses the same variance estimate for anchors as in
+Proposition~\ref{rates}, and Markov's inequality twice.
+So there are at least $\mu/2\ge2^{25013}$ successful anchors.
+Lemma~\ref{completion} with $\ell=25013$ gives
+\[
+   \gamma_{25016}(3)\le 32(25013+1)D\,2^{-3256}<2^{10716}.
+\]
+The last inequality follows from $32\cdot25014\cdot5<2^{22}$.
+Since $3\cdot25016-7\cdot10716=36$, even direct powers of this
+one finite example strictly improve $3/7$. This completes the proof
+of Theorem~\ref{main}. The finite assertion is existential. The
+integers certify a positive-probability argument without exhibiting
+the matrix or storing the resulting dictionary.
+
+\paragraph{An alternative simultaneous selection argument.}
+Let $R$ now be the fraction retained, $L$ the fraction retained
+but missed, $J$ the dictionary count, $p_0=2^{-r}$ and $B=D p_0$.
+Since each dictionary word and each anchor have different positive
+weights, their checks are independent in the binary setting. Thus
+$\E R=p_0,\ \E L\le Vp_0,\ \E[RJ]=p_0B$. Some matrix satisfies
+$R-L-RJ/(4B)>p_0/2$ by averaging. It has $R-L>p_0/2$ and $J<4B$.
+This second argument is useful for formal verification. The conditional
+dictionary expectation used here requires care for coincident words
+in more general patterns.

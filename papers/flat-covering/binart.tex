@@ -1,0 +1,35 @@
+\section{What the coding literature already supplies}
+\label{p5coding}
+The shared linear check and the minimum of entropy per projected rank have clear antecedents. In Mosheiff et al.~\cite{p5ldpc}, a random linear code must contain the columns of some matrix of a prescribed row type $\tau$. In our binary notation their threshold rate is
+\[
+ \max_A\left(1-\frac{H(A\tau)}{\dim\operatorname{span}\operatorname{supp}(A\tau)}\right),
+\]
+with $A\tau$ the pushed-forward distribution and zero-dimensional images omitted. See Definition~2.6, Lemma~2.7 and the pair-type argument of Claim~3.1. A single joint-type occurrence need not give many \emph{distinct} first columns. Conditioning on a specified anchor removes this ambiguity but breaks the full coordinate symmetry.
+
+\paragraph{A direct reduction to a public threshold theorem.}
+A result of Kumar, Li, Mosheiff and Shavit~\cite{p5klms} already implies the constant-probability conditional covering step. This applies both with and without the requirement that the anchor lie in the kernel. Here are details to delimit the claim of originality. Take $n$ a valid block length for a fixed rational law of $(X,U)$ on $\mathbb F_2\times\mathbb F_2^d$, a word $x$ of the marginal type, and any fixed $w\in\mathbb F_2^d$. Form matrices $T$ with columns $u_i+w x_i$, where the pairs $(x_i,u_i)$ have the given joint type. Work in
+\[
+         Q=\mathbb F_2^n/B,\qquad B=0\ \text{or}\ B=\langle x\rangle,
+         \qquad N=\dim Q .
+\]
+For each $T$ let $W_T$ be the span of its rows modulo $B$. Assume
+$\rho=\min_{1\le j\le d,\,\operatorname{rank}E=j}H(EU\mid X)/j>0$,
+where $E$ is $j$ by $d$. Then $\dim W_T=d$, as a relation modulo $B$ would make a nontrivial linear form in $U$ deterministic given $X$.
+
+For a uniform $k$-space in $Q$, success means containing some $W_T$, a nontrivial increasing $d$-local property. A cover is a collection of subspaces such that each witness contains at least one member. In \cite[Theorem~1.1]{p5klms} its cost at $k$ is
+$\sum_D 2^{-(N-k)\dim D}$, summing over cover members. If every cover has cost at least $1/2$ at $k$, success has probability at least $1/2$ by dimension $k+2d+2$ (or at $N$ if smaller).
+
+Fix $0<s<\rho$, $r=\lfloor ns\rfloor$ and $k=N-r-2d-2$, positive for large $n$. Take $T$ uniformly among all admissible matrices. For a fixed $j$-space $D$ in $Q$, $1\le j\le d$, the event $D\subset W_T$ requires that $ET$ project to a fixed ordered basis of $D$ for some full row rank $E$. There are at most $2^{dj}$ choices of $E$ and $2^j$ lifts of this basis. For fixed $E$, permutations preserving $x$ make $ET$ uniform on a translated conditional type class. Its cardinality is $2^{nH(EU\mid X)+O_d(\log n)}$. Consequently
+\[
+             \Pr(D\subset W_T)
+   \le 2^{-nj\rho+O_d(\log n)}
+   \le 2^{-(N-k)j}
+\]
+for sufficiently large $n$. The last bound is also valid for $j=0$ and $j>d$. Summing over any cover gives cost at least one. Thus success at dimension $N-r$ has probability at least $1/2$. A random matrix of $r$ independent uniform checks conditioned to vanish on $B$ induces uniform checks on $Q$. Conditional on dimension its kernel there is uniform of dimension at least $N-r$, so the same conclusion follows. No independence across anchors enters. In the other direction, for $s>\rho$ use a minimizing $E$ and take all projected row spans of $ET$ as a cover. Their number is at most $2^{nj\rho}$, each surviving with probability $2^{-rj}$ for the random checks. This gives exponentially small success. Nothing here settles the exact boundary $s=\rho$.
+
+\paragraph{Other coding comparisons.}
+Shirani and Pradhan~\cite[Lemma~12, (14)--(17)]{p5coset} study two nested coset codebooks. Equating their inner and outer rates at $R$ in the binary case gives $H(U_i\mid X),H(U_1+U_2\mid X)\ge 1-R$ for $i=1,2$, and $H(U_1,U_2\mid X)\ge 2(1-R)$. These are exactly the two-dimensional projection conditions. Lemma~16 also considers linear combinations for multiple codebooks. Its coding setup differs from the exact fixed-anchor kernel experiment above.
+
+Theorem~1 of Yassaee, Aref and Gohari~\cite{p5bin} uses independent random bin maps at different terminals. Its conditions bound the sum rate for each nonempty subset by the joint entropy of that subset given the side information, with strict slack. Subset conditions alone fail for a shared matrix. For two identical uniform bit sources and constant side information, equal positive rates below $1/2$ pass all subset tests, yet identical checks give identical syndromes. The sum projection has zero entropy.
+
+These antecedents explain the random coding device. They do not by themselves choose a source law that lowers the geometric exponent, control dictionary sizes simultaneously with anchor coverage, or turn partial coverage into witnesses for every point. Any contribution to the punctured-flat problem must be evaluated at those further steps. This comparison uses the cited preprint versions, with no claim of exhaustive priority clearance.

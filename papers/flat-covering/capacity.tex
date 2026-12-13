@@ -1,0 +1,217 @@
+\section{Anchored patterns and the main result}
+Let $Q$ be a prime power. Fix $d\ge1$ and a nonempty set of row
+vectors $I\subseteq\F_Q^d\setminus\{0\}$. For $n\ge d$ let
+$\gamma_{I,n}$ be the least size of $A\subseteq V=\F_Q^n$ such that
+for each $x\in V$ there is a matrix $u$ of $d$ independent rows in
+$V$ for which
+\[
+                       x+vu\in A \qquad(v\in I).
+\]
+This includes $x\in A$. The matrix can be different for every anchor.
+Taking direct products with the same index $v$ shows
+$\gamma_{I,n+n'}\le\gamma_{I,n}\gamma_{I,n'}$. Consequently
+\[
+       \kappa_I=\lim_{n\to\infty}n^{-1}\log_Q\gamma_{I,n}
+                   =\inf_{n\ge d} n^{-1}\log_Q\gamma_{I,n}.
+\]
+Indeed for each fixed block size $k\ge d$ use as many such blocks as
+possible leaving a final block of size between $d$ and $d+k-1$, for
+which the whole space suffices. In the binary full pattern we write
+$\gamma_n(d)$ and $\kappa_d$. Blokhuis and Lev~\cite{p5bl} proved the
+limit in this setting and obtained $3/8\le\kappa_3\le3/7$.
+
+\begin{theorem}\label{main}
+For unrestricted binary punctured flats one has
+\[
+ \boxed{\ \kappa_3<0.42729823688903\ },\qquad
+ \gamma_{25016}(3)<2^{10716}.
+\]
+For every fixed $d\ge3$,
+$\kappa_d<(2^{d-1}-1)/(2^d-1)$.
+\end{theorem}
+
+The construction works by keeping the anchor and every image in
+one linear code. Only a small fraction of the anchors have to survive.
+What matters is how many \emph{distinct} anchors survive compared with
+the size of the common dictionary. Each surviving anchor has a
+large set of candidate direction arrays before the code is imposed.
+The proof counts these candidates conditionally on that particular
+anchor. A further linear projection and a short list of translations
+then supply every anchor in the final space.
+
+For a law on $X\in\F_Q^B$ and $U\in\F_Q^{d\times B}$ put
+\[
+ Y_v=X+vU,\quad h=H(X),\quad A_v=H(Y_v),\quad
+ A_*=\frac1{|I|}\sum_{v\in I}A_v,\quad t=\frac1d H(U\mid X).
+\]
+Entropy is in bits. Here $B$ is any positive integer. There is no rank
+condition or deterministic selection assumption on this auxiliary law.
+
+\begin{theorem}[Stochastic representation]\label{capacity}
+Suppose some subgroup of $\mathrm{GL}_d(\F_Q)$ acts transitively on
+$I$ by right multiplication and irreducibly on the row space
+$\F_Q^d$. Then
+\begin{equation}\label{capformula}
+ \kappa_I=\inf_{\substack{B,\ {\rm laws}\\ h>t}}
+             \frac{A_*-t}{h-t},\qquad
+ A_*\ \ge\ \kappa_I h+(1-\kappa_I)t
+ \quad\text{for every law}.
+\end{equation}
+The infimum is unchanged if restricted to deterministic $U$ given $X$.
+\end{theorem}
+
+This applies to the full punctured flat over any finite field.
+It also applies, for example, to the five-element orbit of $1$ under
+multiplication by an element of order five in $\F_{16}$ over $\F_2$.
+The multiplier has degree four, since $2$ has order four modulo five.
+Any nonzero invariant subspace is therefore stable under multiplication
+by every field element. The usefulness of \eqref{capformula} is that
+a stochastic law even on a single bit can certify a deterministic
+construction in large dimension. There is no claim that one bit
+always suffices to attain the infimum.
+
+\section{From a conditional type to a common dictionary}
+\begin{lemma}[Completion]\label{completion}
+Suppose $N\ge Q^\ell$ distinct anchors in some $\F_Q^k$ each have a
+matrix of directions taking the $I$-images into one set of size $D$.
+Even allowing deficient rank initially,
+\[
+    \gamma_{I,\ell+d}\le
+        Q^d(\lceil\ell\log_2Q\rceil+1)D.
+\]
+\end{lemma}
+\begin{proof}
+A uniform linear map to $\F_Q^\ell$ has expected ordered collision
+count $N+N(N-1)Q^{-\ell}$ on the anchors, including diagonal pairs.
+Choose a map at most at this mean. Cauchy--Schwarz on the fiber
+sizes gives at least $Q^\ell/2$ distinct images. Select one preimage
+per projected anchor, transforming the rows by the same map. With
+$b=\lceil\ell\log_2Q\rceil+1$ independent uniform translations of this
+image set the expected number of uncovered points is at most
+$Q^\ell 2^{-b}<1$. Take a covering choice and unite the corresponding
+translations of the projected dictionary. Finally take its product
+with $\F_Q^d$. At anchor $(x,z)$ use the translated witness for $x$,
+appending the identity matrix to its rows. The last coordinates of
+the images are $z+v$, and the rows have rank $d$.
+\end{proof}
+
+\begin{proposition}[Projected conditional entropies]\label{rates}
+Without any symmetry assumption put
+\[
+ s=\min_{1\le j\le d}\ \min_{\mathrm{rank}\,E=j}
+               \frac{H(EU\mid X)}{j},
+ \qquad E\in\F_Q^{j\times d}.
+\]
+Whenever $h>s$,
+\begin{equation}\label{general}
+             \kappa_I\le\frac{\max_{v\in I} A_v-s}{h-s}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First fix a rational law. Use $n$ copies with $n$ a multiple of
+its denominator. Flatten a string of vector letters into a row of
+length $nB$. A type class consists of all arrangements with the
+specified letter counts multiplied by $n$. The class of $X$ has
+$C=2^{nh+O(\log n)}$ elements. For each such $x$ let $\mathcal T_x$
+be the arrays $T$ with the prescribed joint counts of $(x,T)$.
+For each full row rank $E$ as above, the uniform distribution on
+$\mathcal T_x$ projects under $T\mapsto ET$ to the uniform distribution
+on the conditional class of $EU$ given $x$. Indeed permutations of
+positions with fixed $X$-letter preserve the original distribution,
+act transitively on that target class and at least one arrangement
+exists. Its size is
+\[
+       P_E=\prod_{\xi}
+       \frac{(n p_\xi)!}{\prod_\eta(n p_{\xi,\eta})!}
+          =2^{nH(EU\mid X)+O(\log n)} ,
+\]
+where $p$ is the joint law of $X,EU$. These estimates follow from
+the factorial formula for multinomial coefficients and Stirling's
+bounds, with alphabet sizes fixed. Each image lies in its prescribed
+marginal class $\mathcal A_v$ of size at most $2^{n A_v}$.
+If $s=0$, take all anchors and the union of these classes, use
+Lemma~\ref{completion} with $\ell=\lfloor\log_Q C\rfloor$, and pass
+to the limit.
+
+Suppose $s>0$. Every $x$ is nonzero since $h>0$. Each $T$ has row
+rank $d$ even modulo $\langle x\rangle$. A contrary relation
+$eT=cx$ would give $H(eU\mid X)=0$ for $e\ne0$ by equality on every
+letter of positive mass. Also every word in each $\mathcal A_v$
+is nonzero, since $H(Y_v)\ge H(vU\mid X)\ge s$.
+
+Fix $0<\sigma<s$. Take $r=\lfloor n\sigma/\log_2Q\rfloor$ uniform
+independent linear checks on $\F_Q^{nB}$, with common matrix $M$.
+All words are written as rows. Condition on $Mx^\top=0$. The checks
+then descend to independent uniform checks on the quotient by
+$\langle x\rangle$. For $T\in\mathcal T_x$ let $W_T$ be its row
+space there. Write $Z_x$ for the number of arrays with $MT^\top=0$.
+For two independent uniform candidates $T,T'$ put
+$k=\dim(W_T\cap W_{T'})$. Under the stated conditioning,
+\begin{equation}\label{collision}
+ \E Z_x=|\mathcal T_x|Q^{-rd},\qquad
+ \frac{\E Z_x^2}{(\E Z_x)^2}=\E_{T,T'} Q^{rk}.
+\end{equation}
+Indeed the dimension of the sum is $2d-k$. For $k\ge j$ an ordered
+basis of a common $j$-space gives
+\[
+            ET=E'T'+c x
+\]
+for full rank $j$-row matrices $E,E'$ and a column $c\in\F_Q^j$.
+For fixed $T,E,E',c$ the probability is at most $1/P_{E'}$. Put
+$L_j=\prod_{i=0}^{j-1}(Q^d-Q^i)$ and
+$P_j=\min_{\mathrm{rank}\,E=j}P_E$. Write $P_0$ for the conditional miss probability. Then
+\begin{equation}\label{variance}
+ P_0\le
+ \frac{\mathrm{Var}(Z_x)}{(\E Z_x)^2}
+ \le \sum_{j=1}^d\frac{L_j^2 Q^{j(r+1)}}{P_j}
+ \le\sum_{j=1}^d 2^{-nj(s-\sigma)+O(\log n)}=o(1).
+\end{equation}
+This uses $Q^{rk}-1\le\sum_{j=1}^k Q^{rj}$. The estimate is uniform
+in $x$.
+
+Now remove the conditioning. The number $R$ of retained anchors in
+$\ker M$ has mean $\mu=C Q^{-r}$ and variance at most $(Q-1)\mu$.
+Indeed checks on nonproportional words are independent, and each
+nonzero word has at most $Q-1$ nonzero multiples including itself.
+Thus $R\ge3\mu/4$ with probability tending to one. By
+\eqref{variance} the expected number of retained anchors with no
+array is $o(\mu)$, hence with high probability at most $\mu/4$.
+There is no independence assumption on successes across anchors.
+The expected size of the union of all $\mathcal A_v\cap\ker M$ is at
+most $Q^{-r}\sum_v 2^{nA_v}$. With probability at least $3/4$ it is
+at most four times this bound. Consequently a single $M$ serves at
+least $\mu/2$ distinct anchors with this dictionary size. For a
+successful anchor every $x+vT$ lies in that same kernel.
+
+Apply Lemma~\ref{completion} with $\ell=\lfloor\log_Q(\mu/2)\rfloor$.
+The dimension times $\log_2Q$ is $n(h-\sigma)+O(\log n)$ and the
+dictionary costs at most $n(\max A_v-\sigma)+O(\log n)$ bits of
+log cardinality. Take the limit, then let $\sigma$ increase to $s$.
+Rational approximation proves the assertion for all laws by
+continuity of finitely many entropies and strict positivity of $h-s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{capacity}]
+Concatenate independent copies indexed by all members $g$ of the
+given group, replacing $U$ by $gU$ in copy $g$. This multiplies
+$h,t$ by the group size and gives each image the old $A_*$ times
+that size. For the concatenated variables define
+$f(L)=H(EU\mid X)$ for any basis matrix $E$ of the row subspace $L$.
+It is well defined and invariant under the group. It is submodular
+on subspaces by the common information from the intersection and
+the joint information from the sum. Let $s$ now denote the minimum
+ratio for these variables. The nonnegative function
+$f(L)-s\dim L$ is submodular and vanishes at zero and at a nonzero
+minimizer. Its zeros are closed under sums. The sum of the orbit of
+that minimizer is the entire row space by irreducibility. Thus
+$s=t$ in the concatenated law. Proposition~\ref{rates} gives the
+desired upper bound for every original law with $h>t$.
+Also $A_*\ge t$ since any single row after symmetrization has
+conditional entropy at least $t$ in rescaled units. This settles
+$h\le t$ as $0\le\kappa_I\le1$.
+
+Conversely take $X$ uniform on the whole ambient space and choose one
+matrix for each anchor from a smallest dictionary. Then $t=0$ and
+every image has entropy at most $\log_2\gamma_{I,n}$. Passing to the
+limit establishes the infimum, even with deterministic choices.
+\end{proof}
