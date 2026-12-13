@@ -1,0 +1,72 @@
+{
+  "accounting": {
+    "cols": 128,
+    "direct": [
+      8192,
+      8128,
+      0
+    ],
+    "rows": 64,
+    "shifted_online": [
+      4160,
+      12414,
+      63
+    ],
+    "shifted_setup": [
+      4032,
+      8001,
+      63
+    ],
+    "standard_online": [
+      4160,
+      12415,
+      64
+    ],
+    "standard_setup": [
+      4096,
+      4032,
+      64
+    ],
+    "units": "binary AND, binary XOR, extra stored bits"
+  },
+  "exact_single_row_cases": 35,
+  "messages": {
+    "encoder_decoder_pairs": 45,
+    "independent_mask_tests": 1770,
+    "tested_words": 72960
+  },
+  "pair_tests_forms_lines_max1_max2_max3": {
+    "2": [
+      32,
+      7,
+      7,
+      3,
+      2,
+      1
+    ],
+    "3": [
+      243,
+      26,
+      13,
+      5,
+      3,
+      1
+    ],
+    "5": [
+      3125,
+      124,
+      31,
+      9,
+      5,
+      1
+    ],
+    "7": [
+      16807,
+      342,
+      57,
+      13,
+      7,
+      1
+    ]
+  }
+}

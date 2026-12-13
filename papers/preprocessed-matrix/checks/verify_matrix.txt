@@ -1,0 +1,37 @@
+{
+  "exact_character_checks": {
+    "F2, n=3, m=2": {
+      "moment_tests": 260,
+      "pairs": 10240,
+      "programs": 20,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "F3, n=2, m=2": {
+      "moment_tests": 1360,
+      "pairs": 14580,
+      "programs": 20,
+      "ranks": [
+        0,
+        1,
+        2
+      ]
+    },
+    "F4, n=2, m=2": {
+      "moment_tests": 4380,
+      "pairs": 81920,
+      "programs": 20,
+      "ranks": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "integer_polynomial_shapes": 84,
+  "symbolic_gate_total": 1512
+}
