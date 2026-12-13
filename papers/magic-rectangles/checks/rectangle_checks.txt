@@ -1,0 +1,7 @@
+PASS exact signed edges, squares, all anchors and two-step characters for n = 2 to 8
+PASS dimension 2 numerical rotation, folded pairs, row isometries. RMS discrepancy [0.        0.0004971 0.0013032 0.0106371]
+PASS dimension 4 numerical rotation, folded pairs, row isometries. RMS discrepancy [0.        0.0007347 0.0043979 0.0800432]
+PASS dimension 8 numerical rotation, folded pairs, row isometries. RMS discrepancy [0.        0.0009778 0.010148  0.1089763]
+PASS dimension 16 numerical rotation, folded pairs, row isometries. RMS discrepancy [0.        0.0019176 0.0166332 0.1723988]
+PASS 100 numerical complex singular balancing controls
+Finite checks only. No formal verification of the operator estimates.

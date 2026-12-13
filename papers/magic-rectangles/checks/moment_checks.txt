@@ -1,0 +1,4 @@
+n=2 rank=4 real_dim=0 complex_real_dim=0 base=PASS cross=0 transport=0 largest_safe_denominator=- PASS
+n=3 rank=15 real_dim=0 complex_real_dim=0 base=PASS cross=0 transport=0 largest_safe_denominator=- PASS
+n=4 rank=46 real_dim=58 complex_real_dim=120 base=PASS cross=2 transport=4 largest_safe_denominator=42 PASS
+n=5 rank=125 real_dim=1055 complex_real_dim=2135 base=PASS cross=2 transport=25 largest_safe_denominator=62 PASS
