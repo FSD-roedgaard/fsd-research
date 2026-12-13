@@ -1,6 +1,6 @@
 # Foundational Scientific Discovery
 
-Foundational Scientific Discovery is an independent research programme in Nuuk, Greenland. Version 1.2.0 contains 39 manuscripts, including [11 additions](docs/changes.md) to the [28 in version 1.1.0](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.1.0). The [v1.0.0 release](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.0.0) archives the first three preprints. Each paper is accompanied by the methods and evidence available for reproduction.
+Foundational Scientific Discovery is an independent research programme in Nuuk, Greenland. Version 1.3.0 adds [nine mathematical preprints](docs/changes.md) to the [39 manuscripts in version 1.2.0](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.2.0). All 48 manuscripts are available below. The [v1.1.0 release](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.1.0) preserves the earlier collection of 28. The [v1.0.0 release](https://github.com/FSD-roedgaard/fsd-research/releases/tag/v1.0.0) archives the first three preprints. Each paper is accompanied by the methods and evidence available for reproduction.
 
 - [Publication catalogue](docs/catalogue.md)
 - [Portfolio overview](docs/overview.md)
