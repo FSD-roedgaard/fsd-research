@@ -1,0 +1,414 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\K}{\mathbb F_{16}}
+\newcommand{\mc}{\operatorname{MC}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Aff}{\mathcal A}
+\setlength{\textwidth}{403pt}
+\setlength{\oddsidemargin}{32pt}\setlength{\evensidemargin}{32pt}
+\setlength{\textheight}{636pt}\setlength{\topmargin}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Multiplication in the field of order sixteen]{Nine AND gates are necessary and sufficient for unrestricted Boolean multiplication in the field of order sixteen}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard directed the research and set its objectives and verification standards. OpenAI ChatGPT and Codex provided extensive AI assistance, including development of central mathematical arguments, proofs, code, literature analysis, internal checks and drafting. Independent academic validation and priority remain open.}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+The four coordinate bits of the product of two elements of the field of
+order sixteen have joint Boolean multiplicative complexity nine. On
+every affine hyperplane of the eight input bits the exact cost is eight.
+We allow arbitrary reuse of earlier AND gates, arbitrary depth, and free
+affine functions. The proof combines two finite calculations with a
+lifting argument. We enumerate spaces of all available functions on
+six inputs, then match the spaces across overlapping sections of the
+seven-input problem. The compatible spaces at the required dimension
+force every gate to have degree at most two. An exact rank calculation
+excludes the remaining cases. We give the complete search algorithms
+and a reproducible computer-assisted proof.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+A program on $n$ input bits starts with every binary affine function
+available. Each charged instruction multiplies two available Boolean
+functions pointwise, after which every affine combination of available
+functions is free. Any output may use any earlier result. For a vector
+function $F$, let $\mc(F)$ be the minimum number of these instructions
+for which all components are available simultaneously. Algebraic
+degree always refers to the unique multilinear representative over $\F$.
+A product can lower degree, so there is no general permission to
+truncate intermediate functions to degree two.
+
+\begin{theorem}\label{main}
+For $K=\K$ and $M:K^2\to K$, $M(x,y)=xy$, in any binary bases,
+\[
+ \mc(M)=9,\qquad \mc(M|_D)=8
+\]
+for every binary affine hyperplane $D$ of $K^2$, parametrized by seven
+independent bits.
+\end{theorem}
+
+In the separate quadratic model, only products of affine functions of
+the original inputs are allowed. Boyar and Find \cite{bf} ask whether lower bounds for
+quadratic circuits extend to unrestricted Boolean circuits. Morse
+\cite{mor} treats the seven coefficients of the unreduced product of
+two four-term polynomials. An algorithm for that task also multiplies
+in $K$ by linear reduction. Its lower bound need not survive the
+projection from seven outputs to four. A public research register
+\cite{ml,mf} lists the unrestricted field problem with a gap between
+eight and nine and gives nine for the quadratic model. We use these
+as comparisons only. No assertion from those computations enters the
+proof below. The theorem settles this concrete instance of nonlinear
+reuse. It leaves the corresponding general question open.
+
+\section{Gate spaces and simultaneous restrictions}
+We identify Boolean functions on a finite input cube with their
+binary truth tables. Write $\Aff$ for the space of affine functions
+and $U_F$ for the span of $\Aff$ and the requested component functions.
+The \emph{gate space} is the span of $\Aff$ and every gate output.
+In a minimum program its dimension is $n+1+\mc(F)$, since a dependent
+gate can be deleted. For a space $W$ containing $\Aff$ define its
+closure from $\Aff$ by successively adjoining products $ab\in W$
+with operands in the current space until none enlarges it. Denote
+this final subspace by $D(W)$. The same procedure works from any
+intermediate available subspace of $W$.
+
+\begin{lemma}\label{closure}
+The closure is independent of the order of additions.
+A space $W$ is the gate space of a program if and only if
+$D(W)=W$. In this case it is produced in $\dim W-n-1$ gates.
+\end{lemma}
+\begin{proof}
+Every terminal subspace contains the initial space and is closed under
+every product in $W$ of two of its elements. Induction shows that
+every possible sequence of additions stays in every terminal subspace.
+This proves uniqueness and the necessary direction. Adding an
+independent product raises dimension by one, giving sufficiency.
+\end{proof}
+
+For a subset $J$ write $\pi_J$ for restriction of functions to $J$.
+Any nonredundant first AND, up to free affine correction, is the product
+of two independent linear forms $a,b$. It becomes affine on either
+level set of any of $a,b,a+b$. This gives a useful strengthening of
+the usual elimination of one gate by a single restriction.
+
+\begin{proposition}[Matching sections]\label{match}
+Let $W$ be the gate space of a minimum $k$-gate program and $J_i$ any
+affine hyperplanes on which its first gate becomes affine.
+Suppose $\mc(F|_{J_i})\ge k-1$ for all $i$. For each $i$ let
+$\mathcal W_i$ list all possible spaces of minimum programs on $J_i$.
+There must be a choice $W_i\in\mathcal W_i$ such that
+\begin{align}
+ \pi_{J_i\cap J_j}W_i&=\pi_{J_i\cap J_j}W_j \quad\text{for all }i,j,
+ \label{match-eq}\\
+ U_F+\langle ab\rangle\ &\subseteq W\subseteq
+ E:=\bigcap_i\pi_{J_i}^{-1}(W_i),\qquad D(W)=W .\label{lift}
+\end{align}
+Conversely, a subspace $W$ as in \eqref{lift} of dimension $n+1+k$
+is sufficient for $k$ gates.
+\end{proposition}
+\begin{proof}
+Project the entire program. Only $k-1$ gates remain after absorbing
+the first into the affine inputs. Minimality on the section implies
+that these projected functions and the affines span one of its listed
+spaces. Thus $W_i=\pi_{J_i} W$. Applying the two restrictions in either
+order gives \eqref{match-eq}. The rest follows from Lemma~\ref{closure}.
+\end{proof}
+
+We will use a shortcut for any wholly quadratic space, meaning all
+its functions have degree at most two. Let $P(W)$ be the span of
+$\Aff$ and all products of two linear forms which belong to $W$.
+\begin{lemma}\label{quad}
+If $W$ is wholly quadratic then $D(W)=P(W)$.
+\end{lemma}
+\begin{proof}
+Suppose $f,g,fg\in W$ with $fg$ independent of $1,f,g$. The four
+joint fibers of $(f,g)$ have indicators
+$fg$, $f+fg$, $g+fg$ and $1+f+g+fg$. All are nonzero quadratics
+of degree at most two. Each has support at least a quarter of the
+cube, so all four have exactly that size. To justify also the equality
+case, a degree-two form of polar rank $2r$ has normal form
+$\sum_{i=1}^r x_i y_i$ plus an affine function, by elementary
+symplectic reduction. A nonzero linear part on the radical gives
+weight one half. Otherwise translating the pairs removes their
+linear terms and the signed mean is $\pm 2^{-r}$. Weight one
+quarter therefore forces $r=1$. Affine functions alone cannot have
+this weight. Thus $fg$ is a product of two linear forms up to an
+affine correction. Every independent closure step lies in $P(W)$,
+and every displayed generator of $P(W)$ is available in the closure.
+\end{proof}
+
+\section{Field reductions}
+Use the model $K=\F[t]/(t^4+t+1)$, encoding coefficients as low-to-high
+bits of an integer. The polynomial has no root in $\F$ and no factor
+$t^2+t+1$. Set $H=\langle1,t,t^2\rangle_{\F}$, the elements $0$ through
+$7$. The trace pairing is nondegenerate, so any nonzero binary functional
+on $K^2$ is $\operatorname{Tr}(ux+vy)$ for some $(u,v)\ne(0,0)$.
+An invertible $K$-linear substitution makes its kernel $H\times K$.
+Such substitutions preserve multiplication as a vector target up to
+affine functions and an invertible output transformation, since
+\[
+ (a x+b y)(c x+d y)=(ad+bc)xy+acx^2+bdy^2
+\]
+and squaring is binary linear. Translating either input also makes only
+an affine change. Hence every affine hyperplane restriction is equivalent
+to
+\[
+                 Q:H\times K\longrightarrow K,\qquad (x,y)\mapsto xy .
+\]
+
+The sections of $Q$ on one further hyperplane have just three types
+for our purposes. A constraint involving $y$ can be written, after
+solving for a coset of its kernel, as
+\[
+              y=cx+ds+e,\qquad x,s\in H,\quad d\ne0.
+\]
+Indeed all binary hyperplanes of $K$ are scalar multiples of $H$,
+and $c$ can realize any prescribed binary linear functional of $x$
+in the equation by the same trace pairing. The residual product
+$dxs+cx^2+ex$ is equivalent to type A below, leaving $x$ unchanged.
+A constraint only on $x$ restricts $x$ to a translate of a binary
+two-space. Scaling and simultaneous Frobenius preserve the problem.
+The three representatives are
+\[
+\begin{array}{c|c|c}
+ &x&y\\ \hline
+ A&H&H\\
+ B&\langle1,t\rangle_{\F}&K\\
+ C&\mathbb F_4&K
+\end{array}
+\]
+The scaled Frobenius images of the last two input planes have sizes
+30 and 5 and cover all 35 planes, checked directly in
+\texttt{hyperplanes.py}. Here $\mathbb F_4=\{0,1,6,7\}$.
+Only type A needs a complete list of six-gate spaces.
+
+\section{The six-input calculation}\label{six}
+\begin{lemma}\label{six-result}
+Type A requires exactly six gates, with precisely nineteen possible
+gate spaces at that cost. None contains the product of two independent
+linear forms in $x$ alone. For B and C no program of cost at most
+six can start with a nonredundant product in $x$ alone. In particular
+all three types require at least six gates.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+We choose functions that vanish at zero as representatives modulo constants. Products of representatives differ from products of
+complemented operands by affine combinations of the operands. Thus
+this convention makes no difference to closure. In this section only,
+dimensions omit the constant. Let $T$ be the six-dimensional raw linear
+space. The input order used in \texttt{six.cpp} is $x$ in the low
+bits and $y$ in the remaining bits, with the index $0,1,2,3$ mapped
+to $0,1,6,7$ in type C.
+
+The span $U_F$ has dimension ten, and contains no nonzero product of
+independent linear forms modulo $T$. The checker uses all
+$(63\cdot62)/6=651$ binary planes for these conditions. Each plane
+has three nonzero elements, and the product of any two represents
+the same class modulo $T$. In A take every possible first product $p$.
+In B and C there is only one first class using $x$ alone. Put
+\[
+ U=U_F+\langle p\rangle,\qquad L=P(U).
+\]
+Thus $\dim U=11$ and we find $\dim L<11$ in every case. A circuit
+whose entire gate space is $U$ is excluded by Lemma~\ref{quad}.
+So a successful six-gate space containing $p$ must have dimension
+twelve. Before the first gate outside $U$, every available value
+belongs to $L$, again by Lemma~\ref{quad}. There is therefore only
+one more dimension to find:
+\[
+ W=U+\langle h\rangle,\qquad h=ab\notin U,\quad a,b\in L.
+\]
+Enumerate all planes of $L$ by the same three-element convention.
+Reduce products modulo $U$ and group by nonzero remainder. For each
+remainder keep the span $R$ of $L$ and all products from this group.
+This is a valid starting point for closure inside $W$, since every
+generator of $L$ and then all these products can be generated there.
+
+Here are the two optimizations of the exact closure calculation.
+If $R=L+\langle h\rangle$ has just one extra dimension, a new product
+outside $R$ must, up to $R$, be $(h+a)b$ with $a,b\in L$.
+For two operands $u,v$ both involving $h$, replace $v$ by
+$u+v$ and use the identity $uv=u(u+v)+u$. For a
+fixed $b$ put $S=L+bL$, where $bL$ is the image of multiplication
+by $b$. Every element of $S\cap W$ belongs to $R$, since any
+$l+ba\in W$ with $l,a\in L$ has $ba\in W$. A necessary condition is
+therefore
+\[
+           hb\in S+U+\langle h\rangle,\qquad
+           hb\notin S+\langle h\rangle .
+\]
+Discard $W$ if no $b$ passes. This filter is omitted when $R$ has
+larger dimension. For each surviving space perform the exact closure
+of Lemma~\ref{closure}. For each fixed available $a$, eliminate the
+linear map $b\mapsto ab\bmod W$ on the current space and track the
+products of kernel generators. An independent product exists if and
+only if at least one such generator gives it. Restart after each
+independent product.
+
+The resulting counts are shown below. Candidate spaces and successes
+count occurrences with the first plane specified.
+\begin{center}
+\small
+\begin{tabular}{c|r r r r r}
+& first planes & $\max\dim L$ & candidates & after filter & successes\\ \hline
+A&651&9&2,547,595&106,874&115\\
+B&1&7&1,835&495&0\\
+C&1&7&2,075&95&0
+\end{tabular}
+\end{center}
+The successful A spaces reduce to nineteen distinct row spaces.
+The checker also tests that each is spanned by its direct products
+and raw inputs, and excludes all seven pure $x$ planes from each.
+A shorter circuit in B or C could be preceded by an unused first
+product in $x$ alone. The space test included this possibility because
+it did not require independence of the six actual gate outputs.
+The complete list is encoded by pairs of binary truth tables in
+\texttt{six.txt} and read by \texttt{hyperplanes.py}.
+\end{proof}
+
+\section{Excluding a seven-gate hyperplane algorithm}
+Suppose $\mc(Q)\le7$ and take a shortest program. Restricting the
+first product to a level set of one operand gives a six-bit section.
+Lemma~\ref{six-result} forces the program to have exactly seven gates.
+
+If its first product uses only $x$, consider the second product.
+Some nonzero combination of its two operands is affine in the raw
+variables, because only one earlier gate exists. This affine function
+must be nonconstant, since a constant operand or two operands differing
+by a constant would make the second gate redundant. Restrict this
+affine combination to a level set. The second product is then available
+without charge. On this six-bit section the first product remains
+a product in $x$ alone, or becomes affine. The coordinate changes above
+preserve this property, including for type A. The first alternative is
+excluded by Lemma~\ref{six-result}, and the second would leave at most
+five gates. This eliminates every purely $x$ first plane.
+
+For the remaining case at least one direction in the first plane has
+a nonzero $y$ part. By a substitution $y\mapsto cx+dy$ with $d\ne0$,
+normalize that direction to the top bit of $y$. Write $i=x+8y$ for
+the binary input index and use a seven-bit integer $h$ to denote the
+linear form given by binary dot product with $i$. The normalized
+direction is $h=64$. Choose the second direction $g$ in the same
+plane also with a nonzero $y$ part. There are 119 choices to test,
+\[
+           8\le g<128,\qquad g\ne64.
+\]
+The first product can be taken as $hg$ modulo affine functions.
+For each nonzero $y$ direction among $h,g,h+g$ take both level sets.
+Thus we use four or six slices, each of type A.
+Any projected six-gate program is minimal on its slice. In particular
+we can use all of the nineteen spaces from Lemma~\ref{six-result}
+as the candidates on each slice.
+
+\begin{lemma}\label{seven-result}
+None of these planes admits a gate space of dimension $15$ containing
+$U_Q+\langle hg\rangle$ for a seven-gate program.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Here dimensions include constants. On each slice we use the explicit
+parametrization $(x,s)\mapsto(x,cx+ds+e)$ above. The program
+\texttt{hyperplanes.py} verifies that the slice is covered bijectively
+and that its restricted target plus affines agrees with type A.
+For every pair of nonparallel slices the $32$ common points are
+ordered by their original input indices. The matching table compares
+the reduced row spans on those $32$ points. A depth-first enumeration
+chooses all lists of spaces satisfying \eqref{match-eq}, without any
+assumption of global realizability.
+
+For each assignment, extend each of the two spaces for each direction
+by zero off its own slice and take their direct sum. This is precisely
+the space satisfying the restrictions in that direction. Intersect
+these direct sums to compute $E$ in \eqref{lift}. We obtain
+\[
+\begin{array}{c|rrrr}
+ \dim E&13&14&15&16\\ \hline
+ \text{assignments}&96&1776&290&100 .
+\end{array}
+\]
+The counts include repetitions from choices of $g$. A minimum
+program would have a gate space of dimension $1+7+7=15$.
+For the $390$ remaining assignments, every generator of $E$ lies in the
+$29$-dimensional span of the constant, the seven input bits and the
+21 pair products. This is tested by row reduction, not presumed from
+quadraticity on individual slices. All compatible gates are therefore
+quadratic.
+
+The required subspace $N=U_Q+\langle hg\rangle$ has dimension thirteen.
+List every two-space of $E/N$ and take its preimage $W$.
+There is one choice for $\dim E=15$ and seven for $\dim E=16$.
+For each of the $290+7\cdot100=990$ cases, enumerate the 2,667
+binary planes of raw linear forms and retain the product classes
+belonging to $W$. Adjoining all affine functions, the dimension of
+their span is strictly less than fifteen in every case.
+By Lemma~\ref{quad} this excludes the required closure. In particular
+it would have been insufficient simply to test the span of products
+in $E$ itself. For 60 assignments that span has dimension sixteen.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The preceding exclusion gives $\mc(Q)\ge8$. A first-gate
+restriction on the full input gives $\mc(M)\ge1+\mc(Q)\ge9$.
+For the upper bound, multiplication in a quadratic extension of any
+binary field $J$ uses three products in $J$. For $z$ outside $J$,
+\[
+ (a+bz)(c+dz)=L+(N+L+P)z+Pz^2,
+ \quad L=ac,\quad P=bd,\quad N=(a+b)(c+d).
+\]
+Multiplication by fixed scalars and basis changes are binary linear.
+Apply the identity along $\F\subset\mathbb F_4\subset\K$. This gives
+nine binary AND gates, with unrestricted access to their outputs for
+free XORs. Restrict an operand of the first gate to obtain a hyperplane
+program with at most eight gates. All hyperplanes are equivalent by
+the field reduction above. Both inequalities are attained.
+\end{proof}
+
+\section{Scope and reproducibility}
+The numerical work certifies finite statements about truth spaces
+and their projections. It uses no heuristically bounded depth, no
+guess about the placement of high-degree gates, and no restriction to
+bilinear circuits. A second internal implementation uses verified
+changes of variables in the six-bit calculation and computes the
+lift using annihilator spaces. It independently recovers the nineteen
+spaces and all four dimension counts. Neither implementation is a
+proof-assistant verification. The proof depends on the written
+reductions, the finite computations and the correctness of the
+execution environments.
+
+The first calculation can be reproduced by compiling
+\texttt{six.cpp} with C++17, optimization and assertions enabled.
+Its text output is fed to \texttt{hyperplanes.py} with Python 3.10
+or higher. The wrapper \texttt{replay.py} runs both and checks
+the two saved transcripts. The six-input calculation examines far
+fewer objects than unrestricted syntactic enumeration because the
+number of available dimensions beyond the target is only two.
+The matching condition is independent of that bound and can in
+principle use other exact section classifications. Rapid growth of the
+number of section spaces is a genuine limitation. This computation
+gives no optimality theorem for larger fields or arbitrary quadratic
+maps. It also gives no hardware speedup or minimum total gate count.
+
+\begin{thebibliography}{9}
+\bibitem{bf} J. Boyar and M. G. Find, \emph{Multiplicative complexity of
+vector valued Boolean functions}, Theoret. Comput. Sci. 720 (2018),
+36--46. See also arXiv:1407.6169, discussion on p.~19.
+\bibitem{mor} G. Morse, \emph{Unrestricted Boolean multiplicative
+complexity of four-term binary polynomial multiplication: rational
+places, Hasse jets, and the failure of nonlinear feedback},
+arXiv:2608.30238 (2026).
+\bibitem{ml} Slop Dealer Research, \emph{Multiplicative complexity
+bracket for $\mathrm{GF}(2^4)$ multiplication}, public research
+register ML-076, 4 September 2026.
+\texttt{slopdealer.com/research/papers/ml-076/}.
+\bibitem{mf} Slop Dealer Research, \emph{Exact quadratic multiplicative
+complexity of $\mathrm{GF}(2^4)$ multiplication and polymul\_4},
+public research register MF-167, 4 September 2026.
+\texttt{slopdealer.com/research/papers/mf-167/}.
+\end{thebibliography}
+\end{document}
