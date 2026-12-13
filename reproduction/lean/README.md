@@ -9,3 +9,13 @@ python3 -c "from pathlib import Path; from stage_digits import stage; import sys
 ```
 
 The helper accepts only the recorded input hash and checks the output hash before writing. The resulting dependency must be compiled into the object path used by the relevant project's runner. See each manuscript's verification record for the precise scope of new work. Finite examples, supporting identities, paper theorems, and the correspondence to operational models can have different verification status.
+
+## Additional declarations for version 1.3.0
+
+Use the pinned Lean and Mathlib versions above. With the built Mathlib library and dependency directories on LEAN_PATH, from this directory run
+
+~~~sh
+python3 -B focused.py --trace
+~~~
+
+This command expects an assertion-enabled Python 3.10 or higher, Lean on PATH or FSD_LEAN set to the executable, and the Mathlib.Data.Nat.Digits module in the dependency tree. It compiles the common circuit definitions in graph-bent, then the matrix bounds, the conditional quartic implication and the two scalar Boolean lemmas. The optional trace traverses the named declarations and includes the substituted upstream theorem as a positive control. For the finite flat and growth arguments follow the local guides. Lean does not verify the full preprints or the GF(16) enumeration.
