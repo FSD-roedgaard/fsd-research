@@ -1,0 +1,205 @@
+\section{Stability for arbitrary records at the half-success boundary}
+\label{sec:balance}
+The transport argument has a consequence beyond the two-row game.
+The two parity averages of a quantum code need not coincide.
+The following result repairs that discrepancy without a spectral gap or
+a loss of a square root. It also gives fixed-$n$ quantitative stability
+in the setting of Suzuki \cite{SuzukiRigidity}, Section~5.3.
+
+Let $R_x$ be positive prior-weighted records, $\rho=\sum_xR_x$ of
+trace one, $\xi=\sqrt\rho$, and $M_x=\xi^{-1}R_x\xi^{-1}$ on the
+support, with inverse zero off it. Complete these effects arbitrarily
+on the kernel. Write
+\[
+ D_{\rm pg}=\sum_x\operatorname{tr}R_xM_x,\qquad
+ g=\frac1n\sum_{x,i} x_i\operatorname{tr} R_x B_i
+\]
+where $B_i$ are arbitrary self-adjoint contractions on the record.
+Use $d,\beta,P_x,B_i^0$ from the reference strategy above.
+
+\begin{theorem}\label{thm:balance}
+Suppose $D_{\rm pg}\le1/2+\varepsilon$ and $g\ge\beta-\delta$
+for nonnegative $\varepsilon,\delta$. Set $\lambda=\sqrt{\delta+\varepsilon}$.
+In every finite dimension there are an isometry $V$ of the record
+into $\mathbb C^d\otimes\mathcal K$ and a density matrix $\sigma$
+on $\mathcal K$ with
+\[
+ \sum_x\left\|V R_xV^*-\frac{P_x\otimes\sigma}{2d}\right\|_1
+ +\sum_i\|(V B_i-(B_i^0\otimes I)V)\xi\|_2
+ \le O_n(\lambda).
+\]
+The second norm is Hilbert--Schmidt. An upper bound on optimal word
+success suffices for the hypothesis on $D_{\rm pg}$. Another
+sufficient condition is $\|\sum_x(\prod_i x_i)R_x\|_1\le2\varepsilon$,
+since a correct guess gives the correct parity.
+For a uniform prior and record dimension at most $d$, take
+$\varepsilon=0$. For sufficiently small $\delta$ at fixed $n$
+the dimension must equal $d$, and a single unitary $U$ to the
+reference space satisfies
+\[
+ \max_x\|U(2d R_x)U^*-P_x\|_1+
+ \max_i\|U B_i U^*-B_i^0\|_{\rm op}\le O_n(\sqrt\delta).
+\]
+The exponent for this last simultaneous assertion is optimal.
+\end{theorem}
+
+\begin{proof}
+Use the same form $q$ as above, now on the record, and let
+$L_i=\sum_x x_iM_x$. Define $\pi(x,y)=q(M_x,M_y)$, a probability
+law. Using the same Hamming expansion,
+\[
+ H=\frac1n\sum_i q(L_i,L_i)=1-\frac2n\mathbb E_\pi h(x,y),
+ \qquad g=\frac1n\sum_i q(L_i,B_i).
+\]
+Since $\pi(x=y)=D_{\rm pg}$, the expected distance is at least
+$1/2-\varepsilon$. Also $g^2\le H\sum_i q(B_i,B_i)/n\le H$.
+For small $\lambda$ it follows that
+\[
+ H=\beta^2+O_n(\lambda^2),\quad
+ \pi(h\ge2)=O_n(\lambda^2),\quad
+ 1-q(B_i,B_i)=O_n(\lambda^2).
+\]
+Indeed $1-\pi(x=y)+\pi(h\ge2)\le\mathbb E_\pi h$.
+Consequently $\|[B_i,\xi]\|_2=O_n(\lambda)$ and
+$\|(I-B_i^2)\xi\|_2=O_n(\lambda)$. Expanding the sum of the
+nonnegative squared distances in $q$ gives
+\[
+ \|\sqrt{\xi}(L_i-\beta B_i)\sqrt{\xi}\|_2=O_n(\lambda).
+\]
+For the parity sign $\chi(x)=\prod_i x_i$, let $\Delta=\sum_x\chi(x)M_x$.
+Then
+\[
+ q(\Delta,\Delta)=2\pi(h\text{ even})-1=O_n(\lambda^2),
+\]
+by nonnegativity and the bounds on zero and large distances.
+
+\paragraph{Balancing both parity classes.}
+For $\nu\in\{+1,-1\}$ set $Y=\sqrt\xi$ and
+$K_\nu=(Y(I+\nu\Delta)Y)^{1/2}$. Thus
+\[
+ K_\nu^2\le 2Y^2,\qquad
+ \|K_\nu^2-Y^2\|_2=O_n(\lambda).
+\]
+With $T_\nu=K_\nu-Y$, the identity
+$K_\nu T_\nu+T_\nu Y=K_\nu^2-Y^2$ implies
+$\|T_\nu Y\|_2=\|Y T_\nu\|_2=O_n(\lambda)$.
+Indeed the Hilbert--Schmidt inner product of the two summands is
+nonnegative, or one may use the respective two eigenbases.
+Since $K_\nu^2\le2Y^2$,
+$\|K_\nu T_\mu\|_2\le\sqrt2\|Y T_\mu\|_2$.
+This proves for either pair of signs
+\[
+                  \|K_\nu K_\mu-\xi\|_2=O_n(\lambda).
+\]
+Choose separate POVMs $E_x$ in the two rows by
+$2Y M_xY=K_{\chi(x)} E_x K_{\chi(x)}$. They exist by summing the
+left side in each row and using the inverse on the corresponding
+support, with an arbitrary completion on its kernel. For
+$\chi(x)=\nu,\chi(y)=\mu$,
+\[
+ 4\pi(x,y)=\|\sqrt{E_x} K_\nu K_\mu\sqrt{E_y}\|_2^2 .
+\]
+It follows from the preceding product estimate and contraction that
+$q(E_x,E_y)=\|\sqrt{E_x}\xi\sqrt{E_y}\|_2^2=O_n(\lambda^2)$
+whenever $h(x,y)\ge2$. This step controls a norm before squaring.
+A trace-distance estimate on the parity averages alone would
+generally be weaker for this argument.
+
+As in Theorem~\ref{thm:magic}, same-row summation gives
+$\|[E_x,\xi]\|_2=O_n(\lambda)$ and approximate idempotency in the
+norm $\|a\xi\|_2$. To transfer the bit estimates, first observe
+$\|Y[E_x,Y]\|_2\le\|[E_x,\xi]\|_2$ by comparing eigenvalue
+differences of $Y$ and $Y^2$. Since
+$\|T_\nu Z\|_2\le(1+\sqrt2)\|YZ\|_2$ for every matrix $Z$,
+\[
+ \|T_\nu E_xY\|_2\le\|T_\nu Y\|_2+(1+\sqrt2)\|Y[E_x,Y]\|_2
+       =O_n(\lambda).
+\]
+Also $\|K_\nu E_x T_\nu\|_2\le\sqrt2\|T_\nu E_xY\|_2$ by
+adjunction and the same order bound. Thus
+$\|K_\nu E_x K_\nu-Y E_xY\|_2=O_n(\lambda)$.
+With $U_i=\tfrac12\sum_x x_iE_x$ it follows that
+$\|Y(U_i-\beta B_i)Y\|_2=O_n(\lambda)$.
+For any Hermitian $a$ we have
+$\|a\xi\|_2^2=\|YaY\|_2^2+\|[a,\xi]\|_2^2/2$.
+Using the established commutator bounds gives
+\[
+                        \|(U_i-\beta B_i)\xi\|_2=O_n(\lambda).
+\]
+
+\paragraph{Extraction on the record.}
+Write $\simeq$ for equality up to $O_n(\lambda)$ in
+$\|a\xi\|_2$. The right multiplication and adjoint rules now
+apply to polynomials in both the $E_x$ and $B_i$, by the
+commutator estimates. In particular
+$U_i^2\simeq\beta^2 B_i^2\simeq \beta^2 I$.
+The cube transport argument above applies to the two rows
+without change. Use its $M_{ab}$ matrix units (with two even
+indices, distinct from the one-index PGM effects $M_x$).
+Then $E_x\simeq\mathcal L(P_x)$ and
+$B_i\simeq\mathcal L(B_i^0)$. As before the column
+$W=\sum_a |a\rangle\otimes M_{oa}$ has a polar isometry extension
+$V$ with $\|(V-W)\xi\|_2=O_n(\lambda)$.
+The same holds with $\xi$ replaced by $a\xi$ for any fixed
+polynomial $a$ by right multiplication. The matrix unit product
+rule yields
+\[
+ \|(VE_x-(P_x\otimes I)V)\xi\|_2+
+ \|(VB_i-(B_i^0\otimes I)V)\xi\|_2=O_n(\lambda).
+\]
+Indeed for $W$ the $a$th component of $W\mathcal L(Z)$ reduces to
+$\sum_b Z_{ab}M_{ob}$.
+Furthermore $V\xi V^*$ differs from $W\xi W^*$ by $O_n(\lambda)$
+in Hilbert--Schmidt norm, using adjunction for the right factor.
+Its $(a,b)$ block therefore differs by this order from
+\[
+ M_{oa}\xi M_{ob}^*
+ \simeq_{\!2}{\bf1}_{a=b} E_o\xi E_o ,
+\]
+where $\simeq_{\!2}$ denotes Hilbert--Schmidt error $O_n(\lambda)$.
+Move $\xi$ right before applying the product relation and use
+the idempotency and commutator estimates for $E_o$.
+Normalizing $\sqrt d E_o\xi E_o$ in Hilbert--Schmidt norm gives
+a positive matrix $S$ of norm one with
+$\|V\xi V^*-I_d\otimes S/\sqrt d\|_2=O_n(\lambda)$, since
+$\|\xi\|_2=1$.
+Finally $2R_x=YK_\nu E_xK_\nu Y$ for $\nu=\chi(x)$, and
+$\|YK_\nu-\xi\|_2=O_n(\lambda)$. Replacing the two outer factors
+and applying the intertwining estimates to $V\xi E_x\xi V^*$
+gives the asserted trace bound with $\sigma=S^2$, using
+$\|AB\|_1\le\|A\|_2\|B\|_2$. For larger $\lambda$ the statement
+follows by increasing the constant and using any isometry and state.
+
+\paragraph{The fixed dimension conclusion.}
+For uniform inputs $R_x\le I/(2d)$, so any word decoder in
+dimension at most $d$ has success at most $1/2$.
+The rank of $V\xi V^*$ is at most $d$. By best rank-$d$
+approximation in Hilbert--Schmidt norm, $1-\|S\|_{\rm op}^2=O_n(\delta)$
+since each singular value of $S/\sqrt d$ occurs $d$ times in
+$I_d\otimes S/\sqrt d$. Hence for a leading unit eigenvector $u$ of $S$,
+with $Q=I_d\otimes|u\rangle\langle u|$,
+\[
+ \|V\xi V^*-Q/\sqrt d\|_2=O_n(\sqrt\delta).
+\]
+For small enough $\delta$ the rank must be $d$ and the least eigenvalue
+of $\xi$ on the record is at least $1/(2\sqrt d)$ by the eigenvalue
+perturbation bound. In particular
+$\|(I-Q)V\|_{\rm op}=O_n(\sqrt\delta)$.
+The polar unitary $U$ of $(I_d\otimes\langle u|)V$ then satisfies
+$\|V-U\otimes|u\rangle\|_{\rm op}=O_n(\sqrt\delta)$.
+The trace bound, the measurement estimate and the lower bound on
+$\xi$ give the last assertion. The rotation from
+Theorem~\ref{thm:magic}, applied to the uniform reference ensemble,
+changes a conditional output probability to first order in $t$ while
+losing bias only to second order. Simultaneous unitary approximation
+of the states and tests changes every such probability by at most
+the sum of their errors. This proves sharpness.
+\end{proof}
+
+The dimension-independent part controls a weighted record and its
+tested observables, even when no exact parity balance is promised.
+The constants in this first proof depend on $n$. The next section
+gives polynomial dependence for an average error. A polynomial bound
+on the maximum faces the obstruction in \cite{SuzukiRigidity}.
+The argument is localized near half-success and does not prove a
+global homogeneous vector inequality.

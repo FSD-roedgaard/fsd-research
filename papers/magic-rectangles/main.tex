@@ -1,0 +1,38 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style}
+\title[Stability of two-row magic rectangles]{Robust self-testing and optimal moments\break for two-row magic rectangles}
+\begin{document}
+\begin{abstract}
+We give proposed answers to the stability and rigidity questions in version 1 of Essayag and Zabokritskiy's two-row magic rectangle paper. At score deficit $\delta$, local isometries identify the purified state and individual measurement vectors with error $O(n^{9/2}\sqrt\delta)$ for $n$ columns. The square-root exponent is sharp for fixed $n$. We identify the optimal cyclic commuting representation and classify the entries and dimensions of the optimal face at level $1+AB$. That face is a singleton exactly for $n=2,3$ among $n\ge2$. A related balancing argument gives simultaneous stability of the states and tests of random access codes at half word success, including an input-averaged bound polynomial in $n$.
+\end{abstract}
+\maketitle
+\input{context-game}
+\input{magic}
+\input{commuting}
+\input{balancing}
+\input{polynomial}
+\input{moment}
+
+\begin{thebibliography}{99}
+\bibitem{EZ} I. B. Essayag and A. L. Zabokritskiy (Yohananov),
+\emph{Self-testing $n-1$ Bell pairs with a $2\times n$ magic rectangle},
+\preprint{2612.01489v1} (2026), especially Section 6, p.~22.
+\bibitem{SuzukiRigidity} T. Suzuki, \emph{Exact rigidity of optimal
+$(n,n-1)$ quantum random access codes}, \preprint{2612.05055v2} (2026),
+especially Section 5.3.
+\bibitem{NPA} M. Navascu\'es, S. Pironio and A. Ac\'in, \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}, \preprint{0803.4290}.
+\bibitem{NV} A. Natarajan and T. Vidick, \emph{Robust self-testing of many-qubit states}, \preprint{1610.03574}.
+\bibitem{Zhao} Y. Zhao, \emph{Robust self-testing for nonlocal games with robust game algebras}, \preprint{2411.03259}.
+\bibitem{Kar} P. N. Kar, \emph{Robust self-testing for synchronous correlations and games}, \preprint{2503.23500}.
+\bibitem{Suzuki} T. Suzuki, \emph{Analytical construction of $(n,n-1)$
+quantum random access codes saturating the conjectured bound},
+Phys. Rev. A \textbf{114}, 012441 (2026), \preprint{2601.19190}.
+\bibitem{Haagerup} U. Haagerup, \emph{The standard form of von Neumann
+algebras}, Math. Scand. \textbf{37} (1975), 271--283,
+doi:10.7146/math.scand.a-11606.
+\bibitem{AM} H. Araki and T. Masuda, \emph{Positive cones and
+$L_p$-spaces for von Neumann algebras}, Publ. Res. Inst. Math. Sci.
+\textbf{18} (1982), 339--411, doi:10.2977/PRIMS/1195183577.
+\bibitem{AW} S. A. Adamson and P. Wallden, \emph{Quantum magic rectangles. Characterization and application to certified randomness expansion}, \preprint{2008.02370}.
+\end{thebibliography}
+\end{document}

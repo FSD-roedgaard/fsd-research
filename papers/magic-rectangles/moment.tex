@@ -1,0 +1,373 @@
+\section{Which entries are rigid at level $1+AB$?}
+\label{sec:truncated}
+Here we optimize over abstract moment matrices without assuming
+a representation by commuting operators. We use the normalized game
+above and the projectors and relations of \cite{EZ}, Appendix A.
+We answer the question about entries on p.~22 of that work.
+Real and complex moment matrices have different freedoms.
+
+\begin{theorem}\label{thm:truncated}
+For $n=2,3$ the entire optimal $1+AB$ moment matrix is unique, even
+over the complex numbers. For $n\ge4$ the following list gives
+\emph{all} entries that can differ from the reference, up to transposition.
+Write $E_x$ for the outcome in the row determined by the parity of $x$,
+and $F_{bi}$ for Bob's outcome $b\in\{-1,1\}$ in column $i$.
+\begin{enumerate}
+\item Even for real matrices, every pair $(E_x F_{bi},E_y F_{cj})$
+in opposite rows with $i\ne j$ can vary. These are the only entries
+whose real parts can vary.
+\item For complex matrices the following additional entries can
+vary in their imaginary parts only.
+\begin{itemize}
+\item $(E_x,E_y F_{bi})$ and $(E_x F_{bi},E_y F_{bi})$ when
+$y=x^k$ with $i\ne k$.
+\item $(E_x F_{bi},E_x F_{cj})$ and $(F_{bi}, E_x F_{cj})$
+when $i\ne j$.
+\end{itemize}
+\end{enumerate}
+In particular the observable probabilities are unique at every $n$.
+Variability is entrywise. The varying entries cannot all be chosen
+independently.
+\end{theorem}
+
+\subsection{Vectors on the edges}
+Represent the matrix by Gram vectors, with inner product linear in
+the second variable. Scale all vectors by $\sqrt{nd}$. Write $p$ for
+the identity vector, $v_x$ for the vector of $E_x$ \emph{in this
+section only}, $w_i$ for that of $B_i=F_{+i}-F_{-i}$, and $u_{xi}$
+for that of $E_x B_i$. In each row the $v_x$ sum to $p$ and the
+$u_{xi}$ sum to $w_i$. For different words within a row the entire
+groups $(v_x,u_{x1},\ldots,u_{xn})$ are orthogonal. The remaining
+constraints, in addition to $\|p\|^2=nd$, are
+\begin{equation}\label{eq:oneplus}
+ \langle u_{xi},v_y\rangle=\langle v_x,u_{yi}\rangle,\qquad
+ \langle u_{xi},u_{yi}\rangle=\langle v_x,v_y\rangle .
+\end{equation}
+These constraints suffice. Indeed, after commuting letters of
+different parties, a pair of Alice letters is either a same-row
+product or an ordered pair from opposite rows. For each such word
+Bob contributes zero, one or two reflection letters. A single letter
+can be placed on either side of the Gram pairing, and two identical
+letters cancel. Different reflection letters remain ordered. Missing
+Alice letters follow by summation. The substitution
+$F_{bi}=(I+bB_i)/2$ gives the projector relations.
+
+Put $c_{xi}=v_x-\beta x_i u_{xi}$. At optimality,
+\begin{equation}\label{eq:inout}
+ \sum_i c_{xi}=v_x=\sum_i c_{x^i,i}.
+\end{equation}
+Use the sum of squares in \cite{EZ}, Theorem 3.1, equations
+(17)--(20), and Appendix A. All weights are strictly positive, so
+each residual is a zero Gram vector. The two endpoints give
+$\beta\sum_{x,i} x_i u_{xi}=2(n-1)p$ and the same sum with the
+extra parity sign equal to zero. Thus in each row
+$\sum_x(\sum_i c_{xi}-v_x)=0$. Orthogonality within the row gives
+the first relation individually. For $T\subseteq[n]$, put
+$x_T=\prod_{i\in T}x_i$ and $\gamma=(2|T|-1)/(2(n-1))$.
+The residual with index $T$ says
+\[
+ \sum_{x,i}x_T({\bf1}_{i\in T}-\gamma)(v_x-c_{xi})
+ =\tfrac12\sum_x x_T v_x .
+\]
+The endpoint versions hold as well. Since
+$|T|-(n-1)\gamma=1/2$, we obtain
+$\sum_x\sum_{i\in T}x_T c_{xi}=0$.
+This is precisely equality of the two incidence sums in Walsh
+coefficients. Conversely, given \eqref{eq:inout}, the row sums of
+$u_{xi}=x_i(v_x-c_{xi})/\beta$ agree because
+$w_i=\sum_x x_i v_x/(2\beta)$ by counting signs at the two
+endpoints. Indeed, the incoming sums give
+$\sum_{x\ {\rm odd}}x_i v_x=\sum_{x\ {\rm even}}x_i(v_x-2c_{xi})$.
+The first relation gives the optimal score.
+
+Put $p_x=\|v_x\|^2$ and $A_{x,ij}=\langle c_{xi},c_{xj}\rangle$.
+For opposite rows, \eqref{eq:inout} gives
+$\langle c_{xi},v_y\rangle=A_{x,ik}$ when $y=x^k$ and zero
+when $x,y$ are nonadjacent. In particular
+$\langle v_x,v_{x^i}\rangle=\langle v_x,c_{xi}\rangle$ is real
+by \eqref{eq:oneplus}. Denote it by $\pi_{xi}$. The two constraints
+in \eqref{eq:oneplus} give, respectively,
+\[
+ 2\pi_{xi}=A_{x,ii}+A_{x^i,ii},\qquad
+ A_{x,ii}=2\pi_{xi}-p_x/n.
+\]
+Thus $\pi_{xi}=(p_x+p_{x^i})/(2n)$. As $\sum_i\pi_{xi}=p_x$,
+the $p_x$ are harmonic on the connected cube, whence $p_x=n$ and
+$\pi_{xi}=A_{x,ii}=1$.
+
+For $i\ne j$ the first constraint on the edge $x,x^j$ gives
+$A_{x,ij}=A_{x^j,ji}$. Interchanging $i,j$ and conjugating gives
+the analogous identity across direction $i$. Thus
+$A_{x^{ij},ij}=A_{x,ij}$ where $x^{ij}$ flips both bits.
+Expressing the orthogonal pair $v_{x^i},v_{x^j}$ by incoming sums
+gives $0=A_{x,ij}+A_{x^{ij},ji}$. Hence every off-diagonal entry
+is purely imaginary. Each changes sign on flipping either of its
+indices and each row of $A_x$ sums to one.
+
+\subsection{Cross terms and a common null space}
+Index the edges by $(e,i)$ with $e$ even. The left vector of an
+edge is $c_{ei}$ and the right vector is $c_{e^i,i}$. Write the full
+edge Gram as
+\[
+ \mathcal G=\begin{pmatrix} A&K\\ K^*&B\end{pmatrix}.
+\]
+Here $A$ is block diagonal in even endpoints, with blocks $A_e$,
+and $B$ is block diagonal in odd endpoints with the analogous blocks.
+Let $F$ have one column per vertex, its incident-edge indicator.
+The two incidence equations are equivalent to
+\[
+                 KF=AF,\qquad K^*F=BF
+\]
+for a positive semidefinite edge Gram, by testing the difference
+of the sums against every vector. From the second constraint in
+\eqref{eq:oneplus}, the entries in the same direction are
+\begin{equation}\label{eq:kdiag}
+ K_{ei,zi}=\begin{cases}
+ 1/n &z=e,\\
+ 2 A_{e,ij}-1/n &z=e^{ij},\quad j\ne i,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed for $x=e,y=z^i$ one expands
+$x_i y_i\langle v_x-c_{xi},v_y-c_{yi}\rangle
+=\beta^2\langle v_x,v_y\rangle$. All these reductions are
+reversible. A positive edge Gram with these constraints, blocks
+$A_x$ equal to the identity plus imaginary skew terms of zero row
+sum and the indicated sign changes reconstructs the vectors by
+incidence and satisfies \eqref{eq:oneplus}. The sums of a row
+of $v_x$ give the same $p$ by counting edges, with $\|p\|^2=nd$.
+
+Let $l_i=\sum_e c_{ei},\ r_i'=\sum_e c_{e^i,i}$. Their squared
+norms equal $d$, their inner products with $p$ equal $d$, and
+$\operatorname{Re}\langle l_i,r_i'\rangle=d(2/n-1)$ by
+\eqref{eq:kdiag}. Therefore $l_i+r_i'=2p/n$.
+It follows that the sums of $A_{x,ij}$ over even and odd $x$
+are identical, since $\langle r_i',r_j'\rangle=\langle l_i,l_j\rangle$.
+The full-parity Walsh coefficient of every off-diagonal term
+vanishes. Its possible coefficients are now of the form
+\[
+ A_x=I+\mathrm i\!\!\!\sum_{\substack{T\subsetneq[n]\\ |T|\ge3}}
+                x_T H_T,\qquad
+ H_T^\top=-H_T,\quad H_T{\bf1}=0 .
+\]
+Here $H_T$ is real and supported on $T\times T$.
+Necessity follows because the flips force both indices into $T$
+and a skew matrix supported on a pair with zero row sum is zero.
+Sufficiency for small perturbations will follow below.
+
+\subsection{Real matrices and uniqueness at small sizes}
+Take $A=B=I$. Fourier transform the even endpoint index using the
+orthonormal characters $e_S/\sqrt d$, one subset $S$ from each
+complementary pair. Here $e_S$ denotes the product of the
+signs of $e$ indexed by $S$. Write $s_i=(-1)^{{\bf1}_{i\in S}}$.
+In each sector the incidence space is spanned by $\mathbf1$ and
+$s$, since flipping an endpoint multiplies its character by $s_i$.
+Define $K_0$ diagonal in these sectors. Within each of the two
+groups of directions of equal $s_i$, of size $q>0$, let it act
+as identity on constants and by $1-2q/n$ on differences (vectors
+of zero sum in the group). This is a real symmetric contraction
+fixing the incidence space. Its diagonal entry at $i$ is
+\[
+ 1-2(q-1)/n=\frac1n\bigg(1-\sum_{j\ne i}s_i s_j\bigg),
+\]
+precisely the Fourier transform of \eqref{eq:kdiag}. This gives a
+feasible optimum. The kernel of the resulting $\mathcal G$
+consists of the span of incidence differences $(f,-f)$ and vectors
+$(g,g)$ for direction contrasts $g$ constant in the endpoint index
+with $\sum_i g_i=0$. Indeed all remaining eigenvalues of $K_0$ have
+modulus strictly less than one.
+
+For another optimum with the same $A,B$, the perturbation of $K$
+kills the incidence space and direction contrasts on both sides.
+Hence it has only blocks between the difference spaces of
+\emph{nontrivial} characters. Every block must have zero diagonal
+in the direction index by \eqref{eq:kdiag}. For $n=2$ there are no
+such spaces. For $n=3$ each space is a line supported on two
+directions. Any two supports intersect, forcing every block to
+vanish. Since also all the $H_T$ vanish, uniqueness follows.
+
+For $n\ge4$ choose any two distinct directions $i,j$, and two
+further distinct directions $k,l$. Put a rank-one perturbation in
+the block from character $\{j,l\}$ to character $\{i,k\}$, given by
+the outer product of the $i,k$ and $j,l$ coordinate differences.
+One may use either complementary representative. Its diagonal in
+directions is zero, and it kills the stated kernel in the full
+Hermitian perturbation. A sufficiently small real multiple thus
+preserves positivity. This changes $K_{ei,zj}$ for every $e,z$
+because character entries never vanish. The same reasoning allows
+a purely imaginary multiple for complex matrices.
+
+\subsection{Realizing every additional imaginary freedom}
+Fix a proper $T$ of size at least three, a real skew matrix $H$ as
+above and vary $A_x$ by $\mathrm i x_T H$. We construct an
+infinitesimal variation of $K$ which gives actual feasible optima
+after multiplication by any sufficiently small real scalar. Between
+even-endpoint characters $S,R$ with $S=R\triangle T$ modulo
+complement, choose sign representatives satisfying
+$s_i=r_i(-1)^{{\bf1}_{i\in T}}$. Here $r_i$ denotes the character sign
+for $R$. In this block the changes in $A,B$ after removing the
+factor $\mathrm i$ are
+\[
+                H,\qquad D_s H D_r,\qquad D_s=\operatorname{diag}(s).
+\]
+For the second formula, a common odd endpoint $y$ uses even
+indices $y^i,y^j$, giving the two signs in the transform and
+$y_S y_R y_T=1$ by the chosen representatives. All blocks outside
+this pairing vanish. Write $Z$ for the required change in the
+corresponding $K$ block, again without the factor $\mathrm i$.
+With $h=Hr$, the incidence and same-direction constraints are
+\begin{equation}\label{eq:transport-z}
+ Z{\bf1}=0,\quad Zr=h,\quad {\bf1}^\top Z=h^\top D_r,
+ \quad s^\top Z=0,\quad Z_{ii}=2r_i h_i .
+\end{equation}
+Indeed $Hs=-Hr$ and the final identity transforms the second
+line of \eqref{eq:kdiag}. For trivial $R$ use $Z=-H$, and for
+trivial $S$ use $Z=-D_s H D_r$. These choices satisfy the displayed
+relations and kill the additional kernel from the direction
+contrasts. Triviality cannot occur on both sides.
+
+Otherwise split rows by $s_i=\sigma$ and columns by $r_j=\tau$.
+Within each rectangular block the required row sums are
+$\tau h_i/2$ and the column sums are $r_j h_j/2$. Both totals
+are zero since $h$ is orthogonal to $\mathbf1,s,r$. Prescribe the
+indicated diagonal, then solve for the remaining entries. The
+bipartite graph of allowed positions is complete with the shared
+diagonal removed. For both sizes at least two it is connected
+unless both sets are the same pair, impossible since $T$ is
+nonempty and proper. To see this, in a part of size at least
+three any two vertices of the other part have a common neighbor,
+and the two-by-two case is direct. A singleton part can only
+isolate its matching index. For an index alone in its sign group
+one has $h_i=0$ by skewness, zero row sums and $Hs=-Hr$.
+Thus after subtracting the prescribed diagonal the isolated
+demands vanish. On the connected remainder any real row and column
+sums with the same total are possible, by eliminating leaves of a
+spanning tree. This proves \eqref{eq:transport-z}.
+
+Consequently these perturbations of the full Hermitian Gram
+annihilate its stated kernel and preserve all affine constraints.
+Small multiples preserve positivity on the orthogonal complement.
+For every $i\ne j$ choose a triple containing them and a nonzero
+oriented three-cycle matrix $H$ on it. This changes $A_{x,ij}$ at
+every $x$ and completes the existence proof.
+
+\subsection{Returning to the outcome projectors}
+The $v_x$ have fixed Gram, and the $w_i$ are fixed combinations of
+them. Pairing $v_y$ with $u_{xi}$ uses only $A_{x,ki}$ when
+$y=x^k$, and that term varies just for $i\ne k$. Within a row
+the only further freedom is
+$\langle u_{xi},u_{xj}\rangle
+=x_i x_j(n-2+A_{x,ij})/\beta^2$.
+Pairing $w_i$ with $u_{xj}$ gives that same expression by summing
+in the row of $x$. Across opposite rows equal directions obey
+\eqref{eq:oneplus} and different directions vary by the real
+perturbations already given. Substitute the vectors
+$(p+b w_i)/2$ and $(v_x+b u_{xi})/2$ for the two types of words
+involving Bob's projectors. In opposite rows with a common column,
+unequal answers give zero, while equal answers keep the single
+reflection term. This proves exactly the list in
+Theorem~\ref{thm:truncated}.
+
+\subsection{Size of the optimal face}
+The reference moment matrix is a relative interior point of the
+optimal face. Its rank, also the maximum optimal rank, equals
+\[
+                 2nd-2d-n+2.
+\]
+For $n\ge3$ put
+\[
+ D_0=(n-2)^2(d-1)^2-n(d-2)^2+\binom n2,\qquad
+ D_1=\sum_{j=3}^{n-1}\binom nj\binom{j-1}2.
+\]
+The real affine dimensions for real symmetric and complex Hermitian
+moments are respectively $D_0$ and $2D_0+D_1$.
+
+Indeed, identify reference vectors with matrices by vectorization,
+so that $v_x$ in the moment notation corresponds to $\sqrt n P_x$.
+Then $c_{xi}$ corresponds to $\sqrt n P_xP_{x^i}$ by the formula for
+$U_i^0$ and the neighbor overlaps. Thus $A=B=I$. For $i\ne j$ the
+overlaps give $K_{ei,zj}=1/n$ if $z=e$ or $z=e^{ij}$, and zero
+otherwise. Indeed both $e\sim z^j$ and $z\sim e^i$ are necessary,
+and in either allowed case the two edge signs occur twice each.
+The resulting Fourier entry is $(1+s_i s_j)/n$, identifying this
+matrix with $K_0$ above. The full moments and edge Gram determine
+each other by fixed linear transformations of spanning vectors,
+so their ranks agree and affine dimensions are preserved.
+Every optimum shares the kernel relations exhibited for the reference.
+That kernel has dimension $(2d-1)+(n-1)$ since the unsigned incidence
+matrix of a connected bipartite graph has rank one less than the
+vertex count (a kernel vector alternates sign along each edge).
+This proves the rank formula. Positivity is open on the common
+orthogonal complement, giving the assertion about relative interior.
+
+For the dimension count first fix $A=B=I$. For every ordered pair
+of nontrivial characters the space of $K$ perturbations before
+imposing zero diagonal has dimension $(n-2)^2$ over the chosen
+field, by the two independent incidence constraints on each side.
+Within a rectangle of equal row and column signs (each sign fixed
+separately), row and column sums vanish. If either side has size
+one, the entire rectangle vanishes. Otherwise its shared diagonal
+can be prescribed freely by the connected-graph argument above,
+except when the two groups are an identical pair. In that case
+the two diagonal entries must coincide and this is sufficient.
+For each direction, $d-2$ nontrivial characters place it in a
+group of size at least two, since exactly one isolates it.
+Thus the total diagonal rank is $n(d-2)^2-\binom n2$, subtracting
+one for each pair, which forms a sign group of exactly one
+nontrivial character. This gives $D_0$. For complex matrices the
+free $K$ blocks have twice this many real parameters, since
+Hermiticity determines the lower-left block without restricting
+the upper-right one further. The extra parameters in $A,B$ contribute
+$D_1$ by the transport construction. On a set of size $j$, a skew
+matrix annihilating the all-ones vector is an arbitrary skew map
+on a space of dimension $j-1$.
+
+\subsection{Sharp stability of the entire optimal face}
+
+At fixed $n$, every feasible $1+AB$ matrix with score at least
+$p_n-\delta$ lies within $O_n(\sqrt\delta)$ of some optimal matrix,
+in any fixed matrix norm. The exponent is sharp even for the
+observable entries. This assertion allows movement within the
+optimal face.
+
+Indeed every sum-of-squares residual used in deriving
+\eqref{eq:inout} is $O_n(\sqrt\delta)$ in vector norm. Orthogonality
+within rows and the finite Walsh transform therefore give
+\eqref{eq:inout} to that same accuracy. One must control the
+direction contrasts in vector norm as well. For fixed $i$,
+\eqref{eq:oneplus} says that simultaneously interchanging
+$v_x\leftrightarrow u_{xi}$ for every $x$ preserves their Gram.
+The resulting isometry on their span interchanges $p,w_i$.
+Apply it to $\sum_x x_i v_x=2\beta w_i+O_n(\sqrt\delta)$,
+which follows from the incoming and outgoing sums as above.
+This gives
+\[
+ l_i+r_i'=2p-\beta\sum_x x_i u_{xi}=2p/n+O_n(\sqrt\delta)
+\]
+in vector norm. Consequently every fixed relation in the kernel
+of the reference edge Gram has residual $O_n(\sqrt\delta)$.
+
+The same holds for the original words. Reconstruct $v_x$ by the
+outgoing sums, then $u_{xi}=x_i(v_x-c_{xi})/\beta$ and $p,w_i$
+by the even row. These fixed linear combinations of edge vectors
+reconstruct the original words to $O_n(\sqrt\delta)$, exactly at
+the reference. Each kernel relation of the reference words
+therefore reduces to a reference edge relation with only this
+additional error. Since all word vectors have bounded norm,
+the moment matrix applied to each vector in a fixed basis of the
+reference kernel is $O_n(\sqrt\delta)$.
+
+Project the moment matrix onto the real affine space of the exact
+linear constraints, optimal score, and annihilation of the reference
+kernel. It is nonempty since it contains the reference. Projection
+costs $O_n(\sqrt\delta)$ by a bounded inverse on the complement
+of the null space of this fixed constraint map. The projected
+matrix is bounded below by $-O_n(\sqrt\delta)I$ on the orthogonal
+complement of the reference kernel and is zero on that kernel.
+Mixing in $O_n(\sqrt\delta)$ weight of the reference restores
+positivity there by its strictly positive least eigenvalue on
+that complement. The resulting feasible optimum has the claimed
+distance. The rotation used in the sharpness proof of
+Theorem~\ref{thm:magic} changes an observable probability to
+first order for a quadratic cost, while every optimum has that
+same reference probability. This gives the lower bound.

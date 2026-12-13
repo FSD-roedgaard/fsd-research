@@ -1,0 +1,80 @@
+\section{The commuting model on its cyclic subspace}
+
+We address the commuting-operator part of the second question in
+\cite{EZ}, p.~22. Here both players act on one Hilbert space, with
+commuting represented algebras, and the score is taken in a unit
+vector $\psi$. Neither finite dimension nor a tensor decomposition
+is assumed. A state on the universal algebra of the strategies can
+equivalently be considered in its cyclic representation.
+
+\begin{theorem}\label{thm:commuting}
+For an optimal commuting strategy the closed span of all measurement
+words applied to $\psi$ is unitarily equivalent, including the state
+and the two actions, to the reference model on
+$\mathbb C^d\otimes\mathbb C^d$. Every fixed word expectation of a
+strategy within $\delta$ of the optimal score differs from its reference
+expectation by $O_{n,\mathrm{word}}(\sqrt\delta)$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal A$ be Alice's von Neumann algebra. Use the standard
+form theorem \cite{Haagerup,AM} to represent it faithfully and
+normally with conjugation $J$, a self-dual cone and the representing
+unit vector $\xi$ in that cone for the given normal vector state.
+We use $J\xi=\xi$, $J\mathcal A J=\mathcal A'$, and invariance of
+the cone under $aJaJ$ for every $a\in\mathcal A$. These inputs hold
+also for a nonfaithful vector state. The assignment $a\psi\mapsto a\xi$
+extends to a unitary between the two Alice cyclic spaces, intertwining
+$\mathcal A$. Compress $B_i$ onto the original Alice cyclic space,
+transfer by that unitary and extend by zero off the new cyclic space.
+The result commutes with the represented $\mathcal A$ because the
+cyclic projections reduce $\mathcal A$ and $B_i$ commutes with
+$\mathcal A$. Hence it is $Jb_iJ$ for a self-adjoint contraction $b_i$
+in the standard representation of $\mathcal A$.
+
+On self-adjoint operators put
+$q(a,b)=\langle a\xi,JbJ\xi\rangle$. The form is real by commutation
+and symmetric by conjugation. It is positive semidefinite since
+$q(a,a)=\langle\xi,aJaJ\xi\rangle\ge0$ by self-duality. It is also
+nonnegative on pairs of positive operators since $a$ and $JbJ$
+are then commuting positives. We have
+$q(a,a)\le\|a\xi\|^2$ and
+$q(b_i,b_i)\le\|Jb_iJ\xi\|^2\le\|B_i\psi\|^2$.
+The compression preserves the pairings with $a\psi$. Thus all
+score estimates of Theorem~\ref{thm:magic} apply, with
+$\|E_x\xi-JE_xJ\xi\|=O(\sqrt\delta)$ and
+$\|E_xJE_yJ\xi\|^2=q(E_x^2,E_y^2)\le q(E_x,E_y)$.
+For each fixed polynomial $a$ in the effects one has
+$a\xi=Ja^*J\xi+O(\sqrt\delta)$ by moving generators from right to
+left to the commuting side. This gives exactly the same right
+multiplication rule and adjoint rule, since $\|JaJ\xi\|=\|a\xi\|$.
+Hence the transport and matrix unit estimates hold, and so does the
+mirror replacement of Bob's generators on $\psi$ by $U_i/\beta$.
+
+For any two fixed Alice polynomials $a,b$, the vector functional
+$\omega$ satisfies $\omega(ab)=\omega(ba)+O(\sqrt\delta)$.
+Indeed transfer $b$ to $Jb^*J$ on the right, commute with $a$, and
+transfer its adjoint back on the left. Applying this to the matrix
+units gives
+$\omega(M_{ab})={\bf1}_{a=b}/d+O(\sqrt\delta)$ by equalizing
+diagonal entries and annihilating off-diagonal entries. Any word from
+the two parties reduces on $\psi$ to an Alice polynomial by commuting
+Bob's operators to the right and replacing them in reverse order.
+The matrix unit estimates therefore give the reference expectation,
+the normalized trace of the corresponding matrix product with the
+Bob part transposed, up to $O(\sqrt\delta)$.
+
+At $\delta=0$ all joint word moments agree exactly. Consequently the
+map taking word vectors in the strategy to the corresponding word
+vectors in the reference model preserves every inner product. It
+extends to a unitary of their cyclic spaces and intertwines each
+generator by left multiplication. The reference Alice matrix units
+alone generate the full $d^2$-dimensional space on $\Phi_d$.
+\end{proof}
+
+This is a statement about the occupied cyclic representation. It
+places no condition on arbitrary extra direct summands. It determines
+every moment coming from an optimal commuting strategy. An abstract
+optimal truncated moment matrix at level $1+AB$ need not be given by
+a commuting representation. The proof does not determine all entries
+of those matrices.

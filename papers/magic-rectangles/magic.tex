@@ -1,0 +1,292 @@
+\section{Robust self-testing from two rows}
+
+We address the first question of Essayag and Zabokritskiy
+\cite{EZ}, p.~22 of version 1. Their sharp value, exact finite-dimensional
+self-test, parity interpretation, Hamming argument and transport on
+squares are prior work. We use the two bases of Suzuki \cite{Suzuki}.
+The issue here is quantitative stability for arbitrary strategies,
+including the measurement vectors and a purification.
+
+\subsection{Statement and reference strategy}
+Use $n\ge2$, $d=2^{n-1}$, $\beta=\sqrt{1-1/n}$, $p_n=(1+\beta)/2$.
+By fixed sign relabellings the two legal rows of the magic rectangle
+have even and odd parity respectively, and each column has equal
+entries. Indeed absorb each column product into the second entry,
+then if necessary flip both entries of the first column. Alice
+receives a uniform row and Bob an independent uniform column. They
+win when the entries at the intersection agree. Write $x$ for a
+sign string, $x^i$ for the flip of coordinate $i$, $h(x,y)$ for
+Hamming distance, and $x\sim y$ for distance one.
+
+In $\mathbb C^d$ let $v_s=|s\rangle$ for even $s$, and for odd $t$ put
+\[
+ v_t=n^{-1/2}\sum_{s\sim t}\epsilon_{st}|s\rangle,\qquad
+ \epsilon_{x,x^i}=\prod_{k<i}x_k=\epsilon_{x^i,x}.
+\]
+Signs multiply to $-1$ around each square. The odd vectors are
+orthonormal since two distinct odd vertices have either zero common
+neighbors or two with cancelling products of signs. Write
+$P_x=|v_x\rangle\langle v_x|$, and
+\[
+ U_i^0=\tfrac12\sum_x x_iP_x,\qquad B_i^0=U_i^0/\beta .
+\]
+On the full cube the signed flips $J_i|x\rangle=\epsilon_{x,x^i}|x^i\rangle$
+are anticommuting reflections, $W=\sum_i J_i/\sqrt n$ exchanges
+parities, and for the diagonal sign $Z_i$ we have
+$Z_i W Z_i=W-2J_i/\sqrt n$. Thus the even restriction of
+$(Z_i+WZ_iW)/2$ is $U_i^0$, with square $\beta^2I$ by expansion.
+The reference state is $\Phi_d=d^{-1/2}\sum_s|s,s\rangle$.
+Alice measures the indicated basis, and Bob measures the reflection
+$B_i^0$. These matrices are real symmetric. The bias of the strategy
+is $\sum_i\operatorname{tr}(U_i^0 B_i^0)/(nd)=\beta$.
+
+\begin{theorem}\label{thm:magic}
+For each $n\ge2$ there exists $C_n^{\rm rect}<\infty$ with the following
+property. A finite-dimensional strategy winning with probability
+at least $p_n-\delta$, using any POVMs and a purified state
+$\psi\in\mathcal H_A\otimes\mathcal H_B\otimes\mathcal H_E$, admits local
+isometries $V_A,V_B$ into $\mathbb C^d\otimes\mathcal H_{A'}$ and
+$\mathbb C^d\otimes\mathcal H_{B'}$ and a common unit vector $\eta$
+on $A'B'E$. For every individual measurement effect $T$ on either side
+and also for $T=I$, with $T^0$ its reference counterpart, one has
+\[
+ \|(V_A\otimes V_B\otimes I_E)T\psi
+       -(T^0\Phi_d)\otimes\eta\|\le C_n^{\rm rect}\sqrt\delta .
+\]
+Tensor factors are ordered in the indicated way. For fixed $n$ this
+order in $\delta$ cannot be improved. This first proof allows arbitrary
+dependence of the constant on $n$.
+\end{theorem}
+
+\subsection{Sandwiched second moments and right multiplication}
+
+Write $E_x$ for Alice's effects, with $\sum_{s\ {\rm even}}E_s=
+\sum_{t\ {\rm odd}}E_t=I$. Write $B_i$ for Bob's difference of
+effects, a self-adjoint contraction, and put
+\[
+ A_i=\sum_{s\ {\rm even}}s_i E_s,\quad
+ C_i=\sum_{t\ {\rm odd}}t_i E_t,\quad
+ U_i=(A_i+C_i)/2,\quad D_i=(A_i-C_i)/2 .
+\]
+Thus $g=n^{-1}\sum_i\langle\psi,U_i B_i\psi\rangle\ge\beta-2\delta$.
+All constants below may depend on $n$, and on finitely many fixed
+polynomials in the proof, never on state, space or strategy. It
+suffices to consider $\delta$ small at fixed $n$, since all tested
+vectors have norm at most one.
+
+Write $\xi=\sqrt{\rho_A}$ in Hilbert--Schmidt space, with Alice acting
+by left multiplication. Then $\|a\psi\|=\|a\xi\|_2$ for Alice's
+operators $a$. For self-adjoint $a,b$ put
+\[
+ q(a,b)=\operatorname{tr}\xi a\xi b
+       =\langle a\xi,\xi b\rangle_{\rm HS}.
+\]
+This real symmetric positive semidefinite form is the Hilbert--Schmidt
+pairing of $\sqrt{\xi}a\sqrt{\xi}$ and $\sqrt{\xi}b\sqrt{\xi}$.
+In particular $q(a,a)\le\|a\psi\|^2$, and $q(a,b)\ge0$ if both
+operators are positive. Taking a Schmidt decomposition between $A$ and
+$BE$, let $b_i$ be the transpose of the compression of Bob's $B_i$
+(tensored with $I_E$) to the Schmidt space opposite $A$, identified
+with Alice's support and extended by zero. Then
+\[
+ \langle\psi,a B_i\psi\rangle=q(a,b_i),\qquad
+ q(b_i,b_i)\le\|\xi b_i\|_2^2\le\|B_i\psi\|^2\le1 .
+\]
+These are direct expansions in the Schmidt basis, the second inequality
+using the orthogonal projection in the compression. This identification
+is only for estimating scores and norms. No extraction acts on $E$.
+
+Define $\pi(x,y)=q(E_x,E_y)/4$, a probability law. Each parity pair
+has mass $1/4$. Therefore
+\[
+ H:=\frac1n\sum_i q(U_i,U_i)
+ =1-\frac2n\mathbb E_\pi h(x,y)\le1-\frac1n=\beta^2,\qquad
+ g^2\le H\bigg(\frac1n\sum_i q(b_i,b_i)\bigg).
+\]
+In particular $\beta^2-H=O(\delta)$ and $1-q(b_i,b_i)=O(\delta)$
+for every $i$. The total $\pi$-weight at distances beyond the minimum
+for the parity pair is $O(\delta)$. Thus
+\[
+ q(E_x,E_y)=O(\delta) \quad(x\ne y,\ x\not\sim y),\qquad
+ \langle\psi,E_x\psi\rangle-q(E_x,E_x)=O(\delta),
+\]
+the last estimate by summing over $y$ in the same row as $x$.
+Since $q(E_x,E_x)\le\|E_x\psi\|^2\le\langle\psi,E_x\psi\rangle$,
+\[
+ \|E_x\xi-\xi E_x\|_2^2=2(\|E_x\psi\|^2-q(E_x,E_x))=O(\delta).
+\]
+For fixed polynomials in Alice's effects write $L\simeq R$ if
+$\|(L-R)\psi\|=O(\sqrt\delta)$. Such relations are preserved by
+sums, adjoints, and left and right multiplication by fixed polynomials.
+Indeed all such polynomials are bounded in operator norm by constants
+depending only on their coefficients. Each commutes with $\xi$ up to
+$O(\sqrt\delta)$ in Hilbert--Schmidt norm by telescoping. Move a right
+factor past $\xi$ before estimating, and use
+$\|a^*\xi\|_2=\|\xi a\|_2$ for adjoints. This use of right multiplication
+is restricted to the indicated algebra.
+
+The effects now obey the relations
+\[
+ E_x^2\simeq E_x,\qquad E_xE_y\simeq0
+                  \quad(x\ne y,\ x\not\sim y).
+\]
+For the first use $(E_x-E_x^2)^2\le E_x-E_x^2$. For the second
+replace $E_xE_y\xi$ by $E_x\xi E_y$ and observe
+$\|E_x\xi E_y\|_2^2=q(E_x^2,E_y^2)\le q(E_x,E_y)$.
+In particular $A_i^2\simeq C_i^2\simeq I$.
+Also $\|U_i\psi\|^2-q(U_i,U_i)=O(\delta)$ by the commutator bound.
+Consequently
+\[
+ \frac1n\sum_i\|(U_i-\beta B_i)\psi\|^2
+ \le H+O(\delta)+\beta^2-2\beta g=O(\delta).
+\]
+Since $\|(I-B_i^2)\psi\|^2\le1-q(b_i,b_i)=O(\delta)$ and the two
+sides commute, $U_i^2\simeq\beta^2 I$ by factoring
+$U_i^2-\beta^2B_i^2$. The identity
+$U_i^2+D_i^2=(A_i^2+C_i^2)/2$ gives $D_i^2\simeq I/n$.
+
+\subsection{Transport and the finite matrix algebra}
+
+For even $s$,
+$D_i E_s\simeq s_i E_{s^i}E_s$ by summing the odd row and deleting
+non-neighbors. At an odd vertex the analogous identity has an extra
+minus sign. Taking the square of the norm in operator form, that is,
+multiplying each relation by its adjoint on the left, gives
+\[
+ E_x E_y E_x\simeq E_x/n\qquad (x\sim y).
+\]
+For such vertices put $T_{xy}=\sqrt n\,\epsilon_{xy} E_x E_y$,
+oriented from $y$ to $x$. Backtracking gives
+$T_{xy}T_{yx}\simeq E_x$. If $x,z$ have distance two and common
+neighbors $y,y'$, then
+$E_x E_y E_z+E_x E_{y'} E_z\simeq E_x E_z\simeq0$ by summing the
+opposite row. The sign convention yields
+$T_{xy}T_{yz}\simeq T_{xy'}T_{y'z}$.
+Thus the transport product $T_{xz}$ on any fixed path from $z$ to $x$
+is independent of the path up to $\simeq$, with $T_{xx}=E_x$.
+Indeed swapping two consecutive distinct flips uses a square and
+cancelling identical adjacent flips uses backtracking. Sorting and
+cancelling gives the path flipping the differing coordinates in order.
+Only finitely many fixed paths are needed below.
+
+On even indices set $M_{ab}=T_{ab}$. These give approximate matrix
+units in precisely the sense
+\[
+ M_{ab}M_{cd}\simeq{\bf1}_{b=c}M_{ad},\qquad
+ M_{ab}^*\simeq M_{ba},\qquad \sum_a M_{aa}=I.
+\]
+Incompatible middle indices give zero by same-row orthogonality.
+Write $\mathcal L(Z)=\sum_{a,b}Z_{ab}M_{ab}$ for $d$-square matrices.
+Then $\mathcal L$ preserves multiplication and adjoints up to
+$\simeq$. For odd $t$,
+\[
+ E_t=\sum_{a,b}E_a E_t E_b\simeq
+ \frac1n\sum_{a,b\sim t}\epsilon_{at}\epsilon_{bt}M_{ab}
+ =\mathcal L(P_t).
+\]
+The identity for even $t$ holds by definition. Hence
+$U_i\simeq\mathcal L(U_i^0)$.
+
+We need a way to access the same units through Bob's tests alone.
+For each $x$ the real symmetric pencil $K_x=\sum_i x_i U_i^0$ equals
+$nI-\sum_y h(x,y)P_y$. The opposite row contributes at least $I$
+in the subtracted sum and acts as $I$ on $v_x$, since $v_x$ has
+overlap only at distance one in that row. The same row contributes
+at least $2(I-P_x)$ and kills $v_x$. Thus $n-1$ is a simple top
+eigenvalue with projection $P_x$. By interpolation on the distinct
+eigenvalues, $P_x$ is a real polynomial in $K_x$. Consequently each
+$M_{ab}$ satisfies $M_{ab}\simeq p_{ab}(U)$ for a fixed real
+noncommuting polynomial $p_{ab}$. Use the path product with the
+interpolants replacing the projections. Indeed in the reference
+model the edge products are exactly $|v_x\rangle\langle v_y|$.
+We can take $p_{ba}=p_{ab}^*$ by choosing reversed paths for the
+opposite ordered pairs.
+
+\subsection{Two local extractions}
+
+For any fixed polynomial $p$ with real coefficients,
+\[
+ \big\|(p(U)-p^{\rm rev}(\beta B))\psi\big\|=O(\sqrt\delta),
+\]
+where reversal reverses each word. Replace the rightmost factor
+on $\psi$ by its counterpart on the other side, commute it to the
+left, and continue. This uses only bounded words and the single-factor
+estimates. In particular Bob's operators
+$N_{ab}=p_{ba}^{\rm rev}(\beta B)$ satisfy
+$N_{ab}\psi=M_{ba}\psi+O(\sqrt\delta)$ in vector norm and
+$N_{ab}^*=N_{ba}$. Products on Bob's side can be transferred to the
+reversed Alice products on $\psi$ in the same way.
+
+Fix an even base point $o$. Use the local column operators
+\[
+ W_A h=\sum_a|a\rangle\otimes M_{oa}h,\qquad
+ W_B k=\sum_b|b\rangle\otimes N_{ob}k .
+\]
+They have uniformly bounded operator norms at fixed $n$ and satisfy
+$\|(W_X^*W_X-I)\psi\|=O(\sqrt\delta)$ for $X=A,B$. Indeed the first
+sum reduces to $\sum_a M_{aa}$ and the second to
+$\sum_b M_{bo}M_{ob}$ after reversal. Extend their polar partial
+isometries to isometries $V_X$, adding unused output space if needed.
+The scalar inequality $|\sqrt t-1|\le |t-1|$ for $t\ge0$ gives
+$\|(V_X-W_X)\psi\|=O(\sqrt\delta)$. On every tested vector $T\psi$
+the same replacement is valid. For $T$ on the other side use
+commutation. For $T$ on the same side replace it on $\psi$ by the
+bounded mirror operator on the other side, using the interpolant
+for each $E_x$ or $U_i/\beta$ for $B_i$. Thus the product of
+the two isometries may be replaced by the product of the columns
+up to $O(\sqrt\delta)$ on each such vector, by telescoping.
+
+The $(a,b)$ component of the column output on $\psi$ is
+$M_{oa}N_{ob}\psi=M_{oa}M_{bo}\psi+O(\sqrt\delta)
+={\bf1}_{a=b}M_{oo}\psi+O(\sqrt\delta)$.
+On $E_x\psi$ the inserted Alice factor gives
+$M_{oa} E_x M_{bo}\psi=(P_x)_{ab}M_{oo}\psi+O(\sqrt\delta)$.
+On $B_i\psi$ use the Alice mirror $U_i/\beta$, yielding
+$(B_i^0)_{ab}M_{oo}\psi+O(\sqrt\delta)$, the correct transpose
+because $B_i^0$ is symmetric. Bob's effects follow by linearity.
+Since $d$ is fixed, these errors sum in norm to $O(\sqrt\delta)$.
+The identity case gives $|\sqrt d\,\|M_{oo}\psi\|-1|=O(\sqrt\delta)$.
+Normalizing $\sqrt d\,M_{oo}\psi$ as a common auxiliary vector proves
+the upper assertion of Theorem~\ref{thm:magic}. The purification
+factor was untouched throughout.
+
+The same estimate holds for the vector of any pair of effects on
+opposite sides. For the isometry replacement commute the opposite
+effect past each difference $V_X-W_X$ and use contraction. The
+$(a,b)$ component of the column output on $E_xB_i\psi$ reduces
+to $M_{oa}E_x U_i M_{bo}\psi/\beta$ by first transferring $B_i$,
+then $N_{ob}$. It therefore gives $(P_x B_i^0)_{ab}M_{oo}\psi$
+up to $O(\sqrt\delta)$, as required.
+
+If illegal answers are allowed and automatically lose, replace
+each by an independent uniformly random legal answer on that input.
+Each legal coordinate is balanced under this replacement, so the
+score increases by half the probability that either answer was
+illegal. By the upper bound that probability is at most $2\delta$.
+Per fixed input the local illegal mass is at most $4\delta$ for
+Alice and $2n\delta$ for Bob. Each added effect therefore changes
+its vector by at most the square root of this mass, using
+$0\le T^2\le T$ for an effect $T$. The same argument controls
+each discarded illegal effect against zero.
+
+\subsection{Sharpness of the exponent}
+
+Keep the reference strategy except for Bob's first test. Put $v=v_o$,
+$B=B_1^0$ and $w=\sqrt n(Bv-o_1\beta v)$, where $o_1$ is the
+first sign of $o$. These are orthonormal since
+$\langle v,Bv\rangle=o_1\beta$ by the neighbor overlaps. Conjugate
+$B$ to $B(t)=R(t)^* B R(t)$ by the real rotation with
+$R(t)v=v\cos t+w\sin t$, fixing the orthogonal complement of the
+plane. The score deficit is
+\[
+ \delta(t)=\frac{\beta}{4nd}\|B(t)-B\|_2^2=O(t^2),
+\]
+where the norm is Hilbert--Schmidt. In contrast the probability of
+Alice's outcome $o$ and Bob's positive answer on these inputs is
+$(1+\langle v,B(t)v\rangle)/(2d)$ with derivative $1/(d\sqrt n)$
+at zero. It is the inner product of the two individual effect
+vectors. Their norms are at most one, so an isometric approximation
+with individual error $\varepsilon$ changes this probability by at
+most $2\varepsilon$. Choosing $t$ a sufficiently small constant
+times $\sqrt\delta$ gives the required lower order.
+

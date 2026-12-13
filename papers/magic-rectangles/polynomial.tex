@@ -1,0 +1,405 @@
+\section{Polynomial dependence on the number of bits}
+\label{sec:polynomial}
+
+Here we give a second extraction with no path-length amplification
+by powers of $\sqrt n$. It uses unitaries, an average over the base
+vertex, and the spectral gap of a two-step walk. The constants in
+this section are absolute. We use the notation of
+Theorems~\ref{thm:magic} and \ref{thm:balance}.
+
+\begin{theorem}\label{thm:poly}
+In Theorem~\ref{thm:magic} one can take
+$C_n^{\rm rect}=O(n^{9/2})$. In the record conclusion of
+Theorem~\ref{thm:balance}, with the sum over tests replaced by a
+maximum, one can take the bound
+$O(n^{9/2}\sqrt{\varepsilon+\delta})$. In particular suppose the
+input is uniform, the dimension is at most $d$, and the average
+bias is at least $\beta-\delta$. Pad the record and tests to
+dimension $d$ by zeros if necessary. There is one unitary $U$ such that
+\[
+ \frac1{2d}\sum_x\|U(2dR_x)U^*-P_x\|_1
+ +\max_i\frac{\|U B_i U^*-B_i^0\|_2}{\sqrt d}
+ \le O(n^{9/2}\sqrt\delta).
+\]
+The first term averages the encoding errors. The measurement term
+uses the normalized Hilbert--Schmidt norm. This addresses the
+average-error stability objective in \cite{SuzukiRigidity}, Section~5.3,
+and leaves the optimal dependence on $n$ open.
+\end{theorem}
+
+\subsection{Uniform hypotheses for local extraction}
+Let $\xi$ be the positive square root of a local density matrix,
+and $q$ the associated sandwiched form. Set
+$t=\sqrt{n(\varepsilon+\delta)}$, with $\varepsilon=0$ for the game.
+We may suppose $t$ is small, since the claimed bounds are otherwise
+immediate by increasing the absolute constant. We need two rows of
+effects $E_x$ and local self-adjoint contractions $B_i$ satisfying
+\begin{align}
+ &\sum_{h(x,y)\ge2}q(E_x,E_y)=O(t^2),\label{eq:faragg}\\
+ &\|(U_i-\beta B_i)\xi\|_2+\|[B_i,\xi]\|_2+
+ \|(I-B_i^2)\xi\|_2=O(t)\quad\text{for every }i,\label{eq:uniformlocal}
+\end{align}
+where $U_i=\frac12\sum_x x_iE_x$. The test and the rows here act
+on one space. We verify these bounds for each application.
+
+For the record, use the balancing construction. The total excess
+expectation $\mathbb E_\pi h-(1-D_{\rm pg})$ is at most
+$n(\beta^2-g^2)/2+\varepsilon=O(t^2)$, by the bias lower bound.
+Also
+\[
+ \sum_i(1-q(B_i,B_i))=O(t^2),\qquad
+ \sum_i q(L_i-\beta B_i,L_i-\beta B_i)=O(t^2)
+\]
+by $H\le\beta^2+2\varepsilon/n$ and Cauchy--Schwarz as above.
+The bounds for $K_\nu$ and $K_\nu K_\mu$ therefore have absolute
+error $O(t)$. In the pair estimate, for each pair of rows,
+\[
+ \sum_{x\in\nu,y\in\mu}
+ \|\sqrt{E_x}(K_\nu K_\mu-\xi)\sqrt{E_y}\|_2^2
+ =\|K_\nu K_\mu-\xi\|_2^2 .
+\]
+Here $x\in\nu$ means $\chi(x)=\nu$. This proves
+\eqref{eq:faragg} by the triangle inequality in the direct sum
+over far pairs. For any signed sum $A=\sum_{x\in\nu}c_x E_x$,
+$c_x\in\{-1,1\}$, we have
+$1-q(A,A)\le2\sum_{x\ne y\in\nu}q(E_x,E_y)=O(t^2)$,
+so $\|[A,\xi]\|_2=O(t)$. The estimate for
+$K_\nu E_xK_\nu-YE_xY$ in the balancing proof applies directly to
+$A$ in place of $E_x$ since only the contraction and commutator
+bounds were used. Applying it separately to the two rows proves
+\eqref{eq:uniformlocal} without summing errors over labels.
+
+For the game, on Alice's side use the original row effects and,
+as the local contractions, the $b_i$ from the compression in
+Theorem~\ref{thm:magic}. On Bob's side take his original tests
+and use the two rows of effects $F_x$ determined by
+\[
+ \xi_B F_x\xi_B=\operatorname{tr}_{AE}
+   ((E_x\otimes I)|\psi\rangle\langle\psi|),
+ \qquad \xi_B=\sqrt{\rho_B},
+\]
+completing each row on the kernel. For both sides the bias equals
+$n^{-1}\sum_i q(U_i,B_i)$ in the local notation, with $F$ in
+place of $E$ on Bob's side. The joint law $q(E_x,E_y)/4$ has
+mean distance at least $1/2$ and at most
+$n(1-g^2)/2=1/2+O(t^2)$. Its total weight at distances beyond
+the parity minimum gives \eqref{eq:faragg}. The same two summed
+bounds as in the preceding paragraph hold with $U_i$ in place of
+$L_i$ since $H\le\beta^2$. The commutator estimate for signed row
+sums and the identity relating $q$ to $\|a\xi\|_2^2$ now give
+\eqref{eq:uniformlocal}.
+
+We can work with projective row measurements. Indeed dilate both
+POVMs on a common enlarged space by an isometry $J$, defining
+$\xi'=J\xi J^*$ and $B'_i=JB_iJ^*$. For example, separately
+realize the two POVMs by $h\mapsto\sum_x|x\rangle\otimes\sqrt{E_x}h$
+in their respective rows and identify both embedded copies by
+unitaries. For the dilated row projections $Q_x$, the form on
+pairs is unchanged by compression. In each row
+\[
+ \sum_{x\in\nu}\|(Q_xJ-J E_x)\xi\|_2^2
+ = 1-\sum_{x\in\nu}\|E_x\xi\|_2^2=O(t^2)
+\]
+by \eqref{eq:faragg}. For a signed sum the analogous squared
+error is $1-\|A\xi\|_2^2=O(t^2)$. Thus
+\eqref{eq:uniformlocal} persists and any resulting local isometry
+can be composed with $J$, with error $O(t)$ also in the summed
+root-mean-square sense for a row.
+
+\subsection{Unitary steps and aggregate errors}
+Now denote the dilated projections by $E_x$ and drop primes.
+Write $|Z|_\xi=\|Z\xi\|_2$. For an array indexed by a single
+row use
+\[
+ \mathcal N_\nu(Z_x)=\left(\sum_{x\in\nu}|Z_x|_\xi^2\right)^{1/2}.
+\]
+The commutator bounds, row sums and \eqref{eq:faragg} imply
+\begin{align}
+ \left(\sum_{x\in\nu}\|[E_x,\xi]\|_2^2\right)^{1/2}&=O(t),&
+ \sum_{h(x,y)\ge2}|E_y E_x|_\xi^2&=O(t^2).
+ \label{eq:aggbasic}
+\end{align}
+For the second, move $E_x$ past $\xi$ and sum squared errors first
+over $y$ in a fixed row by orthogonality. The remaining squared
+norms are $q(E_x,E_y)$. Two useful consequences are
+\begin{align}
+ \mathcal N_\nu(Z_x E_x)&\le\mathcal N_\nu(Z_x)+O(t)\max_x\|Z_x\|_{\rm op},
+ \label{eq:aggprod}\\
+ |\mathcal N_\nu(Z E_x)-|Z|_\xi|&\le O(t)\|Z\|_{\rm op}.
+ \label{eq:aggfixed}
+\end{align}
+Both follow by moving $E_x$ to the right of $\xi$. In the second
+case $\sum_x\|Z\xi E_x\|_2^2=\|Z\xi\|_2^2$.
+
+The signed row sums $A_i,C_i$ are now reflections. Equations
+\eqref{eq:faragg}--\eqref{eq:uniformlocal} give
+$|D_i^2-I/n|_\xi=O(t)$ for $D_i=(A_i-C_i)/2$, by expanding
+$U_i^2-\beta^2 B_i^2$ and moving the right factor $B_i$ past
+$\xi$ in the error term. Put $Y_i=\operatorname{sign}D_i$
+with sign $+1$ at zero. By scalar functional calculus,
+\[
+ |Y_i-\sqrt n D_i|_\xi\le|I-nD_i^2|_\xi=O(nt),\qquad
+ \|[Y_i,\xi]\|_2=O(nt).
+\]
+The commutator estimate follows by adjunction and the commutator
+bounds for the signed row sums.
+
+On a step from parity $\nu$ to $-\nu$, define the unitaries
+\[
+ C_i^\nu=\sum_{x\in\nu}\nu x_i\epsilon_{x,x^i}E_x,\qquad
+ X_i^\nu=Y_i C_i^\nu,\qquad \|[X_i^\nu,\xi]\|_2=O(nt).
+\]
+The superscripted sign correction is distinct from the second
+row observable $C_i$. For each fixed $i$ one has
+\begin{equation}\label{eq:aggedge}
+ \mathcal N_\nu\left(X_i^\nu E_x-
+ \sqrt n\,\epsilon_{x,x^i} E_{x^i}E_x\right)=O(nt).
+\end{equation}
+Indeed apply \eqref{eq:aggfixed} to the replacement of $Y_i$.
+Then $D_i E_x=\nu x_i\sum_{y\in-\nu,\,y_i\ne x_i} E_y E_x$.
+Only the neighbor $x^i$ is needed, with all other terms controlled
+by \eqref{eq:aggbasic} and orthogonality.
+
+These step unitaries approximately undo and interchange successive
+flips:
+\begin{equation}\label{eq:aggsquare}
+ |X_i^{-\nu}X_i^\nu-I|_\xi=O(nt),\qquad
+ |X_j^{-\nu}X_i^\nu-X_i^{-\nu}X_j^\nu|_\xi=O(n^2t)\quad(i\ne j).
+\end{equation}
+For the first multiply on the right by $E_x$ and use that the
+sign in $C_i^\nu$ at $x$ equals that in $C_i^{-\nu}$ at $x^i$.
+After the first step the component outside $E_{x^i}$ is
+$O(nt)$ in aggregate by \eqref{eq:aggedge}. On its range the two
+signs match, and $Y_i^2=I$. Use \eqref{eq:aggfixed} to conclude.
+For the second let $z=x^{ij}$. Two applications of
+\eqref{eq:aggedge} replace $X_j^{-\nu} X_i^\nu E_x$ by
+$n\epsilon_{x,x^i}\epsilon_{x^i,z}E_z E_{x^i} E_x$
+at aggregate error $O(n^{3/2}t)$. For the second application
+use \eqref{eq:aggprod} on the array indexed by $x$ whose entry is the error at $x^i$, with
+right factor $E_x$, observing that $x\mapsto x^i$ is a bijection
+and the operator norm of the edge error is at most $1+\sqrt n$.
+The opposite signs in the two paths leave the sum of the two corner
+products. To bound it, insert the complete opposite row between
+$E_z$ and $E_x$, giving zero. All $y$ far from $x$ together
+contribute $O(t)$ in aggregate by orthogonality and
+\eqref{eq:aggbasic}. Each remaining $y=x^k$, $k\ne i,j$, has
+distance three from $z$, so
+$\mathcal N_\nu(E_z E_{x^k} E_x)=O(t)$ by \eqref{eq:aggbasic}
+and \eqref{eq:aggprod}. Their total costs $O(nt)$ before the
+factor $n$. This proves the second assertion by \eqref{eq:aggfixed}.
+
+\subsection{Averaging over an anchor}
+
+For a fixed set of flips $a$ and starting parity $\nu$, let $U_a^\nu$
+be their unitary product in increasing order of application, using
+the correct current parity at each step. We identify strings with
+flip sets and write $\oplus$ for symmetric difference. Uniformly
+in $a$ and $i$,
+\[
+ |U_a^{-\nu} X_i^\nu-U_{a\oplus\{i\}}^\nu|_\xi
+       =O(n^3t).
+\]
+Sort the initial flip and remove a duplicate if present, using at
+most $n+1$ swaps or cancellations. At each replacement the right
+suffix contains at most $n+1$ unitaries. Its commutator with $\xi$
+has norm $O(n^2t)$ by telescoping. Moving it through $\xi$ thus
+adds $O(n^2t)$ to the corresponding error in \eqref{eq:aggsquare},
+since every difference of two unitaries has norm at most two.
+
+For an anchor string $z$ and a parity $\nu$ define the exact isometry
+\[
+ V_\nu^z h=\sum_{x\in\nu} v_x\otimes U_{z\oplus x}^\nu E_x h .
+\]
+Orthonormality within each row and unitarity of each path give
+isometry and exact intertwining of the row. We claim
+\[
+ \left(\mathbb E_z\|(V_+^z-V_-^z)\xi\|_2^2\right)^{1/2}
+                         =O(n^{7/2}t)
+\]
+for a uniform anchor. The component of the difference at even $x$
+before right multiplication by $\xi$ is
+\[
+ U_{z\oplus x}^+ E_x-
+ \frac1{\sqrt n}\sum_i\epsilon_{x,x^i}U_{z\oplus x^i}^- E_{x^i}.
+\]
+For each $i$, replace $U_{z\oplus x^i}^-$ by
+$U_{z\oplus x}^+ X_i^-$. In the root of the mean over $z$ of the
+sum of squared norms over $x$ the cost is $O(n^3t)$ before scaling.
+Indeed for each $x$, $a=z\oplus x$ is uniform, so interchange
+the resulting average over $a$ with the sum over $x$. At fixed $a$
+the difference of unitaries is independent of $x$. Apply
+\eqref{eq:aggfixed} on the odd row and the preceding sorting estimate.
+This is why pointwise selection of paths does not incur a factor
+$\sqrt d$. The sum over $i$ costs $O(n^{7/2}t)$ after scaling.
+Next replace $X_i^- E_{x^i}$ by
+$\sqrt n\,\epsilon_{x,x^i} E_x E_{x^i}$ using \eqref{eq:aggedge},
+at total cost $O(n^{3/2}t)$. What remains is
+$U_{z\oplus x}^+ E_x R_x'$ with $R_x'=I-\sum_i E_{x^i}$.
+The aggregate norm of $E_x R_x'$ is $O(nt)$, since
+$\sum_x\|E_x\xi R_x'\|_2^2$ is a sum of far-pair weights by
+orthogonality and
+$(\sum_x\|[R_x',\xi]\|_2^2)^{1/2}=O(nt)$ by
+\eqref{eq:aggbasic}. This proves the claim.
+
+Choose one anchor attaining at most this mean squared error and
+set $V=V_+^z$, $k=n^{7/2}t$. Then
+\begin{equation}\label{eq:aggintertwine}\begin{aligned}
+ \left(\sum_x\|(V E_x-(P_x\otimes I)V)\xi\|_2^2\right)^{1/2}&=O(k),\\
+  \|(V B_i-(B_i^0\otimes I)V)\xi\|_2&=O(k).\end{aligned}
+\end{equation}
+For the other row replace $V$ by $V_-^z$ on the left of $E_x$ by
+\eqref{eq:aggfixed} (valid for rectangular operators), and on the
+right of $P_x$ by orthogonality. For the signed row sums use
+the same two replacements on the signed sum directly, since its
+commutator with $\xi$ has norm $O(t)$. Then apply
+\eqref{eq:uniformlocal}. These estimates hold on the original
+space after composition with the dilating isometry as explained above.
+
+\subsection{The spectral gap and the two applications}
+
+The orthogonal projections
+$\Pi_\nu=\sum_{x\in\nu}P_x\otimes P_x$ on the two reference factors
+have common range spanned by $\Phi_d$. On the even diagonal space,
+$\Pi_+\Pi_-\Pi_+$ is the two-step transition of the walk flipping
+one random coordinate, since the overlap entries between the two
+diagonal bases are $1/n$ at neighbors and zero elsewhere.
+The characters on the cube, restricted to even inputs, span that
+space and have eigenvalues $(1-2j/n)^2$ at degree $j$. Only the
+constant character and its equivalent of degree $n$ give one.
+The gap is $4(n-1)/n^2$. A vector within $O(k)$ of both ranges,
+allowing arbitrary spectator factors, is therefore within
+$O(\sqrt n k)$ of their intersection. Indeed project first onto
+the even range and use the squared distance to the odd range as
+the quadratic form of $I-\Pi_+\Pi_-\Pi_+$ there.
+
+For the game let $\varphi=(V_A\otimes V_B\otimes I_E)\psi$ using
+the separate local isometries. The original Alice effects $E_x$
+and the Bob row effects $F_x$ satisfy
+\[
+ \sum_x\|(E_x-F_x)\psi\|^2
+ \le 4-2\sum_x q_B(F_x,F_x)=O(t^2)
+\]
+since $\langle\psi,E_x F_x\psi\rangle=\operatorname{tr}\xi_B F_x\xi_B F_x$.
+By \eqref{eq:aggintertwine} the same aggregate distance for
+the two reference actions on $\varphi$ is $O(k)$ after taking
+the square root. Its square in one row equals
+$2\|(I-\Pi_\nu)\varphi\|^2$. The gap controls the state, with
+normalization of the projected vector costing at most another
+factor two. The intertwining estimates control all individual
+measurement vectors. If the error bound is already of constant
+size, choose any unit ancillary vector and enlarge the absolute
+constant.
+
+For the record, assume $\sqrt n k$ is below a sufficiently small
+absolute threshold. Otherwise all claimed distances are bounded
+by a constant and any admissible embedding or unitary suffices.
+The same projections under vectorization implement
+pinching in each of the two bases on $\widetilde\xi=V\xi V^*$,
+since the reference projections are real. By \eqref{eq:aggintertwine}
+and \eqref{eq:aggbasic}, the square root of
+$\sum_x\|[P_x\otimes I,\widetilde\xi]\|_2^2$ is $O(k)$,
+using adjoints for the opposite action. Here the corresponding
+commutator sum for undilated effects is bounded by the same-row
+estimate following \eqref{eq:faragg}. For each row the squared
+distance to its pinching range is half the squared commutator sum.
+The intersection projection is the partial trace over the reference
+factor tensored with $I_d/d$. Normalization gives a positive
+Hilbert--Schmidt unit $S$ with
+\[
+ \|\widetilde\xi-I_d\otimes S/\sqrt d\|_2=O(\sqrt n k).
+\]
+To see the trace estimate with an aggregate constant, compare
+$2R_x=YK_\nu E_xK_\nu Y$ with $\xi E_x\xi$ first.
+For any row POVM and any matrices $A,B$ one has
+$\sum_{x\in\nu}\|A E_x B\|_1\le\|A\|_2\|B\|_2$ by factoring
+through $\sqrt{E_x}$ and summing by Cauchy--Schwarz. Thus this
+first replacement costs $O(t)$ in total. To replace the effects
+on the extracted amplitudes use exact intertwining for each
+respective $V_\nu^z$ on the dilated space. In detail, with
+$\xi'=J\xi J^*$ and row projections $Q_x$,
+$V\xi E_x\xi V^*=V_+^z\xi' Q_x\xi'(V_+^z)^*$.
+Replacing both outside isometries by $V_\nu^z$ costs $O(k)$
+in total by the just proved row estimate. Exact intertwining gives
+$T_\nu(P_x\otimes I)T_\nu$ with
+$T_\nu=V_\nu^z\xi'(V_\nu^z)^*$. Each $T_\nu$ differs from
+$I_d\otimes S/\sqrt d$ by $O(\sqrt n k)$ in Hilbert--Schmidt
+norm by the anchor estimate and adjunction. The same row estimate
+now gives the claimed total trace bound with $\sigma=S^2$.
+
+In dimension $d$ the best rank approximation step of
+Theorem~\ref{thm:balance} gives
+$\|\widetilde\xi-Q/\sqrt d\|_2=O(\sqrt n k)$ for
+$Q=I_d\otimes|u\rangle\langle u|$ with $u$ a top eigenvector of $S$.
+No lower bound on $\xi$ is needed here. Let $U$ be a unitary polar
+extension of $(I_d\otimes\langle u|)V$ on the padded dimension $d$,
+and $W h=Uh\otimes u$. Then
+\[
+ \|(V-W)\xi\|_2^2\le2\|(I-Q)V\xi\|_2^2=O(nk^2)
+\]
+by $1-s\le1-s^2$ for singular values $0\le s\le1$.
+Replacing $V$ by $W$ in the summed state comparison costs
+$O(\sqrt n k)$ by Cauchy--Schwarz on the factors $\sqrt{R_x}$,
+since $\sum_x R_x=\xi^2$. The ancillary state $S^2$ differs from
+$|u\rangle\langle u|$ by $O(nk^2)$ in trace norm. For the tests
+move $B_i$ past $\xi$ using \eqref{eq:uniformlocal}. This gives
+the same intertwining order with $W$. Finally
+$\|U\xi U^*-I_d/\sqrt d\|_2=O(\sqrt n k)$ by the replacement
+estimate, so the weighted test norm gives the claimed normalized
+Hilbert--Schmidt norm by the triangle inequality. In all these
+conclusions $\sqrt n k=n^{9/2}\sqrt{\varepsilon+\delta}$.
+This proves Theorem~\ref{thm:poly}.
+
+\subsection{Necessary dependence on the number of bits}
+
+For $n\ge3$ the rectangle constant is at least $\Omega(n^{3/2})$,
+even when the bound is required only at arbitrarily small score gaps
+for each $n$. Use the padding construction of Adamson and Wallden
+(\cite{AW}, Lemma 11). Append a fixed $+1$ column to the
+optimal $(n-1)$-column strategy and put $\beta_m=\sqrt{1-1/m}$.
+The score gap is
+\[
+ \Delta_n=\frac1{2n}\left(\frac1{1+\beta_{n-1}}
+                          -\frac1{1+\beta_n}\right)
+          =\Theta(n^{-3}).
+\]
+Take a coherent superposition of the ideal and padded strategies
+with orthogonal local flags, squared amplitudes $1-a,a$, and block
+diagonal measurements, for $0<a<1/3$. The score gap is $a\Delta_n$.
+The sorted Schmidt coefficients consist of $d$ copies of
+$\sqrt{(1-a)/d}$ and $d/2$ copies of $\sqrt{2a/d}$.
+Every target has Schmidt coefficients in constant blocks of $d$.
+By the singular value trace inequality for the coefficient matrices
+and Cauchy--Schwarz, their overlap after any local isometries is at
+most $\sqrt{1-a/2}$. Indeed, averaging the input coefficients on
+blocks of $d$, padding with zeros, gives this Euclidean norm.
+The state distance is therefore at least $\sqrt{a/2}$.
+
+The arbitrary-record bound also needs a constant $\Omega(n^{3/2})$
+when required throughout its stated range. Use only the reference
+$(n-1)$-bit code, with the last bit fixed and recovered perfectly.
+Then $D_{\rm pg}=1/2$ (the two bases with uniform weights have
+pretty good effects equal to half their projectors) and the bias
+gap is $2\Delta_n$. The sum of trace distances is at least one
+already from the mismatch of the last-bit probabilities.
+
+For the uniform dimension-$d$ code the average trace estimate
+requires a constant $\Omega(n)$ even at arbitrarily small gaps.
+In the reference construction replace the flip amplitudes
+$1/\sqrt n$ by $\sqrt{w_i}$ with
+$w_1=1/n+b$, $w_2=1/n-b$, $w_i=1/n$ otherwise,
+$0<b<1/(2n)$. The resulting signed sum is still a reflection.
+Writing $P'_x$ for the new projectors, the corresponding
+$U'_i=\sum_x x_i P'_x/2$ have square $(1-w_i)I$ by the same
+anticommutator calculation. The tests $U'_i/\sqrt{1-w_i}$ yield
+bias $n^{-1}\sum_i\sqrt{1-w_i}$, with gap $\Theta(b^2/n)$ by
+the second derivative of $u\mapsto\sqrt{1-u}$.
+For every unitary $U$ and $T_x=UP'_xU^*$,
+\[
+ \|T_x-P_x\|_1+\|T_{x^1}-P_{x^1}\|_1
+ \ \ge\ \big|\|T_xT_{x^1}\|_1-\|P_xP_{x^1}\|_1\big|
+ =\sqrt{1/n+b}-1/\sqrt n.
+\]
+The inequality follows by expanding the product difference.
+Averaging gives a lower bound of order $\sqrt n\, b$ on the
+mean state error, as required. The upper and lower powers of $n$
+in this section leave a gap.
