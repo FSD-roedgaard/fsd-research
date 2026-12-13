@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+\input{style}
+\title[Boolean recovery from bit tests]{Boolean recovery from separately optimized\\ quantum bit tests}
+\begin{document}
+\begin{abstract}
+For any prior and finite-dimensional quantum record, the optimal error on a Boolean function of $k$ bits is at most $1+\sqrt{1-1/k}$ times the sum of the separate optimal bit errors. Parity attains the coefficient. At positive error, equality requires parity up to complementation and a signed cube representation up to auxiliary systems and perfectly readable sectors. The proof constructs an optimal word measurement in the equality case.
+\end{abstract}
+\maketitle
+\section{The comparison}
+Write $R_x\ge0$ for a prior times a density matrix, indexed by sign words $x\in\{-1,1\}^r$, allowing zeros. Put $S=\sum_x R_x$ and $m=\operatorname{tr}S$, usually one. A binary test is a pair of positive effects summing to the identity. Its errors are weighted by the given prior. If the two answers have substates $E,O$, the minimum error is $(m-\|E-O\|_1)/2$ by projecting onto the positive part of $E-O$~\cite{Helstrom}. In particular
+\[
+  a_i=(m-\|B_i\|_1)/2,\qquad B_i=\sum_x x_i R_x
+\]
+for the $i$th coordinate. The tests may be incompatible. No joint access to their outcomes is assumed.
+
+\begin{lemma}\label{cap}
+Partition the words into two groups with sums $E,O$. For any Hermitian $Y\ge E,O$ and $r\ge2$, one has
+\[
+  \operatorname{tr}(S-Y)\le(1+\sqrt{1-1/r})\sum_i a_i.
+\]
+\end{lemma}
+\begin{proof}
+To see this, take $r\ge2$, put $q=r-1$, $g=\sqrt{q/r}$,
+$\gamma=rg-q$, $\lambda=q-\gamma$, $S=E+O$ and
+$B_i=\sum_x x_i R_x$. We will show
+\[
+                 g\sum_i\|B_i\|_1\le\lambda\operatorname{tr}S+
+                          2\gamma\operatorname{tr}Y .
+\]
+This is the desired comparison since $g/\gamma=1+g$ and
+$e=\operatorname{tr}(S-Y)$. Only the two group constraints are
+needed for this trace inequality.
+
+Restrict to the support of $Y$ and conjugate all the data by a
+common matrix $W$, replacing $R_x,Y$ by $W R_x W^*, W Y W^*$.
+Maximize the left side minus $\lambda\operatorname{tr} S$ in
+these transformed variables subject to $\operatorname{tr}Y=1$.
+The maximizer exists by compactness, since the original $Y$ is
+invertible on its support. Continue to use the same letters for
+the maximizing data and denote the maximum by $\mu$.
+Then
+\[
+                       g\sum_i |B_i|=\lambda S+\mu Y .
+\]
+Indeed apply a further congruence by $I+tH$ for any Hermitian $H$,
+with normalization by the new trace of $Y$. Use the fixed optimal
+sign reflections of the maximizing $B_i$ as trial tests on the
+perturbed data. This smooth lower bound is exact at zero and
+has derivative zero there. The derivative is twice the pairing
+of $H$ with the difference of the displayed sides, proving the
+claim without differentiating a trace norm at a singular matrix.
+
+Write $D=\sum_{x\ne y,\ {\rm same\ group}}\operatorname{tr}R_xR_y$
+using ordered pairs and
+$L=\sum_x\operatorname{tr}R_x(Y-R_x)$. Both are nonnegative.
+If $\mu>2\gamma$, Hilbert--Schmidt Cauchy--Schwarz gives
+\[
+ \operatorname{tr}(\lambda S+2\gamma Y)^2
+   < q\sum_i \operatorname{tr}B_i^2
+   \le q\left((r-2)\operatorname{tr}S^2
+           +2\operatorname{tr}YS-2L\right).
+\]
+Indeed the coefficient for $x,y$ in the sum before bounding is
+$r-2h(x,y)$, and distinct words have distance at least one. Since $q(1-2\gamma)=\gamma^2$, the strict inequality
+reduces to
+\[
+  0>2\gamma^2\operatorname{tr}(S-Y)(S-2Y)+2qL.
+\]
+But the trace here equals
+$D-L+2\operatorname{tr}(Y-E)(Y-O)\ge D-L$ and $q>\gamma^2$.
+The contradiction proves $\mu\le2\gamma$, so in particular the
+trace inequality holds before the common congruence.
+\end{proof}
+
+\section{The attaining record}
+For $r\ge2$ take the basis $|x\rangle$ indexed by even words (product $+1$), and write $x^i$ for flipping coordinate $i$. Let $\epsilon_{xi}=\prod_{j<i}x_j$. Use unit vectors
+\[
+ v_x=|x\rangle\quad(x\text{ even}),\qquad
+ v_x=r^{-1/2}\sum_i\epsilon_{xi}|x^i\rangle\quad(x\text{ odd})
+\]
+and $R_x=2^{-r}v_xv_x^*$. To check this construction temporarily work on the full cube. The signed flips $J_i|x\rangle=\epsilon_{xi}|x^i\rangle$ are self-adjoint involutions that anticommute in pairs. Thus $W=\sum_iJ_i/\sqrt r$ is a unitary exchanging parities, so the odd vectors are also a basis of the even space. If $Z_i|x\rangle=x_i|x\rangle$, then
+$Z_iWZ_i=W-2J_i/\sqrt r$ and
+\[
+ (Z_i+WZ_iW)^2=4(1-1/r)I .
+\]
+On the even space the expression being squared is $2^r B_i$. Each parity sum is $2^{-r}I$. This is the parity-hidden code related to the two-row magic rectangle and optimal random access codes~\cite{EZ,Su,Sr}.
+
+\begin{corollary}[Arbitrary binary questions]
+For every finite-dimensional quantum record with arbitrary prior,
+let $a_f$ be the minimum error on any Boolean function $f$ of a
+nonempty set $T$ of $k$ bits. Then
+\[
+        a_f\le(1+\sqrt{1-1/k})\sum_{i\in T}a_i .
+\]
+The coefficient is optimal uniformly over functions at each $k$,
+even with uniform prior. Parity on $T$ attains it.
+\end{corollary}
+\begin{proof}
+Group the substates by the substring on $T$. This preserves the
+individual errors on $T$. Partition by the value of $f$. Use the preceding trace inequality with
+$r=k$ and $Y=(S+|E-O|)/2$. This matrix dominates both group
+sums, and binary discrimination gives
+$\operatorname{tr}(S-Y)=a_f$. For $k=1$ the result is
+immediate. For sharpness at $k\ge2$ use parity and the fair signed cube on $k$ coordinates.
+Its parity sums coincide, so $a_{\oplus T}=1/2$, while each
+individual error is $(1-\sqrt{1-1/k})/2$.
+Any further coordinates may be independent and uniform.
+\end{proof}
+
+In the parity case, write $a_{\oplus T}$ for $a_f$. In bias form, at total mass one, if $b$ denotes the mean of the
+optimal bit biases over $T$ and $b_\oplus=1-2a_{\oplus T}$,
+then for $k\ge2$,
+\[
+ b\le \sqrt{1-1/k}+(1-\sqrt{1-1/k}) b_\oplus .
+\]
+This entire segment is attained by orthogonally flagging a mixture
+of the signed cube and perfect disclosure. The parity-hidden
+endpoint is the known magic rectangle bound. The argument supplies
+the interpolation for arbitrary leakage about the parity.
+Parity can be easier to read than the full word, so this does
+not give an unrestricted sharp word coefficient.
+
+\section{Equality}
+\begin{theorem}
+Suppose $k\ge2$, $a_f>0$ and equality holds in the corollary. Then $f$ is parity or its complement on the entire $k$-cube. After grouping by $T$ and discarding unused dimensions, the states have the form
+\[
+ R_x=D_x\ \oplus\ (v_x v_x^*\otimes A),
+\]
+up to unitary identification. Here the $D_x$ have pairwise orthogonal supports, $A\ge0$ is common and nonzero, and total trace fixes normalization. Conversely all such records give equality for these two functions.
+\end{theorem}
+\begin{proof}
+Take $r=k$ and $Y=(S+|E-O|)/2$. The untransformed data attain the congruence maximum after normalization, since the comparison is exact. Thus $\mu=2\gamma$. The non-strict version of the calculation in Lemma~\ref{cap} gives
+\[
+ 0\ge 2\gamma^2 D+2(q-\gamma^2)L+
+                4\gamma^2\operatorname{tr}(Y-E)(Y-O).
+\]
+Every summand vanishes. Equality also holds in both the Hilbert--Schmidt and the distance bounds. The former gives
+\[
+ |B_i|=(\lambda S+2\gamma Y)/(rg)\quad\text{for every }i,
+\]
+since the squared norms of the differences from the mean sum to zero. The latter gives $R_xR_y=0$ whenever $h(x,y)\ge2$. We use throughout that positive matrices with product of trace zero annihilate each other.
+
+Since $L=0$, each $R_x(Y-R_x)=0$, so $Y$ commutes with each $R_x$. Restrict to an eigenspace $Y=cI$, $c>0$, and divide all matrices by $c$. Now $R_x=P_x$ are projections, mutually orthogonal within each group by $D=0$. Denote the group sums by $P,Q$. The last trace term gives $(I-P)(I-Q)=0$, so $P,Q$ commute and $S=P+Q=I+PQ$. The space splits into the two exclusive parts $P(I-Q),(I-P)Q$ and the common part $PQ$.
+
+We check that this splitting respects the individual projections. Write $E_i,O_i$ for the signed coordinate sums in the two groups. Because $B_i=E_i+O_i$ commutes with its modulus and $\lambda>0$, it commutes with $S$ and preserves the common part and its orthogonal complement. On the $P$-only space $O_i$ vanishes, and $E_i=B_i$ there maps into the range of $P$ and perpendicular to $PQ$. It therefore preserves this exclusive part. The same argument treats the other part. Self-adjointness now gives reduction for every $E_i,O_i$. For a word of the first group, $P_x=\prod_i \big((P+x_i E_i)/2\big)$ where the division by two is in each factor, and similarly for the second group. Thus all the $P_x$ reduce on the three parts.
+
+The exclusive parts are perfectly readable. On the common part use the entire first row of projections to guess the word, setting the other effects to zero. Together these measurements, on restoring the factors $c$ and summing blocks, attain success $\operatorname{tr}Y$. This is optimal since $Y\ge R_x$ for every word. Merely bounding word success by binary success would give only the upper bound. The common part is present in at least one block by $a_f>0$.
+
+On that part both rows resolve the identity. The modulus formula gives $|B_i|=2g I$, so the reflections $E_i,O_i$ satisfy
+$E_iO_i+O_iE_i=2(1-2/r)I$. Compress to a first-row $P_x$. The total opposite-row projection for disagreement at $i$, compressed to $P_x$, is $P_x/r$. By distance equality only $x^i$ can contribute. The same reasoning works from the second row. Hence every neighbor of a nonzero vertex is nonzero and has opposite color, and
+\[
+ P_xP_{x^i}P_x=P_x/r.
+\]
+Connectivity forces the full parity coloring. In particular the transports $U_{yx}=\sqrt r\,P_y|_{\operatorname{ran}P_x}$ on edges are unitary with reverse their inverses.
+
+Between distinct same-color vertices at distance two insert the opposite resolution of the identity. Only the two middle vertices contribute, so the two length-two products of transports sum to zero. Multiplying each directed transport by its prefix sign $\epsilon_{xi}$ cancels this minus sign and respects reversal. The resulting products depend only on endpoints, since coordinate flips can be sorted by adjacent exchanges of distinct flips and equal pairs canceled. Transport a fixed orthonormal basis from one vertex by these corrected maps. In the even-row decomposition the bases of the odd vertices now have coefficients $\epsilon_{xi} I/\sqrt r$ at their even neighbors and zero elsewhere. This is exactly the displayed model with multiplicity. Summing the positive spectral blocks gives the common ancillary matrix $A$ with eigenvalues $c$. The converse follows by additivity of the trace norm on orthogonal blocks and the attaining calculation.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Helstrom} C. W. Helstrom, \emph{Quantum Detection and Estimation Theory}, Academic Press, 1976.
+\bibitem{EZ} I. B. Essayag and A. L. Zabokritskiy (Yohananov), \emph{Self-testing $n-1$ Bell pairs with a $2\times n$ magic rectangle}, \preprint{2612.01489v1}, 2026.
+\bibitem{Su} T. Suzuki, \emph{Analytical construction of $(n,n-1)$ quantum random access codes saturating the conjectured bound}, \preprint{2601.19190}, 2026.
+\bibitem{Sr} T. Suzuki, \emph{Exact rigidity of optimal $(n,n-1)$ quantum random access codes}, \preprint{2612.05055v2}, 2026.
+\end{thebibliography}
+\end{document}
