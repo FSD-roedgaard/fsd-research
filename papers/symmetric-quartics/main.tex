@@ -1,0 +1,384 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\mc}{\operatorname{MC}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gr}{\operatorname{gran}}
+\setlength{\textwidth}{405pt}\setlength{\oddsidemargin}{32pt}
+\setlength{\textheight}{636pt}\setlength{\topmargin}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Symmetric quartics and truncated weight]{The multiplicative complexity of symmetric quartic Boolean functions and truncated Hamming weight}
+\author{R. B. R{\o}dgaard}
+\address{Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard directed the research and set its objectives and verification standards. OpenAI ChatGPT and Codex provided extensive AI assistance, including development of central mathematical arguments, proofs, code, literature analysis, internal checks and drafting. Independent academic validation and priority remain open.}
+\date{12 December 2026}
+\begin{document}
+\begin{abstract}
+We determine the number of binary AND gates needed to compute any symmetric
+quartic Boolean function with affine operations and fanout free. The answer is
+$\lfloor n/2\rfloor+\lfloor n/4\rfloor$ with one extra gate exactly when
+$n\equiv3\pmod4$ and the cubic part is nonzero. The lower bound combines
+a 2-adic Walsh obstruction with the restriction forced by the first gate.
+For Hamming weight truncated to the lowest $s+1$ bits we prove that
+the standard column-compression bound is exact at every length. A single
+linear combination of these outputs already requires the full gate count.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+For a scalar or vector Boolean map $F$, let $\mc(F)$ be the minimum number of
+binary ANDs in an acyclic circuit with all affine operations over $\F$ and
+fanout free. There is no depth restriction. All outputs share the same gates.
+No input-dependent advice is supplied. Write $\sigma_j$ for the elementary
+symmetric polynomial of degree $j$ on $n$ bits, with $\sigma_j=0$ for $j>n$.
+For $d=2^s$, $s\ge1$, put
+\[
+ n=qd+r,\quad 0\le r<d,\qquad
+ e_d(n)=q+\wt(r),\qquad K_d(n)=n-e_d(n)
+      =\sum_{i=1}^s\lfloor n/2^i\rfloor.
+\]
+Here $\wt$ counts ones in the binary expansion. The displayed identity
+follows by summing the binary digits' contributions separately. If $w$ is the
+input weight, $\sigma_j=\binom wj\bmod2$. Factoring $(1+X)^w$ over $\F$
+shows that $\sigma_{2^i}$ is bit $i$ of $w$, numbered from zero.
+
+\begin{theorem}\label{quartic}
+For $n\ge4$, $b,c\in\F$ and any affine $A$,
+\[
+ \mc(\sigma_4+c\sigma_3+b\sigma_2+A)
+     = K_4(n)+c\,\mathbf 1_{n\equiv3\bmod4}.
+\]
+In fact $\mc(\sigma_4+g)\ge K_4(n)$ for every $g$ of degree at most three.
+\end{theorem}
+Symmetry forces each degree layer of the multilinear polynomial to have a
+common coefficient. The first assertion therefore covers every symmetric
+function of degree exactly four.
+\begin{theorem}\label{truncated}
+For every $n$ and $d=2^s$ as above, put $B=\{j : \text{bit }j\text{ of }r=1\}$.
+Then the full vector $(\sigma_{2^j})_{0\le j\le s}$, and even the subvector consisting of
+$\sigma_d$ and $\sigma_{2^j}$ for $j\in B$, have multiplicative
+complexity exactly $K_d(n)$. Some XOR of the subvector including
+$\sigma_d$ attains this bound by Fourier granularity alone.
+\end{theorem}
+
+Boyar and Peralta \cite{BP} established the full-weight result and the
+column-compression upper bounds, including the truncated construction in
+their treatment of elementary symmetric functions. Brand\~ao et al.\ \cite{BC}
+established the value six for $\sigma_4$ on eight variables. Our concern is
+a uniform converse. The case $n=10$ illustrates a problem with a direct
+Walsh proof. The degree bound is three, the granularity of $\sigma_4$ is
+six and the exact cost is seven. We determine precisely when granularity
+certifies the column bound for an individual weight bit.
+
+\section{Signed sums and equality}
+For a scalar function write $S_f(a)=\sum_x(-1)^{f(x)+a\cdot x}$,
+$\nu=\nu_2$ with $\nu(0)=\infty$, and
+$\gr(f)=n-\min_a\nu(S_f(a))$.
+\begin{lemma}\label{period}
+A circuit with $k$ ANDs implies $\nu(S_f(a))\ge n-k$ at every frequency.
+If $1\le k\le n$ is minimal then $a\mapsto 2^{k-n}S_f(a)\bmod2$
+has a nonzero translation period.
+\end{lemma}
+\begin{proof}
+The first gate in a minimal nonaffine circuit has an operand with
+nonzero linear part $\ell$. On either hyperplane $\ell\cdot x=i$,
+the gate is affine and can be removed. Parametrize each hyperplane by
+$n-1$ independent bits. Induction on the gate count shows that each signed
+sum over a hyperplane is divisible by $2^{n-k}$ when $k\le n$. The base is the
+sum of an affine sign, either zero or $\pm2^n$. Adding the sums proves
+divisibility. Subtracting them gives $S_f(a+\ell)$, which agrees modulo
+$2^{n-k+1}$ with $S_f(a)$. Extra gates only weaken divisibility.
+\end{proof}
+Divisibility also follows from the parity decision tree bound of
+Chistopolskaya and Podolskii \cite{CP}. The period statement records
+the equality constraint imposed by a first parity query.
+
+\begin{lemma}\label{partition}
+For a Boolean polynomial $f$ of degree at most $d$ on $N$ variables,
+$\nu(S_f(0))\ge\lceil N/d\rceil$. If $N=qd$, $d=2^s\ge2$, and
+the degree-$d$ part is $\sigma_d$, equality holds at all frequencies.
+\end{lemma}
+\begin{proof}
+Ignore the overall sign from a constant term. Expand the sign of the
+polynomial as the product of $1-2x_E$ over its monomials, where
+$x_E=\prod_{i\in E}x_i$. Choosing $t$ monomials contributes after summation
+a signed power of two of exponent $t+N-|\bigcup E|\ge
+t+\max(0,N-td)\ge\lceil N/d\rceil$.
+When $N=qd$, equality requires a partition into $q$ sets of size $d$.
+There are $N!/((d!)^q q!)$ such partitions. Their count is odd by
+$\nu(m!)=m-\wt(m)$ and $\wt(qd)=\wt(q)$. Adding a linear character
+preserves the degree-$d$ part.
+\end{proof}
+
+\section{A joint lower bound for truncated weight}
+\begin{proof}[Proof of Theorem \ref{truncated}]
+In a column of $m$ bits, replace three bits $x,y,z$ by the free sum
+$x+y+z$ and a carry $(x+y)(x+z)+x$ of twice their place value. Finish
+with two bits if needed by taking $z=0$. This uses $\lfloor m/2\rfloor$
+gates and sends that many wires to the next column. The sum of the
+outgoing bits as integers is the floor of half the incoming sum.
+Compress the first $s$ columns and take parity in the last column. This
+uses $K_d(n)$ ANDs.
+
+For the converse consider the integer
+\[
+ W=\sum_x(-1)^{\sigma_d(x)}\prod_{j\in B}\sigma_{2^j}(x).
+\]
+Expand each lower bit as half of one minus its sign, then expand its
+sign into monomial factors as in Lemma \ref{partition}. Each lower
+bit must contribute at least one monomial. Reserve one such monomial
+per lower bit for the counting argument only. Their sizes sum to $r$.
+If $u$ further monomials are chosen across all factors, the summand
+after summing over $x$ has exponent at least
+$u+\max(0,(q-u)d)\ge q$. The divisions by two cancel exactly one
+factor of two per lower bit. Equality requires $u=q$ and a partition of
+all coordinates into $q$ sets of size $d$ and one of each selected lower
+size. Each such partition occurs once, with count
+\[
+ \frac{n!}{(d!)^q q!\prod_{j\in B}(2^j)!}.
+\]
+This number is odd since $\wt(n)=\wt(q)+|B|$. Thus $\nu(W)=q$.
+On the other hand $2^{|B|}W$ is a signed sum of the zero-frequency
+Walsh sums of the stated XORs. At least one has valuation at most
+$q+|B|$. Lemma \ref{period} gives cost $\ge K_d(n)$, as required.
+\end{proof}
+
+The mixed sum also works for output polynomials of respective degrees at
+most $d$ and $2^j$ if the number of such partitions using their actual
+top monomials is odd. This gives the same lower bound without symmetry.
+For any number of disjoint truncated weight vectors the costs add exactly,
+both for joint computation and for the XOR of the individual witnesses.
+The corresponding signed sums multiply, and separate computation attains
+the sum. A degree argument using the product of the selected outputs alone
+gives $d+r-1-|B|$ when $q\ge1$, smaller by $(q-1)(d-1)$.
+Indeed the product has degree $d+r$ by binary digit factorization and
+needs at most $|B|$ more gates once the outputs are available.
+
+\section{A restriction that detects the missing gate}
+\begin{proposition}\label{even}
+If $n=qd+2$, $d=2^s\ge4$ and $q\ge1$, then
+$\mc(\sigma_d+g)\ge q(d-1)+1$ whenever $\deg g<d$.
+\end{proposition}
+\begin{proof}
+Write $f=\sigma_d+g$. Setting the last two inputs to zero and applying
+Lemmas \ref{period} and \ref{partition} gives cost at least $q(d-1)$.
+Suppose equality holds. Then
+$P(a)=S_f(a)/2^{q+2}\bmod2$ must have a nonzero translation period.
+The integer multilinear coefficient of $\prod_{i\in U}a_i$ in $S_f(a)$
+is
+\[
+ (-2)^{|U|}\sum_{x:\,x_i=1\ (i\in U)}(-1)^{f(x)},
+\]
+by expanding $\prod_i(1-2a_ix_i)$. All coefficients are divisible by
+$2^{q+2}$ since all values are, by finite differences.
+For $|U|=2$ the coefficient has valuation exactly $q+2$ by Lemma
+\ref{partition} on the remaining $qd$ variables. For $|U|=j\ge3$ the
+valuation is at least $j+\lceil(n-j)/d\rceil\ge q+3$. Hence $P$
+has quadratic part $\sigma_2$ and degree two. Its polar matrix is
+$J+I$ with $J$ the all-ones matrix. This is invertible since $J^2=0$
+over $\F$ for even $n$. A period belongs to the polar kernel. This
+contradicts Lemma \ref{period}.
+\end{proof}
+
+There is an equivalent route that exposes the exact input to the
+formal verification. Define $\Delta_i S(a)=S(a+e_i)-S(a)$ for unit
+frequency $e_i$. For $i\ne j$,
+\[
+ \Delta_j\Delta_i S_f(a)
+ =4\sum_{x:\,x_i=x_j=1}(-1)^{f(x)+a\cdot x}.
+\]
+In Proposition \ref{even} each sum on the right has valuation $q$ by
+Lemma \ref{partition}. More generally this valuation condition by itself
+forces $\mc(f)\ge n-q-1$ for any even $n\ge q+3$.
+Indeed a circuit of cost at most $n-q-2$ gives the integral normalization
+$P$ above. A smaller cost makes $P$ identically zero. But every mixed
+second difference of $P$ in distinct coordinates equals one modulo two.
+Summing those differences along a path which flips the support of $v$
+gives $\Delta_i P(v)-\Delta_i P(0)=\sum_{j\ne i}v_j$ modulo two.
+Thus any period satisfies $(J+I)v=0$, an impossibility for a nonzero
+$v$. This argument also excludes an identically zero $P$.
+
+\begin{proof}[Proof of Theorem \ref{quartic}]
+For $n=4q$ use Lemmas \ref{period} and \ref{partition}.
+For $n=4q+2$ use Proposition \ref{even}. For odd $n$ set the last
+variable to zero. This proves the general lower bound since $K_4(n)$
+does not change on passing from an even number to the next odd number.
+
+Ignore $A$. The case $c=0$ has the matching upper bound by Theorem
+\ref{truncated}. For $c=1$, the bit of place value four of $w+1$ is
+$\sigma_4+\sigma_3$, since the carry into that bit occurs exactly at
+$w\equiv3\pmod4$. For even $n$ append an input one and compress $n+1$
+bits. The bit of place value two of $w$ is recovered from that of $w+1$
+by XOR with the original parity. The cost remains $K_4(n)$. For odd $n$,
+compress the original first column, then place the original parity
+beside its $\lfloor n/2\rfloor$ carries. Their joint integer sum is
+$\lfloor w/2\rfloor+(w\bmod2)=\lfloor(w+1)/2\rfloor$.
+Compressing that column and taking the parity of its outgoing carries
+gives bit two of $w+1$. The original carries alone give $\sigma_2$
+by parity. The cost is $\lfloor n/2\rfloor+
+\lfloor(\lfloor n/2\rfloor+1)/2\rfloor$, as claimed.
+
+Finally let $n=4q+3$. On $n+1$ bits set
+$F(x,t)=\sigma_4(x,t)+b\sigma_2(x)$. Its signed sum has valuation
+$q+1$ by Lemma \ref{partition}. The $t=0$ slice has valuation at least
+$q+2$ by the proved upper bound and Lemma \ref{period}. The $t=1$ slice
+therefore has valuation $q+1$. That slice is exactly the required
+function with $c=1$, giving the extra gate.
+\end{proof}
+
+\begin{corollary}
+The deterministic parity decision tree depth of each symmetric
+quartic $f$ is $\mc(f)+1$. This equality also holds after adding an
+arbitrary affine function, and for the scalar granularity witnesses
+of Theorem \ref{truncated} with $K_d(n)>0$.
+\end{corollary}
+\begin{proof}
+A parity decision tree asks linear queries on the input and has constant
+leaves. A circuit with $k$ ANDs gives depth at most $k+1$ by querying an
+operand at each gate after the previous answers, then reading the final
+affine bit. Conversely a depth bound $k+1$ gives the same divisibility
+in Lemma \ref{period}. Depth one computes an affine function, and
+induction on $k$ applies to the two subtrees of the first nonconstant
+query. If the tree uses a nonconstant first query and $k\ge1$, the
+same addition and subtraction also give the period of the normalized
+sums. Thus every lower bound used in Theorem \ref{quartic} via
+Proposition \ref{even} applies with $k$ equal to depth minus one.
+Restricting coordinates cannot increase depth. The scalar witnesses
+already attain the target by divisibility alone.
+\end{proof}
+
+\section{When does one weight bit certify the full bound?}
+\begin{theorem}\label{class}
+With $n=qd+r$ as before, $\gr(\sigma_d)=K_d(n)$ exactly if
+\[
+ r<2\quad\text{or}\quad
+ \Big(q\text{ odd and }r\in\{d-2^j,d-2^j+1\}
+              \text{ for some }1\le j<s\Big).
+\]
+All these cases attain the exact cost $K_d(n)$. In particular for $d=4$,
+$n\ge4$ granularity falls short exactly at $n\equiv2,3\pmod8$, by one.
+\end{theorem}
+\begin{proof}
+Put $u(w)=(-1)^{\lfloor w/d\rfloor}$ and let $L$ act by shifting $w$
+forward one step. Write $F(n)=((1+L)^nu)(0)$,
+$e(n)=e_d(n)$ and $H(n)=F(n)/2^{e(n)}\bmod2$. Integrality follows
+from the compression bound. Since $L^d u=-u$, expanding
+$((1+L)-1)^du$ gives, for $n\ge d$,
+\[
+ F(n)=-2F(n-d)+\sum_{i=1}^{d-1}(-1)^{i+1}\binom di F(n-i).
+\]
+For $0<i<d$, $\nu\binom di=s-\nu(i)\ge\wt(i)$, by
+$\binom di=(d/i)\binom{d-1}{i-1}$ with the last binomial odd.
+Equality holds precisely for $i=d-2^j$, $0\le j<s$.
+Also $e(n)\le e(n-i)+\wt(i)$, with equality precisely if all
+one-bits of $i$ are present in $r$. Indeed each carry from a position
+below $s$ saves one unit, including a carry into position $s$.
+
+Write $i\preceq r$ for this bit condition. Every contributing $i$ is
+at least $d/2$, so $r-i<d/2$ and the recurrence there has only its first
+term modulo two after normalization. Consequently
+\[
+ H(qd+r)=H(r)+(q\bmod2)
+ \sum_{\substack{0\le j<s\\d-2^j\preceq r}}H(r-d+2^j)
+ \quad\text{in }\F.
+\]
+For $0\le r<d$, $F(r)=2^r$, so $H(r)=1$ exactly for $r=0,1$.
+
+The Walsh numerator at frequency weight $m$ is
+$((1-L)^m(1+L)^{n-m}u)(0)$. Expanding $1-L=2-(1+L)$ gives
+$\sum_{a=0}^m(-1)^{m-a}\binom ma2^a F(n-a)$.
+Since $e(n)\le e(n-a)+e(a)$ and $e(a)<a$ for $a\ge2$, after division
+by $2^{e(n)}$ only $a=0$, and possibly $a=1$ for odd $n$, survive.
+Thus for even $n$ the criterion is $H(n)=1$. For odd $n$ it is
+$H(n)=1$ or $H(n-1)=1$, using $m=0,1$. For even $r$ the recurrence
+leaves precisely $r=0$ or $q$ odd and $r=d-2^j$ with $1\le j<s$.
+For odd $r>1$, every surviving term in $H(n)$ also places $r-1$ on
+the even list when $q$ is odd. This includes $r=d-1$ for $d\ge4$ via
+$r-1=d-2$. This proves the criterion. In the exceptional quartic cases,
+setting the final two or three inputs to zero recovers granularity
+$3q=K_4(n)-1$. Granularity cannot increase under restriction of one
+coordinate because each restricted normalized Walsh coefficient is a
+sum or difference of two original normalized coefficients.
+\end{proof}
+
+\section{A general perturbation bound}
+For arbitrary lower-degree perturbations, loss of rank under restriction
+gives another proof of the quartic baseline. The argument needs no
+recurrence.
+\begin{proposition}\label{rank}
+If $n=qd+r$, $q\ge1$, $d=2^s\ge2$, and $\deg g<d$, then
+\[
+ \mc(\sigma_d+g)\ge q(d-1)+\lfloor r/2\rfloor.
+\]
+\end{proposition}
+\begin{proof}
+Drop one coordinate if necessary to have even length $N$.
+Represent a Boolean polynomial's degree-$d$ layer by an alternating
+$d$-form whose values on increasing basis tuples are the monomial
+coefficients. Under affine substitution the new layer is the pullback
+by the linear part. Indeed each squarefree degree-$d$ coefficient
+transforms by minors, since repeated variables lower the degree and
+permanents equal determinants in characteristic two.
+
+Let $B$ be the alternating bilinear form with matrix $J+I$ on $N$
+coordinates. For any $d$ vectors sum, over pairings of their positions,
+the product of $B$ over pairs. This is multilinear and alternating.
+When two vectors coincide, their pairing gives zero and every other
+pairing cancels with its exchanged pairing. The sum is natural under
+pullback. On distinct basis vectors it is the odd number
+$(d-1)(d-3)\cdots1$ reduced modulo two. It thus represents $\sigma_d$.
+
+On a codimension-$j$ linear subspace, $B$ has rank at least $N-2j$,
+since deleting one row and column costs at most two ranks. As long as
+this is at least $qd$, a $qd$-dimensional subspace supports a
+nondegenerate alternating form. In suitable coordinates this has the
+same off-diagonal-ones matrix. Indeed one may extract orthogonal pairs
+of vectors paired to one and continue in their orthogonal complement,
+giving the same standard form for any two nondegenerate alternating
+forms of equal dimension. Hence a further restriction has degree-$d$
+layer $\sigma_d$ on $qd$ bits, and requires at least $q(d-1)$ gates by
+Lemmas \ref{period} and \ref{partition}.
+
+Repeat $\lfloor r/2\rfloor$ times the step of fixing a nonconstant
+affine operand of the first remaining nonlinear gate. Such a gate
+always exists by the preceding bound. Each step removes at least one
+gate. Applying the bound again after all steps proves the claim.
+\end{proof}
+
+For $r=0,1,2,3$ the perturbation bound equals $K_d(n)$ whenever those
+residues are available. The period proof and rank proof are independent
+ways of seeing the extra gate at $r=2$. Theorem \ref{class} describes
+the reach of one spectral test. Its failure at other lengths does not
+give an improved circuit. For example at $d=8,n=20$ the preceding
+bounds alone leave costs sixteen and seventeen to distinguish.
+
+\section{Scope and checks}
+The accompanying integer checks recompute all character-weight classes
+through length 128 for $2\le d\le128$ a power of two. They independently
+compare quartic truth tables with explicit circuits through length
+fourteen. They supply finite checks only. The analytic conclusions are
+written proofs. The Lean file \texttt{Quartic.lean} verifies the unrestricted
+circuit implication from the stated two-coordinate signed-sum condition.
+The odd partition count that realizes this condition, the other residues,
+the upper bounds and the truncated-weight theorem remain written proofs. No claim about general Boolean circuit size or
+elapsed time follows from these gate counts.
+
+\begin{thebibliography}{9}
+\bibitem{BP} J. Boyar and R. Peralta,
+Tight bounds for the multiplicative complexity of symmetric functions,
+\emph{Theoret. Comput. Sci.} \textbf{396} (2008), 223--246.
+DOI 10.1016/j.tcs.2008.01.030.
+\bibitem{BC} L. T. A. N. Brand\~ao, \c{C}. \c{C}al\i k, M. S\"onmez Turan and
+R. Peralta, Upper bounds on the multiplicative complexity of symmetric
+Boolean functions, \emph{Cryptogr. Commun.} \textbf{11} (2019), 1339--1362.
+DOI 10.1007/s12095-019-00377-3.
+\bibitem{CP} A. Chistopolskaya and V. Podolskii,
+Parity decision tree complexity is greater than granularity,
+arXiv:1810.08668.
+\end{thebibliography}
+\end{document}
