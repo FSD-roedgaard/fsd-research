@@ -13,6 +13,16 @@ import tempfile
 
 
 ADDITIONS = {
+    "flat-covering",
+    "magic-rectangles",
+    "preprocessed-matrix",
+    "graph-bent",
+    "symmetric-quartics",
+    "field-sixteen",
+    "boolean-recovery",
+    "order-growth",
+    "history-test",
+
     "storage-capacity",
     "punctured-binary-flats",
     "causal-order-separation",
