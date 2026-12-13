@@ -1,0 +1,123 @@
+{
+  "coefficient_bits": 4575352,
+  "examples": [
+    {
+      "D": 2,
+      "degree_D_rank": 3,
+      "degree_bent": 3,
+      "exact_tables": 3,
+      "j": 1,
+      "m": 1,
+      "max_N": 6,
+      "max_N_ANDs": 9,
+      "max_s": 3,
+      "q": 3,
+      "rows_each": 8
+    },
+    {
+      "D": 4,
+      "degree_D_rank": 5,
+      "degree_bent": 5,
+      "exact_tables": 5,
+      "j": 1,
+      "m": 2,
+      "max_N": 10,
+      "max_N_ANDs": 17,
+      "max_s": 5,
+      "q": 5,
+      "rows_each": 32
+    },
+    {
+      "D": 6,
+      "degree_D_rank": 7,
+      "degree_bent": 7,
+      "exact_tables": 7,
+      "j": 1,
+      "m": 3,
+      "max_N": 14,
+      "max_N_ANDs": 25,
+      "max_s": 7,
+      "q": 7,
+      "rows_each": 128
+    },
+    {
+      "D": 12,
+      "degree_D_rank": 13,
+      "degree_bent": 13,
+      "exact_tables": 13,
+      "j": 1,
+      "m": 6,
+      "max_N": 26,
+      "max_N_ANDs": 49,
+      "max_s": 13,
+      "q": 13,
+      "rows_each": 8192
+    },
+    {
+      "D": 4,
+      "degree_D_rank": 9,
+      "degree_bent": 5,
+      "exact_tables": 9,
+      "j": 2,
+      "m": 1,
+      "max_N": 15,
+      "max_N_ANDs": 26,
+      "max_s": 9,
+      "q": 6,
+      "rows_each": 64
+    },
+    {
+      "D": 8,
+      "degree_D_rank": 25,
+      "degree_bent": 9,
+      "exact_tables": 25,
+      "j": 2,
+      "m": 2,
+      "max_N": 35,
+      "max_N_ANDs": 66,
+      "max_s": 25,
+      "q": 10,
+      "rows_each": 1024
+    },
+    {
+      "D": 6,
+      "degree_D_rank": 27,
+      "degree_bent": 7,
+      "exact_tables": 27,
+      "j": 3,
+      "m": 1,
+      "max_N": 36,
+      "max_N_ANDs": 67,
+      "max_s": 27,
+      "q": 9,
+      "rows_each": 512
+    },
+    {
+      "D": 12,
+      "degree_D_rank": 125,
+      "degree_bent": 13,
+      "exact_tables": 125,
+      "j": 3,
+      "m": 2,
+      "max_N": 140,
+      "max_N_ANDs": 275,
+      "max_s": 125,
+      "q": 15,
+      "rows_each": 32768
+    },
+    {
+      "D": 8,
+      "degree_D_rank": 81,
+      "degree_bent": 9,
+      "exact_tables": 81,
+      "j": 4,
+      "m": 1,
+      "max_N": 93,
+      "max_N_ANDs": 180,
+      "max_s": 81,
+      "q": 12,
+      "rows_each": 4096
+    }
+  ],
+  "prefixes": 295
+}

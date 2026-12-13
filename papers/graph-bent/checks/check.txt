@@ -1,0 +1,62 @@
+{
+  "F4_hyperplane_component_tests": 90,
+  "full_degree_anchor_pivots": 492442,
+  "random_integer_quadratic_readouts": 640,
+  "staircase": [
+    {
+      "N": 3,
+      "degree": 3,
+      "expected_gates": 4,
+      "q": 2,
+      "rows": 64,
+      "s": 1,
+      "walsh_magnitude": 8
+    },
+    {
+      "N": 4,
+      "degree": 3,
+      "expected_gates": 5,
+      "q": 3,
+      "rows": 256,
+      "s": 1,
+      "walsh_magnitude": 16
+    },
+    {
+      "N": 5,
+      "degree": 3,
+      "expected_gates": 7,
+      "q": 3,
+      "rows": 1024,
+      "s": 2,
+      "walsh_magnitude": 32
+    },
+    {
+      "N": 6,
+      "degree": 3,
+      "expected_gates": 9,
+      "q": 3,
+      "rows": 4096,
+      "s": 3,
+      "walsh_magnitude": 64
+    },
+    {
+      "N": 7,
+      "degree": 4,
+      "expected_gates": 11,
+      "q": 3,
+      "rows": 16384,
+      "s": 4,
+      "walsh_magnitude": 128
+    },
+    {
+      "N": 8,
+      "degree": 3,
+      "expected_gates": 12,
+      "q": 4,
+      "rows": 65536,
+      "s": 4,
+      "walsh_magnitude": 256
+    }
+  ],
+  "symmetric_power_of_two_cases": 1546
+}
