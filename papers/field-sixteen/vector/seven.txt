@@ -1,0 +1,6 @@
+PASS six-bit transfer, distinct type-A spaces 19
+Seven-bit second directions tested 119
+Dimensions of compatible upper spaces [(13, 96), (14, 1776), (15, 290), (16, 100)]
+Upper dimension and span of contained products, including affine [((15, 11), 2), ((15, 12), 288), ((16, 14), 32), ((16, 15), 8), ((16, 16), 60)]
+PASS candidate 15-dimensional spaces tested 990
+PASS unrestricted cost for H times F16 is 8 and for F16 times F16 is 9
