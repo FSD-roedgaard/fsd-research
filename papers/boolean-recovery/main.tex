@@ -1,12 +1,51 @@
 \documentclass[11pt,reqno]{amsart}
-\input{style}
-\title[Boolean recovery from bit tests]{Boolean recovery from separately optimized\\ quantum bit tests}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{390pt}
+\setlength{\oddsidemargin}{39pt}
+\setlength{\evensidemargin}{39pt}
+\setlength{\textheight}{621pt}
+\setlength{\topmargin}{9pt}
+\setcounter{tocdepth}{1}
+\newcommand{\href}[2]{#2}
+\newcommand{\url}[1]{#1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\preprint}[1]{\texttt{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\date{15 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208.
+Foundational Scientific Discovery is an independent research programme.}
+\title[Boolean recovery from bit tests]{Boolean recovery from separately optimized quantum bit tests}
 \begin{document}
 \begin{abstract}
-For any prior and finite-dimensional quantum record, the optimal error on a Boolean function of $k$ bits is at most $1+\sqrt{1-1/k}$ times the sum of the separate optimal bit errors. Parity attains the coefficient. At positive error, equality requires parity up to complementation and a signed cube representation up to auxiliary systems and perfectly readable sectors. The proof constructs an optimal word measurement in the equality case.
+For any prior and finite-dimensional quantum record, the optimal error on a Boolean function of $k\ge1$ bits is at most $1+\sqrt{1-1/k}$ times the sum of the separate optimal bit errors. Parity attains the coefficient. For $k\ge2$ and positive error, equality requires parity up to complementation and a signed cube representation up to auxiliary systems and perfectly readable sectors. The proof constructs an optimal word measurement in the equality case.
 \end{abstract}
 \maketitle
+\paragraph{Correction to the v1.3.0 preprint.}
+The original abstract omitted $k\ge2$ from the positive-error
+classification. The equality theorem already contained this hypothesis.
+We also treat a zero-trace cap before normalizing in the first lemma.
+The coefficient and theorem statements are unchanged.
+
 \section{The comparison}
+If a receiver need only answer a single Boolean question, can its
+optimal error be controlled by errors of incompatible tests on the
+individual bits? We compare one-copy experiments under the same
+prior. The sharp constant concerns all functions together.
+
 Write $R_x\ge0$ for a prior times a density matrix, indexed by sign words $x\in\{-1,1\}^r$, allowing zeros. Put $S=\sum_x R_x$ and $m=\operatorname{tr}S$, usually one. A binary test is a pair of positive effects summing to the identity. Its errors are weighted by the given prior. If the two answers have substates $E,O$, the minimum error is $(m-\|E-O\|_1)/2$ by projecting onto the positive part of $E-O$~\cite{Helstrom}. In particular
 \[
   a_i=(m-\|B_i\|_1)/2,\qquad B_i=\sum_x x_i R_x
@@ -28,9 +67,13 @@ $B_i=\sum_x x_i R_x$. We will show
                           2\gamma\operatorname{tr}Y .
 \]
 This is the desired comparison since $g/\gamma=1+g$ and
-$e=\operatorname{tr}(S-Y)$. Only the two group constraints are
+$rg-\lambda=2\gamma$. Only the two group constraints are
 needed for this trace inequality.
 
+If $\operatorname{tr}Y=0$, positivity forces $Y=0$ and hence
+$E=O=0$ and every $R_x=0$. Both sides are zero. Otherwise the
+support of every $R_x$ lies in the support of $Y$, since each
+$R_x$ is dominated by a group sum and hence by $Y$.
 Restrict to the support of $Y$ and conjugate all the data by a
 common matrix $W$, replacing $R_x,Y$ by $W R_x W^*, W Y W^*$.
 Maximize the left side minus $\lambda\operatorname{tr} S$ in
@@ -97,11 +140,11 @@ even with uniform prior. Parity on $T$ attains it.
 \end{corollary}
 \begin{proof}
 Group the substates by the substring on $T$. This preserves the
-individual errors on $T$. Partition by the value of $f$. Use the preceding trace inequality with
+individual errors on $T$. Partition by the value of $f$. When $k\ge2$ use the preceding trace inequality with
 $r=k$ and $Y=(S+|E-O|)/2$. This matrix dominates both group
 sums, and binary discrimination gives
-$\operatorname{tr}(S-Y)=a_f$. For $k=1$ the result is
-immediate. For sharpness at $k\ge2$ use parity and the fair signed cube on $k$ coordinates.
+$\operatorname{tr}(S-Y)=a_f$. For $k=1$ a constant has zero error and a nonconstant
+function reads the bit up to a relabeling, with exactly its error. For sharpness at $k\ge2$ use parity and the fair signed cube on $k$ coordinates.
 Its parity sums coincide, so $a_{\oplus T}=1/2$, while each
 individual error is $(1-\sqrt{1-1/k})/2$.
 Any further coordinates may be independent and uniform.
@@ -121,6 +164,17 @@ Parity can be easier to read than the full word, so this does
 not give an unrestricted sharp word coefficient.
 
 \section{Equality}
+\paragraph{The one-bit exception.}
+Take the two equiprobable states $|0\rangle$ and
+$|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$.
+For the identity function the left and right sides of the bound
+both equal $(1-1/\sqrt2)/2>0$ by the binary formula. In the proposed
+structural model the one-bit signed cube would have a single common
+line. Distinct nonorthogonal pure states cannot share a nonzero
+positive summand, since the intersection of their supports is zero.
+Thus the classification below really needs $k\ge2$. Even there,
+at zero error every function is tight on a perfectly readable record.
+
 \begin{theorem}
 Suppose $k\ge2$, $a_f>0$ and equality holds in the corollary. Then $f$ is parity or its complement on the entire $k$-cube. After grouping by $T$ and discarding unused dimensions, the states have the form
 \[
@@ -156,10 +210,34 @@ Connectivity forces the full parity coloring. In particular the transports $U_{y
 Between distinct same-color vertices at distance two insert the opposite resolution of the identity. Only the two middle vertices contribute, so the two length-two products of transports sum to zero. Multiplying each directed transport by its prefix sign $\epsilon_{xi}$ cancels this minus sign and respects reversal. The resulting products depend only on endpoints, since coordinate flips can be sorted by adjacent exchanges of distinct flips and equal pairs canceled. Transport a fixed orthonormal basis from one vertex by these corrected maps. In the even-row decomposition the bases of the odd vertices now have coefficients $\epsilon_{xi} I/\sqrt r$ at their even neighbors and zero elsewhere. This is exactly the displayed model with multiplicity. Summing the positive spectral blocks gives the common ancillary matrix $A$ with eigenvalues $c$. The converse follows by additivity of the trace norm on orthogonal blocks and the attaining calculation.
 \end{proof}
 
+\section{Provenance and checks}
+Suzuki gives the optimal two-basis construction~\cite{Su}.
+Essayag and Zabokritskiy~\cite{EZ} classify the full-parity-hidden
+endpoint for uniform inputs. Suzuki~\cite{Sr} obtains rigidity from
+optimal average bias in dimension at most $2^{k-1}$, also using
+square-face cancellation. Here the hypothesis is equality in a
+Boolean Bayes-risk inequality, with arbitrary priors and finite
+dimension. It forces the function itself and permits perfectly
+readable sectors. No classification of approximate
+equality or dimension-constrained stability is claimed.
+The original paper and its checks are retained at
+\texttt{github.com/FSD-roedgaard/fsd-research}, tag v1.3.0,
+directory \texttt{papers/boolean-recovery}. In the accompanying
+checks, \texttt{boolean\_checks.py} tests the trace identity and
+small truth tables. \texttt{equality.py} checks signed bases and a
+changed sign. The structural classification uses the proof above.
+\section*{Author contributions and AI disclosure}
+Rico Brinch R{\o}dgaard directed the research, selected objectives and set
+constraints and verification standards. OpenAI ChatGPT and Codex contributed
+extensively throughout the work, including mathematical exploration,
+central arguments and proofs, software, literature analysis, internal checks
+and drafting. This includes the proof of equality, the construction of the attaining measurement and the present corrections.
+These checks provide no independent academic validation.
+
 \begin{thebibliography}{9}
 \bibitem{Helstrom} C. W. Helstrom, \emph{Quantum Detection and Estimation Theory}, Academic Press, 1976.
 \bibitem{EZ} I. B. Essayag and A. L. Zabokritskiy (Yohananov), \emph{Self-testing $n-1$ Bell pairs with a $2\times n$ magic rectangle}, \preprint{2612.01489v1}, 2026.
 \bibitem{Su} T. Suzuki, \emph{Analytical construction of $(n,n-1)$ quantum random access codes saturating the conjectured bound}, \preprint{2601.19190}, 2026.
-\bibitem{Sr} T. Suzuki, \emph{Exact rigidity of optimal $(n,n-1)$ quantum random access codes}, \preprint{2612.05055v2}, 2026.
+\bibitem{Sr} T. Suzuki, \emph{Exact rigidity of optimal $(n,n-1)$ quantum random access codes}, \preprint{2612.05055}, 2026.
 \end{thebibliography}
 \end{document}

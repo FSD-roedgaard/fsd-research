@@ -1,20 +1,23 @@
 # Boolean recovery from separately optimized quantum bit tests
 
-[PDF](main.pdf) · [TeX](main.tex) · [AI contributions](../../AI-ASSISTANCE.md)
+R. B. Rødgaard · [ORCID](https://orcid.org/0009-0007-6509-2208) · Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland
 
-A sharp coefficient of 1 + sqrt(1 - 1/k) controls any Boolean decision on k bits. With positive error only parity and its complement attain it.
+[Read the paper](main.pdf) · [LaTeX](main.tex) · [Expected output](checks/expected.txt)
 
-## Verification scope
+The inequality applies to k ≥ 1. The equality classification assumes k ≥ 2 and positive function error. The zero-trace case precedes normalization.
 
-The operator inequality, reducing subspaces, attaining measurement and equality classification are written proofs. Lean checks two scalar steps. Exact signed-incidence and sign mutation tests cover lengths two through eight. Other tests include numerical ensembles.
+Written equality proof, signed bases and a one-bit counterexample. Each result is a preprint. OpenAI ChatGPT and Codex assisted extensively with mathematical exploration, central arguments and proofs, computation, code, literature review, checks and drafting. Rico Brinch Rødgaard directed the research and set objectives, constraints and verification standards. No independent human validation is claimed.
 
 ## Reproduction
 
-Run in this directory with CPython 3.13, assertions enabled. The numerical environment used NumPy 2.2.6, SciPy 1.15.3 and SymPy 1.14.0. Saved text files next to the scripts show representative output. Compare integer conclusions and assertions. Timings and floating-point digits may vary.
-
-Use Lean 4.19.0. See [dependency and scope notes](../../reproduction/lean/README.md). Run the shared focused.py command documented there to resolve imports between papers.
+For the paper run pdfLaTeX on main.tex three times from this directory. The bibliography and formatting are embedded. For the calculations change into checks and run these commands with assertions enabled. The recorded environment used CPython 3.13.12, NumPy 2.2.6 and SymPy 1.14.0. Compare the conclusions and exact integers. Floating-point residuals can vary.
 
 ~~~sh
-python3 -B checks/boolean_checks.py
-python3 -B checks/equality.py
+python3 -B boolean_checks.py
+python3 -B equality.py
+python3 -B boundary.py
 ~~~
+
+## Earlier checks
+
+The [correction notice](CORRECTION.md) identifies the changes from v1.3.0. The original two .txt outputs, style.tex and Lean files are retained for comparison. The revised source is self-contained. Lean covers two scalar steps only. See the [dependency notes](../../reproduction/lean/README.md).
