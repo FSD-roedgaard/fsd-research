@@ -9,3 +9,7 @@ Anthropic Claude separately critiqued internal reports on the related work. That
 The eleven additions in version 1.2.0 follow the same division of work between the director and the AI systems used for mathematical development. Each manuscript states its own verification scope. Replays and adversarial tests within the programme are internal evidence. Agreement between AI-assisted checks can leave shared errors undetected.
 
 For the nine additions in 1.3.0 the director set the research objectives and verification standards. OpenAI ChatGPT and Codex generated central mathematical arguments, proposed proofs and repairs, code, tests, literature comparisons and manuscript text. The Boolean equality argument includes an AI-developed construction of the attaining measurement. Internal adversarial checks, distinct implementations and Lean verification of named components do not constitute independent academic validation. No priority determination is implied.
+
+## Version 1.4.0
+
+OpenAI ChatGPT and Codex assisted extensively with mathematical exploration, central arguments and proofs, computation, code, literature review, checks and drafting. Rico Brinch Rødgaard directed the research and set objectives, constraints and verification standards. No independent human validation is claimed. The mathematical work includes the quantum construction and converse, the two recovery estimates, the entropy and parity arguments, the certificate computations and the Boolean revision. See the contributions in each paper.
