@@ -4,6 +4,13 @@ Foundational Scientific Discovery is an independent research programme in Nuuk, 
 
 The research received extensive AI assistance in exploration, mathematical derivation, formal proof work, computation, literature analysis, and manuscript preparation. The verification records describe internal checks.
 
+## Version 1.4.0 additions and correction
+
+- [A counterexample to the pointwise decoding conjecture for quantum random access codes](../papers/pointwise-qrac/main.pdf). A five-bit, four-qubit code refutes the pointwise guarantee in Conjecture 1 of Lin and de Wolf (arXiv:2506.01903v1). Their averaged results are unaffected.
+- [Quantum recovery from separating binary questions](../papers/separating-questions/main.pdf). Separating binary questions give a bound on identification error. The sharp multiplier on mean bit error on the full cube is n + √(n(n−1)).
+- [Parity restrictions and the exponent of punctured binary flats](../papers/parity-punctured-flats/main.pdf). Parity restriction separates one-bit and unrestricted thresholds for d ≥ 3. For binary three-flats the unrestricted exponent lies in [5/13, 0.42729736).
+- [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf). The inequality applies to k ≥ 1. The equality classification assumes k ≥ 2 and positive function error. The zero-trace case precedes normalization.
+
 ## New in version 1.3.0
 
 - [Smaller sets for punctured binary flats via common linear checks](../papers/flat-covering/main.pdf). The unrestricted binary three-flat exponent is below 0.42729823688903. An entropy infimum over all block lengths characterizes the exponent. The exact numerical value stays open.
@@ -12,7 +19,7 @@ The research received extensive AI assistance in exploration, mathematical deriv
 - [Exact multiplicative complexity of explicit cubic bent functions](../papers/graph-bent/main.pdf). A graph with q vertices and s edges gives a bent function on 2(q+s) inputs with exact cost q+2s binary AND gates.
 - [The multiplicative complexity of symmetric quartic Boolean functions and truncated Hamming weight](../papers/symmetric-quartics/main.pdf). The exact AND count for a symmetric quartic differs from the usual two carry levels by at most one. The lowest bits of Hamming weight attain the column-compression bound.
 - [Nine AND gates are necessary and sufficient for unrestricted Boolean multiplication in the field of order sixteen](../papers/field-sixteen/main.pdf). All four product bits together need nine binary ANDs with free affine operations and unrestricted reuse. Every affine hyperplane restriction needs eight.
-- [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf). A sharp coefficient of 1 + sqrt(1 - 1/k) controls any Boolean decision on k bits. With positive error only parity and its complement attain it.
+- [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf). A sharp coefficient of 1 + sqrt(1 - 1/k) controls any Boolean decision on k bits. For k ≥ 2 and positive function error, equality forces parity or its complement and the signed cube structure.
 - [Order-invariant growth with prescribed macroscopic cones](../papers/order-growth/main.pdf). A fixed past-finite order can reproduce all fixed-size statistics of a supplied cone while height and width exponents vary. The construction takes the cone as an input.
 - [The entropy cost of interval-shaped pasts in random causal orders](../papers/history-test/main.pdf). Uniform birth lists have a sharp conditional cost for frequent near-full pasts. Under order-invariant growth, mean total variation distance from fresh interval samples tends to one.
 
