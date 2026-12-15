@@ -1,0 +1,20 @@
+$ python3 -B qrac_exact.py
+Clifford system: 25 exact anticommutator identities
+Code: 10 special labels, 22 ordinary labels, 13 occupied dimensions, 16 available
+All states positive and normalized; 5 binary tests positive and complete
+All 160 individual success probabilities equal 3/4
+32 signed dual matrices checked. Squared bias cap 1/20 < required 1/16
+Clifford block: matching POVM normalization and all five signed marginals verified
+Matching joint bit decoder: all 160 signed bias checks pass, worst squared bias exactly 1/20
+ALL EXACT CHECKS PASSED
+
+$ python3 -B Controls.py
+REJECTED as intended | duplicate a Clifford generator | assert linear((1,mm(A,B)),(1,mm(B,A)))==linear((2*int(i==j),J))
+REJECTED as intended | reverse flag answer | assert len(success)==160 and set(success)=={F(3,4)}
+REJECTED as intended | shift dual denominator | assert a*a+b*b/h==upper_sq
+PASS all three negative controls
+
+$ python3 -B full_matrix.py
+PASS 32 densities, 160 separate and joint scores, 32 dual matrices, two universal POVMs
+Worst error 0.388196601125, excess above 3/8 0.013196601125
+
