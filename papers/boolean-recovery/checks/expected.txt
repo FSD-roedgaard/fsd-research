@@ -1,0 +1,21 @@
+$ python3 -B boolean_checks.py
+PASS exact trace identity and 22 contact coefficients
+PASS all 16 truth tables on three flagged contacts with only parity and its complement tight at 2 bits
+PASS all 256 truth tables on three flagged contacts with only parity and its complement tight at 3 bits
+PASS numerical arbitrary-prior pure and mixed tests 12240
+PASS exact failure of the two-group trace relaxation without the two-group premise
+
+$ python3 -B equality.py
+PASS k 2 rank 2 both bases, all squared biases, one-edge sign mutation rejected
+PASS k 3 rank 4 both bases, all squared biases, one-edge sign mutation rejected
+PASS k 4 rank 8 both bases, all squared biases, one-edge sign mutation rejected
+PASS k 5 rank 16 both bases, all squared biases, one-edge sign mutation rejected
+PASS k 6 rank 32 both bases, all squared biases, one-edge sign mutation rejected
+PASS k 7 rank 64 both bases, all squared biases, one-edge sign mutation rejected
+PASS k 8 rank 128 both bases, all squared biases, one-edge sign mutation rejected
+PASS strict dual control 117/40 < 3. This example lacks equality in the trace comparison.
+
+$ python3 -B boundary.py
+PASS positive one-bit equality with distinct nonorthogonal lines. Risk 1/2 - sqrt(2)/4
+PASS constant rule and zero-mass risk
+

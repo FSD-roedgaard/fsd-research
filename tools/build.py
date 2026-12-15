@@ -65,6 +65,8 @@ def build(source, options):
             command = ["pdflatex", "-no-shell-escape", "-halt-on-error",
                        "-interaction=nonstopmode", "main.tex"]
         environment = dict(os.environ, TZ="Etc/GMT+2" if root.name in ADDITIONS else "UTC", FSD_BUILD_DAY="12" if root.name in ADDITIONS else "10")
+        if root.name in ('pointwise-qrac', 'separating-questions', 'parity-punctured-flats', 'boolean-recovery'):
+            environment.update(TZ="Etc/GMT+2", FSD_BUILD_DAY="15")
         run(command, working, out / "pass1.txt", environment)
         aux = (working / "main.aux").read_text(encoding="latin1")
         if r"\bibdata{" in aux:

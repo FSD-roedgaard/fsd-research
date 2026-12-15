@@ -1,6 +1,6 @@
 # Publication catalogue
 
-Version 1.3.0 contains 48 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
+Version 1.4.0 contains 51 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
 
 | Manuscript | Format | Area |
 | --- | --- | --- |
@@ -52,3 +52,6 @@ Version 1.3.0 contains 48 manuscripts. See [changes and superseded questions](ch
 | [Boolean recovery from separately optimized quantum bit tests](../papers/boolean-recovery/main.pdf) | Research paper | Quantum information |
 | [Order-invariant growth with prescribed macroscopic cones](../papers/order-growth/main.pdf) | Research paper | Probability |
 | [The entropy cost of interval-shaped pasts in random causal orders](../papers/history-test/main.pdf) | Research paper | Probability |
+| [A counterexample to the pointwise decoding conjecture for quantum random access codes](../papers/pointwise-qrac/main.pdf) | Research paper | Quantum information |
+| [Quantum recovery from separating binary questions](../papers/separating-questions/main.pdf) | Research paper | Quantum information |
+| [Parity restrictions and the exponent of punctured binary flats](../papers/parity-punctured-flats/main.pdf) | Research paper | Combinatorics |

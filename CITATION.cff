@@ -9,7 +9,7 @@ contact:
     given-names: "Rico Brinch"
     affiliation: "Foundational Scientific Discovery, Nuuk, Greenland"
     orcid: "https://orcid.org/0009-0007-6509-2208"
-version: "1.3.0"
+version: "1.4.0"
 abstract: "Mathematical manuscripts and supporting proof and computation materials in quantum information, complexity, combinatorics, statistics and foundational mathematics."
 keywords:
   - quantum information

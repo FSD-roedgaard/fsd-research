@@ -1,0 +1,77 @@
+$ python3 -B cube_exact.py
+n = 2 dimension = 2 both Gram identities and 2 signed squares PASS
+n = 3 dimension = 4 both Gram identities and 3 signed squares PASS
+n = 4 dimension = 8 both Gram identities and 4 signed squares PASS
+n = 5 dimension = 16 both Gram identities and 5 signed squares PASS
+n = 6 dimension = 32 both Gram identities and 6 signed squares PASS
+n = 7 dimension = 64 both Gram identities and 7 signed squares PASS
+
+$ python3 -B separating_verify.py
+NumPy 2.2.6 counts {'equality': 25, 'subset: negative lambda': 36, 'two labels': 25, 'weighted code': 50, 'fractional': 15, 'kernel dimensions': 60}
+V and J 6.06017e-16
+antipodes 3.40024e-16
+arbitrary-r cancellation 1.0949e-15
+arbitrary-r identity 2.8564e-14
+cap 1.38752e-15
+cap deficit 1.34615e-15
+combined estimate 7.54952e-15
+completed square 6.25516e-15
+compressed cap 8.70704e-16
+constants 4.66294e-15
+contact gaps 7.21645e-16
+cross trace 3.89522e-16
+diagonal expansion 7.21645e-16
+distance identity 4.44089e-16
+final residual identity 7.66054e-15
+first estimate 5.32907e-15
+full row equation 2.75221e-16
+linear optimum 9.30492e-16
+lower energy 1.88694e-30
+matching signs 4.22076e-17
+opposite signs 8.57141e-17
+pair equation 6.06131e-16
+pair overlaps 8.65603e-17
+pinching 1.58775e-16
+positive part 3.59683e-16
+reflections 1.55443e-15
+remainder 0
+resolution 2.48676e-16
+right resolution 7.77149e-16
+stationary W 5.4434e-16
+stationary b>=d 4.996e-16
+stationary conclusion 7.44946e-15
+stationary shift 1.05471e-15
+stationary sign 3.38579e-16
+stationary value 9.78526e-16
+total tilt 1.49163e-15
+trace inequalities 8.88178e-16
+upper energy 4.93421e-16
+z 1.0959e-15
+Largest residual 2.8563956755433285e-14
+PASS. Synthetic off-stationary trials need not optimize the tests.
+
+$ python3 -B coefficients.py
+PASS Cauchy expansion
+PASS matching square
+PASS no matches
+PASS summation
+PASS cancellation
+PASS cube n = 2
+PASS cube n = 3
+PASS cube n = 4
+PASS cube n = 5
+PASS cube n = 6
+PASS cube n = 7
+PASS cube n = 8
+PASS cube n = 9
+PASS cube n = 10
+PASS cube n = 11
+PASS cube n = 12
+PASS cube n = 13
+PASS cube n = 14
+PASS cube n = 15
+PASS cube n = 16
+PASS cube n = 17
+PASS cube n = 18
+PASS cube n = 19
+

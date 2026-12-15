@@ -1,0 +1,672 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{399pt}
+\setlength{\oddsidemargin}{34.5pt}
+\setlength{\evensidemargin}{34.5pt}
+\setlength{\textheight}{635pt}
+\setlength{\topmargin}{2pt}
+\setcounter{tocdepth}{1}
+\newcommand{\href}[2]{#2}
+\newcommand{\url}[1]{#1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\preprint}[1]{\texttt{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\date{15 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208.
+Foundational Scientific Discovery is an independent research programme.}
+\thanks{Earlier preprints on the lower bound and the entropy formula appear
+in versions 1.2.0 and 1.3.0 of the FSD collection, respectively.
+This paper develops the parity restriction and improves the upper bound.}
+\title[Parity restrictions for punctured flats]{Parity restrictions and the exponent of punctured binary flats}
+\begin{document}
+\begin{abstract}
+Let $\gamma_n(d)$ be the smallest size of a set in the binary
+$n$-cube containing a punctured affine $d$-flat at every anchor.
+The exponent $\kappa_d=\lim_n n^{-1}\log_2\gamma_n(d)$ admits
+an entropy formula. We prove that for every $d\ge3$ optimizing
+that formula on one binary coordinate gives a strictly larger value,
+even with different inputs in its dual inequality. Restricting
+tensor powers to an even-parity subspace gives the separation.
+For three-flats we obtain $5/13\le\kappa_3<0.42729736$.
+The lower bound and variational formula are recalled from earlier
+preprints. The improved upper bound uses a computer-assisted integer
+certificate on a binary space of dimension 1523.
+\end{abstract}
+\maketitle
+\section{The finite and unrestricted questions}
+\label{setup}
+How small can a set be if every point is the possible missing
+vertex of a flat whose remaining vertices belong to the set?
+The directions may depend on that point. We focus on what is
+lost by optimizing a single binary coordinate and then taking products.
+
+For $d\ge3$ set $I=\F_2^d\setminus\{0\}$, $m=2^d-1$,
+$b=2^{d-1}$, $a=b-1$ and $\theta_d=a/m$. Let
+$\gamma_n(d)$ be the smallest size of a set in $\F_2^n$ containing,
+for each $x$ in the whole space, including $x$ in the set, all $x+i u$ with $i\in I$ for
+some $d$-row matrix $u$ of rank $d$. Write
+$\kappa_d=\lim_n n^{-1}\log_2\gamma_n(d)$.
+Taking direct products with the same index on each factor gives
+submultiplicativity of $\gamma_n(d)$ for $n\ge d$. For any fixed
+block size $k\ge d$, leave a remainder of dimension between $d$ and
+$d+k-1$ and use the whole space there. This gives the limit as the
+infimum of the individual normalized logarithms. The limit and simplex-code upper bound $\theta_d$ are due to
+Blokhuis and Lev~\cite{l6bl}. Their Theorems 3 and 5 give
+$3/8\le\kappa_3\le3/7$. Earlier preprints
+\cite{l6prev,l6cover} give $5/13\le\kappa_3<0.42729823688903$.
+
+For $n\ge1$ and a law of $W=(X,U)$ on $V^{1+d}$, $V=\F_2^n$, let $U$ have rows
+$U_1,\ldots,U_d$ and put
+\[
+ Y_i=X+iU,\qquad h=H(X),\qquad t=H(U\mid X)/d,\qquad
+ A=m^{-1}\sum_{i\in I} H(Y_i).
+\]
+These are auxiliary laws. No rank constraint is imposed on $U$.
+Define the threshold with $n$ coordinates by
+\[
+ r_n(d)=\inf_{h>t}\frac{A-t}{h-t},\qquad
+ F_r(W)=m[A-rh-(1-r)t].
+\]
+We often suppress $d$. All entropies are in bits unless otherwise
+specified. For a uniformly chosen ordered basis of indices the images
+recover $U$ given $X$. The mean conditional entropy bound gives
+$A\ge t$. Thus $r_n$ is the largest $0\le r\le1$ for which $F_r\ge0$
+on all laws of that dimension. Appending zeros shows that $r_n$ is
+nonincreasing in $n$. The earlier stochastic characterization is
+$\kappa_d=\inf_n r_n$.
+
+\begin{theorem}[Strict separation of scalar and vector laws]\label{main6}
+For every fixed $d\ge3$,
+\[
+             \boxed{\quad \kappa_d<r_1(d)<\theta_d.\quad}
+\]
+In particular even seven separately chosen functions on a single bit
+do not determine the sharp all-dimensional threshold for three-flats.
+For every fixed $n$, $r_n$ is attained by a law with $h>t$.
+There is a finite $N$ for which $r_N<r_1$. The argument does not
+specify the least such $N$.
+\end{theorem}
+
+\begin{theorem}[A quantitative upper bound]\label{numeric6}
+For every anchor allow any choice of directions of rank three.
+The unrestricted binary three-flat exponent satisfies
+\[
+                     5/13\ \le\ \kappa_3<0.42729736 .
+\]
+\end{theorem}
+The numerical upper bound uses a code of dimension $1523$ and a
+single input. Its proof uses a finite integer certificate. The strict separation in Theorem~\ref{main6} has a
+different proof and also covers heterogeneous inputs. We do not
+identify $r_1(3)$ with the common-input threshold or assert that
+the numerical example itself beats every heterogeneous one-bit law.
+
+\subsection{Why these are the relevant thresholds}
+Put
+\[
+ p=\frac{1-r}{dr},\qquad q=\frac{m(1-r)}d,\qquad
+ e=mr-q.\]
+Then $F_r=\sum_i H(Y_i)-q H(W)-eH(X)$.
+For nonnegative $f_i$ define
+\[
+ \mathcal D(f_i)(x)=\sum_{u\in V^d}\prod_{i\in I} f_i(x+iu),
+ \qquad \|f\|_s=\left(\sum_{y\in V}f(y)^s\right)^{1/s}.
+\]
+For $0<r<1$, $r\le r_n$ is equivalent to
+\begin{equation}\label{dual6}
+               \|\mathcal D(f_i)\|_p\le \prod_i\|f_i\|_q
+             \qquad\text{on }V .
+\end{equation}
+Indeed the base-two logarithm on the left is the supremum over laws
+of $\sum_i\E\log_2 f_i(Y_i)+H(U\mid X)+H(X)/p$. Apply the finite
+Gibbs formula first at fixed $x$ and then to the outer $p$-power sum.
+This follows from nonnegative relative entropy, omitting zero weights.
+Then $F_r\ge0$ implies \eqref{dual6} by applying the same formula to
+each $f_i^q$. Conversely use $f_i=\Pr(Y_i=\cdot)^{1/q}$ and the given
+law in the variational expression. At $F_r=0$ these normalized inputs
+give equality. Moreover the anchor law is proportional to
+$\mathcal D(f_i)(x)^p$ and the conditional law of $U$ given $X=x$ is
+proportional to $\prod_i f_i(x+iu)$, by equality in the two Gibbs
+steps. These identities apply on the positive supports.
+
+\subsection{From laws to full coverage}
+For clarity we recall the argument linking \eqref{dual6} to geometry
+\cite{l6cover}. A uniform anchor and one choice per anchor give
+$\inf_n r_n\le\kappa_d$. Conversely every law satisfies
+$A\ge\kappa_d h$. To see this, concatenate independent copies with
+all invertible changes of direction basis. Each image then has
+entropy equal to the old mean times the number of copies. First approximate
+the original law by a rational one, then take the product over basis
+changes. This preserves symmetry up to permutation of the blocks,
+which suffices for all entropy statements. For $L$ letters of such a law with integral counts,
+all arrangements of anchor letters extend to the prescribed joint
+type. There are $2^{Lh+O(\log L)}$ anchors and at most $m2^{LA}$
+image strings by the multinomial bounds, with rates in the symmetrized
+units. A uniform linear projection to the floor of the log number
+of anchors retains at least half the target space for some map by
+Cauchy--Schwarz and the expected ordered collision count
+$K+K(K-1)2^{-\ell}$ on $K$ anchors in $\ell$ target bits.
+Some $\ell+1$ translates cover, since the expected number missed
+is below one. Append $d$ bits, allow all their settings in the
+dictionary, and append the identity matrix to the directions.
+This restores rank even after projection. Passing to the limit
+gives the claim, also valid conditionally by averaging.
+
+For the quantitative subtraction of $t$, in the symmetrized law
+$H(EU\mid X)\ge j t$ for every rank-$j$ projection $E$. Indeed the
+successive conditional entropy increments along a basis are
+nonincreasing by symmetry and conditioning. Use a uniform joint type
+as above and denote its row strings by $\mathbf X,\mathbf U$.
+Reveal an independent matrix of $\lfloor Lt\rfloor$ fair linear
+checks and the syndromes of \emph{all} rows under that same matrix.
+Given an anchor, two independent conditional tag arrays have
+difference of rank at most $d-j$ with probability at most
+$2^{-Ljt+O(\log L)}$. Some rank-$j$ projection agrees, there are
+boundedly many projections, and every projected conditional type is
+uniform by permutations within each anchor letter class. The expected
+collision probability for the tag syndromes given the anchor and
+matrix is thus at most $2^{-dLt+O(\log L)}$, since a rank-$k$
+difference is killed with probability $2^{-k\lfloor Lt\rfloor}$.
+For rank $k$ only the event $j=d-k$ is needed, with the
+trivial probability bound one for $j=0$. For a finite distribution
+$(p_i)$, entropy dominates $-\log_2\sum_i p_i^2$ by Jensen's
+inequality. Apply this bound in each fiber, then Jensen again on
+the random matrix and anchor. This gives conditional entropy at least $dLt-O(\log L)$.
+Indeed all $d+1$ syndromes together contain at most
+$(d+1)\lfloor Lt\rfloor$ bits given the matrix, and the matrix
+alone is independent. Thus the revelation costs the anchor at most $Lt+O(\log L)$ bits.
+It costs each image at least $Lt-O(\log L)$ bits, since its syndrome
+is known and its collision probability averaged over the matrix is
+at most $2^{-\lfloor Lt\rfloor}+2^{-LA+O(\log L)}$.
+Here $A\ge t$ and the uniform image type gives the second term.
+Apply the unconditional bound to the conditional law separately at
+every value of the revealed matrix and syndromes, and average over
+all these values. The conditional claim gives $A-t\ge\kappa_d(h-t)$ in the limit.
+Together with $A\ge t$ when $h\le t$, this proves the
+characterization using distinct anchor strings. In particular, a
+failure of \eqref{dual6} at even one dimension gives a strict upper
+bound $\kappa_d<r$.
+
+Finally if the common-input version of \eqref{dual6} holds in every
+dimension, normalize the $f_i$ separately and use the single function
+$f(y,i)=\prod_{j=1}^L f_i(y_j)$ on $V^L\times\F_2^d$ for $i\ne0$,
+with $f(y,0)=0$. Its $q$th power sum is $m$. At anchors with last
+component zero, keep only directions ending in the identity matrix.
+The resulting lower bound on the left is $\|\mathcal D(f_i)\|_p^L$.
+Taking $L$th roots proves the separate-input statement, even if the
+common-input bound has a dimension-independent constant. This use
+of additional coordinates is essential to the argument.
+\section{The lower endpoint for three-flats}
+For clarity we give the conditional-copy argument from
+\cite{l6prev} in the form needed here. Let $d=3$, choose an anchor
+$X$ uniformly in $\F_2^n$ and fix one witnessing array $U(X)$ for
+each anchor. Thus the following use of determinism costs nothing
+for a geometric lower bound. Write $U_i=iU$ in this section, also
+for indices outside the standard basis. Concatenate independent
+copies over all invertible changes of indices as above. Dividing
+entropies by the number of copies at the end restores the original
+averages. For any distinct nonzero $j,k$ put $i=j+k$ and write
+\[
+ u=H(U_i),\quad v=H(Y_j,Y_k)=H(U_i,Y_j),\quad
+ f=H(U_j,U_k).
+\]
+These values are independent of the line and its ordering. We have
+$u\ge h-A$ since $X=U_i+Y_i$, and $v\le2A$. Choose $\ell$ outside
+the span of $j,k$. The tuple $(U_i,Y_\ell,Y_{\ell+j})$ determines
+$(U_i,U_j)$, hence subadditivity conditional on $U_i$ gives
+$f\le 2v-u$.
+
+Draw $X'$ independently conditional on $(U_j,U_k)$ with the same
+conditional law. The copied directions agree on the line. The
+entropy of $(X,X')$ is $2h-f$. The crossed pairs
+$(Y_j,Y'_k)$ and $(Y_k,Y'_j)$ have the same sum
+$Z=X+X'+U_i$. Given $(Z,Y_i)$ we recover $X'=Z+Y_i$, then
+$U_i$ from the deterministic rule at $X'$, and finally $X$.
+So $H(Z)\ge2h-f-A$. The joint entropy of the two pairs is at most
+$4A-H(Z)$, by subtracting the entropy of their common function.
+It is at least
+\[
+ H(Y_j,Y_k)+H(Y'_j\mid X)=v+h-f
+\]
+because the unprimed images are determined by $X$ and the shared
+$U_j$ is fixed given $X$. Therefore
+\[
+ 5A\ge3h+v-2f\ge3h-3v+2u\ge5h-8A.
+\]
+Before concatenation $h=n$, and every image is supported in the
+same dictionary. Hence $\log_2\gamma_n(3)\ge 5n/13$. This argument
+places no computational or representation constraint on the choices.
+It does not give a uniform positive increment above $5/13$.
+\section{The boundary of the entropy ratio}
+\label{boundary}
+Always $1/3\le\kappa_d$, since the three images of an index line
+sum to the anchor in any geometric dictionary. We also have
+$r_1<\theta_d$. For completeness use the sparse law of
+\cite{l6cover}. With probability $1-z$ put $X=0,U=0$, and
+otherwise put $X=1$ with $U$ uniform nonzero. Thus
+$A=h_2(\theta_d z)$, $h=h_2(z)$ and $t=z(\log_2m)/d$, with $h_2$
+binary entropy. The difference $m[A-\theta_d h-(1-\theta_d)t]$
+equals
+\[
+ z\left(a\log_2(m/a)-(b/d)\log_2m\right)+O_d(z^2).
+\]
+The bracket is negative since $a\log_2(m/a)<b-1+1/(2\ln2)$ and
+$(b/d)\log_2m\ge b-1/[2d(1-2^{-d})\ln2]$ by elementary log bounds.
+Here $1/2+1/[2d(1-2^{-d})]\le29/42<\ln2$ for $d\ge3$.
+Small fixed $z>0$ works. Throughout the threshold interval
+$1/3\le r\le\theta_d$ we have $0<p<1$, $q\ge b/d>1$ and $e>0$.
+
+\begin{lemma}[Zero denominator]\label{flatboundary}
+If $A=h=t$, the law is uniform on a translate of $H^{1+d}$
+for some subspace $H\le V$. Conversely every such law has $A=h=t$.
+\end{lemma}
+\begin{proof}
+All $Y_i$ must be independent of $X$, since the average of their
+conditional entropies is at least $t$. For each positive anchor value
+every basis of images is conditionally independent, by equality in
+the averaged subadditivity bound. At a fixed anchor write $B_j$ for
+the conditional offset rows. Replacing a basis row by its sum with
+another shows that $B_j+B_k$ is independent of $B_k$, and similarly
+of $B_j$. Thus the law of $B_j$ is invariant under all differences
+in the support of $B_k$. The spans of the support differences of
+the rows coincide by applying the argument in both directions.
+Each row is uniform on a coset of that common subspace. Conditional
+on the anchor the rows are independent. The common subspace is
+independent of the anchor because individual image laws are fixed.
+
+Write this subspace as $H$. Modulo $H$ each image is constant, so
+the sum on a line places $X$ in a single coset as well. The offsets
+then have fixed cosets. The equality $h=t=\log_2|H|$ makes $X$
+uniform there, proving the assertion. The converse follows directly.
+\end{proof}
+
+\begin{lemma}[Local bound at the balanced rate]\label{localtheta}
+In each fixed ambient dimension every law in
+Lemma~\ref{flatboundary} has a neighborhood on which
+$F_r\ge0$ for each fixed $1/3\le r<\theta_d$.
+The size of the neighborhood can depend on $r$ and the dimension.
+\end{lemma}
+\begin{proof}
+Translate the coset to $H^{1+d}$. First restrict to that set.
+At its uniform law $P$, distinct images are pairwise independent.
+Write a nearby law as $P(1+g)$ with $\E_Pg=0$ and
+$\|g\|_\infty\le\delta<1$. For any row map $L$ the second derivative
+of the entropy along $P(1+s g)$ is
+\[
+ -\frac1{\ln2}\E_P
+       \frac{\E_P[g\mid L]^2}{1+s\E_P[g\mid L]},\qquad 0\le s\le1.
+\]
+The centered conditional projections on the distinct images have
+mutually orthogonal ranges. Their squared norms sum to at most
+$\E_Pg^2$. The joint term contributes at least
+$q\E_Pg^2/((1+\delta)\ln2)$ to the second derivative of $F_r$, and
+the anchor term is nonnegative. The negative contribution has
+magnitude at most $\E_Pg^2/((1-\delta)\ln2)$.
+For $\delta<(q-1)/(q+1)$ this proves the bound, since the first
+derivatives vanish at uniformity. This part also covers a singleton.
+
+Now let $\epsilon$ be the probability of leaving $H^{1+d}$, and
+$P_0$ the law conditional on staying. For each joint or marginal
+variable $L$, let $\alpha_L$ be the fraction of the outside mass
+whose $L$ value leaves the original marginal support. Uniformly near
+the indicated law,
+\[
+ H(L)=H_{P_0}(L)+\epsilon\alpha_L\log_2(1/\epsilon)+O_{V,d}(\epsilon).
+\]
+Indeed original positive masses stay bounded away from zero.
+The entropy of at most a fixed number of new masses of total
+$\epsilon\alpha_L$ gives the displayed term with a uniform remainder.
+Here $\alpha_W=1$. At an outside tuple reduce the rows modulo $H$.
+If the anchor leaves $H$, at most $b$ indices can cancel it,
+so at least $a$ images leave. If only offsets leave, at least $b$
+images leave. Thus the leading coefficient for $F_r$ is at least
+\[
+ \alpha_X(a-mr)+(1-\alpha_X)(b-q)>0 .
+\]
+Together with the inside estimate for $P_0$ this proves the result.
+\end{proof}
+
+\begin{corollary}\label{attain}
+For every fixed $n$ the threshold $r_n$ is attained with $h>t$.
+\end{corollary}
+\begin{proof}
+Take a convergent subsequence of a minimizing sequence. If $h=t$
+at the limit then $A=t$ there by boundedness of the ratios. Choose
+$r_n<r<\theta_d$. The last lemma rules out convergence to that law
+since the sequence eventually has $F_r<0$. Thus $h>t$ in the limit
+and continuity suffices.
+\end{proof}
+The strict inequality $r<\theta_d$ in the neighborhood statement
+matters. The sparse laws above tend to a point mass and violate
+the bound at $\theta_d$.
+\section{A Fourier obstruction to finite optimality}
+\label{fourier6}
+The mechanism works for a family of linear maps beyond punctured flats.
+In this section the index set $I$ may be any selection of distinct
+nonzero binary row vectors of length $d$, $m=|I|$, with images
+$X+iU$. Use any $0<p<1<q$ satisfying
+\[
+                       1+dp=mp/q .
+\]
+Suppose the separate-input inequality \eqref{dual6} has an equality
+case on a given $V$, with $\|f_i\|_q=1$. Put the law
+$\Pr(X=x)=\mathcal D(f_i)(x)^p$ on anchors, and given $x$ sample
+$u$ with weights proportional to the summand in $\mathcal D$.
+Each $Y_i$ then has law $f_i^q$. Indeed, by the finite Gibbs formula,
+changing $f_i^q$ to the actual marginal would otherwise strictly
+improve the variational objective. This contradicts the inequality
+on $V$.
+
+Let $\chi$ be a nonconstant sign character on $V$. For every
+nonzero coefficient $j$ in $\F_2^d$, even those outside $I$, define
+\[
+ \begin{gathered}
+ c_j(x)=\E[\chi(jU)\mid X=x],\qquad \nu=\E\chi(X),\\
+ \eta_j=\E c_j(X),\qquad \mu_j=\E[\chi(X)c_j(X)],\qquad
+ K_j=\E[c_j(X)^2].
+\end{gathered}
+\]
+Put
+\[
+ M=\max(|\nu|,\max_j|\eta_j|,\max_j|\mu_j|),\qquad K=\max_j K_j.
+\]
+\begin{theorem}[Parity test]\label{paritytest}
+If $K<M<1$, then for every sufficiently large even integer $N$ the
+inequality fails on the codimension-one subspace
+\[
+         C_N=\{(z_1,\ldots,z_N)\in V^N:\ \prod_k\chi(z_k)=1\}.
+\]
+The inputs witnessing this are exactly $f_i^{\otimes N}$ restricted
+to $C_N$. The same conclusion holds if $M=1>K$.
+\end{theorem}
+\begin{proof}
+Use $N$ independent copies of the displayed equality law. Denote the
+product of anchor characters by $S$ and the product of the $N$ copies
+of $c_j(X)$ by $T_j$. The probability that all $d$ offset rows
+belong to $C_N$ conditional on the anchors is
+$2^{-d}(1+\sum_{j\ne0} T_j)$, by the character expansion of the
+indicator of the zero parity vector. The anchor itself contributes
+$(1+S)/2$. For each input its restricted $q$th power sum is
+$(1+\mu_i^N)/2$. Hence the proposed inequality on the subspace,
+raised to $p$ with common powers of two canceled, reads
+\begin{equation}\label{master6}
+ \E\left[(1+S)\left(1+\sum_{j\ne0}T_j\right)^p\right]
+       \le\prod_{i\in I}(1+\mu_i^N)^{p/q}.
+\end{equation}
+The random sum inside the power is nonnegative, even for inputs
+with zeros.
+
+For $z\ge-1$,
+$(1+z)^p\ge1+pz-Dz^2$ with $D=1-p$. Multiply the tangent bound for
+the convex power of exponent $p-1$ at one by $1+z$ and include zero
+by continuity. On the right $(1+y)^{p/q}\le1+(p/q)y$ for $y\ge0$
+by concavity. Since $0\le1+S\le2$, the left side of \eqref{master6}
+is at least
+\[
+ 1+\nu^N+p\sum_{j\ne0}(\eta_j^N+\mu_j^N)
+             -2D(2^d-1)\sum_{j\ne0}K_j^N .
+\]
+This follows by independence across copies and the elementary
+square-of-a-sum bound. For even $N$ all first-order contributions
+are nonnegative. If $M<1$, the right side is
+$1+(p/q)\sum_{i\in I}\mu_i^N+O(M^{2N})$.
+Since all indices are distinct and $p>p/q$, the difference is at
+least $\min(1,p-p/q)M^N-O(K^N+M^{2N})$, eventually positive.
+If $M=1>K$, Cauchy--Schwarz gives $\eta_j^2,\mu_j^2\le K$,
+so $|\nu|=1$ and the lower estimate tends to two while the right
+side tends to one.
+\end{proof}
+
+\section{Why heterogeneous scalar inputs cannot suffice}
+\label{scalarfail}
+Return to all nonzero indices. At any law with $h>t$ and
+$F_r=0$ for $r<\theta_d$, no individual $Y_i$ can be constant.
+Indeed if $Y_i$ is constant, $iU$ is $X$ plus a constant. The other
+images fall into $a$ pairs with indices $j,j+i$. Each pair has
+joint entropy $h+H(jU\mid X)$, as the sum recovers $X$.
+Average over bases of the quotient by $\langle i\rangle$.
+The corresponding $d-1$ representatives recover all offsets given
+$X$, so
+\[
+        \sum_j H(Y_j)\ge a h+\frac{a}{d-1}H(U\mid X)
+               \ge a h+b t .
+\]
+In the sum on the left all image indices are included. The last
+step uses $b\ge d$. This contradicts $h>t$ and $r<\theta_d$.
+
+Take a scalar law attaining $r_1$ by Corollary~\ref{attain}.
+Every image marginal is positive on both bits. The Gibbs equality
+conditions for \eqref{dual6} make the joint law positive at every
+atom. In particular each $|c_j(x)|<1$ for the nontrivial bit
+character. Some $c_j$ is nonzero, since otherwise the conditional
+distribution of $U$ is uniform by Fourier inversion and $t=1\ge h$.
+For a bit $X$ there is a special identity
+\[
+ \E|c_j(X)|=\max(|\E c_j(X)|,|\E(-1)^Xc_j(X)|).
+\]
+It follows from $|s|+|t|=\max(|s+t|,|s-t|)$ for real $s,t$ by
+taking the two weighted values. For $j$ maximizing $K_j>0$ we get
+\[
+               K=\E[c_j(X)^2]<\E|c_j(X)|\le M<1 .
+\]
+Theorem~\ref{paritytest} now violates \eqref{dual6} at $r=r_1$
+in dimension $N-1$. This proves Theorem~\ref{main6}.
+
+\paragraph{Generality and limit.}
+For any subset of distinct nonzero indices satisfying the cancellation
+relation in the preceding section, a full-support, nonuniform scalar
+equality law with some nonzero conditional offset bias has the same
+obstruction. The argument uses no equality among the inputs.
+For vector anchors a conditional bias can change sign in a way that
+no single character represents. For example if $X$ is a uniform
+two-bit string and a bit $B$ has conditional sign mean
+$\lambda(-1)^{X_1X_2}$, then $\E[\E((-1)^B\mid X)^2]=\lambda^2$
+whereas the largest correlation with an anchor character is
+$\lambda/2$ in absolute value. Take $1/2<\lambda<1$. This refutes
+the needed scalar comparison for arbitrary vector channels. It is
+not an equality case for the flat problem.
+\section{A finite certificate for the upper endpoint}
+\label{h6parity}
+In this section $m,t,c,e$ are local parameters. Let $D$ be the unnormalized binary third Gowers dual function with one
+common nonnegative input. Put $p=(1-r)/(3r)$ and $q=7(1-r)/3$.
+We give a finite test of $\|Df\|_p\le\|f\|_q^7$, using counting
+measure. The example needs only a product function restricted to a
+linear code.
+
+\begin{theorem}\label{h6rep}
+Set $m=218$, $t=177/10000$ and $r=0.42729736$ exactly.
+Let $C\le\mathbb F_2^{7m}$ have parity-check matrix consisting of
+$m$ copies of each of the seven nonzero three-bit columns, grouped
+in consecutive blocks. For $x\in C$ put $f(x)=t^{|x|}$, where $|x|$
+is Hamming weight. Then
+\[
+        \sum_{x\in C} Df(x)^p >
+        (1+1502\cdot10^{-9})\Big(\sum_{x\in C} f(x)^q\Big)^{1/r}.
+\]
+Consequently $\kappa_3<0.42729736$.
+\end{theorem}
+
+\begin{proof}
+The matrix has rank three, so $C$ is linearly isomorphic to
+$\mathbb F_2^{1523}$. This is the ambient space for the test.
+For each nonzero column $j$ write $k_j$ for the number of ones in
+the corresponding block of $x$. Membership in $C$ means
+$\sum_j k_j j=0$ over $\mathbb F_2$. Define
+\[
+ A=1+7t^4,\quad B=t^3(7+t^4),\quad
+ c=\frac{1-t^4}{1+7t^4},\quad e=\frac{t^4-1}{7+t^4}.
+\]
+On the entire cube the dual sum at $x$ would be
+$A^{7m-|x|}B^{|x|}$. Normalize the seven-factor summand there to
+a probability on offset arrays. Its columns are independent. At
+an anchor bit zero their eight weights before normalization are
+$1$ at the zero column and $t^4$ elsewhere. At a bit one they are
+$t^7$ at zero and $t^3$ elsewhere. The expectation of any nontrivial
+binary character of a column is therefore $c$ at bit zero and $e$
+at bit one.
+
+All three offset rows must lie in $C$. The syndrome matrix of the
+three rows has nine entries. Character orthogonality gives probability
+$W(k)/512$ of zero syndrome, where
+\[
+ W(k)=\sum_{L\in\mathbb F_2^{3\times3}}\ \prod_{j:Lj\ne0}d_j,
+ \qquad d_j=c^{m-k_j}e^{k_j}.
+\]
+Indeed a syndrome character indexed by $L$ acts at each position of
+block $j$ as the column character with coefficient $Lj$. For rank
+one the kernel contains the three columns of a Fano line, with seven
+maps per kernel. At rank two the kernel contains just one nonzero
+column, with $7\cdot6$ maps per kernel. There are $7\cdot6\cdot4$
+invertible maps. Thus, with $I=\mathbb F_2^3\setminus\{0\}$,
+\[
+ W(k)=1+7\sum_{\ell\ {\rm line}}\prod_{j\notin\ell}d_j
+       +42\sum_{i\in I}\prod_{j\ne i}d_j
+       +168\prod_{j\in I}d_j .
+\]
+The corresponding formula for one row, now with $u=t^q$, is
+\[
+ Z=\sum_{x\in C} f(x)^q
+   =\frac{(1+u)^{7m}+7(1+u)^{3m}(1-u)^{4m}}{8}.
+\]
+In particular $Z$ is increasing in $u$ by its original definition.
+
+Put $w_k=\binom mk A^{p(m-k)}B^{pk}$. The full sum of
+$W(k)^p\prod_{j\in I} w_{k_j}$ over tuples with $\sum_j k_j j=0$
+equals $512^p\sum_{x\in C}Df(x)^p$. We lower bound it by retaining
+only $0\le k_j\le14$. There are $21360375$ ordered tuples in this
+truncation. The odd blocks are either absent, a line, a line
+complement, or the entire set. Indeed these $16$ parity vectors
+satisfy the three checks and exhaust their kernel. Each of the two
+middle cases has seven equivalent choices. Sort the counts separately
+within each parity class. For the all-even or all-odd case, average
+over all permutations of the seven slots. For the middle cases keep
+one specified line and average over its $3!4!$ preserving permutations.
+Multiply by the number of distinct orderings in those classes, given
+by the multinomial coefficients. Repeated values have the same number
+of preimages under this averaging. Only the family of Fano lines in
+the displayed formula for $W$ depends on the permutation. There are
+$30$ distinct families in the first average and $6$ in the second,
+each with equal multiplicity by the orbit-stabilizer formula.
+The certificate also enumerates these families directly.
+
+\paragraph{Integer certificate.}
+The following details specify the calculation in
+\texttt{parity\_cert.py}. Use grid spacing $1/S$, $S=2^{64}$. Bound
+$A^p,B^p$ from below, compute each $w_k$ from these lower values,
+and round down. In every product on $l$ blocks having $s$ ones
+use the exact signed rational $c^{lm}(e/c)^s$ rounded down.
+This bounds $W$ from below since the coefficients are positive.
+All resulting arguments are positive, as checked in the loop.
+Bound each $W^p$ from below. For the right side use an upper bound
+on $u$, compute $Z$ exactly at that bound, round up and use upper
+bounds for $Z^{1/r}$ and $512^p$.
+
+To bound a power $b^a$ with positive rational base and nonnegative
+rational exponent, round the base outwards and then the exponent
+to the same grid, reversing its rounding direction when the rounded
+base is less than one. Multiply the whole-number factors and obtain
+the fractional binary factors by $64$ successive square roots,
+rounding every product and root in the desired direction. At integer
+grid numerator $b_0$, the lower root numerator is
+$\lfloor\sqrt{Sb_0}\rfloor$, the upper is
+$1+\lfloor\sqrt{Sb_0-1}\rfloor$. This requires only integer arithmetic.
+
+The $471960$ terms after sorting use $14464$ distinct lower arguments
+for the power of $W$. If $N_-$ denotes the lower truncated sum and
+$D_+$ the upper value of $512^p Z^{1/r}$, the integer comparison gives
+\[
+            \left\lfloor10^9 (N_--D_+)/D_+\right\rfloor=1502 .
+\]
+The saved transcript gives both integers after scaling by $30S^8$.
+The asserted strict comparison follows from positivity of the omitted
+terms, for instance an anchor with sixteen ones in a single block.
+Finally $7p/q=1/r$. The unrestricted dual characterization gives
+the strict exponent bound.
+\end{proof}
+\paragraph{An independent enumeration.}
+The accompanying \texttt{ordered\_audit.py} offers a second route to
+the strict inequality of Theorem~\ref{h6rep}. It directly lists the
+$512$ matrices of characters. Instead of sorting under permutations
+it loops over all $21360375$ ordered tuples, choosing the four
+counts on nonbasis columns first. These force the parities on the
+three basis columns. For each distinct support of the matrix terms
+it rounds the contribution including multiplicity down to units of
+$10^{-17}$. It accumulates the integer binomial multiplicities by
+total weight and rounded value of $W$. It computes $Z$ from the
+even and odd block enumerators and the sixteen allowed parity words.
+
+The second power routine uses a grid with denominator $T=10^{32}$.
+It reduces positive rational arguments to $1\le y\le2$ by powers
+of two. For $z=(y-1)/(y+1)$, use $2\sum z^i/i$ over odd $i\le71$
+for $\ln y$, including $\ln2$ by the same rule. Rounding $z$ and
+each multiplication down contributes less than $2i$ grid units of
+error at power $i$, by induction using factors at most one.
+Thus each retained summand after division and rounding loses less
+than five units. The remaining tail is bounded by
+$2(1/3)^{73}/(73(1-1/9))<1/T$. Adding $200$ grid units to the
+lower answer encloses the logarithm from above. To exponentiate an
+outward-rounded argument of absolute value at most $64$, divide
+its magnitude by $64$, use the degree-$35$ exponential series with
+directed rounding and tail at most $3/36!<1/T$, then square six
+times and invert the bounds for negative arguments.
+The two computations give the same lower excess after flooring
+in billionths. Both count only a subset of the positive terms.
+
+\section{Comparison and limitations}
+Blokhuis and Lev~\cite{l6bl} require the punctured flat at
+every point. We use that convention with fixed $d$, fixed field
+and growing ambient dimension. The lower bound improves $3/8$ by
+$1/104$ and was proved previously~\cite{l6prev}. The improvement
+relative to the previous certified upper endpoint~\cite{l6cover}
+is only $0.00000087688903$. This compares two upper bounds.
+The exact exponent, its possible finite attainment in the entropy
+formula and a dimension-uniform improvement of the lower endpoint
+remain open. The code of dimension 1523 tests a dual inequality.
+It is not a geometric dictionary achieving the limiting exponent at
+that dimension.
+
+Kova\v c and Rogers~\cite[Theorem 1.2(a)]{l6kr} study a power
+mean of an autocorrelation. There all eight factors in the
+three-dimensional cube appear, the anchor is summed out and
+the directions remain. Here we omit the anchor factor and sum over
+directions before the fractional power. Interchanging these operations
+would require a further argument. Beker, Crmari\'c and
+Kova\v c~\cite[Proposition 2]{l6bck} treat ordinary Gowers norms on
+integer boxes. Even for a binary box integer addition differs from
+addition modulo two. The strict separation proved here concerns
+the punctured operator with a binary group law.
+
+\paragraph{Reproduction.}
+Run \texttt{parity\_cert.py} and \texttt{ordered\_audit.py} separately
+with Python 3 and assertions enabled. Both print integer bounds.
+The numerical part of Theorem~\ref{numeric6} is computer-assisted.
+The scalar separation uses no numerical approximation.
+\section*{Author contributions and AI disclosure}
+Rico Brinch R{\o}dgaard directed the research, selected objectives and set
+constraints and verification standards. OpenAI ChatGPT and Codex contributed
+extensively throughout the work, including mathematical exploration,
+central arguments and proofs, software, literature analysis, internal checks
+and drafting. This includes the entropy and parity arguments and both certificate programs.
+These checks provide no independent academic validation.
+
+\begin{thebibliography}{9}
+\bibitem{l6bl} A. Blokhuis and V. F. Lev. Flat-containing and shift-blocking sets in $\mathbb F_2^r$. \emph{Moscow J. Combin. Number Theory} 3 (2013), no.~2, 3--23. arXiv:1304.3233.
+\bibitem{l6prev} R. B. R{\o}dgaard. Entropy bounds for punctured binary flats. Foundational Scientific Discovery, v1.2.0 (2026). Programme preprint retained at \texttt{github.com/FSD-roedgaard/fsd-research}, tag \texttt{v1.3.0}, \texttt{papers/punctured-binary-flats}.
+\bibitem{l6cover} R. B. R{\o}dgaard. Smaller sets for punctured binary flats via common linear checks. Foundational Scientific Discovery, v1.3.0 (2026). Programme preprint at the same repository and tag, \texttt{papers/flat-covering}. See also \texttt{docs/changes.md}.
+\bibitem{l6kr} V. Kova\v c and K. M. Rogers. Estimates for $L^p$ variants of Gowers norms. arXiv:2609.08916.
+\bibitem{l6bck} A. Beker, T. Crmari\'c and V. Kova\v c. Sharp estimates for Gowers norms on discrete cubes. arXiv:2409.12579.
+\end{thebibliography}
+\end{document}
