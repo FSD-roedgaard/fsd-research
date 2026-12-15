@@ -1,0 +1,220 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{390pt}
+\setlength{\oddsidemargin}{39pt}
+\setlength{\evensidemargin}{39pt}
+\setlength{\textheight}{621pt}
+\setlength{\topmargin}{9pt}
+\setcounter{tocdepth}{1}
+\newcommand{\href}[2]{#2}
+\newcommand{\url}[1]{#1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\preprint}[1]{\texttt{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\date{15 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208.
+Foundational Scientific Discovery is an independent research programme.}
+\title[Pointwise decoding of quantum codes]{A counterexample to the pointwise decoding conjecture for quantum random access codes}
+\begin{document}
+\begin{abstract}
+A single measurement on a given quantum random access code need not
+achieve the pointwise error predicted by Lin and de Wolf in Conjecture~1
+of arXiv:2506.01903v1. We encode five bits in four qubits. Every bit is
+separately readable with success $3/4$ on every word. The least possible
+worst input--coordinate error for one word measurement is
+$1/2-1/(4\sqrt5)>3/8$. Ten input--coordinate pairs suffice for the
+converse. More generally we determine the guaranteed region of simultaneous
+biases for separate biases at most one half and lengths at least five.
+The averaged Hamming guarantees are unaffected.
+\end{abstract}
+\maketitle
+\section{Three ways to score a decoder}
+A receiver can choose a measurement after learning which bit will be
+scored. What survives if the receiver must first commit to a complete
+string? We work with one copy of a fixed encoding and allow classical
+randomization. An $(n,m,p)$ quantum random access code assigns to every
+$x\in\{+1,-1\}^n$ a density operator $\rho_x$ on $m$ qubits. For
+each $i$ there are positive effects $M^{(i)}_+,M^{(i)}_-$ summing to
+the identity with $\tr(M^{(i)}_{x_i}\rho_x)\ge p$ for every $x$.
+A word measurement is a positive operator-valued measure (POVM)
+$(Q_y)_{y\in\{+1,-1\}^n}$, so $\sum_y Q_y=I$. Its error and bias are
+\[
+ L_{xi}(Q)=\sum_{y:y_i\ne x_i}\tr(Q_y\rho_x),\qquad
+ b_{xi}(Q)=1-2L_{xi}(Q).
+\]
+An arbitrary output followed by a randomized choice of a word gives
+such a POVM by collecting the weighted effects.
+
+Lin and de Wolf~\cite[Definition 1, Theorems 2 and 3, and
+\S7, p.~12]{Lin} consider three levels of guarantee. Set $a=2p(1-p)$.
+For any fixed input prior their pretty good measurement has
+expected Hamming error at most $na$. Its proof bounds each coordinate
+averaged over that prior by $a$. Their minimax theorem gives a single
+measurement with $\sum_i L_{xi}\le na$ for each $x$.
+Conjecture~1 asks whether for every such code there exists one $Q$
+such that for every $x$ and every $i$, $L_{xi}(Q)\le a$.
+Equivalently the last target is $b_{xi}(Q)\ge(2p-1)^2$ simultaneously.
+It must therefore survive any probability distribution on pairs, even
+one selecting the scored coordinate as a function of the input.
+
+\section{A compressed counterexample}
+\begin{theorem}\label{five}
+There is a $(5,4,3/4)$ code for which
+\[
+    \min_Q\max_{x,i}L_{xi}(Q)=\frac12-\frac1{4\sqrt5}
+             >\frac38=2(3/4)(1-3/4).
+\]
+\end{theorem}
+\begin{proof} Use signs $+1,-1$ for bits $0,1$. Write $X,Y,Z$ for the Pauli
+matrices (respectively off-diagonals $(1,1)$, $(-\mathrm i,\mathrm i)$, and diagonal
+$(1,-1)$, other entries zero). With juxtaposition denoting tensor products here, put
+\[
+ (\Gamma_1,\ldots,\Gamma_5)=(XI,YI,ZX,ZY,ZZ).
+\]
+These traceless Hermitian involutions anticommute in pairs, so
+$\tr(\Gamma_i\Gamma_j)=4\delta_{ij}$. Split $\mathbb C^{16}$ into blocks of
+dimensions $5,4,4,3$. For $j=1,\ldots,5$ cyclically, let $x(j,s)$ have sign
+$s=\pm1$ at $j$, $-1$ at $j+1$ and $+1$ elsewhere. These ten words are
+distinct by their singleton or adjacent-pair sets of minus signs. Set
+\[
+ \rho_{j,s}=\tfrac12|j\rangle\langle j|\ \oplus\
+             (I+s\Gamma_j)/8\ \oplus\ 0\ \oplus\ 0 .
+\]
+For each remaining word use only block three, with state
+$T(x_1,x_2,x_3)\otimes T(x_4,x_5,0)$, where
+$T(a,b,c)=(2I+aX+bY+cZ)/4$.
+All states have trace one and are positive since $a^2+b^2+c^2\le3$ and
+$(aX+bY+cZ)^2=(a^2+b^2+c^2)I$.
+
+\par\smallskip\noindent\emph{Separate tests.} For question $i$, read the block. On flag $j$ return the
+known sign if $i\ne j$ and toss a fair coin otherwise. Measure $\Gamma_i$ in block
+two and the indicated Pauli on its qubit in block three. Toss a coin on unused
+space. The signed bias $x_i\,\mathbb E[y_i\mid x]$ is $1/2$ in every case.
+On a special word the flag supplies this bias for $i\ne j$ and the shared block
+supplies it for $i=j$. On ordinary words this follows from $T$.
+
+\par\smallskip\noindent\emph{Converse.} Compress $Q_y$ to block two, obtaining
+$F_y\ge0$ with $\sum_yF_y=I_4$. Average the bias only on the ten pairs
+$(x(j,s),j)$. Off-diagonal blocks do not enter the trace and opposite signs
+cancel each flag. With $H_y=\sum_j y_j\Gamma_j$ we get
+\[
+ \frac1{10}\sum_{j,s,y}s\,y_j\tr(Q_y\rho_{j,s})
+   =\frac1{40}\sum_y\tr(F_y H_y)
+   \le\frac{\sqrt5}{40}\sum_y\tr F_y=\frac1{2\sqrt5},
+\]
+since $H_y^2=5I$ gives $H_y\le\sqrt5 I$. Some pair thus has bias below the required $1/4$.
+
+\par\smallskip\noindent\emph{Attainment.} On a flag output all fixed signs and randomize the varying one.
+For a block of $h$ anticommuting involutions $A_i$ use effects
+$2^{-h}(I+\sum_i y_i A_i/\sqrt h)$. Squaring the signed sum proves positivity.
+Summing signs gives normalization and signed marginals $A_i/\sqrt h$.
+Use this rule for the five $\Gamma_i$ and independently on the two ordinary
+groups of sizes three and two. Use uniform output on unused space.
+Biases are $1/(2\sqrt5)$ on the scored pairs, $1/2$ on other special coordinates
+and $1/(2\sqrt h)$ on ordinary ones. Error is $(1-\mathrm{bias})/2$.\end{proof}
+
+
+The strict comparison follows from $1/20<1/16$ on squaring biases.
+For example, the attaining measurement above has total expected
+Hamming error on a special word equal to $1+1/2-1/(4\sqrt5)$,
+below $15/8$. The ten-pair average concentrates on its difficult
+coordinates. There is no contradiction with either averaged theorem.
+
+\section{The simultaneous region at small biases}
+The construction separates a general compatibility statement
+from an obstruction for \emph{any} decoder on a suitable code.
+For $0<b_i\le1/2$ suppose the individual tests have signed bias at
+least $b_i$ everywhere. Call $(t_i)$, $t_i\ge0$, guaranteed if every
+such code has one word measurement with biases at least $t_i$ for all
+inputs in coordinate $i$.
+\begin{theorem}
+For $n\ge5$ the guaranteed region is exactly
+$\sum_i(t_i/b_i)^2\le1$. It is unchanged if the quantifier over
+codes is restricted to encodings in $n-1$ qubits.
+\end{theorem}
+\begin{proof}
+For sufficiency let $A_i=M^{(i)}_+-M^{(i)}_-$ and $u_i=t_i/b_i$.
+These observables are Hermitian contractions. For
+$H_y=\sum_i y_i u_i A_i$ take
+\[
+ Q_y=2^{-n-1}\left((I+H_y)^2+I-\sum_i u_i^2 A_i^2\right).
+\]
+The last difference is positive. Uniform sign summation gives
+$\sum_y Q_y=I$ and $\sum_y y_i Q_y=u_i A_i$, as required.
+
+For necessity use the same special words on a cycle of length $n$.
+In dimension $D=2^{\lfloor n/2\rfloor}$ take two generators per qubit,
+each a string of $Z$'s on all earlier qubits, $X$ or $Y$ there and
+identities later. For odd $n$ add the product of all $Z$'s.
+The first differing active location gives anticommutation. The
+generators are traceless and square to the identity.
+Use block masses $1-b_j$ on flag $j$ and $b_j$ on
+$(I+s\Gamma_j)/D$. The individual bias on coordinate $j$ is $b_j$,
+and for $i\ne j$ it is $1-b_j\ge b_i$. Encode other words using
+groups of at most three bits with the states $T$ above, padding by
+zeros. This needs $n+D+2^{\lceil n/3\rceil}$ dimensions, at most
+$2^{n-1}$ since it is $13$ for $n=5$ and grows by at most a factor
+of two per step.
+
+Write $\beta_j$ for the mean bias on the two special pairs at $j$.
+For arbitrary $\alpha_j\ge0$, cancellation of the flags gives
+\[
+ \sum_j\alpha_j\beta_j/b_j
+  =D^{-1}\sum_y\tr\left(F_y\sum_j\alpha_j y_j\Gamma_j\right)
+  \le\left(\sum_j\alpha_j^2\right)^{1/2}.
+\]
+Indeed the signed sum squares to $\|\alpha\|_2^2 I$, and
+$\sum_y F_y=I_D$ on the shared block. Put $\alpha_j=t_j/b_j$
+and use $\beta_j\ge t_j$ to conclude.
+\end{proof}
+
+\section{Relation to prior work and limits}
+The Clifford discrimination calculation has a precedent in Gopal and
+Wehner~\cite{GW}, who study information supplied after a measurement.
+Bluhm and Nechita~\cite[Theorems 7.7 and 8.8]{BN} treat Euclidean
+noise regions for compatibility of prescribed binary observables.
+Carmeli, Heinosaari and Toigo~\cite{CHT} relate incompatibility to
+average random access performance. Failing to realize prescribed
+marginals need not preclude a different set of effects with good
+scores on a code. Here the flags allow all separate guarantees on
+a complete compressed code while a test on just ten pairs rules out
+every choice of effects. The proof concerns mixed states and the given
+encoding. It does not rule out changing the encoder. The theorem on
+biases leaves larger individual biases and smaller memory budgets open.
+
+\paragraph{Reproduction.}
+The companion script \texttt{qrac\_exact.py} uses integer complex
+arithmetic and rational comparisons for the five-bit example,
+including all 160 individual scores, all 32 signed sums and the
+attaining marginals. \texttt{Controls.py} checks three deliberate changes.
+The theorem for arbitrary length uses the written proof.
+
+\section*{Author contributions and AI disclosure}
+Rico Brinch R{\o}dgaard directed the research, selected objectives and set
+constraints and verification standards. OpenAI ChatGPT and Codex contributed
+extensively throughout the work, including mathematical exploration,
+central arguments and proofs, software, literature analysis, internal checks
+and drafting. This includes developing the flagged encoding and its converse.
+These checks provide no independent academic validation.
+
+\begin{thebibliography}{9}
+\bibitem{Lin} H.-H. Lin and R. de Wolf, \emph{Getting almost all the bits from a quantum random access code}, arXiv:2506.01903v1 (2025).
+\bibitem{GW} D. Gopal and S. Wehner, \emph{Using postmeasurement information in state discrimination}, Phys. Rev. A \textbf{82} (2010), 022326. doi:10.1103/PhysRevA.82.022326.
+\bibitem{BN} A. Bluhm and I. Nechita, \emph{Joint measurability of quantum effects and the matrix diamond}, arXiv:1807.01508. doi:10.1063/1.5049125.
+\bibitem{CHT} C. Carmeli, T. Heinosaari and A. Toigo, \emph{Quantum random access codes and incompatibility of measurements}, arXiv:1911.04360. doi:10.1209/0295-5075/130/50001.
+\end{thebibliography}
+\end{document}
