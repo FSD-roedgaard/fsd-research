@@ -1,0 +1,380 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{390pt}
+\setlength{\oddsidemargin}{39pt}
+\setlength{\evensidemargin}{39pt}
+\setlength{\textheight}{621pt}
+\setlength{\topmargin}{9pt}
+\setcounter{tocdepth}{1}
+\newcommand{\href}[2]{#2}
+\newcommand{\url}[1]{#1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\preprint}[1]{\texttt{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\date{15 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208.
+Foundational Scientific Discovery is an independent research programme.}
+\title[Recovery from separating questions]{Quantum recovery from separating binary questions}
+\begin{document}
+\begin{abstract}
+Suppose each pair of classical labels is separated by a random binary
+question with probability at least $\delta>0$. For one copy of a quantum
+record, the minimum identification error is at most
+$(1+\sqrt{1-\delta})/\delta$ times the mean optimal question error.
+For uniform questions on the coordinates of an $n$-bit word, the sharp
+factor is $n+\sqrt{n(n-1)}$. The proof uses two estimates for errors
+on matching answers. It allows arbitrary priors and mixed states in finite dimension.
+\end{abstract}
+\maketitle
+\section{A simultaneous decision from separate questions}\label{sec:problem}
+Suppose a quantum memory contains a classical label. A different
+experiment may be best for each yes-or-no question about the label.
+We ask how well a single measurement can identify it when these
+separate optimal errors are known. A proof by sequentially asking
+the questions would have to control measurement disturbance.
+Here we instead compare the optimal risks directly.
+
+Let $\mathcal X$ be a finite set with at least two labels. The positive
+semidefinite matrix $R_x$ includes its prior weight. We allow zeros,
+arbitrary finite dimensions and arbitrary total mass $M=\operatorname{tr}S$,
+where $S=\sum_xR_x$. For a matrix $B$, write $|B|=(B^*B)^{1/2}$. A measurement consists of positive effects summing
+to $I$. We allow one copy, no restriction on the measurement and no
+access to the outcomes of other experiments.
+Let $e$ be minimum error in identifying $x$ and $a_i$ minimum error in
+guessing the sign $x_i=f_i(x)$ of the $i$th binary question. These are
+unnormalized errors, probabilities when $M=1$. Write $B_i=\sum_x x_iR_x$.
+Binary testing and finite semidefinite duality give
+\[
+ a_i=(M-\operatorname{tr}|B_i|)/2,\qquad
+ e=M-\min\{\operatorname{tr}Y:Y\ge R_x\ \text{for all }x\}.
+\]
+The first equality follows by projection onto the positive spectrum.
+For the second, the dual bounds the success of every measurement and
+strict feasibility on both sides follows from uniform effects and a
+sufficiently large scalar matrix \cite{Helstrom,EMV}.
+
+\begin{theorem}[Separating binary questions]\label{thm:separate}
+Choose any nonnegative weights $w_i$ with sum $r$ satisfying
+\[
+ h(x,y)=\sum_{i:x_i\ne y_i}w_i\ge1\qquad(x\ne y).
+\]
+Then
+\begin{equation}\label{eq:cover}
+ \boxed{\displaystyle\quad e\le(1+\sqrt{1-1/r})\sum_i w_i a_i.\quad}
+\end{equation}
+Here $r$ is real. Equivalently, let a randomly selected question
+distinguish every pair with probability at least $\delta>0$.
+If the average of the individual errors is $\bar a$, then
+$e\le(1+\sqrt{1-\delta})\bar a/\delta$.
+For $n$ ordinary bits with equal query probabilities the best possible
+multiplier of $\bar a$ is exactly
+\[
+                  C_n=n+\sqrt{n(n-1)} .
+\]
+\end{theorem}
+The equivalence uses $w_i=\Pr(i)/\delta$.
+The random question may come from an arbitrary probability space
+provided its evaluations are measurable, by grouping equal sign tables.
+We claim sharpness for the cube, without claiming that each fixed
+question system attains the bound. If $r=1$, every positive-weight
+question distinguishes every pair, so there are just two labels and
+the result follows directly.
+
+\subsection{Comparison with existing bounds}
+For unit mass, a useful benchmark is
+\[
+ e\le 2\sum_i w_i a_i(1-a_i).
+\]
+Indeed the square-root measurement has effects $S^{-1/2}R_x S^{-1/2}$
+on the support. Grouping outcomes by a question gives exactly its
+binary square-root measurement. Renes~\cite[Eq.~(12)]{Renes} bounds
+its success below by $(1-a_i)^2+a_i^2$. Charge a wrong label to
+the weight of questions it gets wrong, which is at least one.
+This proves the benchmark. Theorem~\ref{thm:separate} improves the
+uniform linear coefficient below two for finite $r$. The nonlinear
+benchmark may be better for larger errors.
+
+Our previous three- and four-bit bounds~\cite{prev} follow at
+$n=3,4$. This also gives an exact coefficient at every finite
+length in place of the asymptotic estimate in \cite{var}.
+The earlier Boolean comparison~\cite{bool} concerns one
+binary decision. A word decoder can be postprocessed to make such
+a decision, but a decoder for one Boolean function need not identify
+the word. Results on fixed compression and optimal average bit
+success~\cite{Su,Tan} impose a different constraint. Here the
+dimension is unrestricted across finite records and the input prior
+is the same for all questions. This differs also from the pointwise
+requirement in Lin and de Wolf~\cite[Conjecture~1]{Lin}.
+
+\paragraph{Why the Boolean proof stops.}
+For two groups with sums $E,O$ and a cap $Y\ge E,O$, one can exploit
+$\operatorname{tr}(Y-E)(Y-O)\ge0$. A cap on individual words need
+not dominate either sum. With three equiprobable identical scalar
+states the minimal word cap is $1/3$ and one of two groups has mass
+at least $2/3$. Even the trace required below can have the wrong
+sign. Two equal-trace rank-one projections on a plane with overlap
+$u\in(0,1)$ and $Y=I$ give
+$\operatorname{tr}(S-Y)(S-2Y)=2u^2$.
+Instead take three projections summing to $3I/2$ on that plane
+(the three lines at angles $0,\pi/3,2\pi/3$). The same trace is
+$-1/2$, even for the optimal cap $I$, since effects $2R_x/3$
+attain its trace. The needed estimate will come from errors shared
+by pairs giving the same answer. It uses which words an optimal
+cap touches.
+
+\section{A matching calculation at the maximum}\label{sec:matching}
+Use the real Hilbert--Schmidt pairing $\langle A,B\rangle=
+\operatorname{Re}\operatorname{tr}A^*B$ and its norm $\|\cdot\|$.
+All pair sums are ordered. For $r>1$ put
+\[
+ g=\sqrt{1-1/r},\quad c=1+g,\quad q=r-1,\quad
+ \gamma=rg-q=g/c,\; \lambda=q-\gamma,\; t=1/g-1 .
+\]
+In particular $rc(2-c)=1$ and $q(1-2\gamma)=\gamma^2$.
+Keep $\lambda$ signed. It can be negative for a separating family.
+
+\subsection{Stationarity and contact with the cap}
+If the optimal cap has trace zero then all $R_x$ vanish, and the
+inequality holds. Otherwise divide by the cap trace. At fixed positive
+dimension and for the given finite question table maximize
+\[
+    g\sum_i w_i\operatorname{tr}|B_i|-\lambda\operatorname{tr}S
+ \quad \text{over }0\le R_x\le Y,\qquad \operatorname{tr}Y=1 .
+\]
+This is compact. Its maximum $\mu$ is at least $2\gamma$ by using
+one label. Write $\kappa=\mu/(2\gamma)=1+K$ with $K\ge0$.
+We will show $K=0$ for every dimension. The desired trace inequality
+then follows by homogeneity, since $rg-\lambda=2\gamma$ and
+$g/\gamma=c$.
+
+Take any maximizer, restrict to the support of $Y$ and use optimal
+sign reflections $O_i$ with $O_i B_i=|B_i|$. Assign either sign on
+a null space. For
+\[
+ L_x=g\sum_i w_i x_i O_i-\lambda I,\qquad
+ H_x=\sqrt Y L_x\sqrt Y,\qquad R_x=\sqrt Y Q_x^2\sqrt Y,
+ \quad 0\le Q_x\le I ,
+\]
+the linear functional $\sum_x\operatorname{tr}L_xR_x$ is maximal
+too, since the frozen expression is everywhere bounded above by the original objective and agrees with it here. Holding $Y$ fixed, each $Q_x^2$ maximizes $\operatorname{tr}H_xQ_x^2$
+over positive contractions. It is the identity on the positive
+space and zero on the negative space. This follows in an eigenbasis
+using positivity of both the contraction and its complement.
+In particular
+\[
+ Q_x H_x=Q_x^2 H_x=[H_x]_+=\mu T_x,\qquad Q_xT_x=T_x .
+\]
+This allows fractional eigenvalues on the kernel. No replacement
+of a general equality record by an extreme one is needed.
+
+Conjugate the data by $I+sD$ for a Hermitian $D$, renormalizing by
+the trace of the transformed $Y$. The objective with the fixed tests
+has derivative zero at $s=0$. Since $\sum_x R_x L_x$ is Hermitian,
+testing against every $D$ gives
+\begin{equation}\label{eq:stat}
+ g\sum_i w_i|B_i|=\lambda S+\mu Y,\qquad \sum_x T_x=Y .
+\end{equation}
+Indeed $\sum_xR_x L_x=g\sum_i w_i B_i O_i-\lambda S$ is Hermitian,
+so for each $D$ the derivative is $2\operatorname{tr}D(\sum_x R_x L_x-\mu Y)$.
+The second relation follows by multiplying $\sum_xR_xL_x=\mu Y$
+on the left by $Y^{-1/2}$ and on the right by $Y^{1/2}$.
+In particular this argument requires no differentiability of a
+trace norm at its kernel.
+
+\subsection{First estimate}
+Set $Z_x=\sqrt Y Q_x$, $G_{xy}=Z_x^*Z_y$, $A_x=G_{xx}$ and
+\[
+ m=\operatorname{tr}S^2,\quad b=\operatorname{tr}SY,\quad
+ d=\operatorname{tr}Y^2,\quad L=\sum_x\operatorname{tr}R_x(Y-R_x)
+       =b-\sum_x\|A_x\|^2\ge0.
+\]
+Write $z=\sum_{x\ne y}\|G_{xy}\|^2=m-b+L$,
+$H=\sum_{x\ne y}h(x,y)\|G_{xy}\|^2\ge z$ and $Z=m-3b+2d$.
+Weighted Cauchy--Schwarz in \eqref{eq:stat} gives
+\[
+ \|\lambda S+2\gamma\kappa Y\|^2
+ \le q\sum_i w_i\|B_i\|^2=q(rm-2H)\le q(rm-2z).
+\]
+The middle identity counts differing signs. In detail,
+$\sum_i w_i x_i y_i=r-2h(x,y)$ and
+$\tr R_xR_y=\|G_{xy}\|^2$. Expanding and dividing
+by $2\gamma^2$ yields
+\begin{equation}\label{eq:first}
+ 0\ge Z+\frac q{\gamma^2} L+
+           2K\big((\lambda/\gamma)b+(2+K)d\big).
+\end{equation}
+For the full cube this is the familiar trace calculation from the
+Boolean comparison. Its sign alone cannot give the conclusion.
+
+\subsection{Energy of errors with matching answers}
+Put $E_{xi}=(I-x_i O_i)/2$, $u_{i,xy}=Z_x^*E_{xi}Z_y$ and
+\[
+ \mathcal E=\sum_i w_i\sum_{x,y:x_i=y_i}\|u_{i,xy}\|^2 .
+\]
+For a fixed $i$ the inner sum is
+$\|(S_i'-|B_i|)/2\|^2$, where $S_i'=(S+O_i S O_i)/2$.
+Indeed, the sums of states with the two signs are $(S\pm B_i)/2$.
+Compressing each sum to its wrong-answer space gives two matrices
+of orthogonal support whose sum is $(S_i'-|B_i|)/2$.
+Expansion of their squared norms proves the identity.
+Now $\langle S_i',|B_i|\rangle=\langle S,|B_i|\rangle$ and
+$\|S_i'\|^2\le m$. By \eqref{eq:stat},
+\begin{equation}\label{eq:energy}
+ \mathcal E\le \tfrac12\sum_i w_i (m-\operatorname{tr}S|B_i|)
+                -H/2=(m-\kappa b)/c-H/2 .
+\end{equation}
+
+Conversely $L_x=2\gamma I-2g\sum_i w_i E_{xi}$ gives
+$c\sum_i w_i u_{i,xy}=G_{xy}-\kappa T_x Q_y$.
+For each pair abbreviate
+\[
+ G=G_{xy},\quad h=h(x,y),\quad
+ V=\kappa(T_xQ_y+Q_xT_y),\quad J=\kappa(T_xQ_y-Q_xT_y).
+\]
+On a matching answer $u_{i,xy}=u_{i,yx}^*$, while on a mismatch
+their sum is $G$. Adding the two equations therefore gives
+\[
+ 2c\sum_{i:x_i=y_i} w_i u_{i,xy}=(2-ch)G-V .
+\]
+The total weight of the matching terms is $r-h$. Consequently
+\begin{equation}\label{eq:reverse}
+ rc^2\mathcal E\ge
+ \sum_x\|A_x-\kappa T_x\|^2+
+ \tfrac14\sum_{x\ne y}\frac r{r-h}\|(2-ch)G-V\|^2 .
+\end{equation}
+At $h=r$ the last summand is defined to be zero and $V=(2-cr)G$.
+To expand the diagonal term, note that
+$A_x=Q_xYQ_x$ and $Q_xT_x=T_x=T_xQ_x$. Thus it is exactly
+\[
+ b-L-d+K^2d-\tfrac14\sum_{x\ne y}(\|V\|^2-\|J\|^2).
+\]
+Indeed $\sum_x\operatorname{tr} A_x T_x=d$ and
+$\|V\|^2-\|J\|^2=4\kappa^2\operatorname{tr}T_xT_y$ by $Q_xT_x=T_x$
+and \eqref{eq:stat}.
+
+\subsection{Cancellation of the indefinite trace}
+Combining \eqref{eq:energy} and \eqref{eq:reverse} using
+$rc-rc^2/2=1/2$ gives
+\begin{align*}
+0\ge{}& b-d+K^2d+(rc^2/2-1)L+rcK b-(m-b)/2\\
+ &+\tfrac14\sum_{x\ne y}(\|J\|^2+F_h),\\
+ F_h={}&-\|V\|^2+\frac r{r-h}\|(2-ch)G-V\|^2+2rc^2(h-1)\|G\|^2 .
+\end{align*}
+At $h=r$ the fraction multiplying the squared residual in $F_h$
+again denotes an omitted term. For $1\le h<r$ complete a square to obtain
+\begin{align*}
+ F_h-2t\langle V-G,G\rangle
+ &=\frac h{r-h}\left\|V-\frac{r(2-ch)+(r-h)t}{h}G\right\|^2\\
+ &\quad+rc^2(h-1)\left(1+\frac1{hg^2}\right)\|G\|^2.
+\end{align*}
+For $h=r$ omit the first square. The same identity then follows by
+substituting $V=(2-cr)G$ directly. Also
+\[
+ \sum_{x\ne y}\langle V-G,G\rangle=2\kappa(b-d)-z.
+\]
+For example summing $\langle T_x Q_y,G_{xy}\rangle$ over all pairs
+gives $\sum_y\operatorname{tr} Q_y^2 Y^2=b$, of which the diagonal
+contributes $d$. We conclude that
+\begin{equation}\label{eq:second}
+ 0\ge -Z/(2g)+K(rc b+t(b-d))+K^2d+(rc^2/2-1-t/2)L .
+\end{equation}
+Multiply \eqref{eq:second} by $2g$ and add \eqref{eq:first}.
+Since $q/\gamma^2=c/(1-g)$ and $\lambda/\gamma=(2g-1)/(1-g)$,
+\[
+ \boxed{\displaystyle 0\ge \frac{2gc}{1-g}(L+K b)+2c(K+K^2)d.}
+\]
+Here $d>0$. Thus $K=0$ and $L=0$. Restoring the original scale at a minimal
+cap gives $g\sum_iw_i\operatorname{tr}|B_i|-\lambda M\le2\gamma(M-e)$.
+Substituting $\operatorname{tr}|B_i|=M-2a_i$ proves
+\eqref{eq:cover} even when $\lambda<0$. Both estimates are equalities
+at every maximizer. In particular $H=z$, and all positive-weight
+$|B_i|$ coincide by Cauchy--Schwarz. Sharpness is proved next.
+\section{Sharpness on the ordinary cube}
+Here $w_i=1$ and $r=n\ge2$. Write $x^i$ for flipping a bit and
+$\epsilon_{xi}=\prod_{j<i}x_j$. On the even parity space use
+\[
+ v_x=|x\rangle\quad (x\text{ even}),\qquad
+ v_x=\sum_i\epsilon_{xi}\sqrt{p_i}\,|x^i\rangle
+                  \quad(x\text{ odd}),\qquad \sum_i p_i=1,\quad p_i\ge0.
+\]
+On the full cube the signed flips $J_i|x\rangle=\epsilon_{xi}|x^i\rangle$
+are self-adjoint involutions anticommuting in pairs. Thus
+$W=\sum_i\sqrt{p_i}J_i$ is unitary and exchanges parities.
+Both rows are orthonormal bases of the even space, of
+dimension $2^{n-1}$. With $D_i|x\rangle=x_i|x\rangle$
+one has $D_i W D_i=W-2\sqrt{p_i}J_i$ and
+$(D_i+WD_iW)^2=4(1-p_i)I$. The restriction is the square of
+the signed sum of the label projections. For $P_x=v_xv_x^*$, both bases together give $\sum P_x=2I$.
+The effects $P_x/2$ and cap $2^{-n}I$ therefore have matching
+success and trace $1/2$. Hence $R_x=2^{-n}v_xv_x^*$
+has $e=1/2$, $a_i=(1-\sqrt{1-p_i})/2$. At $p_i=1/n$ this attains
+Theorem~\ref{thm:separate}. We credit the underlying two-basis code
+and its fair endpoint to earlier work \cite{Su,EZ,Tan}.
+An orthogonal flag mixing it with perfect information gives equality
+at any $0<e\le1/2$. Thus for $\bar a\le1/(2C_n)$ the worst error
+at that mean is exactly $C_n\bar a$.
+
+
+For $n=1$ the two errors coincide, so the constant one is sharp
+already on two identical states. The separation bound can be loose even at the true minimum
+separation. On two labels sample the distinguishing question and
+a constant one equally often. Here $\delta=1/2$ and $\bar a=e/2$,
+so the sharp factor is two, smaller than $2+\sqrt2$.
+For a classical record, guessing all bit majorities conditioned on
+the observed classical value gives $e\le\sum_i a_i$ on the cube.
+
+\paragraph{Scope.} This is an inequality between optimized risks on a common
+ensemble. A word decoder pays for the event of any error. The proof
+does not require that this decoder approximate every separate test
+on every input. No bound on a general unequal-price frontier or
+classification of all optimizers is asserted here.
+\paragraph{Reproduction.}
+The companion \texttt{cube\_exact.py} checks integer Gram matrices
+and squared signed sums for $2\le n\le7$. The NumPy program
+\texttt{separating\_verify.py} uses \texttt{fair\_verify.py} to test
+the identities, including zero matching weight, signed $\lambda$
+and nonprojective choices on kernels. The compactness, stationarity
+and dimension-free inequality are proved above, independently of
+those finite tests.
+
+\section*{Author contributions and AI disclosure}
+Rico Brinch R{\o}dgaard directed the research, selected objectives and set
+constraints and verification standards. OpenAI ChatGPT and Codex contributed
+extensively throughout the work, including mathematical exploration,
+central arguments and proofs, software, literature analysis, internal checks
+and drafting. This includes the optimization and the two estimates in the proof.
+These checks provide no independent academic validation.
+
+\begin{thebibliography}{99}
+\bibitem{Renes} J. M. Renes, \emph{Better bounds on optimal measurement and entanglement recovery, with applications to uncertainty and monogamy relations}, Phys. Rev. A \textbf{96} (2017), 042328. arXiv:1707.01114.
+\bibitem{Lin} H.-H. Lin and R. de Wolf, \emph{Getting almost all the bits from a quantum random access code}, arXiv:2506.01903v1 (2025).
+\bibitem{prev} R. B. R{\o}dgaard, \emph{Sharp dimension-independent bounds for three-bit quantum recovery} and \emph{Sharp four-bit recovery and stability of extremal quantum records}, preprints, \texttt{github.com/FSD-roedgaard/fsd-research}, tag v1.3.0 (2026).
+\bibitem{var} R. B. R{\o}dgaard, \emph{Recovering a word from incompatible bit tests and a variance inequality on the cube}, same collection, v1.3.0.
+\bibitem{bool} R. B. R{\o}dgaard, \emph{Boolean recovery from separately optimized quantum bit tests}, same collection, v1.3.0, Corollary on arbitrary binary questions. The equality theorem there assumes $k\ge2$.
+\bibitem{Su} T. Suzuki, \emph{Analytical construction of $(n,n-1)$ quantum random access codes saturating the conjectured bound}, \preprint{2601.19190}.
+\bibitem{Helstrom} C. W. Helstrom, \emph{Quantum Detection and Estimation Theory}, Academic Press, 1976.
+\bibitem{EMV} Y. C. Eldar, A. Megretski and G. C. Verghese,
+\emph{Designing optimal quantum detectors via semidefinite programming}, \preprint{quant-ph/0205178}. doi:10.1109/TIT.2003.809510.
+\bibitem{EZ} I. B. Essayag and A. L. Zabokritskiy (Yohananov),
+\emph{Self-testing $n-1$ Bell pairs with a $2\times n$ magic rectangle},
+\preprint{2612.01489v1}. 
+\bibitem{Tan} S. Tan and S. A. Jafar,
+\emph{Optimal average success probabilities of binary $(n,n-1)$ and
+$(n,n-2)$ quantum random access codes via a proof of the corresponding
+conjectured bound}, \preprint{2607.10414}.
+\end{thebibliography}
+\end{document}
