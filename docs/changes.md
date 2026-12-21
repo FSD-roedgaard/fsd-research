@@ -1,3 +1,17 @@
+# Changes in version 1.6.0
+
+Three preprints with editable sources and finite checks. The catalogue now contains 57 distinct works.
+
+- [Strict monotonicity of universal candidate-list constants for quantum state discrimination](../papers/candidate-list-discrimination/main.pdf). Lee and Lami asked whether universal pretty-good measurement constants decrease with longer lists. This paper gives a strict separation at every step. Exact interior values remain undetermined.
+- [Finite enlargement of quantum extensions with overlapping marginal requests](../papers/finite-enlargement/main.pdf). Starting from one common smaller extension, how much error is needed to add sites? For dimension four, the worst gap from three to four sites is exactly 2/15.
+- [Moment thresholds for quantum marginal compatibility with random labels](../papers/random-labels/main.pdf). With independent uniform labels that cannot be chosen, the first separating moment controls preparation counts at a fixed gap. This gives no general runtime guarantee.
+
+## Reading the two extension papers
+
+The [earlier one-sided result](../papers/one-sided-extensions/main.pdf) gives a distance to separable states. The [finite enlargement paper](../papers/finite-enlargement/main.pdf) instead changes the number of sites. In dimension four, the former value at three sites is 8/15 and the worst gap from three to four sites is 2/15. The [labelled testing paper](../papers/random-labels/main.pdf) counts preparations under a different observation model. All earlier editions remain intact.
+
+The release also updates the catalogue, paper index, research overview, evidence guide, citation record, build date selection, contribution statement and manifest. The website update adds three paper records, maintains original dates and links the affected editions.
+
 # Changes in version 1.5.0
 
 Three preprints with editable sources and finite checks. The catalogue now contains 54 distinct works.

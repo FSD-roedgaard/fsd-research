@@ -1,0 +1,725 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{397pt}
+\setlength{\oddsidemargin}{36pt}
+\setlength{\evensidemargin}{36pt}
+\setlength{\textheight}{630pt}
+\setlength{\topmargin}{6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{21 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208. Independent Researcher,
+Foundational Scientific Discovery, Nuuk, Greenland. Preprint. AI assistance is detailed at the end.}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\D}{\mathsf D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Rea}{\operatorname{Re}}
+\title[Finite enlargement of quantum extensions]{Finite enlargement of quantum extensions with overlapping marginal requests}
+\begin{document}
+\begin{abstract}
+We compare mixed quantum marginal compatibility at two finite vectors of repetition levels. Each request includes one shared reference of arbitrary finite dimension and at most one representative of each indicated type. Starting from one common smaller extension, a covariant channel
+identity gives a simultaneous bound for ordinary permutation-invariant
+extensions. Tensor products of rectangular sectors attain it on divisible levels for every norm monotone on the nonnegative orthant. At all levels the worst gap reduces to finitely many irreducible reference systems. We give an exact certificate at a nondivisible level, obtaining $G_4(3,4)=2/15$ and a weak decision algorithm for fixed numbers and dimensions of repeated types.
+\end{abstract}
+\maketitle
+\section{Mixed marginal requests with several repeated systems}
+\label{sec:species}
+A single state on $A B_1^{\otimes k_1}\cdots B_t^{\otimes k_t}$
+must reproduce several prescribed marginal states. The reference
+$A$ is any finite quantum system. At each type $i$ take
+$B_i=\mathbb C^{d_i}$ with $d_i\ge2$. For a nonempty list
+$\mathcal S$ of nonempty subsets of $[t]$, each request $\rho_S$
+is a density operator on $A\otimes\bigotimes_{i\in S} B_i$.
+It applies to \emph{every} choice of one site of each indicated
+type. Different types, and different subsets, can carry different
+requests. Within a type repetition is essential. Demands on
+$AB_1B_2$ and $AB_2B_3$, for example, overlap on $AB_2$ and
+must be met by the same state. The targets need not be consistent.
+No symmetry of the given matrices on these spaces is assumed.
+
+Write $D(X,Y)=\|X-Y\|_1/2$. Let $N$ be a norm on the vector
+of errors monotone in the sense that
+$0\le x\le y$ coordinatewise implies $N(x)\le N(y)$.
+No strict increase or invariance under coordinate permutations is required. Take the
+worst $D$ over copies for each scope, apply $N$, and minimize over
+mixed global states. Denote the value by $\Delta_{\mathbf k}(\rho)$.
+This includes the weighted maximum and weighted sum for positive
+weights. Averaging over independent permutations preserves or
+improves all errors. We can therefore use invariant extensions and
+their representative-site marginals throughout. There is no Bose
+support, separability or partial transpose condition on the
+extension. All entries of $\mathbf j,\mathbf k$ are positive
+integers with $\mathbf j\le\mathbf k$ componentwise. Define
+\[
+ G_N(\mathbf j,\mathbf k)=
+ \sup_{A,\rho}\{\Delta_{\mathbf k}(\rho)-\Delta_{\mathbf j}(\rho)\}.
+\]
+The supremum includes every finite dimension of $A$, not a fixed
+reference. Put
+\begin{align*}
+ s_i&=\min\{j_i,\lfloor d_i/2\rfloor\},&
+ r_i&=d_i-s_i,& L_i&=s_i r_i,\\
+ e_i&=(1-j_i/k_i)\frac{L_i}{j_i+L_i},&
+ b_S&=1-\prod_{i\in S}(1-e_i).
+\end{align*}
+
+\begin{theorem}[Finite enlargement]\label{thm:species}
+Every feasible family at level $\mathbf j$ has one simultaneous
+extension to level $\mathbf k$ with error at most $b_S$ on
+each scope, preserving the whole reference marginal.
+In particular $G_N(\mathbf j,\mathbf k)\le N((b_S)_S)$.
+If $s_i$ divides $j_i$ for each $i$ with $k_i>j_i$, then
+\[
+                 G_N(\mathbf j,\mathbf k)=N((b_S)_S).
+\]
+The lower example is feasible at level $\mathbf j$ and forces
+every one of these errors at once. The same formulas hold in
+the limit as all $k_i\to\infty$, using $j_i/k_i=0$ there.
+\end{theorem}
+
+The finite correction $1-j_i/k_i$ matters already on one type.
+If $j_i=1$, the bound is $(1-1/k_i)(d_i-1)/d_i$,
+the error for the maximally entangled reference test.
+Pure-state single-clone infidelity uses a different normalization. For a qubit type the formula is exact at every
+level. For $d_i=4,j_i=3$ it need not be sharp, as shown below.
+The one-site estimates in \cite{pub} use a separable output
+as the last step. At finite $k_i$, simply appending extra sites
+conditioned on an estimated value may disturb the original sites.
+We first give a channel identity that avoids this difficulty.
+
+\section{A finite interpolation of covariant outputs}
+\label{sec:sclone}
+Temporarily suppress type subscripts and put $B=\mathbb C^d$.
+Schur--Weyl duality decomposes $B^{\otimes j}$ into irreducible
+unitary modules $V_\nu$ with multiplicities, where $\nu$ runs
+over partitions of $j$ of length at most $d$. Let $D_\nu=\dim V_\nu$,
+$\pi$ its unitary action and $d\pi$ its complexified differential.
+Embed one copy in the tensor power and retain a uniformly chosen
+site. The resulting channel $\Phi_\nu$ satisfies
+\[
+             \Phi_\nu^*(M)=d\pi(M)/j
+\]
+since the sum of the $j$ site observables $M$ is the tensor
+power generator. Use the normalized Choi convention with a
+maximally entangled unit vector on $\overline V_\nu\otimes V_\nu$.
+
+\begin{lemma}\label{lem:interp}
+Let $\Psi:V_\nu\to B$ be a covariant channel whose normalized
+Choi state has a permutation invariant extension $\tau$ to
+$\overline V_\nu\otimes B^{\otimes h}$ with positive partial
+transpose across the reference cut, $h\ge1$. This holds in
+particular for any covariant entanglement-breaking channel.
+Then
+\[
+             \frac{j\Phi_\nu+h\Psi}{j+h}
+\]
+is the one-site reduction of a channel to $j+h$ sites invariant
+under all site permutations.
+\end{lemma}
+\begin{proof}
+Average $\tau$ over $\bar\pi(U)\otimes U^{\otimes h}$.
+Covariance fixes its one-site Choi reductions and averaging
+preserves the partial transpose condition. In the separable
+case extend a product mixture by reproducing each conditional
+leaf state $h$ times before averaging. Identify the transposed
+reference with $V_\nu$ and let $P=\tau^{T_{\rm ref}}$.
+Then $P\ge0$, $\Tr_{B^h}P=\one/D_\nu$, and $P$ is invariant
+under $\pi(U)\otimes U^{\otimes h}$. Thus $\sqrt P$ commutes
+with every total generator
+\[
+       d\pi(M)\otimes\one+\one\otimes\sum_{a=1}^h M^{(a)}.
+\]
+The map $X\mapsto D_\nu\sqrt P(X\otimes\one)\sqrt P$
+is completely positive and trace preserving by the reduction
+of $P$. Embed its first output as the $j$ original sites and
+average over permutations of all $j+h$ sites. Before division
+by $j+h$, the expectation of the sum of the output tests is
+\[
+ \Tr X d\pi(M)+ hD_\nu\Tr[P(X\otimes M^{(1)})]
+ =j\Tr[M\Phi_\nu(X)]+h\Tr[M\Psi(X)].
+\]
+Here $M^{(1)}$ is on the added sites. The equality follows
+from the Choi convention, since transposing $P$ back transposes
+$X$ inside the trace. This proves the identity of channels and
+therefore the same identity with any untouched reference.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:species}]
+First we recall the signed-symbol step of \cite{pub}, including
+its normalization. For highest-weight unit vector $v$ let
+$Q(U)=\pi(U)|v\rangle\langle v|\pi(U)^*$. If $a_l$ is
+$\nu_l+d+1-2l$ averaged within each equal-row block, then
+\[
+ d\pi(M)=D_\nu\int Q(U)\,\Tr[M U\operatorname{diag}(a_l)U^*]\,dU .
+\]
+Indeed expand $d\pi(M)Q(U)$ using $Y=U^*MU$. Raising terms
+vanish, diagonal terms contribute $\nu_l Y_{ll}$, and lowering
+terms with $l>p$ give $Y_{lp}R_{E_{lp}}Q$, where $R$ is the
+complex-linear extension of right differentiation along
+skew-Hermitian generators. Integrating by parts replaces
+these terms by $(Y_{pp}-Y_{ll})Q$. Summation gives the shift.
+Equal-row block unitaries preserve the highest ray since the
+squared lowering norms on it equal the weight differences.
+Averaging those unitaries gives the tied coefficients.
+Haar measure is normalized to mass one.
+
+Let $\ell=\sum_l(-a_l)_+$. The positive coefficients sum to
+$j+\ell$. The measurement with density $D_\nu Q(U)$ followed
+by preparation with normalized positive, respectively negative,
+weights in basis $U$ gives covariant entanglement-breaking
+channels $\Psi_+,\Psi_-$ with
+\[
+           (j+\ell)\Psi_+=j\Phi_\nu+\ell\Psi_- .
+\]
+For zero negative mass use an arbitrary covariant preparation
+as $\Psi_-$. By convexity $\ell\le\lfloor d^2/4\rfloor$.
+If $j<\lfloor d/2\rfloor$, all occupied rows have positive
+coefficients. For $b$ occupied rows the trailing block has
+coefficient $-b$, giving $\ell=b(d-b)\le j(d-j)$.
+Thus $\ell\le L$ with the parameters of the theorem.
+
+Apply Lemma~\ref{lem:interp} with $h=k-j$ and $\Psi_+$,
+or use the original channel when $h=0$. The resulting
+$k$-site channel has one-site marginal
+\[
+        (1-e_\nu)\Phi_\nu+e_\nu\Psi_-,
+ \qquad e_\nu=(1-j/k)\ell/(j+\ell)\le e.
+\]
+This is a convex identity of channels. It is stronger than a
+trace-distance bound on each separate input.
+
+For a given $\mathbf j$-extension, project each type onto its
+Schur sectors and forget the multiplicity registers. The
+conditional states on $A\otimes\bigotimes_i V_{\nu_i}$ with
+their probabilities reproduce all desired marginals under
+$\Phi_{\nu_i}$ on the included types and trace on the others.
+To see this, test by products of one observable per indicated
+type and one on $A$, averaging each site independently.
+The resulting product of generators divided by the levels
+acts trivially on multiplicities. Such tests span the matrix
+space. Now apply the new channels simultaneously on all types,
+retaining the reference. At each scope the term with only
+original channels has weight at least
+$\prod_{i\in S}(1-e_i)$, and all other terms are states.
+Taking trace distance and averaging proves the bound. This
+argument allows arbitrary inter-type entanglement at input.
+To pass from feasible data to arbitrary requests apply the
+bound to an optimizer at level $\mathbf j$ and use the
+triangle inequality of $N$.
+\end{proof}
+
+\subsection{The simultaneous converse}
+For one growing type suppose $s\mid j$, set $m=j/s$,
+$r=d-s$, and take $A_i=V_{(m^r)}$. Denote by $P$ the lower
+Pieri summand in $A_i\otimes B$, obtained by appending a box
+in row $r+1$. The rectangular calculation of \cite{pub} gives
+\[
+ \left\|\frac1k\sum_{a=1}^k P^{(a)}\right\|
+       =F_k=\frac{m+r\min(1,ms/k)}{m+r}.
+\]
+In particular $F_j=1$, $F_k=1-e$ when $k\ge j$. We give the
+content argument for clarity. Let $X_a$ be the sum of swaps
+of leaf $a$ with the $rm$ reference positions in a fixed
+representation copy. The two one-box contents are $m,-r$,
+so $P^{(a)}=(m\one-X_a)/(m+r)$. The minimum of $\sum X_a$
+is $-r\min(k,ms)$. Indeed the individual bound gives $-rk$.
+The cross-sum eigenvalues are differences of total and
+internal transposition class sums, hence of diagram contents.
+If the leaf shape is $\lambda$ and the total shape is $\mu$,
+a Littlewood--Richardson filling of $\mu/\lambda$ with
+content $(m^r)$ has each of the $r$ labels in $m$ distinct
+columns. For each occurrence number in the reading word
+the labels lie in strictly increasing rows, by the lattice
+condition and right-to-left reading of each row.
+Thus their row indices sum to at most $\sum_{l=1}^r(s+l)$.
+Subtracting row indices from column indices and then subtracting
+the reference content gives the other bound $-rms$.
+For $k\le ms$ append a leaf diagram in the $s$ by $m$ box
+below the reference, attaining $-rk$. For $k\ge ms$ use $s$
+leaf rows of length at least $m$ and append the reference
+below them, attaining $-rms$. Both shapes follow by filling
+the lower diagram by its row indices.
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:species}]
+Use the tensor product of the above reference spaces,
+one per growing type. With $j_i$ copies twirl an extremal
+eigenstate for each type by the common unitary action and
+site permutations. Every one-site request on that type
+has state $P_i/\Tr P_i$ by irreducibility. Tensor these
+extensions, using independent product states for unchanged
+types. Take all their indicated marginals as the input data.
+For each $S$ test the tensor product of $P_i$ over growing
+types in $S$, with identity elsewhere. The target expectation
+is one. Averaging the score over site choices gives the
+tensor product of the corresponding averaged projections.
+Its operator norm is $\prod_{i\in S}(1-e_i)$, even when the
+candidate correlates all the references and leaves and
+changes their one-site states. Thus each error is at least
+$b_S$. This proves equality. An unchanged type needs no
+divisibility assumption.
+\end{proof}
+\section{An exact optimization without divisibility}
+\label{sec:specieslp}
+For a tuple $\boldsymbol\nu$ of sector shapes at levels
+$\mathbf j$ take the reference
+$A_0=\bigotimes_i\overline V_{\nu_i}$. Let $\omega_S$
+be the product of the normalized Choi states of $\Phi_{\nu_i}$
+on the included types and of the maximally mixed reference
+states on the others. These are reductions of one family
+at level $\mathbf j$.
+
+\begin{theorem}[Reduction to finitely many references]
+\label{thm:specieslp}
+For all $1\le j_i\le k_i$,
+\[
+ G_N(\mathbf j,\mathbf k)
+    =\max_{\boldsymbol\nu}\Delta_{\mathbf k}
+        ((\omega_S(\boldsymbol\nu))_{S\in\mathcal S}).
+\]
+At $\mathbf k=\boldsymbol\infty$ interpret the optimum on the
+right as minimization over reductions of fully separable states
+on $A_0:B_1:\cdots:B_t$. Here the reference forms a single party.
+There is a finite rational linear program at that limit for
+rational weighted sums and maxima.
+\end{theorem}
+\begin{proof}
+For a fixed tuple take a nearest extension of the Choi data
+and twirl by independent $\bar\pi_i(U_i)$ on the reference
+factors and $U_i$ on every corresponding site, and by site
+permutations within types. The targets are invariant.
+The reference state of the optimizer is $\one/D$,
+$D=\dim A_0$, by irreducibility for the product group.
+For every $S$ let $t_S$ be the resulting edge or scope error.
+The positive and negative parts of its marginal difference
+from $\omega_S$ are invariant separately, hence have
+reference reductions $t_S\one/D$.
+Any pure state in the sector input with arbitrary reference
+$A$ is obtained from the product maximally entangled vector
+by a linear map $F:A_0\to A$ with $\Tr F^*F=D$.
+Filter the \emph{same} twirled optimizer by $F$.
+The resulting positive operator has trace one and each
+difference after congruence has half trace norm at most
+$t_S$, since each of the two positive terms has unchanged
+trace. Pure-state decomposition and averaging over sector
+tuples now prove the upper estimate by convexity of $N$,
+as in the earlier reduction. The reverse bound uses the Choi
+families themselves.
+
+To justify the limit, denote by $\Delta_\infty$ the optimum
+over fully separable representatives. These extend to all
+levels by conditionally copying each leaf, so
+$\Delta_{\mathbf k}\le\Delta_\infty$. Conversely the
+measure-and-prepare channels in the upper proof applied at
+levels $\mathbf k$ to an optimal extension give a single fully
+separable representative state. The per-scope losses are
+at most $\sum_{i\in S}\lfloor d_i^2/4\rfloor/k_i$.
+This proves convergence uniformly over references and requests,
+and therefore also after taking suprema.
+
+For the limiting program we give the exact coefficients.
+Within one type write $n_l=\nu_l+d-l$ for $1\le l\le d$.
+Use all integer interlacings
+$\nu_l\ge\kappa_l\ge\nu_{l+1}$, $1\le l<d$.
+The one-type spectral probability vectors of \cite{pub} are
+\[
+ w_l=\frac{n_l}{j}\prod_{p\ne l}\frac{n_l-n_p-1}{n_l-n_p},
+ \qquad
+ p_l^\kappa=\frac{\prod_{p=1}^{d-1}(n_l-\kappa_p-d+p)}
+                      {\prod_{p\ne l}(n_l-n_p)} .
+\]
+We recall how they arise to specify the rank convention.
+On $\bar V_\nu\otimes B$, $jD_\nu$ times the sector Choi
+matrix is the negative of the generator cross term for the
+dual representation with a fundamental factor, by the
+transpose in the Choi formula. The eigenvalue on the dual of
+$V_{\nu-e_l}$ is $n_l$ by the one-box rule (a determinant
+shift handles negative final weights). The Weyl dimension
+ratio gives the product in $w_l$, with zero at inadmissible
+indices. This includes the full ranks. For a twirled product
+fix the leaf to its last basis vector and restrict the reference
+to the $U(d-1)$ branch $\bar V_\kappa$. On the associated
+multiplicity space, the full eigenvalues are $n_d$ and
+$n_l$ for $l<d$ with $\kappa_l<\nu_l$. Deleting the last
+leaf coordinate gives the cross term in dimension $d-1$.
+Its contributing reference branches are
+$\kappa+e_l$ for just those $l<d$, with eigenvalues
+$\kappa_l+d-l$. These lists follow from interlacing and
+the one-box rule. The scalar resolvent on the deleted
+coordinate is the ratio of the compressed and full
+characteristic polynomials, by cofactors. Reinserting
+cancelled factors and taking residues gives $p_l^\kappa$.
+All these multiplicities are counted after removing the
+identity on $\bar V_\kappa$.
+
+For several types rotate each pure leaf independently to its
+last basis vector. The reference in a product decomposition
+may be entangled across its factors. Nevertheless, twirling
+by the product stabilizer $\prod_i U(d_i-1)$ decomposes it
+into a mixture of normalized identities on the tensor branch
+spaces, each occurring once. Thus the achievable invariant
+fully separable spectral data are exactly the common mixtures
+of the product vertices. The converse uses the twirled product
+for each vertex. On an omitted type, the reference becomes
+maximally mixed independently of that vertex. For each sector
+tuple the program is therefore
+\[
+ \min_{x\ge0,\ \sum x_{\boldsymbol\kappa}=1}
+ N\left(\left(
+ \frac12\left\|\bigotimes_{i\in S}w_i-
+ \sum_{\boldsymbol\kappa}x_{\boldsymbol\kappa}
+             \bigotimes_{i\in S}p_i^{\kappa_i}\right\|_{\ell^1}
+                  \right)_{S\in\mathcal S}\right).
+\]
+Here $w_i$ and $p_i^{\kappa_i}$ denote whole vectors for
+type $i$. The \emph{same} coefficients are required in every
+scope. Invariant states are scalar on the multiplicity-free
+blocks, so total variation equals $D$.
+Linearizing the absolute values and weighted maximum or
+sum finishes the proof.
+\end{proof}
+
+There is also a strict improvement to the one-type finite
+upper bound at some levels. Choose a nearest invariant
+separable Choi state for each sector. Its reference is
+maximally mixed, so it defines a covariant
+entanglement-breaking channel. By the filtering argument
+its error with any reference is at most the single-type
+limiting optimum $E_d(j)$. Lemma~\ref{lem:interp} gives
+\[
+             G_{|\cdot|}(j,k)\le(1-j/k)E_d(j)
+\]
+for a single type. We also write $G_d(j,k)$ for this quantity
+when the reference varies freely and the leaf dimension is $d$.
+In particular the value $E_4(3)=8/15$
+from \cite{pub} strictly improves the elementary factor
+$4/7$ whenever $k>3$. An estimate in trace distance alone
+does not justify multiplying several success probabilities.
+The product bound in Theorem~\ref{thm:species} used a convex
+channel decomposition.
+
+\section{Certified mixed-state decisions}
+\label{sec:speciesdecision}
+Suppose $t$ and all $d_i$ are fixed. Inputs are the dense
+rational real and imaginary parts of $\rho_S$, binary levels
+$k_i$, positive rational weights at most one, a rational
+threshold $u$ and a rational promise gap $0<g\le1$.
+Decide $\Delta_{\mathbf k}\le u$ against
+$\Delta_{\mathbf k}\ge u+g$ for a weighted sum or maximum.
+The reference dimension is explicitly represented. With
+$p=|\mathcal S|$ take
+\[
+ j_i=\min\left(k_i,
+    \left\lceil\frac{2pt\lfloor d_i^2/4\rfloor}{g}\right\rceil
+          \right).
+\]
+Theorem~\ref{thm:species} gives level loss at most $g/2$,
+using $1-\prod(1-e_i)\le\sum e_i$.
+Approximate $\Delta_{\mathbf j}$ with absolute error $g/8$
+and compare to $u+g/4$. The resulting intervals are disjoint.
+
+For specificity, use the regular representation of the
+permutation-invariant matrix algebra, as in \cite{pub}.
+Include reference matrix units. A basis of simultaneous
+row-column orbit indicators has size
+\[
+  (\dim A)^2\prod_i\binom{j_i+d_i^2-1}{d_i^2-1}.
+\]
+Each orbit records the table of letter pairs in each type.
+Products count intermediate words by enumerating three-letter
+tables with given pair margins and multiplying the multinomial
+counts inside each outer pair class. Transpose exchanges the
+outer letters. Traces retain diagonal tables with multinomial
+counts, and partial traces on omitted sites use the same
+counts after fixing the retained letters. For a Hermitian
+invariant $X$, positivity is equivalent to positivity of
+$(\Tr E_a^* X E_b)_{a,b}$ on this basis. A negative spectral
+projection would belong to the algebra by polynomial
+interpolation and violate that test. Use trace one, positive
+slacks $Y_S\ge X_S-\rho_S$ and minimize the indicated norm
+of their traces. The positive part attains each minimum
+trace. The weighted maximum uses its usual scalar epigraph.
+All operations are rational after realification.
+
+The variables have explicit outer bounds by absolute entry
+bounds one on $X$ and trace caps $4D_S$ on the slacks, with
+$D_S$ the scope dimension. A scalar maximum variable may be
+capped at $8\max D_S$. The normalized identity and
+$Y_S=2\one$, with maximum variable $3\max D_S$ when needed,
+are strictly feasible relative to the equalities. The Gram
+margin at identity is at least
+$1/(\dim A\prod_i d_i^{j_i})$ by disjoint supports.
+Dividing the smallest strict margin by twice one plus twice
+the sum of the norms of all coefficient matrices gives a
+relative interior radius with polynomial bit logarithm.
+Rational elimination of equalities changes the radius bounds
+by factors with polynomial bit logarithms by determinant
+estimates. Standard weak semidefinite optimization by rational
+separation \cite{gls} therefore costs polynomial bit time in the dense
+input length, $\sum_i\log(k_i+1)$ and $1/g$ for these fixed
+type parameters. All count tables and multinomial bit lengths
+are polynomial in the numerical retained levels. At the
+limiting extremal problem the rational programs above have
+polynomial size in the numerical $j_i$ for these fixed
+parameters.
+
+The binary encoding refers to repeated sites, not a circuit
+encoding arbitrary matrices. Growing numbers of unrelated
+types can make the product dimension exponential. No inference
+about pure-state compatibility, higher retained multiplicity
+within a type, or efficient synthesis of the global state follows.
+The exact finite comparison concerns enlarging one simultaneous
+extension. Replacing this premise by independent feasible
+extensions for the different types would even permit two pure
+Bell requests at one qubit, which no common state can realize.
+The representation rules, coherent symbol and one-sided sector
+test used above are prior ingredients \cite{pub}. The comparisons specific to this work involve the finite interpolation
+identity in this use, the simultaneous product law and the
+common-mixture optimization for overlapping demands.
+
+\section{Tensor refinement and a strict finite-level certificate}
+\label{sec:speciesstrict}
+Write $g_i=G_{|\cdot|}(j_i,k_i)$ for the single-type worst-case
+gap, with $d_i$ understood. The following refinement allows
+single-type improvements to enter the simultaneous bound
+\begin{equation}\label{eq:tensorrefine}
+   G_N(\mathbf j,\mathbf k)\le
+   N\left(\left(1-\prod_{i\in S}(1-g_i)\right)_S\right),
+   \qquad g_i\le(1-j_i/k_i)E_{d_i}(j_i).
+\end{equation}
+Indeed, at each tuple of Choi inputs in
+Theorem~\ref{thm:specieslp}, choose a product of separately
+optimal twirled extensions. Each twirled one-type representative
+commutes with the input Choi state by multiplicity-free
+decomposition. Their common spectral weights are ordinary
+probability distributions. The sum of pointwise minima of
+two product distributions is at least the product of the
+sums of the individual minima. The omitted reference factors
+agree exactly. The simultaneous filtering proof now applies.
+The commutation is important to this proof.
+
+\begin{proposition}\label{prop:firststrict}
+For $d=4$, $j=3$, $k=4$, the single-type finite gap is
+exactly $2/15$, strictly below the elementary $1/7$.
+Moreover \eqref{eq:tensorrefine} is an equality whenever
+each growing type either satisfies the divisibility condition
+of Theorem~\ref{thm:species} or has this exceptional triple
+of parameters.
+\end{proposition}
+\begin{proof}
+The upper bound follows from $E_4(3)=8/15$ in \cite{pub}.
+For a check using the displayed program, at row and column
+shapes the optimal loss is $1/2$. At shape $(2,1)$ the
+occupied Choi sectors have weights $(1/2,1/2)$ and the
+separable vertices have first two weights
+$(3/10,1/6),(1/5,0),(0,1/3),(0,0)$. The maximum mass
+on those sectors is $7/15$ and the first vertex is optimal.
+
+For the finite converse take the normalized Choi request
+for $(2,1)$. In the conjugate of the first-pair symmetric
+three-tensor space orthogonal to the fully symmetric subspace,
+write $M_a$ for the sum of unnormalized Bell projectors
+coupling the three positions to output leaf $a$.
+Here an unnormalized Bell projector is
+$\sum_{i,l}|ii\rangle\langle ll|$. The reference space has
+dimension $20$. Its representation is the conjugate of
+$V_{(2,1)}$, by the one-box rule applied to the symmetric
+pair. The operator $M_a$ is exactly the Choi generator from
+the preceding computation, with eigenvalues $5,3,0$.
+The effect $X_a=(8M_a-M_a^2)/15$ projects onto its support,
+and has target expectation one.
+
+The following finite matrix certificate uses integer arithmetic.
+We include the details and the verification script
+\texttt{checks/species.py}. It proves
+\begin{equation}\label{eq:exactfour}
+           52\one-15\sum_{a=1}^4 X_a\ge0.
+\end{equation}
+For each ordered pair $u\ne v$ use
+$2|uuv\rangle-|uvu\rangle-|vuu\rangle$ as a reference
+column. For each $u<v<w$ use $f_{uv,w}-f_{uw,v}$ and
+$f_{uv,w}-f_{vw,u}$, where $f_{uv,w}=|uvw\rangle+|vuw\rangle$.
+These twenty independent columns span the specified symmetry
+space. Append all four-letter output words. Group by the
+four output letter counts minus the four reference counts.
+A Bell contraction replaces two equal letters, one on each
+side, by the same arbitrary letter, so these blocks are
+orthogonal for the form. Simultaneous letter permutations
+identify blocks up to a change of basis. For sorted weights
+the complete list of block dimensions, in lexicographic order,
+is
+\[
+                222,128,36,81,44,22,6,18,9,4,2,1 .
+\]
+In each block form the Gram array of
+$52\one+\sum_a(M_a^2-8M_a)$ on the indicated columns.
+Symmetric fraction-free elimination gives $219$ positive pivots and three zero rows in the first block, and full positive rank in every other block. Explicitly, on positive diagonal
+pivot $b$ replace the remaining entries $A_{il}$ by
+$(bA_{il}-A_{ip}A_{pl})/b_{\rm old}$ with pivot index $p$,
+previous positive pivot $b_{\rm old}$ initially one.
+Every division is checked to be exact. A zero pivot is skipped
+only after testing the entire remaining row for zero.
+This is a positively scaled Schur complement, proving
+\eqref{eq:exactfour} by congruence. Restoring all permutations
+gives dimension $5120$ and nullity $12$.
+
+The mean test on any four-site extension thus has expectation
+at most $52/60=13/15$. This yields the required loss $2/15$.
+The test has expectation one on the smaller-level request,
+so its copies can replace the corresponding rectangular
+projectors in the product lower argument. This proves the
+last claim.
+\end{proof}
+\section{Relation to cloning and symmetric-extension bounds}
+The fixed-reference and arbitrary-reference questions have
+different quantifiers. The comparison here takes the supremum
+over every finite reference at the smaller level. The reference
+is never copied. For one type the infinite-level problem is
+precisely the one in the earlier preprint \cite{pub}.
+We use its full rank convention and its sufficient divisibility
+condition. For example $d=5,j=3$ attains $2/3$ already from
+the three-box column (take $s=3,r=2,m=1$ in the rectangular
+argument), although $2$ does not divide $3$.
+
+Doherty, Parrilo and Spedalieri \cite{dps} supply the classical
+hierarchy background. Theorem II.7$'$ of \cite{ckmr} gives
+a dimension-squared over level approximation with untouched
+reference. The explicit separable mixture in \cite[Theorem 1]{chen}
+gives error at most $d^2/(j+d^2)$. Corollary 5 of \cite{nop}
+gives $(d-1)/(j+d-1)$ for Bose support, and
+\cite[Theorem 2]{liqubit} explains the qubit reduction.
+The one-clone comparison of \cite{kw} concerns pure identical
+inputs in the symmetric sector. In that sector the shrinkage
+of the Bloch component for $j$ to $k$ universal cloning is
+$j(k+d)/(k(j+d))$. Our finite interpolation also works on
+nonsymmetric irreducible sectors and with an auxiliary covariant
+channel admitting the stated partially transposed extension.
+Theorem 5 of \cite{chiri} approximates a symmetric broadcast
+channel by measurement and preparation. A direct experiment
+that measures the original systems cannot in general retain
+their old correlations. The commuting total generator in
+Lemma~\ref{lem:interp} gives the exact finite interpolation.
+
+The two-sided estimates of \cite[Corollary 1.5]{gwx} and
+the fixed-dimension and positive-partial-transpose comparisons
+in \cite{zb} have different targets. In particular, the partial
+transpose in our lemma is imposed only on an auxiliary object
+chosen by the proof. The original extension may fail that test.
+The extended version \cite[Appendix B.1]{zlong}
+is identified separately in the one-sided comparison of \cite{pub}. The
+coefficients $w_l$ and a covariant reference comparison already
+occur there. We follow the priority qualification of \cite{pub}.
+The shifted coherent symbol is the moment-map calculation of
+\cite{simon,llm}. Contents, branching, class sums, and compression
+by symmetry have established treatments \cite{fulton,bch,tap}.
+Relevant energy calculations for Werner and isotropic states
+appear in \cite{jv,jsz}. The rectangular converse uses their
+representation mechanism at a fixed reference sector.
+
+The cases of several copies in de Finetti approximation
+\cite{km,ybd} do not by themselves impose a single optimizing
+mixture for a list of overlapping reductions on several types.
+The distinctions studied here are finite enlargement
+of a general sector, the sharp weighted product across overlapping
+requests, and simultaneous reduction of the worst input to one
+tuple of sector references. A product of separate upper estimates
+on trace distance alone would not prove these conclusions.
+We claim no priority for permutation compression, the
+one-type infinite-level program, or the known cloning cases.
+\paragraph{Overlapping reductions and channel inputs.}
+Doherty, Parrilo and Spedalieri \cite{multi} treat completeness
+of multipartite extension hierarchies. Brand{\~a}o and Christandl
+\cite{bc} transfer bipartite bounds to a multipartite additive
+estimate with symmetric-subspace support. Here the extension
+can occupy every Schur sector, the output levels can remain
+finite and the test imposes simultaneous errors on overlapping
+scopes. Choi consistency also occurs in the channel marginal
+problem of Hsieh, Lostaglio and Ac\'in \cite{hla}. Our requests
+are states. Irreducibility fixes the reference of a twirled
+optimizer for the special Choi inputs, allowing one common
+filter even for an entangled reference.
+Fei and Wang \cite[Sec.~2.1, Eq.~(19)]{fw} use covariant
+Schur-sector cloning for asymptotic fidelity to an entire product
+target. Given a compatible pair of shapes their channel compresses
+$X\otimes I$ to the Cartan component and scales by a dimension
+ratio. Indeed if the operator $P$ in Lemma~\ref{lem:interp} is
+a normalized Cartan projector on a single sector copy, our square-root sandwich has that
+compression form after identifying its range. The lemma allows
+general auxiliary states with the specified partial transpose,
+and the conclusion here is an exact representative-site identity
+with an untouched reference. The simultaneous loss also requires
+one extension serving every scope. We claim no priority for the channel tools themselves
+or for a general solution of marginal compatibility.
+
+\section*{Reproducibility and contributions}
+In the companion \texttt{checks} directory, \texttt{species.py} constructs
+the integer blocks, checks the pivots and independently checks the
+interpolation on a 256-dimensional tensor space for all sixteen matrix
+units. The additional orbit check verifies the multiplicities without
+floating point. The arguments for general levels are analytic.
+
+Rico Brinch R{\o}dgaard directed the research, set the objectives
+and verification requirements, and directed critical reassessment.
+OpenAI ChatGPT and Codex generated substantial parts of the
+mathematics and proofs, including the interpolation, extremal argument and finite certificate.
+They also produced code, computational checks, literature comparisons
+and manuscript drafts and assisted with revisions. All checks reported
+here are internal. This preprint has no independent academic validation.
+The author assumes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{multi} A. C. Doherty, P. A. Parrilo and F. M. Spedalieri,
+Detecting multipartite entanglement, arXiv:quant-ph/0407143.
+\bibitem{bc} F. G. S. Brand{\~a}o and M. Christandl, Detection of
+multiparticle entanglement. Quantifying the search for symmetric
+extensions, arXiv:1105.5720.
+\bibitem{hla} C.-Y. Hsieh, M. Lostaglio and A. Ac\'in, Quantum
+channel marginal problem, arXiv:2102.10926.
+\bibitem{fw} J. Fei and J. Wang, Asymptotically optimal mixed-state
+cloning, arXiv:2609.35986.
+\bibitem{pub} R. B. R{\o}dgaard, Sharp one-sided quantum extension bounds with an unrestricted reference,
+preprint, v1.5.0 (2026).
+\par\noindent
+\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (https://fsd-roedgaard.github.io/fsd-research/one-sided-extensions.html) >>}%
+\texttt{fsd-roedgaard.github.io/fsd-research/one-sided-extensions.html}\pdfendlink
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver, Geometric Algorithms and Combinatorial Optimization, Springer, 1988.
+\bibitem{dps} A. C. Doherty, P. A. Parrilo and F. M. Spedalieri, Complete family of separability criteria, Phys. Rev. A \textbf{69} (2004), 022308.
+\bibitem{ckmr} M. Christandl, R. K\"onig, G. Mitchison and R. Renner, One-and-a-half quantum de Finetti theorems, Commun. Math. Phys. \textbf{273} (2007), 473--498. arXiv:quant-ph/0602130.
+\bibitem{chen} J. Chen, Z. Ji, N. Yu and B. Zeng, Detecting consistency of overlapping quantum marginals by separability, arXiv:1509.06591.
+\bibitem{nop} M. Navascu\'es, M. Owari and M. B. Plenio, The power of symmetric extensions for entanglement detection, arXiv:0906.2731.
+\bibitem{liqubit} Y. Li, S. Huang, D. Ruan and B. Zeng, Symmetric vs. bosonic extension for bipartite states, arXiv:1809.05641.
+\bibitem{kw} M. Keyl and R. F. Werner, Optimal cloning of pure states, judging single clones, arXiv:quant-ph/9807010.
+\bibitem{chiri} G. Chiribella, On quantum estimation, quantum cloning and finite quantum de Finetti theorems, arXiv:1010.1875.
+\bibitem{gwx} F. G. Jeronimo, P. Wu and H. Xu, Optimal quantum de Finetti theorems via argmax rounding, arXiv:2608.02590.
+\bibitem{zb} J. A. Zeiss and M. Berta, The power of PPT in quantum de Finetti theorems, arXiv:2612.25029.
+\bibitem{zlong} J. A. Zeiss and M. Berta, The power of PPT in quantum de Finetti theorems, Hexagon 2612.00375v3, Appendix B.1, pp.~75--77.
+\bibitem{simon} B. Simon, The classical limit of quantum partition functions, Commun. Math. Phys. 71 (1980), 247--276. DOI 10.1007/BF01197294.
+\bibitem{llm} N. C. Leung, Q. Li and Z. N. Ma, Geometric quantization and quantum moment maps on coadjoint orbits and K\"ahler--Einstein manifolds, arXiv:2010.14339.
+\bibitem{fulton} W. Fulton and J. Harris, Representation Theory, Springer, 1991.
+\bibitem{bch} D. Bacon, I. L. Chuang and A. W. Harrow, The quantum Schur transform I. Efficient qudit circuits, arXiv:quant-ph/0601001.
+\bibitem{tap} Y. Li et al., Tapping into permutation symmetry for improved detection of $k$-symmetric extensions, arXiv:2309.04144.
+\bibitem{jv} P. D. Johnson and L. Viola, Compatible quantum correlations on extension problems for Werner and isotropic states, Phys. Rev. A \textbf{88} (2013), 032323. arXiv:1305.1342.
+\bibitem{jsz} D. Jakab, A. Solymos and Z. Zimbor\'as, Extendibility of Werner states, arXiv:2208.13743.
+\bibitem{km} R. K\"onig and G. Mitchison, A most compendious and facile quantum de Finetti theorem, arXiv:quant-ph/0703210.
+\bibitem{ybd} L. Ye, B. Bergh and N. Datta, Quantum de Finetti theorems for states and channels in any distance measure, arXiv:2609.40343v1.
+\end{thebibliography}
+\end{document}

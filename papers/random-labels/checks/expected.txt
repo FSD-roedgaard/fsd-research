@@ -1,0 +1,25 @@
+## budgets.py
+600000 1200 mean >= 3625317/2500 score exponent 147/32
+1200000 5200 mean >= 3605634/625 score exponent 325/72
+radius 1/32 minimum 91666667 ratios to caps 91666667/600000 91666667/1200000
+radius 1/8 minimum 66666667 ratios to caps 66666667/600000 66666667/1200000
+PASS, preparation counts only
+
+## finite_test.py
+singlet width 40/9 Hoeffding exponent 147/32 mean floor 1450 occupancy exponent floor 21 overflow exponent floor 2962
+illustration singlet cap 47 near 493662 1200 11352
+illustration singlet boundary 48 far 491390 1200 20432
+illustration singlet mean_match 49 far 504042 1200 24976
+product width 28/3 Hoeffding exponent 325/72 mean floor 5769 occupancy exponent floor 28 overflow exponent floor 5925
+illustration product cap 1018 near 1012396 5200 46048
+illustration product boundary 1019 far 1015902 5200 88204
+illustration product mean_match 1020 far 1026118 5200 107992
+Arithmetic checks passed. Six seeded runs cannot estimate worst-case risk.
+
+## flags.py
+PASS two explicit endpoint mixtures, four marginals, noncommutativity and compression
+PASS 44 interpolation pairs, three readouts, ordered pattern probabilities through matched degree
+PASS degrees 0-2, 11 caps x 301 rational scores per degree; u=3/4 thresholds 1/4,3/16,9/100
+PASS 90 exact no-collision counts against word enumeration and union bound
+PASS two free flag masses, 81 targets against 519 compatible histograms
+

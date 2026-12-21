@@ -4,6 +4,9 @@ Each link leads to the paper-specific commands and expected results. The scope c
 
 | Manuscript | Evidence and limits |
 |---|---|
+| [Moment thresholds for quantum marginal compatibility with random labels](../papers/random-labels/checks/README.md) | Exact thresholds, coupled records, arithmetic bounds, seeded synthetic checks and selected Lean statements. No hardware experiment. |
+| [Finite enlargement of quantum extensions with overlapping marginal requests](../papers/finite-enlargement/checks/README.md) | Integer certificates in two bases, 5,120 dimensions and a channel identity on matrix units. General sectors require the proof. |
+| [Strict monotonicity of universal candidate-list constants for quantum state discrimination](../papers/candidate-list-discrimination/checks/README.md) | Exact sampling, radical enclosures, finite matrix controls and conditional Lean lemmas. The operator proof is analytic. |
 | [Sharp one-sided quantum extension bounds with an unrestricted reference](../papers/one-sided-extensions/checks/README.md) | Exact rational programs and a separate tensor check, including E₄(3) = 8/15. The general asymptotics require the written proof. |
 | [Moment degree and the cost of learning from repeated Bernoulli trials](../papers/bernoulli-budgets/checks/README.md) | Exact spectral and coupling checks plus decimal diagnostics at selected histories. The adaptive lower bound is proved in the paper. |
 | [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/checks/README.md) | Rational checks of ceiling bounds and both sufficient cutoffs. The geometric proof is analytic. |
