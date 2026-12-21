@@ -1,9 +1,12 @@
 # Publication catalogue
 
-Version 1.5.0 contains 54 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
+Version 1.6.0 contains 57 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
 
 | Manuscript | Format | Area |
 | --- | --- | --- |
+| [Moment thresholds for quantum marginal compatibility with random labels](../papers/random-labels/main.pdf) | Research paper | Quantum information |
+| [Finite enlargement of quantum extensions with overlapping marginal requests](../papers/finite-enlargement/main.pdf) | Research paper | Quantum information |
+| [Strict monotonicity of universal candidate-list constants for quantum state discrimination](../papers/candidate-list-discrimination/main.pdf) | Research paper | Quantum information |
 | [Sharp one-sided quantum extension bounds with an unrestricted reference](../papers/one-sided-extensions/main.pdf) | Research paper | Quantum information |
 | [Moment degree and the cost of learning from repeated Bernoulli trials](../papers/bernoulli-budgets/main.pdf) | Research paper | Probability and statistics |
 | [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/main.pdf) | Research paper | Foundational mathematics |

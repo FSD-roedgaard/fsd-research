@@ -4,6 +4,12 @@ Foundational Scientific Discovery is an independent research programme in Nuuk, 
 
 The research received extensive AI assistance in exploration, mathematical derivation, formal proof work, computation, literature analysis, and manuscript preparation. The verification records describe internal checks.
 
+## Version 1.6.0 additions
+
+- [Strict monotonicity of universal candidate-list constants for quantum state discrimination](../papers/candidate-list-discrimination/main.pdf). Lee and Lami asked whether universal pretty-good measurement constants decrease with longer lists. This paper gives a strict separation at every step. Exact interior values remain undetermined.
+- [Finite enlargement of quantum extensions with overlapping marginal requests](../papers/finite-enlargement/main.pdf). Starting from one common smaller extension, how much error is needed to add sites? For dimension four, the worst gap from three to four sites is exactly 2/15.
+- [Moment thresholds for quantum marginal compatibility with random labels](../papers/random-labels/main.pdf). With independent uniform labels that cannot be chosen, the first separating moment controls preparation counts at a fixed gap. This gives no general runtime guarantee.
+
 ## Version 1.5.0 additions
 
 - [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/main.pdf). Two nonisometric flat spacetimes agree on random causal orders through 385,904 events. Each pair eventually separates, yet no sample size works uniformly for the family.

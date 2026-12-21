@@ -17,3 +17,7 @@ OpenAI ChatGPT and Codex assisted extensively with mathematical exploration, cen
 ## Version 1.5.0
 
 Rico Brinch Rødgaard directed the programme and set objectives, constraints and verification standards. OpenAI ChatGPT and Codex generated central mathematical arguments, proof text, software and checks, and assisted extensively with literature work, revision and writing. The evidence is internal. No independent academic validation or priority is claimed. See each paper for details of the construction, proof work and limits of computation.
+
+## Version 1.6.0
+
+Rico Brinch Rødgaard directed the programme and set objectives, constraints and verification standards. OpenAI ChatGPT and Codex generated central mathematical arguments, proof text, software and checks, and assisted extensively with literature work, revision and writing. The evidence is internal. No independent academic validation or priority is claimed. See each paper for details of the construction, proof work and limits of computation.

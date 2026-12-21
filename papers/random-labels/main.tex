@@ -1,0 +1,811 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{397pt}
+\setlength{\oddsidemargin}{36pt}
+\setlength{\evensidemargin}{36pt}
+\setlength{\textheight}{630pt}
+\setlength{\topmargin}{6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{21 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208. Independent Researcher,
+Foundational Scientific Discovery, Nuuk, Greenland. Preprint. AI assistance is detailed at the end.}
+
+\title[Moment thresholds for quantum compatibility]{Moment thresholds for quantum marginal compatibility with random labels}
+\begin{document}
+\begin{abstract}
+Each source independently supplies a marginal with a fresh
+uniform label among $D$ values. The observer may select the source
+but cannot select a label. A common extension is the hypothesis under test. Conditional quantum states are unknown. For any fixed finite mixed marginal template and fixed nonempty positive distance gap from exact compatibility, the first separating order $q$ of a moment problem determines the minimax number of preparations up to constants depending on the template and gap. For error probability $\delta$ the order is $D^{1-1/q}\log^{1/q}(1/\delta)+\log(1/\delta)$. Local readout attains the exponent even against a collective converse. For ordinary unrestricted scopes we classify when $q$ stays bounded as the gap decreases. A repeated extension problem admits explicit Chebyshev thresholds and a fixed-tolerance characterization. For an identical repeated demand with a singlet and triplet mixture on two qubits, the fixed-confidence cost can be constant, square root or two-thirds power in $D$ at different gaps, while reconstruction costs order $D$. The competing extension may change the label probabilities.
+\end{abstract}
+\maketitle
+\section{Labels that can be read but cannot be selected}
+
+For a fixed local quantum problem, imagine a device with $D$ equally
+likely operating labels. Every source reports a new label with its
+marginal state. The label is part of the common reference in the
+mathematical question. Two observations need not have the same label,
+and the experimenter cannot command a repeat. This model supplies
+examples of power-law savings even with one type of measurement.
+
+Theorem~\ref{thm:flagcost} computes the exact power for a finite
+extension threshold. Theorem~\ref{thm:flagtolerant} treats fixed
+tolerances. Theorem~\ref{thm:general} replaces the scalar threshold
+by an arbitrary fixed mixed marginal problem within each label.
+Theorem~\ref{thm:scopes} shows why overlap between maximal requests
+changes the power as the fixed gap decreases. Its index estimates
+are not a simultaneous dimension and vanishing-gap rate.
+
+Levi, Ron and Rubinfeld \cite{levi13,levi14} already separate chosen
+from random labels and use collisions, Chebyshev nodes and matched
+moments for similar means. Wu and Yang \cite{wu} develop the related
+polynomial estimation framework. These methods and the collision
+scale are prior work. Fanizza, Salvia and Giovannetti \cite{fanizza}
+give sharp bounds for a labelled quantum equality problem. Our
+feasible set instead constrains the conditional tuple at each
+label, with a competitor allowed to change the common label masses.
+The first example uses a known extension threshold \cite{johnson}.
+The possible contributions are the exact threshold sequence,
+the treatment of equality and tolerance, and the link between
+the first separating moment and the geometry of quantum requests.
+Classical monotonicity on a directed matching with prescribed equal
+pair masses is a close special case. For ordered probabilities
+$(p_i/D,(1-p_i)/D)$ the total variation repair cost is exactly the
+mean of $(p_i-1/2)_+$ by averaging violating pairs and using their
+signed differences for the converse. Variable pair masses change
+the problem \cite{poset}. Related moment constructions for testing
+inequalities appear in \cite{ckz}. The shifted Chebyshev polynomial
+for even degrees is closely related to the two-sided envelope for
+similar means \cite{levi14}. Here the admissible interval has one
+fixed boundary of violation, and the sharp critical excess uses all
+degrees, including odd ones. No novelty is claimed for the polynomial
+envelope method or the use of repeated labels.
+\section{A compatibility experiment with a sharp copy exponent}
+
+Suppose a register supplied with each marginal labels one of $D$ sectors. The label is observed, uniformly random and beyond the experimenter's control. The state in a sector has an unknown score. Repeated labels reveal moments of the vector of scores. We show exactly which moment first separates compatibility from a prescribed positive distance. The order of that moment determines both the dimension exponent and the confidence exponent. The quantum ingredient is an extension constraint on states that commute as inputs but that one must realize on overlapping systems. The statistical experiment itself reduces to classical sampling.
+
+\subsection{Finite quantum constraint}
+
+Let $R$ and $B$ be fixed finite systems and $P$ a nonzero proper orthogonal projection on $R\otimes B$. Write
+\[
+  W(y)= y\,P/\operatorname{Tr}P+
+            (1-y)(I-P)/\operatorname{Tr}(I-P),\qquad 0\le y\le 1.
+\]
+Assume for $k$ copies of $B$ that the largest eigenvalue of
+$\overline P_k=k^{-1}\sum_{a=1}^k P_{RB_a}$ is $u\in(0,1)$, with identities implicit, and that both $W(0)$ and $W(u)$ separately have a permutation invariant extension to $R B^k$. Thus all intermediate scores can be realized by mixing.
+
+A concrete example uses $R=B=\mathbb C^2$, $k=2$, and the singlet projector $P$. Then $u=3/4$. Indeed if $P_1,P_2$ act on the two pairs, contraction of a singlet on one pair against a singlet on the other gives $P_1P_2P_1=P_1/4$ by expanding $(|01\rangle-|10\rangle)/\sqrt 2$. For an orthonormal basis $e_i$ of the first range, $f_i=2P_2e_i$ is an orthonormal basis of the second and $\langle e_i,f_j\rangle=\delta_{ij}/2$. Thus $e_i\pm f_i$ have sum-of-projections eigenvalues $1\pm 1/2$, with zero on the remaining space. Average a maximizing state over the leaf swap and simultaneous qubit rotations. The singlet and triplet spaces are inequivalent irreducibles, so both pair reductions equal $W(3/4)$. Averaging $|000\rangle$ gives $W(0)$. The two projections do not commute, as is also seen from their compression. Equivalently, $W(3/4)$ is the marginal of the equal mixture of the normalized vector proportional to $|001\rangle+|010\rangle-2|100\rangle$ and its bit flip. For $W(0)$ mix uniformly $|000\rangle$, $|111\rangle$, the normalized sum of the three weight-one vectors and its bit flip. In each case summing over the last binary index gives the stated mixture on the pair and leaf symmetry gives the second marginal.
+
+A second example uses the rectangular calculation of \cite{pubc}.
+With $1\le r<d$, $s=d-r$, $m\ge1$, let $B=\mathbb C^d$ and $R$ be the irreducible $U(d)$ module with $r$ rows of length $m$. Use the projection in $R\otimes B$ onto the summand with the additional box in row $r+1$. Then
+\[
+        u=F(k)=\frac{m+r\min(1,ms/k)}{m+r}.
+\]
+We recall the proof to specify this dependency. By the one-box rule the two summands have added contents $m,-r$. On a copy of $R$ inside $rm$ tensors the cross sum $X_a$ of swaps of the center positions with leaf $a$ therefore gives $P_a=(mI-X_a)/(m+r)$. The sum commutes with center permutations and acts trivially on multiplicities. For $\lambda=(m^r)$, leaf shape $\nu$ and total shape $\mu$, the eigenvalue of $\sum_a X_a$ is $c(\mu)-c(\nu)-c(\lambda)$ by subtracting the internal transposition class sums. Here $c$ sums column minus row and the shapes occur by the Littlewood--Richardson rule with at most $d$ rows. The separate bounds give $-rk$ as a lower bound. In a tableau of $\mu/\nu$ of content $\lambda$, each label occupies $m$ distinct columns. For each occurrence number in reading order, the corresponding labels $1,\ldots,r$ occur in strictly increasing rows by the lattice condition and right-to-left reading. Thus the total column sum is at least $rm(m+1)/2$, the row sum at most $m\sum_{i=1}^r(s+i)$, yielding the other lower bound $-rms$. For $k\le ms$, append a leaf shape of size $k$ fitting in the $s$ by $m$ rectangle below $\lambda$. For $k\ge ms$, append $\lambda$ below $s$ leaf rows each of length at least $m$. Filling appended rows by row numbers within the appended shape realizes the respective products and gives equality in the active bounds. Adding all $k$ boxes in the first row gives the opposite eigenvalue $km$. Twirling the endpoint states by simultaneous rotations and leaf permutations gives $W(F(k))$ and $W(0)$ by multiplicity freeness. This argument uses standard representation rules as in Fulton and Harris \cite{fulton}. The testing result below uses $k>ms$ when using these rectangular systems.
+
+\subsection{Uniform flags and free changes of the reference}
+
+Take $A=\mathbb C^D\otimes R$ and prescribe on each $AB_a$ the same density matrix
+\[
+   \rho(p)=\frac1D\sum_{x=1}^D |x\rangle\langle x|\otimes W(p_x),
+               \qquad p\in[0,1]^D .
+\]
+Copies are independent marginal preparations. Identical density matrices across the $k$ requests are a promise. Distinct sources with that promise and a single source with a repeated demand are equivalent here. No joint state on the $k$ requests is supplied. Let $\Delta_k$ minimize the largest half trace distance to these targets over all mixed extensions, without any imposed symmetry or reference marginal.
+
+\begin{proposition}\label{prop:flagloss}
+With $z_+=\max(z,0)$ one has
+\[
+   \Delta_k(\rho(p))=\frac1D\sum_x(p_x-u)_+,\qquad
+   \tfrac12\|\rho(p)-\rho(p')\|_1=\frac1D\sum_x |p_x-p'_x|.
+\]
+\end{proposition}
+\begin{proof}
+Clipping the scores to $u$ gives an extension by conditional mixing. Orthogonal supports give both the cost of the clipping and the second identity. For the reverse bound let $E=\{x:p_x>u\}$ and use the test
+$H=\sum_{x\in E}|x\rangle\langle x|\otimes(P-uI)$.
+Its eigenvalues lie in $[-u,1-u]$, so adding $uI$ makes it an effect. Its expectation on the target is the claimed loss and its mean on the reductions of any extension is nonpositive by $\overline P_k\le u I$. The mean error and hence also the maximum error dominate this difference. This test is a proof device depending on the unknown $p$.
+\end{proof}
+
+A single setting reads the flag $x$ and the projection bit $Y$, with $\Pr(Y=1\mid x)=p_x$. Given this classical record one can prepare exactly the corresponding normalized projection state with the same label, recovering $\rho(p)$ in expectation. Hence even a collective measurement on all preparations is a classical randomization of independent records, by applying the putative measurement to the reconstructed states. This remains true with adaptive choices among identical sources. The upper bounds need just a bounded random score $Z$ with $\mathbb E(Z\mid x)=p_x$ and perfectly observed flags. A known independent bit flip with probability $\beta\ne1/2$ permits $Z=(Y_{\rm obs}-\beta)/(1-2\beta)$. In the qubit example, measuring both qubits in the computational basis gives disagreement probability $(1+2p_x)/3$, so $Z=(3\,{\bf1}_{\rm disagree}-1)/2$ works even with a fixed product measurement. Generally a product effect distinguishing the two known normalized projections exists since product effects span the Hermitian space. Affine inversion costs the reciprocal of its contrast. No dimension-uniform contrast claim is needed. Losing the flag entirely can erase the distinction between equal means. For instance the constant vector $3/4$ and a binary vector of mean $3/4$ for $4\mid D$ have respective losses $0$ and $3/16$ at the qubit threshold. At $\beta=1/2$ the flipped projection bit alone also carries no score information.
+
+\section{The moment threshold and its extremizers}
+
+For $0<u<1$ let $T_j$ be the Chebyshev polynomial given by $T_j(\cos t)=\cos(jt)$, including $T_0=1$. Put
+\[
+ H_j(y)=\frac{1+T_j(2y/u-1)}2,\quad
+ M_j=M_j(u)=\max_{u\le y\le1}\frac{y-u}{H_j(y)} .
+\]
+On $[0,u]$ one has $0\le H_j\le1$, and on $[u,1]$ one has $H_j\ge1$. Thus $M_0=1-u$. For $y>u$ the expression $T_j(\cosh t)=\cosh(jt)$ gives strict growth with $j$. Evaluating at the next maximizer shows strict decrease of $M_j$. The limit is zero by splitting off a short interval next to $u$ and using uniform growth on the rest.
+
+\begin{lemma}\label{lem:momentdefect}
+The largest $\int(y-u)_+\,d\nu(y)$ among probability measures $\nu$ on $[0,1]$ matching moments through degree $j$ of some probability measure $\mu$ on $[0,u]$ equals $M_j$.
+\end{lemma}
+\begin{proof}
+Pointwise $(y-u)_+\le M_j H_j(y)$. Integrating and substituting the moments of $\mu$ proves the upper bound for any distribution of the excess. For $j=0$ put $\nu$ at one. Otherwise take a maximizer $y_*>u$ and the decreasing nodes
+$y_i=u(1+\cos(i\pi/j))/2$, $0\le i\le j$. Let
+$\ell_i=\prod_{a\ne i}(y_*-y_a)/(y_i-y_a)$.
+Interpolation of any polynomial $f$ of degree at most $j$ gives
+\[
+   f(y_*)+\sum_{i\ {\rm odd}}|\ell_i|f(y_i)
+        =\sum_{i\ {\rm even}}\ell_i f(y_i),
+\]
+since the signs alternate. By taking $f=1$ both masses agree. Taking $f=H_j$ shows this common mass is $H_j(y_*)$. Normalizing the left and right sides gives $\nu$ and $\mu$ respectively. Only $y_*$ contributes positive excess, giving $M_j$.
+\end{proof}
+
+The thresholds can be determined by univariate polynomial optimization with rational data when $u$ is rational. For example $M_1=u(1-u)$, and maximizing $(y-u)/(2y/u-1)^2$ gives $M_2=u/8$ for $u\le2/3$ and $M_2=(1-u)u^2/(2-u)^2$ otherwise. More generally
+\[
+ M_j=\frac{u}{j^2}
+ \max_{0\le v\le j\,\operatorname{arcosh}(2/u-1)}
+    \frac{j^2(\cosh(v/j)-1)}{1+\cosh v}.
+\]
+For fixed $u$ this is asymptotic to $u j^{-2}\max_{v\ge0}v^2/[2(1+\cosh v)]$. Indeed on the indicated interval $j^2(\cosh(v/j)-1)\le C_u v^2$, so the tails tend uniformly to zero, and on compact intervals the expansion converges uniformly.
+
+\section{Optimal testing with random labels}
+
+\begin{theorem}\label{thm:flagcost}
+Fix $u$ and $0<\varepsilon\le 1-u$. Let $q\ge1$ be the unique integer with
+\[
+          M_q<\varepsilon\le M_{q-1}.
+\]
+For testing $\Delta_k=0$ against $\Delta_k\ge\varepsilon$ with maximum error probability $0<\delta\le 1/3$, set $L=\log(1/\delta)$. The minimax number of marginal preparations, with a worst-case cap, is
+\[
+  \Theta_{u,\varepsilon}\!\left(
+       D^{1-1/q}L^{1/q}+L\right).
+\]
+This holds from the one fixed flag and projection setting up to arbitrary collective access. For a fixed calibrated bounded score the upper constant can additionally depend on its bound. Both inequalities include $\varepsilon=M_{q-1}$. They are not uniform estimates as the gap approaches a transition from above.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Write $H_q(y)=\sum_{i=0}^q a_i y^i$. With $q$ observations at a common label use
+\[
+   V=\sum_{i=0}^q a_i\prod_{h=1}^i Z_h,\qquad
+   |V|\le B_*=\sum_i |a_i|\max(1,\|Z\|_\infty)^i .
+\]
+The conditional mean is $H_q(p_x)$ by independence. Its population mean is at most one in the first case and at least $\varepsilon/M_q$ in the second. Put $a=(\varepsilon/M_q-1)/2>0$. We compare to $1+a$.
+
+Here is a fixed-budget occupancy argument, including high confidence. Choose
+\[
+ b=\left\lceil 8B_*^2 a^{-2}\log(8/\delta)\right\rceil,\qquad
+ C_q=2^q e q!,\qquad h=8(b+\log(4/\delta)).
+\]
+Independently append a uniform artificial index to each observed label, choosing the smallest power of two for the number of indices such that the enlarged alphabet size $D'$ is at least $2 C_q h$. The mean of interest is unchanged and $D'\le D+4 C_q h$. Take
+$n=\lceil(C_q h (D')^{q-1})^{1/q}\rceil\le 2D'$ samples.
+A Poisson number of mean $n/2$ of these draws, using an infinite sequence for coupling, has independent counts of mean $\lambda=n/(2D')\le1$. The expected number of bins with at least $q$ draws is at least
+$D'e^{-1}\lambda^q/q!\ge h$. The probability of fewer than $b$ such bins is at most $e^{-h/8}$ by the multiplicative Chernoff bound. The probability the Poisson length exceeds $n$ is at most $\exp[-(\log 2-1/2)n]$. Both bounds are at most $\delta/4$ by the chosen constants. Monotonicity gives the fixed-budget conclusion.
+
+Select $b$ qualifying bins uniformly without replacement, using their first $q$ records. Conditional on success the selected labels are a uniform subset of the enlarged alphabet by exchangeability. Their mean of $H_q$ differs from its population mean by $a/2$ or more with probability at most $2\exp(-ba^2/(8B_*^2))$. This is Hoeffding's bound without replacement. To recall the reduction, for any exponential tilt the average product of $b$ distinct positive weights is at most the $b$th power of their arithmetic mean. Averaging a pair preserves its sum and increases its product, hence does not decrease the elementary symmetric sum. Repeatedly averaging largest and smallest gives the constant weights. The usual independent Hoeffding bound therefore applies. Conditional on the label sequence and selections, the $V$ values are independent with the required means, giving the same tail bound for the second error. The sum of the four failure bounds is at most $\delta$. Uniform subset sampling may equivalently use the first $b$ labels to reach $q$ occurrences, since order is also exchangeable. The stated copy bound follows by substituting $D'$ and $h$.
+\end{proof}
+
+\begin{proof}[Lower bound]
+We may assume the full sequence of classical records is observed. Any earlier stopping procedure can be padded. Compare the constant vectors $p_x=u$ and $p_x=1$. The former generates an all-success string with probability $u^n$, with the same conditional label law as the latter. Thus $2\delta\ge u^n$, giving the $L$ term for every $q$ and finishing $q=1$.
+
+For $q\ge2$ draw coordinates independently from $\mu$ or from $\nu$ of Lemma~\ref{lem:momentdefect} at degree $q-1$. The first prior is always compatible. Under the second, let $G$ denote $\Delta_k\ge\varepsilon$. We have $\Pr_\nu(G)\ge c>0$ uniformly in $D$, even at the upper transition. Indeed the empirical excess is $(y_*-u)$ times a binomial proportion with success probability $w=1/H_{q-1}(y_*)\in(0,1)$. Its mean is $M_{q-1}\ge\varepsilon$. For the centered binomial $U$ with variance $\sigma^2=Dw(1-w)\ge1$, expansion of the fourth power gives
+$\mathbb E U^4=3\sigma^4+\sigma^2(1-6w(1-w))\le4\sigma^4$.
+Interpolation of first and fourth moments bounds $\mathbb E|U|\ge\sigma/2$. Hence $\mathbb E U_+\ge\sigma/4$ and Cauchy--Schwarz gives $\Pr(U>0)\ge1/16$. For the finitely many smaller $D$, all successes have positive probability.
+
+Let $J$ be the event that no label occurs $q$ times. For each label sequence in $J$, a specific ordered pattern containing $b$ successes in $t$ observations at one label has probability $\int y^b(1-y)^{t-b}\,d\mu$ or the same integral under $\nu$. They agree since $t<q$, and independence over labels gives identical conditional transcripts. In particular with $A_+$ the decision to reject compatibility,
+\[
+ \begin{split}
+  2\delta&\ge \Pr_\mu(A_+,J)+\Pr_\nu(A_+^c,G,J)\\
+   &=\Pr_\nu(A_+,J)+\Pr_\nu(A_+^c,G,J)
+       \ \ge\ \Pr_\nu(G,J)\ \ge\ c\Pr(J).
+ \end{split}
+\]
+The last step uses independence of the prior vector and the labels. We have not asserted equality of transcripts after conditioning the second prior on validity.
+
+If $1\le n\le D/16$, Poissonize with mean $2n$. Each count has mean $\lambda=2n/D\le1/8$, so its probability of being at least $q$ is at most $\lambda^q/q!$ by the factorial moment. Independence and $\log(1-z)\ge-2z$ for $z\le1/2$ give
+\[
+ \Pr(J)\ \ge\ \exp(-2D\lambda^q/q!)
+                   -\exp(-(1-\log 2)n)
+ \ \ge\ c_0\exp(-2D\lambda^q/q!),
+\]
+where the first inequality subtracts the probability of fewer than $n$ draws and the second uses $2D\lambda^q/q!\le n/4$, $c_0=1-\exp[-(3/4-\log 2)]>0$. Therefore $n=\Omega(D^{1-1/q}L^{1/q})$ for sufficiently small $\delta$. For $n>D/16$, combine this linear lower bound with $n=\Omega(L)$ to obtain the same implication. For all larger $\delta\le1/3$, a constant number of repetitions with independent data and majority vote achieves a fixed sufficiently small error. This proves the bound throughout.
+\end{proof}
+
+\paragraph{Resource comparison.}
+The tester needs one preparation per record, one setting, and $\lceil\log_2 D\rceil+1$ recorded bits per projection measurement. Auxiliary indices are private randomness. Sorting by enlarged label and order costs $O(n\log(n+1))$ comparisons, and score evaluation costs $O(n)$ arithmetic operations for fixed parameters. A dictionary can instead record counts up to $q$ per encountered bin and their partial products. For fixed rational data and calibration the comparison can use a fixed rational threshold strictly between the two bounds, reducing the positive margin by a fixed factor. Such a threshold can be selected by isolating the roots of the derivative of the univariate ratio for $M_q$. Rational products and sums then have polynomial bit cost in $\log D$, $n$ and the fixed coefficients. These are observation and classical processing costs. A variable-dimensional representation projector, if used, has its own implementation cost.
+
+For any fixed reconstruction error $0<\eta<1/2$, the matched minimax cost on exactly these inputs for half trace tomography is $\Theta_\eta(D+L)$. In particular one may take $\eta=\varepsilon/3$ so reconstruction followed by distance optimization solves the decision promise. To see the upper bound estimate the $2D$ outcome distribution empirically. A union bound over all $2^{2D}$ events with Hoeffding's inequality bounds total variation, which is also the half trace error of the corresponding state. One may restore uniform labels by nearest admissible projection at cost at most twice the error. For the lower bound draw independent fair binary $p_x$. Conditional on the observed labels and outcomes, all unseen bits remain fair. Pair each completion with the one flipping all unseen bits. Their distance is at least $1-n/D$. When this exceeds $2\eta$, any estimator, including an arbitrary density matrix, succeeds on at most one member of each pair. The confidence term follows by taking all coordinates zero versus a fixed value in $(2\eta,1)$ and using the all-zero event. These lower bounds even allow collective measurements. The product qubit setting also admits reconstruction by bounded affine inversion and clipping. Indeed the mean absolute error in the $D$ joint disagreement probabilities is controlled in sum by twice the total variation of empirical frequencies, and scaling by $3/2$ gives the required mean score error after clipping. Thus the comparison holds under that same product restriction.
+
+\paragraph{Example and limits.}
+For two qubits and two repetitions $M_0=1/4$, $M_1=3/16$, $M_2=9/100$. At fixed confidence the gap $1/5$ costs constant copies, $1/8$ costs order $\sqrt D$, and $9/100$ costs order $D^{2/3}$. For the last assertion strict decrease gives $M_3<9/100$. The second-degree extremizers have masses $4/5,1/5$ on $3/4,0$ versus $9/25,16/25$ on $1,3/8$. Thus the lower bound uses valid mixed states, some singular. The label dimension grows even though the two quantum systems remain qubits. The copy advantage is relative to reconstruction of this entire flagged family. Its origin is passive sampling of the labels coupled to the nonlinear extension deficit. If a label could be chosen, sampling uniform labels and directly repeating each to estimate its score to fixed precision would remove the collision cost. Choosing settings on a supplied state cannot achieve that intervention.
+
+\subsection{Tolerance and finite-level uncertainty}
+
+For the tolerant promise $\Delta_k\le a_0$ versus $\Delta_k\ge b_0>a_0$, the same test works at degree $j$ whenever
+\[
+          1+K_j a_0 < b_0/M_j,\qquad
+          K_j=\max_{[u,1]}|H_j'|.
+\]
+Indeed $H_j(y)\le1+K_j(y-u)_+$, and its lower bound is unchanged. Replace the two comparison endpoints in the proof. At $j=q$ chosen for $\varepsilon=b_0$, this proves the same minimax exponents whenever the strict condition holds, by restriction to exact compatibility for the converse. For general fixed tolerances approximate $(y-u)_+$ by the polynomial $\mathbb E[(S/j-u)_+]$ with $S$ binomial of parameters $j,y$. Lipschitz continuity and the variance bound give uniform error at most $1/(2\sqrt j)$. Any $j>(b_0-a_0)^{-2}$ therefore gives a sublinear fixed-confidence upper bound using the same occupancy proof. This last degree need not be optimal.
+
+For the rectangular family, truncating to $\ell\le k$ changes the cap from $u=F(k)$ to $v=F(\ell)$. The objective changes by at most $v-u$, attained simultaneously on all labels by $p_x=v$. A certificate using only the smaller-level loss may replace the two endpoints $a_0,b_0$ by $a_0,b_0-(v-u)$ and apply the preceding separation test at cap $v$ if the resulting gap is positive. With a cap upper bound only, this is safe whenever the cap enlargement bounds the loss. For example, if both levels lie above $ms$, the bias equals $rms(1/\ell-1/k)/(m+r)$. A smaller program can therefore require a higher collision order if it consumes the available margin. There is no need to pay that bias when the exact score cap is known.
+
+\section{A finite comparison with explicit budgets}
+\label{sec:budget}
+The constants in the preceding theorem need not give a useful
+budget near a transition. Here are smaller certified budgets for a
+single choice of parameters. Fix $D=100\,000\,000$, $u=3/4$,
+$k=2$, the two-qubit conditional model, gap $\varepsilon=1/8$ and
+maximum error probability $1/20$. Only independent draws of the
+promised marginal are used. A label costs 27 bits in a fixed-length
+encoding.
+
+\begin{proposition}\label{prop:budget}
+The flag and singlet test uses at most $600\,000$ copies. A fixed
+product measurement of both qubits uses at most $1\,200\,000$ copies.
+Simultaneous reconstruction at radius $1/32$ requires at least
+$91\,666\,667$ copies, even with arbitrary joint processing.
+\end{proposition}
+\begin{proof}
+In each case use the first two readings of each of the first $b$
+distinct labels to occur twice. If the budget is exhausted before
+this happens, accept. Using the unbiased score $Z$ above, form
+\[
+ V=(8Z_1/3-1)(8Z_2/3-1).
+\]
+Its conditional mean is $H_2(p_x)$. Its population mean is at most
+one for compatible data and at least $(1/8)/(9/100)=25/18$ in the
+far case. Reject if the sample mean exceeds $43/36$. For a singlet
+bit each factor is $-1$ or $5/3$, hence the range length of $V$ is
+$40/9$. For a product disagreement bit each factor is $-7/3$ or
+$5/3$, giving range length $84/9$. Take respectively $b=1200$
+and $b=5200$.
+
+Conditional on getting enough labels, the selected list is uniform
+without replacement by permutation symmetry. Given the list, its
+paired readings have independent conditional laws, since selection
+uses only labels. For every real tilt the exponential moment of the
+sum is at most that for independent draws from the population of
+conditional laws. Apply the elementary symmetric mean inequality
+from the proof of Theorem~\ref{thm:flagcost} to the positive numbers
+$\mathbb E[\exp(tV)\mid x]$. With range length $R$, the relevant
+one-sided error is at most
+$\exp[-2b(7/36)^2/R^2]$. Both exponents in absolute value exceed
+four.
+
+For budget $n$, couple to a Poisson stream of mean $9n/10$.
+Writing $\theta=9n/(10D)$, the number of bins reaching two has
+independent indicators and mean at least
+$D(1-\theta)\theta^2/2$ by considering counts exactly two.
+This is above $1440$ and $5700$, respectively. At the respective
+lower mean bounds $s$, the lower-tail exponents
+$(s-b)^2/(2s)$ are at least $20$. The Poisson overflow exponent
+$n(\log(10/9)-1/10)$ also exceeds $20$ since
+$\log(1+v)\ge v-v^2/2$ at $v=1/9$.
+Monotonicity in the stream length bounds total error by
+$e^{-4}+2e^{-20}<1/20$.
+
+For the reconstruction lower bound choose every coordinate
+independently and fairly from $\{0,3/4\}$. Every instance is
+compatible. Label draws are independent of the coordinates, and
+the entire quantum record can be simulated with the measured label
+and projection bits. Conditional on this richer classical record,
+unseen coordinates are still independent fair choices. Pair every
+completion with the completion flipping every unseen coordinate.
+Their half trace distance is at least $(3/4)(1-n/D)$. If this
+exceeds twice the radius, even an arbitrary estimator has average
+success at most $1/2$. Thus $n\ge\lceil 11D/12\rceil$. At the
+looser radius $1/8$ the same argument gives
+$n\ge\lceil 2D/3\rceil$.
+\end{proof}
+
+For clarity, $\lceil 2D/3\rceil=66\,666\,667$ at radius $1/8$,
+which is a different estimation requirement. The ratio at radius $1/32$ exceeds $152$ with a singlet test
+and $76$ with product readout. These compare sufficient and necessary
+budgets. Neither is asserted to be an exact optimum. The
+reconstruction radius $1/32$ is stricter than the decision gap $1/8$.
+The comparison concerns preparations alone and gives no time
+or hardware speedup. The device
+returns one bit besides the label, so the respective test budgets
+are at most $16.8$ and $33.6$ million raw data bits. A dictionary of
+encountered labels with the first bit and a completion marker suffices.
+Reading a real register of this size, certifying the sector model and
+preparing the inputs are not laboratory demonstrations.
+\section{The complete fixed-tolerance exponent}
+
+For the uniform-flag experiment a finite-dimensional characterization is available also when the tolerated error is too large to use the explicit Chebyshev certificate. Put $f(y)=(y-u)_+$ and fix $0\le a<b\le 1-u$. For $j\ge0$ write
+\[
+ B_j(a)=\max\left\{\int f\,d\nu:
+ \begin{array}{l}
+    \mu,\nu\text{ probability measures on }[0,1],\\
+    \int f\,d\mu\le a,\quad
+    \int y^i\,d\mu=\int y^i\,d\nu\quad (1\le i\le j)
+ \end{array}\right\}.
+\]
+These maxima exist. The joint moment and loss vectors of a single measure form the compact convex hull of $(y,\ldots,y^j,f(y))$ in $\mathbb R^{j+1}$, with only the last component at $j=0$. Indeed finite mixtures suffice by approximation and compactness of the set of mixtures with at most $j+2$ atoms by Carath\'eodory's theorem. Thus the optimization can use at most $j+2$ atoms per measure. With rational inputs it is a finite semialgebraic question after splitting at $u$. Quantifier elimination gives an in-principle decision method, without a favorable running time assertion.
+
+\begin{theorem}\label{thm:flagtolerant}
+For $\Delta_k\le a$ versus $\Delta_k\ge b$, set
+$q=\min\{j:B_j(a)<b\}$. Then the copy bound in Theorem~\ref{thm:flagcost} holds with this $q$ and constants depending on $u,a,b$. For $a=0$ this recovers exactly $B_j(0)=M_j$.
+\end{theorem}
+\begin{proof}
+One has $B_0(a)=1-u$ and $B_j(a)\le a+1/\sqrt j$ for $j\ge1$ by the binomial polynomial approximation above, applied to both measures. Thus $1\le q<\infty$. The zero-tolerance formula is Lemma~\ref{lem:momentdefect}. Project the joint vectors with loss at most $a$, respectively at least $b$, to their first $q$ coordinates. The two compact convex sets are disjoint by the definition of $q$. The difference vector between nearest points strictly separates them, by differentiating squared distance along every segment from each of the two points in its respective set. Hence the means of a polynomial of degree at most $q$ differ by a fixed positive margin in the required direction. Coefficients and threshold can be approximated by rationals retaining a positive margin. Use this polynomial and half the margin in place of $H_q$ and the comparison radius in the occupancy proof. The empirical distribution of the $D$ fixed scores is one of the admissible measures. Thus the proof of the upper bound applies without change of exponents.
+
+For the lower bound the constant alternatives $p_x=u$ and $p_x=1$ still force the logarithmic term. For $q\ge2$ take two optimizing measures at degree $q-1$ with losses $m_\mu\le a$, $m_\nu\ge b$. Sample scores independently under either prior. As before let $J$ exclude all $q$-fold label collisions. Fix any label sequence in $J$, with $n\le D/16$ and $s\le n$ distinct labels. Draw the common conditional record of success bits using moment equality. Couple the decisions by using the same decision randomness. Under each prior draw the scores on the $s$ observed labels from their conditional distribution given the record. Integrated over the common record, these $s$ scores have exactly their original independent prior law on each side.
+
+For $\gamma\in\{\mu,\nu\}$ let $\sigma_\gamma^2$ be the variance of $f$ under $\gamma$. The observed-label sum of losses has mean $s m_\gamma$ and variance $s\sigma_\gamma^2$ on each side. With probability at least $7/8$, both sums differ from their means by at most $\sigma_\gamma\sqrt D$ on their respective sides, by Chebyshev's inequality and the union bound. A zero variance yields exact equality. Now draw the untouched scores independently on the two sides, independently of the common record and the observed scores. For positive variance the centered untouched sum on the $\mu$ side is at most $-\sigma_\mu\sqrt D$ with probability bounded away from zero for all sufficiently large $D$, by the central limit theorem since $\sqrt{D/(D-s)}\le\sqrt{16/15}$. The corresponding upper tail on the $\nu$ side has the same positive lower bound property. For zero variance no fluctuation is needed. Consequently with a fixed positive probability both vectors satisfy their respective promises, including when both expectation bounds are equalities. On that event identical decisions give at least one error.
+
+Integrating over label sequences in $J$ gives $2\delta\ge c\Pr(J)$ for all sufficiently large $D$. This coupling avoids conditioning either record law on validity before comparison. The earlier occupancy lower bound and amplification finish the proof. For bounded $D$ the logarithmic term alone suffices after adjustment of constants.
+\end{proof}
+\section{Arbitrary quantum data within each observed sector}
+\label{sec:general}
+The solvable example has a general counterpart. Conditional states can be
+noncommuting, different sources can have different targets, and the
+compatibility constraint can involve all the systems at once. We fix
+the finite dimensions \emph{within} a sector. Only the number $D$ of
+sectors and the required confidence will vary in the rate theorem.
+
+Consider $m$ requests on subsets of a fixed finite tensor product.
+Let $X$ be the product of their state spaces in real affine coordinates
+and let $K\subset X$ be the image of the global density matrices by
+the requested partial traces. In a repeated demand one can equivalently
+restrict the global state to the permutation invariant ones and use one
+representative per demand. This follows by averaging, including for
+approximation in the maximum distance. Write $h_K(M)=
+\max_{z\in K}\sum_s\operatorname{Tr} M_s z_s$. In the ordinary case this
+is the largest eigenvalue of the sum of the lifted tests, and with
+repetitions one averages that sum over the specified permutations first.
+
+Adjoin the same register to all requests. Source $s$ gives fresh copies of
+\[
+ \frac1D\sum_{i=1}^D |i\rangle\langle i|\otimes x_{is},\qquad
+ x_i=(x_{i1},\ldots,x_{im})\in X .
+\]
+The sources are independently accessible, even when their
+states have no common extension. No experiment selects $i$. An algorithm selects a classical source index
+before each new preparation. The indices observed in the flag registers
+are independent uniform draws, also for different sources. The maximum
+half trace error to a common mixed extension is denoted by $\Delta$.
+The candidate may change all reduced states, the weights of the sectors
+and even the coherences of the register. One may dephase its register
+by contractivity. Thus the candidate data are precisely the blocks
+$p_i z_{is}$ for one probability vector $p$ and $z_i\in K$.
+In particular $\Delta=0$ iff every $x_i\in K$.
+
+\begin{lemma}[A common price for changing the sector probabilities]
+For a probability vector $w$ on requests and $0\le l\le1$ set
+\[
+ f_{w,l}(x)=\max\left\{
+ \sum_s\operatorname{Tr}(M_s x_s)-l:
+ 0\le M_s\le w_s I,\ h_K(M)\le l\right\}.
+\]
+Then $0\le f_{w,l}\le1$, it vanishes on $K$, and
+\[
+ \Delta=\max_{w,l}\frac1D\sum_{i=1}^D f_{w,l}(x_i).
+ \tag{G1}
+\]
+\end{lemma}
+\begin{proof}
+For trace-zero differences half trace norm is the maximum signed
+expectation over effects, by spectral decomposition. The maximum over
+requests is the maximum over their convex weights. Absorb the weights
+in the effects, separately block diagonal on each request. The resulting
+test set and candidate image are compact convex and the payoff is
+bilinear in candidate and test (with an affine term). The finite
+dimensional minimax theorem interchanges the two optimizations. The
+support of the candidate image is $\max_i h_K(M_i)$ since all mass
+may be placed on any one block. Introducing its upper bound $l$
+separates the blocks. The choice $M_s=l w_s I$ gives zero and the
+other claims follow. The maximizers exist directly by compactness
+of the joint constraints on $w,l,(M_i)$.
+\end{proof}
+
+\subsection{A finite degree determines the exact exponent}
+
+Let $v_j$ collect all real monomials of degree at most $j$ in the
+conditional tuple (including cross-source monomials). Put
+\[
+ L_j=\max_{w,l,\mu,\nu}\int f_{w,l}\,d\nu,\quad
+ \operatorname{supp}\mu\subset K,\quad
+ \operatorname{supp}\nu\subset X,\quad
+ \int v_j\,d\mu=\int v_j\,d\nu ,
+ \tag{G2}
+\]
+where the measures are probabilities. For a restricted compact domain
+$X'$ one may replace the two supports by $K\cap X'$ and $X'$, keeping
+$K$ in (G1) unchanged. We state the full-domain theorem first.
+
+\begin{theorem}[Moment order for mixed compatibility]\label{thm:general}
+Fix $0<\varepsilon\le L_0$. There is a finite integer
+$q=\min\{j\ge1:L_j<\varepsilon\}$. For $\Delta=0$ against
+$\Delta\ge\varepsilon$, the minimax worst-case copy budget, with
+both errors at most $0<\delta\le1/3$, is
+\[
+ \Theta_{X,K,\varepsilon}\left(
+ D^{1-1/q}\log^{1/q}(1/\delta)+\log(1/\delta)\right).
+ \tag{G3}
+\]
+A fixed finite informationally complete product readout on each
+conditional system and nonadaptive random source choices suffice.
+The converse allows quantum memory, collective measurements even
+across sources, and adaptive classical choice of sources.
+\end{theorem}
+\begin{proof}
+Write $b_j=\dim v_j$. For fixed $w,l$, use the compact set of points
+\[
+ (v_j(x),\,\textstyle\sum_s\operatorname{Tr}M_s x_s-l)
+\]
+over feasible $x,M$. Its convex hull is compact and every point needs
+at most $b_j+2$ atoms by Carath\'eodory's theorem. Maximizing the last
+coordinate recovers the integral optimum, since each atom can use
+an optimal test. On the null side $b_j+1$ atoms suffice. The uniform
+support bounds make the joint optimization compact including $w,l$.
+For fixed $w,l$, $f_{w,l}(x)$ is bounded by the maximum half trace
+distance of $x$ to $K$, using any $z\in K$ and the effect constraints.
+This continuous distance vanishes on $K$. Uniformly approximate it
+on $X$ by real polynomials to arbitrary accuracy $\eta$. Matching
+through their degree bounds $L_j$ by $2\eta$. This proves finiteness
+and also shows why no algebraicity of the actual unknown states is needed.
+
+In moment space the compact null hull and the set of moments for which
+the displayed augmented convex hull has last coordinate at least
+$\varepsilon$ for some common $w,l$ are disjoint at degree $q$. The
+latter set is compact by the same support bound. Let their positive
+Euclidean separation be $\xi$. Every empirical population in either
+hypothesis belongs to the corresponding set by (G1).
+
+Choose a source uniformly and read the flag and a fixed finite
+informationally complete outcome on that source. Conditional on
+$i$, the finite record distribution including the source identifies
+all coordinates of $x_i$ by affine inversion. Indeed a basis of bounded
+local Hermitians is obtained from scaled two-outcome tests, randomized
+over the basis with the choice recorded. Tensor products span each
+scope. For a degree-$t$ monomial multiply the corresponding bounded
+unbiased affine scores on $t$ distinct records at the same label.
+Padding to $q$ records gives a vector $V$ with conditional mean
+$v_q(x_i)$ and bounded coordinates, say by $B\ge1$.
+
+Take a Poisson number of draws of mean $D\lambda$, $0<\lambda\le1$.
+Retain a vector only at labels with exactly $q$ draws. These contributions,
+zero elsewhere, are independent, with mean $\pi v_q(x_i)$ and coordinate
+second moments at most $\pi B^2$, where $\pi=e^{-\lambda}\lambda^q/q!$.
+Divide the sum by $D\pi$. Bernstein's inequality and a union bound give
+Euclidean error below $\xi/3$ except with probability
+$2b_q\exp(-cD\lambda^q)$ for a positive template-dependent $c$.
+For example one may use the scalar Bernstein exponent
+$D\pi t^2/(2B^2+4Bt/3)$ at $t=\xi/(3\sqrt{b_q})$.
+Decide by distance to the null hull. With $L=\log(1/\delta)$, take
+$\lambda=(C L/D)^{1/q}$ when this is at most one, choosing $C$
+large enough. Otherwise use $\lceil C L/D\rceil$ independent blocks
+at $\lambda=1$, averaging \emph{all} contributions before deciding.
+The same Bernstein bound has exponent proportional to the number of
+blocks times $D$. In either case cap total preparations at a sufficiently
+large constant times their mean and charge overflow to the error by
+the Poisson exponential tail. The budget has order (G3).
+
+For the converse first take $q\ge2$ and maximizing priors in (G2) at
+$q-1$. Independently fill the $D$ labels under each prior. Under $\mu$
+the list is compatible. Under $\nu$ the probability $g$ of a valid
+alternative is bounded below by a positive constant for all large
+$D$. Indeed the empirical average for the chosen $w,l$ has mean
+at least $\varepsilon$. Use the law of large numbers for strict
+inequality, the central limit theorem at equality with positive
+variance, and certainty at equality with zero variance.
+
+Pad shorter algorithms to $n$ observations and pre-draw the label
+stream. On the event $E$ of no label occurring $q$ times, every fixed
+source string gives the same prior-averaged tensor of conditional
+states in both experiments. Each factor for a label is a polynomial
+of degree at most $q-1$ entry by entry. This equality also covers a
+quantum instrument with memory. For each fixed classical branch the
+probability is linear in the tensor of the states requested along
+that branch, by composition of completely positive maps. Summing or
+integrating branches proves equality on $E$. The source choices need
+not be independent of earlier observations. There is no superposition
+access to a state preparation oracle.
+
+The label event is independent of the sampled population. Before
+conditioning the alternative prior on validity, we therefore have
+\[
+ g\Pr(E)\le \Pr_\nu(E,\text{reject})+
+ \Pr_\nu(\text{valid},\text{accept})\le\delta+g\delta .
+\]
+For $n\le D/2$ a Poisson stream of mean $2n$ avoids $q$-fold
+occurrences with probability at least
+$\exp(-C_q n^q/D^{q-1})$, by independence and
+$-\log\Pr\{\operatorname{Pois}(t)<q\}\le C'_q t^q$ on $[0,1]$.
+Consequently $\Pr(E)$ for $n$ draws is at least that expression
+minus $\exp(-c_0 n)$, by the lower tail at $n$.
+For $n\le c_1 D$, choose $c_1$ small so the first exponent in
+absolute value is at most $c_0n/2$. This gives a constant times
+$\exp(-C_q n^q/D^{q-1})$ for $n\ge1$. Thus for sufficiently small
+$\delta$ one needs $n=\Omega(D^{1-1/q}L^{1/q})$ when $L\le D$,
+also if $n>c_1D$. A fixed number of independent repetitions and
+majority vote transfer the constant-confidence bound up to $1/3$.
+
+Finally choose one tuple attaining $L_0$, repeated on all flags, and
+the globally maximally mixed null. Each alternative reply is dominated
+in positive order by $d_*$ times its null reply, with $d_*$ the largest
+conditional source dimension. Along each branch, tensor order and
+positivity bound the rejection probability by $d_*^n\delta$.
+Thus $n\ge\log((1-\delta)/\delta)/\log d_*$. This proves the remaining
+term, covers $q=1$, bounded $D$, and $L>D$.
+\end{proof}
+
+For a compact promise domain the same argument holds if the null includes
+a tuple of full-rank states, or more generally a null tuple dominating a
+maximal alternative up to a finite factor on every source. This proviso
+prevents an orthogonal two-point promise from spuriously yielding a
+logarithmic confidence cost. For the projection family above the
+degree-$j$ criterion reduces exactly to $M_j$ by the clipping identity
+and the affine parameterization. To see equality also for arbitrary
+probability laws in (G2), first use clipping and its supporting test on
+finite rational populations, then approximate the masses of any finite
+support by rationals. The functions are bounded and the optimizing
+witnesses can be kept fixed for the lower inequality. Arbitrary optimal
+laws have finite representatives as proved above.
+
+\subsection{Computation, tolerance and comparisons}
+
+For fixed algebraic data, the supports, effect bounds and support
+function inequality are real semialgebraic by positivity in real and
+imaginary coordinates and quantification over global density matrices.
+Thus finite real quantifier elimination decides each strict threshold
+and finds a rational lower bound on the separating distance. A finite
+rational approximation to the compact null hull within $\xi/10$
+suffices in the online test (test with threshold $\xi/2$).
+All of this preprocessing is independent of $D$. Its dependence on the
+conditional template and the gap can be severe. For actual computation
+one may fix rational approximations to the per-record scores to an
+arbitrarily small uniform error and use the same variance argument
+about their means. Poisson sampling is a convenience. With a fixed
+cap one may censor at overflow, round probabilities of counts to total
+variation at most $\delta/10$, and choose a larger statistical constant.
+For example probabilities follow by the successive ratio of Poisson
+masses starting with a certified exponential interval, using precision
+polynomial in the cap and $\log(1/\delta)$. Capped discrete randomization
+can be rounded to dyadic intervals. Sorting by block and label costs
+$O(n\log(n+1))$ comparisons with $O(n)$ records of
+$O(\log(D+1)+\log(n+1))$ bits for fixed template. No array of size
+$D$ is needed. The postprocessing has polynomial bit cost for fixed
+algebraic template and thresholds. The result permits any fixed known
+invertible classical noise on the conditional records via the same
+affine inversion, with the inverse norms entering $B$.
+
+A tolerant upper bound follows without a boundary assumption. For
+$0\le a<b$, the functional $F(\nu)=\max_{w,l}\int f_{w,l}\,d\nu$
+is continuous for weak convergence. All $f_{w,l}$ are bounded and
+uniformly Lipschitz in $x$ by the effect constraints. Their uniform
+closure is compact, so convergence of integrals is uniform over this
+class by a finite net. The two compact sets $F\le a$ and $F\ge b$
+therefore separate at some finite moment order. Otherwise subsequences
+would give two distinct limiting decisions with all polynomial moments
+identical, contradicting polynomial density. Use the same estimator at
+any separating order. Matching priors with $F(\mu)<a$ and $F(\nu)>b$
+give the fixed-confidence converse at their matched order plus one
+by convergence of empirical laws and the collision argument. At an
+arbitrary tolerant boundary the null empirical law need not fall on
+the correct side. We make no general matching assertion there.
+
+For the unrestricted conditional template with a nontrivial source,
+full reconstruction to small fixed maximum half trace error costs
+$\Theta(D+\log(1/\delta))$ for fixed template. To prove the upper
+bound, estimate the joint classical law of source, flag and outcome
+in total variation. It has $O(D)$ cells. Hoeffding over all subsets
+gives the stated order at any fixed accuracy. Fixed linear inversion
+on each block has a bounded induced norm independent of $D$ after
+summing trace norms. Projecting to nearest block states changes the
+bound by at most a factor two. Conversely encode independent fair bits
+on each label of one source with orthogonal conditional states.
+Measuring the estimated state in the bit and label basis and decoding
+by the larger entry incurs at most twice its trace error as fractional
+Hamming loss, since each mistaken block costs at least $1/D$ in
+$\ell_1$. At $n\le D/4$ at least $3D/4$ bits are still independent and
+unseen. A binomial tail excludes small fixed error with probability
+tending to one. For the confidence term use the full-rank null and a
+fixed orthogonal-letter input separated from it by more than twice
+the reconstruction radius, and the same domination proof. This is a
+worst-case comparison over the physical input domain. Even if one only
+requires estimation on promised lists, a two-letter encoding in compatible
+tuples works whenever the template admits such letters, for example
+by changing a common pure product assignment. All these arguments
+allow arbitrary joint processing on the lower-bound side.
+\section{Which request families have a bounded moment order?}
+\label{sec:topology}
+
+Here a request is an ordinary subsystem of a fixed finite tensor
+product. All the conditional tuples in $X$ are allowed. Two listed
+sources for the same subsystem may have different states. A global
+extension must reproduce both. In particular there is no promise that
+different physical sites of the same dimension have identical demands.
+Discard one-dimensional sites, identify identical scopes for purposes
+of inclusion, and call the inclusion-maximal scopes maximal. These
+operations leave all the original source constraints in force.
+
+\begin{theorem}[Overlap of maximal scopes]\label{thm:scopes}
+Suppose $K\ne X$. Then $L_1=L_0>0$. If distinct maximal scopes are
+disjoint, $L_2=0$, so $q=2$ in \textup{(G3)} at every nonempty positive
+gap. If some distinct maximal scopes intersect, then for $j\ge1$,
+\[
+ \frac{c}{j^2}\le L_j\le C_X\frac{\log^2(2+j)}{j^2},
+ \qquad c=\frac{1}{4\sqrt 2\,(1+\cosh(1/\sqrt2))}.
+\]
+Consequently, in the second case, as $\varepsilon$ decreases to zero,
+\[
+ c'\varepsilon^{-1/2}\le q\le
+ C'_X\varepsilon^{-1/2}\log(2/\varepsilon).
+\]
+The estimates for the index do not make the copy-cost constants in
+\textup{(G3)} uniform in the gap.
+\end{theorem}
+
+\begin{proof}
+Put $d(x,K)=\min_{z\in K}\max_s\|x_s-z_s\|_1/2$. With one sector,
+\textup{(G1)} gives $d(x,K)=\max_{w,l}f_{w,l}(x)$, so
+$L_0=\max_X d(x,K)$. Take a maximizing $x$ and an active pair $w,l$.
+Independently at each physical site draw a Haar unitary, using that same
+unitary in every request containing the site. The product conjugations
+preserve $K$ and map the feasible effects for $w,l$ bijectively onto
+themselves. Thus $f_{w,l}$ is constant on the orbit. Averaging a single
+site replaces it by its normalized identity tensor the remaining
+reduction, by unitary invariance and trace preservation. Averaging
+all sites therefore gives the globally mixed tuple as the mean.
+The orbit law matches the point mass at that tuple through degree one.
+This proves $L_1=L_0$ by \textup{(G2)}.
+
+If distinct maximal scopes are disjoint, choose a representative
+for each. Membership in $K$ just requires every source to equal
+the appropriate reduction of its maximal representative, including
+equality among duplicates. Indeed the tensor product of the
+representatives, with arbitrary unused sites, works. Empty scopes
+are automatic. The required identities are affine. Their squared
+real coordinate residuals have zero integral under every law on $K$.
+Matching through degree two forces every residual to vanish almost
+surely under the second law. Hence $L_2=0$.
+
+\paragraph{Two overlapping maximal scopes.}
+Let $A,B$ be distinct intersecting maximal scopes and choose a
+two-dimensional subspace at each remaining site. On these qubits
+use product Pauli observables $P$ on $A$ and $Q$ on $B$. At one common
+site use $X$ and $Z$ respectively, and use $Z$ on every other site
+in the respective scopes. Extend each local Pauli by zero outside
+the chosen subspace and lift by identity on absent sites. The lifted
+operators anticommute and have squares bounded by identity. In
+particular $\|P+Q\|_\infty\le\sqrt2$ on the entire global space.
+
+In the next construction identities and densities are first taken
+on the chosen qubits and the densities then embedded by zero.
+For $-1\le t\le1$ prescribe the tuple $x(t)$ with entries
+\[
+ 2^{-|A|}(I+tP),\qquad 2^{-|B|}(I+tQ)
+\]
+on the two scopes and their duplicates, and the uniform qubit state
+on every other scope. All proper reductions of either displayed state
+are uniform since every Pauli factor is traceless. Put $u=1/\sqrt2$.
+For $|t|\le u$, a global extension on the $a$ selected qubits is
+$2^{-a}(I+t(P+Q))$. Positivity follows from the norm bound.
+Maximality ensures that a string survives partial trace only on
+its own listed scope or a duplicate.
+
+For $t>u$, a competing global state with maximum half trace error $r$
+has expectation at least $t-2r$ for each lifted observable. Their sum
+is at most $2u$. Clipping $t$ to $u$ attains the resulting lower bound
+because each Pauli has absolute value identity on its qubit support.
+Thus
+\[
+ d(x(t),K)=(t-u)/2\qquad (u<t\le1).
+\]
+This is a one-sector calculation. For several sectors we retain a
+single active $w,l$ in \textup{(G1)}, allowing competing sector masses
+to vary.
+
+\paragraph{Moment matching across the boundary.}
+Set $t_i=u\cos(i\pi/j)$ for $0\le i\le j$ and
+$b=u(1+1/(4j^2))\le1$. Let $a_i$ be the Lagrange coefficients at $b$
+for these nodes. The numerators in the product formula are positive,
+and precisely $i$ denominator factors are negative. For the Chebyshev
+polynomial $T_j(\cos\theta)=\cos(j\theta)$, interpolation yields
+\[
+ \sum_i a_i=1,\qquad \sum_i|a_i|=T_j(b/u)
+ =\cosh(j\operatorname{arcosh}(b/u))\le\cosh(1/\sqrt2).
+\]
+Here $T_j(\cosh v)=\cosh(jv)$ follows from the same three-term
+recurrence, and $\cosh v\ge1+v^2/2$. The two positive measures
+\[
+ \sum_{i\ {\rm even}} a_i\,\delta_{x(t_i)},\qquad
+ \delta_{x(b)}+\sum_{i\ {\rm odd}} |a_i|\,\delta_{x(t_i)}
+\]
+have common mass $(1+T_j(b/u))/2$. They agree on all degree-$j$
+and lower moments because $x(t)$ is affine. After normalization
+use the first as $\mu$ and the second as $\nu$ in \textup{(G2)}.
+All nodes are compatible. A pair $w,l$ active at $x(b)$ therefore
+gives $L_j\ge(b-u)/(1+T_j(b/u))$, as asserted.
+
+\paragraph{An upper bound for any fixed compact convex $K$.}
+On the $p$-dimensional real space of tuple differences use the norm
+$\max_s\|\cdot\|_1/2$. Fix an origin in $X$ for applying linear
+functionals and write $h(\ell)=\max_{z\in K}\ell(z)$.
+For $0<r\le1$ take an $r/2$-net in the dual unit ball of size at most
+$(1+4/r)^p$, by packing disjoint balls of radius $r/4$ around a
+maximal separated set. If $d(x,K)\ge r$, separation from the open
+radius-$r$ ball about $x$ gives a dual unit functional with excess
+at least $r$ over its support on $K$. Approximating this functional
+by a net point $\ell$ loses at most $r/2$ since $X$ has diameter at
+most one. The affine scalar $z=1+\ell(x)-h(\ell)$ lies in $[0,1]$
+on $K$ and is at least $1+r/2$ for this violation.
+
+Let $k=\lfloor j/2\rfloor$, $j\ge2$. Matching in \textup{(G2)}
+bounds the $\nu$-mean of $T_k(z)^2$ by one for each net point.
+On the violation this square is at least
+$\exp(c_0 j\sqrt r)/4$ for an absolute $c_0>0$, since
+$k\ge j/3$ and $\operatorname{arcosh}(1+r/2)/\sqrt r$ extends
+continuously to a positive function on $[0,1]$. The union bound gives
+\[
+ \nu\{d(x,K)\ge r\}
+ \le 4(1+4/r)^p \exp(-c_0 j\sqrt r).
+\]
+For all large $j$ take $r=A\log^2(2+j)/j^2$ with
+$c_0\sqrt A>2p+3$. The tail is then $O(j^{-3})$.
+As $0\le f_{w,l}(x)\le d(x,K)\le1$, its mean is at most $r$ plus
+this tail. Enlarging the constant covers small $j$. The two bounds
+give the claimed index estimates by taking $j$ respectively below
+$\sqrt{c/\varepsilon}$ and above a sufficiently large multiple of
+$\varepsilon^{-1/2}\log(2/\varepsilon)$.
+\end{proof}
+
+For disjoint maximal scopes and a nonempty promise, the fixed-confidence
+cost is therefore of order $\sqrt D$. With intersecting maximal scopes
+the exponent approaches one as the fixed gap is chosen smaller.
+The distinction is between maximal scopes. Overlap entirely inside
+one requested larger state only creates equality checks. The orbit
+and Pauli constructions use the full physical input domain. An
+identical-demand constraint on different sites or a restricted model
+of conditional states requires a separate calculation.
+\section*{Acknowledgments, author contributions and reproducibility}
+In the \texttt{checks} directory, \texttt{flags.py} checks finite
+moment, endpoint and free-mass examples. Run \texttt{finite\_test.py}
+without arguments for tail certificates and synthetic checks.
+\texttt{budgets.py} checks the reconstruction ceilings. The Lean
+files verify selected real algebra, finite score and endpoint statements.
+The general quantum reduction, moment separation, occupancy and
+asymptotic arguments rely on the written proofs.
+
+Rico Brinch R{\o}dgaard directed the research, set the objectives
+and verification requirements, and directed critical reassessment.
+OpenAI ChatGPT and Codex generated substantial parts of the
+mathematics and proofs, including the moment characterizations and budget arguments.
+This assistance with derivations and exposition extends throughout
+the paper and its verification software.
+They also produced code, computational checks, literature comparisons
+and manuscript drafts and assisted with revisions. All checks reported
+here are internal. This preprint has no independent academic validation.
+The author assumes responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{levi13} R. Levi, D. Ron and R. Rubinfeld, Testing properties
+of collections of distributions, Theory Comput. \textbf{9} (2013), 295--347.
+\bibitem{levi14} R. Levi, D. Ron and R. Rubinfeld, Testing similar means,
+SIAM J. Discrete Math. \textbf{28} (2014), 1699--1724, especially Section 4.
+\bibitem{wu} Y. Wu and P. Yang, Chebyshev polynomials, moment matching,
+and optimal estimation of the unseen, arXiv:1504.01227. See also
+Polynomial methods in statistical inference, arXiv:2104.07317.
+\bibitem{fanizza} M. Fanizza, R. Salvia and V. Giovannetti,
+Testing identity of collections of quantum states. Sample complexity analysis, Quantum \textbf{7},
+1105 (2023), arXiv:2103.14511.
+\bibitem{ckz} Y. Cheng, D. Kane and Z. Zheng, New lower bounds for
+testing monotonicity and log concavity of distributions, COLT 2024.
+\bibitem{poset} M. Aliakbarpour et al., Towards testing monotonicity
+of distributions over general posets, arXiv:1907.03182.
+\bibitem{pubc} R. B. R{\o}dgaard, Sharp one-sided quantum extension bounds with an unrestricted reference,
+preprint, v1.5.0 (2026).
+\par\noindent
+\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (https://fsd-roedgaard.github.io/fsd-research/one-sided-extensions.html) >>}%
+\texttt{fsd-roedgaard.github.io/fsd-research/one-sided-extensions.html}\pdfendlink
+\bibitem{fulton} W. Fulton and J. Harris, Representation Theory,
+Springer, 1991.
+\bibitem{johnson} P. D. Johnson and L. Viola, Compatible quantum
+correlations on extension problems for Werner and isotropic states,
+Phys. Rev. A \textbf{88}, 032323 (2013), arXiv:1305.1342.
+\end{thebibliography}
+\end{document}
