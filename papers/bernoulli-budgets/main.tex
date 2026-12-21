@@ -1,0 +1,664 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{408pt}
+\setlength{\oddsidemargin}{30pt}
+\setlength{\evensidemargin}{30pt}
+\setlength{\textheight}{653pt}
+\setlength{\topmargin}{-6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{21 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208. Independent Researcher,
+Foundational Scientific Discovery, Nuuk, Greenland. Preprint. AI assistance is detailed at the end.}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype/Link/A<</S/URI/URI(\pdfescapestring{\detokenize{#1}})>>}#2\pdfendlink}
+\title[The cost of learning from repeated Bernoulli trials]{Moment degree and the cost of learning\\from repeated Bernoulli trials}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\begin{document}
+\begin{abstract}
+Each fresh coin has an independent bias drawn from an unknown law
+on $[0,1]$. With $E$ flips, the minimax expected Wasserstein
+distance $W_1$ for estimating an arbitrary mixing law has order
+$E^{-1/3}$ if repeat counts may vary, versus
+$(E\log(eE))^{-1/4}$ with optimized equal counts. A predetermined
+multilevel allocation achieves the former rate even against the
+benchmark of adaptive sampling. For densities between $1/2$ and
+$3/2$ relative to the arcsine law and polynomial of degree at most
+$N$, expected total variation risk has order
+$\min(1,\sqrt{N^3/E})$. The shortest identifying block has length
+$N$ and can be exponentially inefficient. We also give rates for
+smooth densities. The adaptive converse bounds the sum of
+predictive divergences after each history.
+\end{abstract}
+\maketitle
+
+\section{Observation and results}
+
+Each fresh coin draws its parameter $p$ from the same unknown
+law on $[0,1]$, independently across coins. Given their parameters,
+flips of any coins are independent with the indicated success
+probabilities. In the block model observe $B$ independent coins
+with $k$ flips each. Their counts are sufficient by uniform
+labelling conditional on each count. In the budget model, at each
+step up to $E$ choose a new coin or any previous coin using the
+full history and independent randomness. All counts and budgets
+are positive integers. The loss is total variation $\TV$ or
+the Wasserstein distance $W_1$ for ordinary absolute distance.
+On the line $W_1$ is the $L^1$ distance between distribution
+functions, equivalently the supremum discrepancy on
+$1$-Lipschitz functions. The former formula follows by coupling
+via common uniform quantiles and integrating threshold
+disagreements. The latter follows by integration by parts and
+choosing the derivative to match the sign of the cumulative
+difference. Risk means worst-case expected loss minimized over
+all allowed strategies and estimators.
+
+Let $\rho(\dd p)=\dd p/(\pi\sqrt{p(1-p)})$ and let $\cA_N$
+be the class of probability densities relative to $\rho$ which
+are polynomials of degree at most $N\ge1$ between $1/2$ and $3/2$.
+With $p=(1+\cos\theta)/2$, $\rho$ is the image of uniform
+angle and these are even trigonometric polynomials. The target is the mixing law itself.
+Estimators return Borel probability measures and are measurable
+for the Borel structure of weak convergence. We use
+$\TV(\mu,\nu)=\sup_D|\mu(D)-\nu(D)|$ over Borel sets. All rates
+compare expected losses up to positive factors. There is no charge
+for starting a new coin beyond the flips used.
+
+\begin{theorem}\label{A}
+The least identifying block size on $\cA_N$ is $N$.
+For $k<N$ the total variation risk is bounded below by a
+positive constant. For $k\ge N$ the block risk has order
+\[
+ \min\left(1,\sqrt{\frac1B\sum_{j=1}^N\lambda_{j,k}^{-1}}\right),
+ \qquad \lambda_{j,k}=\prod_{i=0}^{j-1}\frac{k-i}{k+1+i}.
+\]
+In particular at $k=N$ it has order $\min(1,2^N N^{-1/4}/\sqrt B)$.
+The risks under the fully adaptive budget are
+\[
+ \TV:\quad\asymp \min(1,\sqrt{N^3/E}),\qquad
+ W_1:\quad\asymp\min(E^{-1/3},\sqrt{N/E}).
+\]
+Constants are numerical. Predetermined block sizes suffice for
+the upper bounds.
+\end{theorem}
+
+In particular, the exponential cost at the first identifying
+degree concerns variation error for this bounded class.
+A longer \emph{equal} block of length $4N^2$ already achieves
+the optimal budget order for that loss. For all mixing laws
+under $W_1$ the comparison in Theorem~\ref{all} instead optimizes
+over every common length and every feasible number of blocks.
+The optimal orders do not assert identical finite risks or that
+every prescribed heterogeneous design is efficient.
+
+Write $s=h+\alpha>0$, with $h$ a nonnegative integer and
+$0<\alpha\le1$. Fix $A>1$. Let $\cH_s$ be probability densities
+with respect to Lebesgue measure on $[0,1]$, having continuous
+derivatives through $h$ with the maximum of all those sup norms
+and the $\alpha$-H\"older seminorm of derivative $h$ at most $A$.
+
+\begin{theorem}\label{H}
+Under the fully adaptive budget, with constants depending on
+$s,A$, the risks on $\cH_s$ have orders
+\[
+ \TV:\quad E^{-s/(2s+3)},\qquad
+ W_1:\quad E^{-(s+1)/(2s+3)}.
+\]
+On all probabilities on $[0,1]$, including arbitrary atoms,
+the $W_1$ risk has order $E^{-1/3}$. Again predetermined
+blocks suffice.
+\end{theorem}
+
+The smooth classes need not have any finite identifying
+degree. For any given finite degree take a sufficiently small
+nonzero multiple of the next shifted Legendre polynomial
+added to the uniform density. It preserves the tested moments
+and fits the smoothness requirements. Accuracy at finite cost
+can therefore coexist with failure of exact identification
+by any fixed block.
+
+\section{Upper bounds and spectral calculation}
+
+For the reference prior $\rho$ or the uniform law, write $Qf$
+for conditional expectation of $f(p)$ given the count on $k$
+trials. Its adjoint maps a function of the count to its mean
+for fixed $p$. Put $a=1/2$ for $\rho$, $a=1$ for uniform.
+For the orthonormal polynomial $\phi_j$ of degree $j$, the
+standard beta--binomial identity \cite[Proposition 4.2]{dks}
+is
+\[
+ Q^*Q\phi_j=\lambda^{(a)}_{j,k}\phi_j,\qquad
+ \lambda^{(a)}_{j,k}=\prod_{i=0}^{j-1}\frac{k-i}{k+2a+i}
+ \quad (j\le k)
+\]
+and the eigenvalue vanishes for $j>k$. Indeed the posterior
+at count $l$ has beta parameters $a+l,a+k-l$. Its $j$th
+moment is the rising product from $a+l$ divided by that from
+$k+2a$. Taking the binomial mean sends $l^j$ to a polynomial
+with leading coefficient the falling product from $k$.
+Self-adjointness and preservation of lower degrees give
+the formula, and all count probabilities have degree at
+most $k$. In angular coordinates $\phi_j=\sqrt2\cos(j\theta)$
+for $j\ge1$.
+
+If the true relative density $g$ is at most $C$, the statistic
+$Q\phi_j/\lambda^{(a)}_{j,k}$ has mean the $j$th coefficient
+of $g$ and second moment at most $C/\lambda^{(a)}_{j,k}$.
+For $\cA_N$ this gives the stated block upper bound by summing
+variances, using orthogonality and $L^1\le L^2$ in reference
+probability. Signed mass-one estimates may be made probability
+densities by normalizing the positive part with at most twice
+the $L^1$ error. At $k=N$ the sum is comparable to
+$\lambda_{N,N}^{-1}=\binom{2N}N$ by the geometric tail estimate
+below. At $k<N$ opposite tilts by $\cos(N\theta)/2$ give
+identical laws, and at $N$ every coefficient is identified.
+
+\paragraph{Approximation.}
+For $\cH_s$ write $P_M$ for projection in ordinary $L^2$ onto
+degrees up to $M$. We use $\|g-P_Mg\|_2\le C M^{-s}$,
+and the same estimate with exponent one for $1$-Lipschitz
+functions after fixing their additive constant.
+For completeness compose with $(1+\cos\theta)/2$ and extend
+evenly and periodically. The smoothness conditions hold
+with constants changed by the chain rule. Let $K$ be the
+unit-integral normalization on $[-\pi,\pi]$ of
+$(\sin(lu/2)/\sin(u/2))^{2q}$, where $2q>s+1$ is even and
+$l=1+\lfloor M/q\rfloor$. The denominator of normalization
+is at least $c_q l^{2q-1}$ by integration near zero, while
+the unnormalized expression is at most
+$C_q\min(l,1/|u|)^{2q}$. Thus $\int|u|^s K(u)\dd u=O(M^{-s})$.
+The $(h+1)$st forward difference of the composed function
+with step $u$ is bounded by $C|u|^s$ by integrating $h$
+derivatives and taking one final difference. Integrate that
+difference against $K$. The term with zero shift is the
+original function up to sign. Each term with shift $ju$,
+$j\ne0$, integrates to an even trigonometric polynomial
+of degree at most $M$ by Fourier orthogonality. This gives
+the claimed approximation since $P_M$ is best in $L^2$.
+
+\paragraph{Budget in variation.}
+For $M=N$ in $\cA_N$ or $M$ of order $E^{1/(2s+3)}$ in
+$\cH_s$, use blocks of length $4M^2$. The eigenvalues
+through $M$ are bounded below by an absolute constant
+by summing logarithms in the product. Rounding down the
+block count costs at most a constant factor when $E\ge4M^2$.
+The expected error is $O(\sqrt{M^3/E})$ plus the approximation
+error, zero for $\cA_N$. When the allocation is infeasible,
+a trivial estimate suffices by enlarging constants.
+
+\paragraph{Budget in Wasserstein distance.}
+To estimate through degree $M$ use groups of degrees
+$m/2<j\le m$ for $m=1,2,4,\ldots$, ending with the first
+power of two at least $M$, omitting $j>M$. For group $m$
+use length $4m^2$ and
+$B_m=\lfloor c E/(\sqrt M\,m^{3/2})\rfloor$
+independent records with a small numerical $c$. The costs
+sum to at most $E$. If $E\ge C M^2$ all counts are comparable
+to their unrounded values. By Cauchy--Schwarz the expected
+supremum discrepancy of this group against $1$-Lipschitz
+functions is at most $C m^{-1}\sqrt{m/B_m}$. Indeed the
+coefficient vector of any such test above degree $m/2$ has
+norm $O(1/m)$ by the same uniform approximation, for either
+reference. Summation costs $O(\sqrt{M/E})$. The remaining
+bias is zero for $\cA_N$ when $M=N$, or $O(M^{-s-1})$
+for $\cH_s$ by subtracting the degree-$M$ projection of the
+test before applying Cauchy--Schwarz. Use the same choices of
+$M$ as above. For $\cA_N$ this argument is only needed when
+$N\le E^{1/3}$, treating bounded budgets trivially. For
+mass-one signed estimates use a nearest probability in
+cumulative $L^1$ distance, which at most doubles the error.
+Compactness gives existence, and there are only finitely
+many data values at a fixed budget. Specifically, fix one
+minimizer on each possible transcript of the deterministic
+design in advance. This gives a measurable probability-valued
+map. We use the same convention for every projection and grid
+fit below.
+
+\paragraph{All priors.}
+For a new coin let $X_m$ be its empirical proportion after
+$m^2$ flips for dyadic $m$. Estimate the distribution function
+of $X_1$ and add estimates of the differences between those
+of $X_m$ and $X_{m/2}$ up to dyadic $M\asymp E^{1/3}$.
+Within each record use the same coin and a prefix for the
+coarser quantity. For one difference of two empirical threshold
+indicators the integral of the variance over thresholds is
+at most $\E|X_m-X_{m/2}|\le C/m$ by the binomial variance.
+The first term also satisfies the bound. Use the preceding
+counts $B_m$. The expected cumulative $L^1$ error summed
+over groups is $O(\sum_m(m B_m)^{-1/2})=O(\sqrt{M/E})$.
+The last approximation costs at most $\E|X_M-p|\le1/(2M)$.
+As above project to a probability. This proves every upper bound.
+
+\section{Separated alternatives}
+
+The following construction will be used for both forms of
+sampling. We give the details to control how many directions
+can be estimated at the top frequency. For $1\le m\le N/8$
+and $m\ge16$ put $\ell=N-m+1$ and
+\[
+ K_i(\theta)=m^{-2}\left|\sum_{v=0}^{m-1}
+             e^{\mathrm i v(\theta-2\pi i/m)}\right|^2,\qquad
+ u_i(\theta)=(K_i(\theta)+K_{m-i}(\theta))\cos(\ell\theta).
+\]
+Use only indices
+with $2\pi i/m\in[\pi/4,3\pi/4]$, giving $M_0\asymp m$
+indices. Orthogonality on the cyclic grid gives
+$\sum_{i=0}^{m-1} K_i=1$. Hence $\sum_i|u_i|\le1$ on the
+chosen indices, each squared norm under uniform angle is
+at most $2/m$, and the even polynomials $u_i$ have frequencies
+from $N-2m+2$ to $N$.
+
+For two sign vectors differing on $H$ indices write
+$V=\sum_i(\sigma_i-\sigma'_i)u_i$. Then $\|V\|_\infty\le2$
+and
+\[
+          \int \sin^2\theta\, V^2\,\frac{\dd\theta}{2\pi}
+                       \ge c H/m .
+\]
+Indeed near a differing center, within $1/(2m)$, its kernel
+is at least $(\sin(1/4)/(1/4))^2>3/4$ by the sine formula.
+The sum of the other kernels is below $1/4$. The absolute
+envelope of $V$ before the common cosine is therefore at
+least one. The intervals are disjoint, sine stays bounded
+away from zero, and integrating $\cos^2(\ell\theta)$ on each
+gives at least $1/(2m)-1/(2\ell)$.
+Consequently the laws $g_\sigma=1+\delta\sum_i\sigma_i u_i$,
+$0<\delta\le1/2$, are separated by at least $c\delta H/m$
+in variation. They are separated by at least
+$c\delta H/(m N)$ in $W_1$, testing against
+$\sin^2\theta\,V(\theta)/(C N)$.
+This test is a function of $p$, with Lipschitz constant
+at most one for $C$ sufficiently large by
+$|\dd p/\dd\theta|=|\sin\theta|/2$ and the classical Bernstein
+inequality for trigonometric polynomials
+$\|V'\|_\infty\le N\|V\|_\infty$.
+One can also use the elementary bound with an absolute factor
+by applying the Cauchy derivative estimate on circles of radius
+$1/N$ to $z^NV$ on the unit circle, using the maximum principle
+inside and its reversed polynomial outside. For $m<16$ replace
+the entire construction by one term $\cos(N\theta)$, with
+the same estimates up to numerical factors by integration.
+
+\paragraph{Testing principle.}
+Write $\sigma^{(i)}$ for one flipped sign and $P_\sigma$ for
+the complete record distribution under a strategy. If
+\[
+ \frac1{2^{M_0}M_0}\sum_{\sigma,i}
+       \KL(P_\sigma\Vert P_{\sigma^{(i)}})\le1/8 ,
+\]
+then the worst risk is at least a constant times $M_0$ times
+the separation per differing sign. Indeed decode to a nearest
+alternative in the loss. This loses at most a factor two by the
+triangle inequality. Under uniform signs each bit decision has
+average error bounded below by half of one minus the average
+variation over the corresponding pairs. Average over bits,
+then use Pinsker and concavity. This is the hypercube testing
+argument of Assouad.
+
+\paragraph{Equal blocks.}
+Put $m=\max(1,\lfloor\min(N/8,k/(16N))\rfloor)$.
+For $k\ge N$,
+\[
+       \sum_{j=1}^N\lambda_{j,k}^{-1}
+                  \asymp m\,\lambda_{N,k}^{-1}.
+\]
+In fact $\lambda_{N,k}/\lambda_{j,k}\le
+\exp(-(N^2-j^2)/(2k))$ by the product, yielding the upper
+bound by a geometric sum and the trivial bound by $N$ terms.
+For $m\ge2$ we have $k\ge32N$, so each of the last $2m$
+eigenvalues is within a numerical factor of $\lambda_{N,k}$
+by summing at most $2m$ logarithms of size $O(N/k)$.
+For $m=1$ use the last term. Since the output densities are at
+least half the reference, the divergence of neighboring records
+is at most $8\delta^2\|Qu_i\|_2^2\le C\delta^2\lambda_{N,k}/m$
+by the spectral calculation and the frequency support. Choose
+$\delta=c\min(1,\sqrt{m/(B\lambda_{N,k})})$ for sufficiently
+small numerical $c$. The testing principle proves the block
+lower bound.
+
+
+\section{An information bound after arbitrary histories}
+
+It remains to control sequential designs. Condition on a
+realized history and on the choice of coin. For that coin
+write $a,b$ for past successes and failures and $t=a+b$.
+Under a given prior its posterior is the ordinary update by
+$p^a(1-p)^b$, even when the history includes other coins.
+Indeed the likelihood of the full history factors across
+coins times action probabilities independent of their latent
+values conditional on the history. The argument includes a
+fresh coin with $t=0$. Randomized actions need no additional
+information term because the strategy is the same for the
+compared parameters.
+
+\begin{lemma}\label{adaptive}
+For the angular alternatives with $m=\max(1,\lfloor N/8\rfloor)$,
+the sum over $i$ of the predictive one-flip divergences from
+$\sigma$ to $\sigma^{(i)}$ at \emph{every} such history is at
+most $C\delta^2/N^2$.
+\end{lemma}
+\begin{proof}
+On $[0,\pi]$ let $R$ be the normalized reference posterior
+density in $\theta$ proportional to $p^a(1-p)^b$, and
+$\mu=\int p R$. In $p$ this is beta with parameters
+$a+1/2,b+1/2$, giving variance $\mu(1-\mu)/(t+2)$.
+For the tilted prior put
+$Z_\sigma=\int g_\sigma R$ and $q_\sigma=\int p g_\sigma R/Z_\sigma$.
+All normalizers lie in $[1/2,3/2]$ and all $q_\sigma,1-q_\sigma$
+are comparable respectively to $\mu,1-\mu$. Moreover,
+\[
+ |q_\sigma-q_{\sigma^{(i)}}|
+  =\frac{2\delta}{Z_{\sigma^{(i)}}}
+              \left|\int (p-q_\sigma) u_i R\right|.
+\]
+
+Every combination $V=\sum c_i u_i$ with $|c_i|\le1$ has
+a primitive vanishing at both ends with sup norm at most
+$C/N$. Indeed it is $\cos(\ell\theta)$ times a trigonometric
+polynomial $U$ of degree $m-1$ bounded by one. A primitive
+of $e^{\mathrm i\ell\theta}U$ is
+\[
+       \frac{e^{\mathrm i\ell\theta}}{\mathrm i\ell}
+       \sum_{j\ge0}(-1/(\mathrm i\ell))^j U^{(j)}(\theta).
+\]
+By the elementary estimate below,
+$\|U^{(j)}\|_\infty\le(e(m-1))^j$.
+The series converges geometrically and gives the desired
+bound. Taking the real part and choosing the constant at
+zero gives a primitive vanishing also at $\pi$ by absence
+of frequency zero and evenness. The single-cosine version
+is immediate.
+
+The total variation of the function $(p-q_\sigma)R$ on this
+interval is at most $C\sqrt{\mu(1-\mu)}$. In fact
+$\int|p'|R=\int\sqrt{p(1-p)}R\le\sqrt{\mu(1-\mu)}$,
+and
+\[
+ \int\frac{(R')^2}R=\int\frac{(a-tp)^2}{p(1-p)}R
+ =t\left(\frac{a^2}{a-1/2}+\frac{b^2}{b-1/2}\right)-t^2\le2t .
+\]
+In expanding the integrand omit any zero-numerator term
+\emph{before} taking a beta inverse moment, including at $t=0$. For $a\ge1$
+use $a^2/(a-1/2)\le a+1$ and the corresponding bound for
+$b$. Finally $\int(p-q_\sigma)^2 R$ is at most a constant
+times the reference variance since $g_\sigma/Z_\sigma\le3$.
+Cauchy--Schwarz now controls the term involving $R'$.
+Integrate by parts against the primitive, choosing the signs
+$c_i$ to sum the absolute integrals. This gives
+\[
+       \sum_i |q_\sigma-q_{\sigma^{(i)}}|
+                  \le C\delta\sqrt{\mu(1-\mu)}/N.
+\]
+The Bernoulli divergence is bounded above by squared mean
+difference divided by the alternative mean times its
+complement. Summing and using the square of the last bound
+proves the lemma.
+\end{proof}
+
+For an entirely elementary justification of the primitive
+bound, the series argument only needs an exponential derivative
+bound with ratio below $\ell/(m-1)$. For any trigonometric
+polynomial $U$ of degree $l\ge1$, the maximum principle
+applied to its Laurent expression after multiplication by
+$z^l$, and to the reverse expression, gives
+$|U(\theta+iy)|\le e^{l|y|}\|U\|_\infty$.
+The Cauchy estimate on a circle of radius $1/l$ then gives
+$\|U'\|_\infty\le e l\|U\|_\infty$. Iterate and use
+$e(m-1)/\ell<1/2$. This argument also gives the derivative
+bound needed earlier in the Lipschitz test.
+
+For a randomized strategy include its independent seed in the
+transcript and pad stopping with inert symbols. Conditional on
+the seed the chosen actions contribute zero divergence. Integrate
+over the common seed law. The chain rule sums Lemma~\ref{adaptive} over at most $E$
+steps, including strategies that revisit coins. After dividing
+by $M_0\asymp N$ the average divergence is at most
+$C E\delta^2/N^3$. Hence the testing principle gives the
+budget lower bound for variation with
+$\delta=c\min(1,\sqrt{N^3/E})$. For $W_1$ repeat with
+$N'=\min(N,\lceil E^{1/3}\rceil)$ in place of $N$ and
+use the extra factor $1/N'$ in separation. This proves
+Theorem~\ref{A}.
+
+\section{Smooth alternatives}
+
+Partition $[1/4,3/4]$ into $M$ intervals of length
+$h_0=1/(2M)$ with left endpoints $x_i$. Fix a nonzero
+smooth function $\psi$ of mean zero supported inside $(0,1)$,
+bounded by one in absolute value. Use the Lebesgue densities
+\[
+ g_\sigma(p)=1+\delta\sum_{i=1}^M\sigma_i u_i(p),\qquad
+ u_i(p)=\psi((p-x_i)/h_0),\qquad \delta=c M^{-s}.
+\]
+For $c$ small depending on $A,s,\psi$ these densities belong
+to $\cH_s$. Derivative suprema scale by $h_0^{-j}$ and the
+last seminorm by $h_0^{-s}$ on each interval. For points in
+different intervals split at the intervening zero boundaries,
+losing at most a factor two. Take $c\le1/2$. With $H$
+different signs the separations equal a fixed positive
+constant times $\delta H/M$ for variation and $\delta H/M^2$
+for $W_1$, by integrating the absolute differences and
+their absolute primitives. The latter vanish outside their
+respective intervals.
+
+Use the uniform reference posterior $R$ in $p$, now beta
+with parameters $a+1,b+1$, mean $\mu$ and variance
+$\mu(1-\mu)/(t+3)$. Define $q_\sigma,Z_\sigma$ as before.
+Every signed sum of the $u_i$ has a primitive bounded by
+$C/M$ supported in $[1/4,3/4]$. On this interval the integral
+of the absolute derivative of $(p-q_\sigma)R$ is bounded by
+\[
+ \Pr_R\{1/4\le p\le3/4\}
+       + C\int |p-q_\sigma|\, |a-tp| R\,\dd p
+                     \le C'\sqrt{\mu(1-\mu)}.
+\]
+Indeed the probability is at most $4\min(\mu,1-\mu)$.
+The second integral is controlled by Cauchy--Schwarz since
+$|a-t\mu|\le1$, $\int(a-tp)^2R\le1+t$ and
+$\int(p-q_\sigma)^2R$ is bounded by a constant times the
+reference variance. As in Lemma~\ref{adaptive}, integration
+by parts yields a bound $C\delta^2/M^2$ for the sum of
+predictive divergences. Thus the average across signs and
+neighbors for the adaptive transcript is at most
+$C E\delta^2/M^3$. Choose $M=\lceil E^{1/(2s+3)}\rceil$
+and reduce $c$ if necessary. The two separations give the
+claimed lower bounds. Taking $s=0$ in the same construction
+and imposing no smoothness condition proves the lower bound
+for all priors. This completes Theorem~\ref{H}.
+
+\section{Equal blocks for unrestricted priors}\label{population}
+
+A fixed-trial comparison helps quantify what is gained by
+allowing different block sizes. Here the target is any law
+on $[0,1]$. The following argument uses a moment estimator.
+The lower rate already follows from the testing result in
+\cite[Theorem~3, (18)]{kwb}. If worst expected error were $r$,
+rejecting a given null when its distance from the estimate exceeds
+$\eta/2$ would bound each error at separation $\eta$ by
+$2r/\eta$, by Markov's inequality. This transfers their worst-null
+obstruction. We give a direct spectral proof as well.
+It gives no conclusion about the maximum likelihood estimator.
+
+\begin{theorem}\label{all}
+For arbitrary mixing laws the minimax expected $W_1$ risk of
+$B$ independent blocks of size $k$ is, up to numerical constants,
+\[
+          \max\left(\frac1k,\frac1{\sqrt B},
+                       \frac1{\sqrt{k\log(eB)}}\right).
+\]
+Under $kB\le E$, optimizing over equal blocks gives order
+$(E\log(eE))^{-1/4}$.
+\end{theorem}
+\begin{proof}
+For the first and third terms take the reference arcsine
+law and the tilt by $1+\cos(j\theta)/2$, with
+\[
+       j=\min\{k+1,\lceil 4\sqrt{k\log(eB)}\rceil\}.
+\]
+Their $W_1$ separation is at least $c/j$ by the sine-squared
+test used above. The chi-squared divergence of tilted from
+reference in one block is $\lambda_{j,k}/8$ for $j\le k$
+and zero otherwise. For $j\le k$, the product formula gives
+$\lambda_{j,k}\le\exp(-j^2/(2k))$, so the divergence for all
+$B$ blocks is bounded by $\exp(B\lambda_{j,k}/8)-1<1/4$.
+This proves the required lower bound by two-point testing.
+The second term follows using $j=1$ and tilt amplitude
+$1/(4\sqrt B)$ instead. The separation is proportional
+to the amplitude and $\lambda_{1,k}\le1$.
+
+For the upper bound abbreviate $C_j=\cos(j\theta)$.
+For any two probability laws $\mu,\nu$ and any $M\ge1$,
+\[
+ W_1(\mu,\nu)\le C/M+
+ C\left(\sum_{j=1}^M j^{-2}
+       \left|\int C_j\,\dd(\mu-\nu)\right|^2\right)^{1/2}.
+\]
+This is the one-dimensional Chebyshev comparison
+\cite[Theorem 1]{cheb}. To see it, convolve an even angular
+$1$-Lipschitz test with the positive degree-$M$ kernel above,
+using $q=2$. The approximation error is $O(1/M)$ and the
+angular derivative remains bounded by one, since translation
+and averaging preserve the Lipschitz bound. For coefficients
+$c_j$ in its cosine expansion, orthogonality of the derivative
+bounds $\sum j^2c_j^2$ by two. Cauchy--Schwarz proves the
+inequality, interpreting a Lipschitz test of $p$ as a
+Lipschitz test of angle.
+
+Estimate the $C_j$-moment for each $j\le M$ by averaging
+$QC_j/\lambda_{j,k}$ using the \emph{reference} posterior.
+The identity $Q^*QC_j=\lambda_{j,k} C_j$ holds as a polynomial
+identity everywhere, including both endpoints, so these
+statistics are unbiased even for singular mixing laws.
+For $M\le k/2$ their absolute values are bounded by
+$\lambda_{j,k}^{-1}\le\exp(2j^2/k)$, by summing
+$\log(1+(1+2i)/(k-i))$ over $0\le i<j$. Fit a probability
+whose moments minimize the weighted Euclidean discrepancy
+in the display. Compactness gives existence. A finite grid
+of mesh $M^{-4}$ also suffices, since
+$\|C_j'\|_{\infty,[0,1]}\le2j^2$ by
+$|\sin(j\theta)|\le j|\sin\theta|$. Rounding the true law
+to that grid gives a feasible weighted error $O(1/M)$.
+Thus a convex quadratic fit over grid probabilities works.
+
+The triangle inequality and the second moments bound the
+expected loss by
+\[
+     C/M+\frac{C}{\sqrt B}
+       \left(1+\frac{\exp(4M^2/k)}M\right)^{1/2},
+\]
+since convexity gives
+$\exp(4j^2/k)\le 1+(j/M)^2\exp(4M^2/k)$.
+Take $M$ the floor of one quarter of
+$\min(k,\sqrt B,\sqrt{k\log(eB)})$, using the trivial bound
+one if this gives zero. Then $\exp(4M^2/k)\le(eB)^{1/4}$
+and $M\le\sqrt B$, so the expected loss is $O(1/M)$.
+
+Finally the maximum of the last two lower terms is at
+least their geometric mean, at least $(E\log(eE))^{-1/4}$.
+Taking $k$ comparable to $\sqrt{E/\log(eE)}$ and
+$B=\lfloor E/k\rfloor$ proves the converse for large budgets,
+with bounded budgets covered by changing the constant.
+\end{proof}
+
+
+\section{Comparisons}
+
+Li et al.\ \cite[Theorems 3.2--3.3]{li} already explain how
+repetition length can change the cost of mixture learning.
+Their transportation guarantees at different accuracies should
+be distinguished from the fixed-class variation comparison here.
+The use of beta--binomial orthogonal polynomials is established
+\cite{dks}. Fixed-trial Wasserstein estimation for arbitrary
+mixing laws has been studied by Tian et al.\ \cite{tian}
+and Vinayak et al.\ \cite{vin}. More precisely the former
+study the histogram of individual parameters, while the latter
+treat a population law. Theorem~\ref{all} addresses the
+population experiment in \cite[Problem 6]{cheb} in all
+ranges for expected loss. Its upper bound uses that paper's
+Chebyshev comparison and the classical spectrum. It makes
+no assertion about the extension of the likelihood-estimator
+guarantee in \cite[Theorem 20]{cheb}. Earlier heterogeneous designs include
+\cite[Sec.~2.3]{lbk}. Lee and Kennedy \cite[Secs.~5--6]{lk}
+treat pointwise estimation of smooth densities, including
+heterogeneous prespecified trial counts. Their polynomial
+attenuation analysis and series estimator are close in
+method. The global losses considered here address the case of a
+chosen total budget. We leave general prescribed trial profiles
+under global loss open. Lee and Valiant \cite{lv} permit adaptive access in
+estimating a threshold fraction under separation assumptions.
+Our intrinsic loss is on the whole mixing law. The point of
+the budget lower bounds is that the predictive divergence
+can be summed over neighboring laws at each history, even
+on paths selected by adaptive sampling. The upper bounds
+include ordinary polynomial approximation and multilevel
+variance reduction \cite{giles,gnr}. Coupling a prefix to the
+longer block and integrating over thresholds allows atoms without
+a density bound in the unrestricted upper estimate.
+No novelty is claimed for those methods.
+A full priority determination remains open.
+
+The experiment requires a choice of which latent sample to
+measure, conditional independence of repeated flips, and
+arbitrarily many fresh latent samples. Other observation models
+need their own reductions.
+
+\section*{Reproducibility and contributions}
+In the accompanying checks directory run
+\texttt{bernstein\_checks.py}. It tests spectral identities and
+integrated prefix discrepancies by rational arithmetic, then
+evaluates selected predictive comparisons in decimal arithmetic.
+These comparisons sample a finite set of histories.
+
+Rico Brinch R{\o}dgaard directed the research programme, framed the
+objectives, set constraints and verification standards, and directed
+critical reassessment. OpenAI ChatGPT and Codex generated substantial
+parts of the mathematics, including the estimator design and adaptive converse, and assisted with
+proof development and revision, software, computational tests,
+literature comparison, adversarial checks and writing. The proofs
+are mathematical arguments. The accompanying checks are internal
+and finite. They provide neither a formal verification of the
+general results nor independent academic validation.
+
+\begin{thebibliography}{99}
+\bibitem{li} J. Li, Y. Rabani, L. J. Schulman and C. Swamy,
+\href{https://arxiv.org/abs/1504.02526}{Learning arbitrary statistical mixtures of discrete distributions}, arXiv:1504.02526.
+\bibitem{kwb} L. Kania, L. Wasserman and S. Balakrishnan,
+\href{https://arxiv.org/abs/2504.13977}{Testing random effects for binomial data}, arXiv:2504.13977.
+\bibitem{lbk} J. Lee, V. Ba\'{c}ak and E. H. Kennedy,
+\href{https://arxiv.org/abs/2507.23140}{Learning smooth populations of parameters with trial heterogeneity}, arXiv:2507.23140.
+\bibitem{giles} M. B. Giles,
+\href{https://people.maths.ox.ac.uk/gilesm/files/acta15.pdf}{Multilevel Monte Carlo methods}, Acta Numerica 24 (2015), 259--328.
+\bibitem{gnr} M. B. Giles, T. Nagapetyan and K. Ritter,
+\href{https://arxiv.org/abs/1706.06869}{Adaptive multilevel Monte Carlo approximation of distribution functions}, arXiv:1706.06869.
+\bibitem{dks} P. Diaconis, K. Khare and L. Saloff-Coste,
+\href{https://arxiv.org/pdf/0808.3852}{Gibbs sampling, exponential families and orthogonal polynomials}, Proposition 4.2.
+\bibitem{tian} K. Tian et al.,
+\href{https://theory.stanford.edu/~valiant/papers/bernoulli_param.pdf}{Learning populations of parameters}.
+\bibitem{vin} R. K. Vinayak et al.,
+\href{https://proceedings.mlr.press/v97/vinayak19a/vinayak19a.pdf}{Maximum likelihood estimation for learning populations of parameters}.
+\bibitem{cheb} C. Musco, C. Musco, L. Rosenblatt and A. V. Singh,
+\href{https://arxiv.org/pdf/2408.12385}{Sharper bounds for Chebyshev moment matching, with applications}, Theorem 1, Problem 6 and Theorem 20.
+\bibitem{lk} J. Lee and E. H. Kennedy,
+\href{https://arxiv.org/pdf/2610.04135}{Minimax rates for learning smooth populations of parameters}, preprint, Sections 3--5.
+\bibitem{lv} J. C. H. Lee and P. Valiant,
+\href{https://arxiv.org/pdf/1904.09228}{Uncertainty about uncertainty. Optimal adaptive algorithms for estimating mixtures of unknown coins}.
+\end{thebibliography}
+\end{document}
