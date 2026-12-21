@@ -69,6 +69,8 @@ def build(source, options):
             environment.update(TZ="Etc/GMT+2", FSD_BUILD_DAY="15")
         if root.name in ('flat-vacuum', 'bernoulli-budgets', 'one-sided-extensions'):
             environment.update(TZ="Etc/GMT+2", FSD_BUILD_DAY="21")
+        if root.name in ('candidate-list-discrimination', 'finite-enlargement', 'random-labels'):
+            environment.update(TZ="Etc/GMT+2", FSD_BUILD_DAY="21")
         run(command, working, out / "pass1.txt", environment)
         aux = (working / "main.aux").read_text(encoding="latin1")
         if r"\bibdata{" in aux:

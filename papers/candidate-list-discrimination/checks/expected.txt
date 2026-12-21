@@ -1,0 +1,26 @@
+## controls.py
+PASS scalar adjacent margins via rational sign comparisons 12561
+PASS singular rank-one cases including vanishing denominators, 15 list problems
+PASS two orientations of the sampled cost 30 trials with 936 absent-label positive costs
+PASS outward interval enclosures at N=6, k=5. Noncommuting H,L,M, T range, compression and both transfers.
+B(5) minus a [4485740668349584459286,4485740668349584459483] / 10^24
+False left-division replacement fails with residual [326069284968725362,326069284968725390] / 10^24
+Finite controls only. The operator inequalities and all-size hierarchy require the written proof.
+
+## intervals.py
+Mixed singular block example, N=6 k=3. Exact rational enclosures
+||[T,H]||^2 in one block [6566810917143,6566810917144] / 10^15
+||[T,L]||^2 in one block [26118421586,26118421587] / 10^15
+Compression slack B(3)-a [14808364665197513,14808364665197514] / 10^15
+All tested equalities enclose zero within width below 1e-27.
+Simplex lower C(6,2) [3299659828522118,3299659828522119] / 10^15
+Quadratic upper C(6,3) [3239492305687949,3239492305687950] / 10^15
+Certified separation using quadratic [60167522834169,60167522834170] / 10^15
+Stronger upper from the remark [3223933281908660,3223933281908661] / 10^15
+PASS
+
+## restriction.py
+PASS exact complex rank-4 Gram on 8 rows, six labels, k=2..6
+57 distinct lists, 156 missing-label trials with nonzero cost.
+Both cost orientations and all complex linear pairings agree exactly.
+
