@@ -1,9 +1,12 @@
 # Publication catalogue
 
-Version 1.4.0 contains 51 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
+Version 1.5.0 contains 54 manuscripts. See [changes and superseded questions](changes.md). See the [reproduction index](../reproduction/index.md) for the scope of verification by paper.
 
 | Manuscript | Format | Area |
 | --- | --- | --- |
+| [Sharp one-sided quantum extension bounds with an unrestricted reference](../papers/one-sided-extensions/main.pdf) | Research paper | Quantum information |
+| [Moment degree and the cost of learning from repeated Bernoulli trials](../papers/bernoulli-budgets/main.pdf) | Research paper | Probability and statistics |
+| [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/main.pdf) | Research paper | Foundational mathematics |
 | [Limits of affine representations for Boolean circuits](../papers/affine-circuit-representations/main.pdf) | Mathematical note | Algorithms and computation |
 | [Simultaneous decoding bounds for finite-valued quantum readouts](../papers/approximate-joint-decoding/main.pdf) | Technical report | Quantum information |
 | [Rank distance and joint agreement in circuits for bilinear forms](../papers/bilinear-cache-and-shared-gates/main.pdf) | Research paper | Algorithms and computation |

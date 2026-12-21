@@ -4,6 +4,12 @@ Foundational Scientific Discovery is an independent research programme in Nuuk, 
 
 The research received extensive AI assistance in exploration, mathematical derivation, formal proof work, computation, literature analysis, and manuscript preparation. The verification records describe internal checks.
 
+## Version 1.5.0 additions
+
+- [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/main.pdf). Two nonisometric flat spacetimes agree on random causal orders through 385,904 events. Each pair eventually separates, yet no sample size works uniformly for the family.
+- [Moment degree and the cost of learning from repeated Bernoulli trials](../papers/bernoulli-budgets/main.pdf). To learn an arbitrary distribution of coin biases, varying the repeat counts gives a faster expected Wasserstein rate than the best common count.
+- [Sharp one-sided quantum extension bounds with an unrestricted reference](../papers/one-sided-extensions/main.pdf). How close must an extendible state be to separable? With any finite reference and fixed leaf dimension d, the sharp leading coefficient in half trace distance is floor(d²/4).
+
 ## Version 1.4.0 additions and correction
 
 - [A counterexample to the pointwise decoding conjecture for quantum random access codes](../papers/pointwise-qrac/main.pdf). A five-bit, four-qubit code refutes the pointwise guarantee in Conjecture 1 of Lin and de Wolf (arXiv:2506.01903v1). Their averaged results are unaffected.
