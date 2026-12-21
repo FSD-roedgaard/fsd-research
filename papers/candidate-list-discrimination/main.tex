@@ -1,0 +1,468 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{397pt}
+\setlength{\oddsidemargin}{36pt}
+\setlength{\evensidemargin}{36pt}
+\setlength{\textheight}{630pt}
+\setlength{\topmargin}{6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{21 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208. Independent Researcher,
+Foundational Scientific Discovery, Nuuk, Greenland. Preprint. AI assistance is detailed at the end.}
+
+
+\newcommand{\preprint}[1]{\leavevmode
+ \pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (https://arxiv.org/abs/#1) >>}%
+ arXiv:#1\pdfendlink}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\of}{\mathcal O}
+\newcommand{\HS}{\mathcal H}
+\title[Strict ordering of PGM reductions]{Strict monotonicity of universal candidate-list\\ constants for quantum state discrimination}
+\begin{document}
+\begin{abstract}
+Lee and Lami asked whether the universal constants comparing
+pretty-good measurement error on a full ensemble to pair-normalized
+errors on its subensembles decrease with list size. We give a proof
+of strict decrease at every step for the universal constants
+of their Appendix D, Remark 8. We keep the original masses and
+recompute the pretty-good measurement on every list. We compare the average over all
+principal compressions with one interpolation of the block Gram
+matrix. A positive weight obtained from a Sylvester equation then
+controls the off-diagonal energy of the full square root by the
+interpolated energy. The resulting upper bound at each interior
+list size lies strictly below the known simplex lower bound at
+the preceding size. The argument permits arbitrary mixed states,
+priors and Hilbert space dimension. It also gives the limiting
+constant $(1+\sqrt{1-\alpha})^2$ at every limiting list
+fraction $\alpha$. The exact interior constants remain open here.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+Let $A_1,\ldots,A_N$ be positive trace-class operators on a common
+Hilbert space, $N\ge2$. Their traces include the prior masses.
+A joint normalization is optional. For a nonempty set $S$ of labels
+let $T_S=\sum_{i\in S}A_i$. On its support the pretty-good
+measurement (PGM) has effects
+$M_i^S=T_S^{-1/2}A_i T_S^{-1/2}$, interpreted by bounded extension.
+They are positive contractions since $A_i\le T_S$. Any completion
+on the kernel gives the same error mass
+\[
+ e(S)=\sum_{i\in S}\tr A_i(I-M_i^S).
+\]
+Use $e(S)=0$ when $T_S=0$. For $2\le k\le N$ set
+\begin{equation}\label{def}\begin{aligned}
+ B(k)&=\binom{N-2}{k-2}^{-1}\sum_{|S|=k}e(S),\\
+ C_{N,k}&=\inf\{C\ge0:e([N])\le C B(k)\text{ for all families}\}.\end{aligned}
+\end{equation}
+The infimum ranges over constants valid simultaneously in every
+dimension, including all prior choices and ranks.
+Each PGM is recalculated on its own set. Original masses are retained.
+Multiplying every input by the same positive number simply scales
+both errors by that number. A list with nonzero mass can be
+normalized locally for the measurement if its error is then
+multiplied by that mass. These are the definitions in Lee and Lami \cite[Appendix D,
+(D3), (D5)]{LL}, who ask in Remark 8, (D18), whether
+$4\ge C_{N,2}\ge\cdots\ge C_{N,N}=1$ for each fixed $N$.
+For priors of sum one, an experiment drawing a uniform $k$-set
+containing the true label has error $(k-1)B(k)/(N-1)$.
+The pair-count normalization in \eqref{def} is essential.
+
+For $N>2$ put
+\begin{equation}\label{params}
+ t=\frac{k-2}{N-2},\quad u=\sqrt{1-t},\quad \beta=1-u,\quad
+ z_*=\frac{\sqrt{(N-1)(N-\beta^2)}-(N-1)\beta}{N}.
+\end{equation}
+Thus $z_*$ is the nonnegative solution of
+\begin{equation}\label{poly}
+ (z+\beta)^2+\frac{z^2}{N-1}=1 .
+\end{equation}
+Write $L_{N,k}=(1+\sqrt{1-k/N})^2$.
+
+\begin{theorem}\label{main}
+For all $N>2$ and $2\le k\le N$,
+\begin{equation}\label{bound}
+ L_{N,k}\le C_{N,k}\le (1+z_*)^2 .
+\end{equation}
+For $3\le k\le N$, $(1+z_*)^2<L_{N,k-1}$. In particular,
+\[
+ 4>C_{N,2}>C_{N,3}>\cdots>C_{N,N}=1.
+\]
+For $N=2$ the sole constant is one, as is seen by taking
+two equal nonzero inputs.
+\end{theorem}
+\begin{corollary}\label{limit}
+If $N\to\infty$ and $k/N\to\alpha\in[0,1]$, then the universal constants satisfy
+\[
+ C_{N,k}\longrightarrow(1+\sqrt{1-\alpha})^2 .
+\]
+The same is true with the supremum restricted to pure states.
+\end{corollary}
+\begin{proof}
+In \eqref{params}, $z_*\to\sqrt{1-\alpha}$. The lower example
+below already consists of pure states.
+\end{proof}
+
+\paragraph{Attribution and scope.}
+Lee and Lami give the pair bound four (Theorem 6), the
+regular-simplex lower bound (Proposition 7), and the fixed-$k$
+limiting lower result (D7). Our contribution here is a finite
+upper envelope that separates every adjacent pair and yields
+the proportional limit even without restrictions on ranks.
+No optimal binary decision is substituted for a list PGM.
+
+For perspective, an ordering of individual ratios is false.
+Identical states with equal priors have $e(S)=(|S|-1)/N$ and
+$e([N])/B(k)=k/N$. We separate the universal suprema by bounds
+that are independent of the chosen family. We make no assertion
+that the simplex attains the supremum at each finite size.
+The result uses PGMs on both sides. The related reduction to
+optimal binary decisions of \cite{LL} and the multiple testing
+bounds of \cite{CL} concern other denominators.
+
+\section{Block formulation and the lower example}
+Factor $A_i=V_i^*V_i$ and stack the $V_i$ into an operator $V$
+mapping to the direct sum of the label spaces. Use $G=VV^*$ and
+the coordinate projections $P_i$. Write
+\[
+ \Delta X=\sum_i P_i X P_i,\qquad \of X=X-\Delta X,\qquad
+ E(G)=\|\of\sqrt G\|_2^2 ,
+\]
+where $\|\cdot\|_2$ is the Hilbert--Schmidt norm.
+The polar decomposition yields
+\[ V(V^*V)^{-1/2}V^*=\sqrt G. \]
+Indeed the middle product uses the inverse on support, and
+$V(V^*V)^{-1/2}$ extends to the partial isometry in the polar
+decomposition. The squared norm of block $ji$ is $\tr A_i M_j^{[N]}$
+by taking the trace of the product with its adjoint. One can
+equivalently use the bounded rows of that partial isometry.
+Consequently
+\begin{equation}\label{gram}
+ e([N])=E(G),\qquad e(S)=E(G_S),
+\end{equation}
+where $G_S$ is the principal compression to the listed labels.
+The second identity follows by deleting the other rows of $V$.
+In general one cannot take the root before compression.
+Conversely, any finite positive block matrix is admissible by
+taking the rows of $V=\sqrt G$. If $B(k)=0$, every listed
+root is block diagonal, so squaring and covering all pairs shows
+$G$ is block diagonal as well. This proves the ratio formulation
+over positive denominators without assuming attainment.
+
+The simplex construction of \cite[Proposition 7]{LL} uses, up to
+scale, $G=I-\mathbf1\mathbf1^*/N$ on scalar labels. It is its own
+positive square root. The restricted root equals
+$I-(1-\sqrt{1-k/N})\mathbf1_k\mathbf1_k^*/k$. The magnitudes of
+the off-diagonal entries are respectively $1/N$ and
+$(1-\sqrt{1-k/N})/k$. Every ordered pair is counted equally
+in \eqref{def}, giving the squared ratio $L_{N,k}$. In particular
+$C_{N,N}=1$ since the upper estimate there is the identity.
+
+\section{From random lists to a deterministic interpolation}
+Put $D=\Delta G$, $K=G-D$, $G_t=D+tK$ and
+$p_2=k(k-1)/(N(N-1))$. For a uniform $k$-set,
+$B(k)=\mathbb E_S E(G_S)/p_2$ by counting. We work in finite
+dimension until the last section. We may work on the support
+of $D$, since $G$ kills any vector in the kernel of one of its
+diagonal blocks supported on that block, by positivity. This
+reduction respects every $P_i$. For $G=0$ the assertion is trivial.
+
+\begin{lemma}[Compression]\label{compression}
+Let $H=\sqrt D$, $R=\sqrt{G_t}$. For $t>0$ write $Z=(R-H)/t$.
+At $t=0$ let $Z$ solve $HZ+ZH=K$ on the support of $D$. Then
+\begin{equation}\label{compress}
+ \|\of Z\|_2^2\le B(k).
+\end{equation}
+\end{lemma}
+
+We give a self-contained proof of the compression comparison,
+developed in an earlier stage of this work. Its sampling step is related to the sampled inverse
+inequality of Qu et al.~\cite[Lemma 4]{SDNA}. On vectorizing
+a matrix, a coordinate with two label indices is retained when
+both are sampled. Here a particular scaling of the trial matrix
+makes the averaged cost comparable to that of $G_t$. The
+integration is a form of the skew information representation
+\cite{WY,Hansen}.
+
+\begin{proof}
+For a positive matrix $A$, arbitrary matrix $X$, and $0<s<1$ set
+\[
+ m_s(A,X)=s\tr X^*AX+(1-s)\tr X^*XA,\quad
+ J_i(A)=AP_i-P_iA .
+\]
+For a matrix $J$ define
+\[
+ Q_s(A,J)=\sup_X\{2\operatorname{Re}\tr J^*X-m_s(A,X)\}.
+\]
+In an eigenbasis of $A$ this is $\sum_{a,b}|J_{ab}|^2/
+(s\lambda_a+(1-s)\lambda_b)$ by scalar optimization. Where
+both eigenvalues vanish, a nonzero numerator would give infinity.
+The numerator vanishes in all uses here and that term contributes zero. The identity
+\[
+ \int_0^1\frac{w(s)}{sx+(1-s)y}\,ds
+ =\frac1{(\sqrt x+\sqrt y)^2},\qquad
+ w(s)=\frac{2}{\pi}\sqrt{s(1-s)}
+\]
+holds for nonnegative $x,y$ of positive sum. To check it, set
+$s=(1+\cos\theta)/2$, $a=(x+y)/2$, $b=(x-y)/2$.
+The transformed integral is $(2\pi)^{-1}\int_0^\pi
+\sin^2\theta/(a+b\cos\theta)\,d\theta$.
+Division and the substitution $\tan(\theta/2)$ give
+$(a-\sqrt{a^2-b^2})/(2b^2)$ for $a>|b|>0$.
+The constant case follows directly and a zero endpoint by
+monotone convergence. Thus
+\begin{equation}\label{skew}
+ E(A)=\tfrac12\sum_i\int_0^1 w(s)Q_s(A,J_i(A))\,ds .
+\end{equation}
+Indeed the divided differences turn $J_i(A)$ into
+$[\sqrt A,P_i]$, and the commutator squares count each ordered
+off-diagonal block twice.
+
+Fix $i,s$ and an arbitrary full trial $X$. On each list use the
+compression of $X'=\of X+t\Delta X$. When $i$ is absent its
+projection on the list is zero. The trial may still have nonzero
+cost and remains valid. The mean linear pairing divided by $p_2$
+is the full pairing with $J_i(G)$, since only off-block entries
+occur. With $p=(k-1)/(N-1)$, the cost is exactly
+\begin{equation}\label{count}
+ p_2^{-1}\mathbb E_S m_s(G_S,X'_S)
+ =m_s(G_t,X)-(1-t^2/p)m_s(D,\Delta X).
+\end{equation}
+For the first trace consider $\tr G_{ab}X'_{bc}(X'_{ac})^*$.
+Three distinct labels give coefficient $t$ by the conditional
+probability of the third. When $a=b\ne c$ the coefficient is one.
+When $a\ne b$ and $c$ equals one of them it is $t$ from a single
+attenuation. When all coincide it is $t^2/p$ because the inclusion
+probability is $k/N$. These are precisely the coefficients on
+the right. Applying this count to the adjoint trial proves the
+second trace identity.
+
+Since $t^2\le p$, averaging the tested objectives and then taking
+a supremum gives
+\[
+ p_2^{-1}\mathbb E_S Q_s(G_S,J_i(G_S))
+ \ge Q_s(G_t,J_i(G)).
+\]
+For $t>0$ the latter is $t^{-2}Q_s(G_t,J_i(G_t))$. Integrating
+proves \eqref{compress}. For $t=0$, $J_i(G)=[K,P_i]$.
+In a label-adapted eigenbasis of $H$ the integrated right side
+after the half-sum is $\sum_{a,b}|K_{ab}|^2/(h_a+h_b)^2$,
+which is $\|Z\|_2^2$. Here $h_a$ are the positive eigenvalues
+of $H$ and $\Delta Z=0$.
+\end{proof}
+
+\section{A weighted trace identity}
+Keep the notation of Lemma~\ref{compression} and take $0<t<1$.
+Define self-adjoint matrices by
+\[
+ F=\sqrt G,\quad Y=H+Z-F,\quad L=-\Delta Z,\quad
+ M=\Delta Y,\quad W=Y+uZ .
+\]
+For $X=X^*$ put $\Omega_H(X)=(HX+XH)/2$.
+\begin{lemma}\label{weight}
+One has $Y\ge0$, $0\le L\le H/(1+u)$ and
+\[
+ T=\Omega_H^{-1}(L),\qquad 0\le T\le I/(1+u),\quad \Delta T=T .
+\]
+If $\ell=\|L\|_2^2$, $d=\|M\|_2^2$ and $w=\|\of W\|_2^2$, then
+\begin{equation}\label{balance}
+ d+w=(1+u)\tr TY^2+\tr(I-T)W^2+
+                   \frac{u^2(1+u)}{1-u}\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The difference of $R^2$ and $((1-t)H+tF)^2$ is
+$t(1-t)(F-H)^2\ge0$. Monotonicity of the positive root gives
+$R\ge(1-t)H+tF$, hence $Y\ge0$. Also
+$R\ge uH$ and $(\Delta R)^2\le\Delta R^2=H^2$, the last
+inequality by pinching $(R-\Delta R)^2$. Applying root
+monotonicity again gives the asserted bounds on
+$L=(H-\Delta R)/t$. The inverse of $\Omega_H$ preserves positivity
+by the integral $X\mapsto 2\int_0^\infty e^{-vH}X e^{-vH}\,dv$,
+as differentiation verifies. The integral preserves the diagonal
+block algebra. Since $\Omega_H(I)=H$, this proves the bounds on $T$.
+
+We give the trace calculation explicitly because $H$, $L$ and $M$
+need not commute within a label. Expand $(H+tZ)^2=G_t$.
+Then $HZ+ZH+tZ^2=K$. Also $Z-Y=F-H$, so pinching gives
+\[
+ t\Delta(Z^2)=2\Omega_H(L),\qquad
+ \Delta((Z-Y)^2)=2\Omega_H(L+M).
+\]
+For the second formula use $\Delta F^2=H^2$ and
+$H-\Delta F=L+M$. Pair with $T$, use its block diagonality and
+the self-adjointness of $\Omega_H$ for the trace pairing. With
+$b=\tr LM$ this yields
+\begin{equation}\label{pair}
+ t\tr TZ^2=2\ell,\qquad \tr T(Z-Y)^2=2\ell+2b.
+\end{equation}
+Now use the identity
+\[
+ W^2=(1+u)Y^2+u(1+u)Z^2-u(Z-Y)^2
+\]
+and take its trace against $T$. By \eqref{pair},
+\[
+ \tr TW^2=(1+u)\tr TY^2+
+ \left(\frac{2u}{1-u}-2u\right)\ell-2ub .
+\]
+On the other hand $\Delta W=M-uL$, so
+$\tr W^2=w+d+u^2\ell-2ub$. Subtracting cancels the signed
+term and gives \eqref{balance}. All three terms on the right
+of \eqref{balance} are nonnegative by trace positivity.
+\end{proof}
+
+\begin{proposition}\label{quadratic}
+Let $a=\|\of Z\|_2^2$, $r=\|\of Y\|_2^2$, $e=E(G)$.
+Then
+\begin{equation}\label{transfer}
+ (1-u)e+\left(u+\frac1{N-1}\right)r
+ \le(1+u-u^2)a .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The same expansion as before gives
+$(F+Y)^2=(H+Z)^2=G+u^2 Z^2$. Thus
+\[
+ r+d+2\tr FY=u^2(a+\ell).
+\]
+Both $F$ and $Y$ are positive. By \eqref{balance},
+$u^2\ell\le(1-u)(d+w)$. Consequently
+\begin{equation}\label{key}
+ r+u d\le u^2a+(1-u)w .
+\end{equation}
+The pinching inequality $Y\le N\Delta Y$ follows from
+$\|\sum_i\sqrt Y P_i v\|^2\le N\sum_i\|\sqrt Y P_i v\|^2$.
+Taking its trace against $Y$ gives $r\le (N-1)d$. Since
+$\of F=\of Z-\of Y$, expansion gives
+$w=(1+u)r+u(1+u)a-u e$. Substitute in \eqref{key} and
+divide by $u>0$ to obtain \eqref{transfer}.
+\end{proof}
+
+\section{Uniform separation of the suprema}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $0<t<1$, if $a=0$ then $R$ and hence $G$ are block diagonal.
+If $e\le a$ the desired inequality follows from \eqref{compress}.
+Otherwise set $z=\sqrt{e/a}-1>0$. The triangle inequality gives
+$r\ge z^2 a$. Insert this in \eqref{transfer} and divide by $a$
+to obtain
+\[
+ (z+1-u)^2+\frac{z^2}{N-1}\le1 .
+\]
+The left side increases strictly for $z\ge0$. Thus $z\le z_*$,
+so $e\le(1+z_*)^2a\le(1+z_*)^2B(k)$.
+
+For $t=0$ we have $\Delta Z=0$ and $Y=H+Z-F\ge0$ by the
+same chord inequality in the right derivative limit. The root is
+differentiable at $D>0$ by the inverse function theorem for the
+square map, whose differential there at $H$ is $2\Omega_H$.
+Now $(H+Z)^2=G+Z^2$, so $\|Y\|_2^2\le\|Z\|_2^2$. Pinching gives
+$r\le(1-1/N)\|Y\|_2^2$. The triangle inequality yields
+$\sqrt e\le(1+\sqrt{1-1/N})\sqrt a$, exactly the asserted
+bound since $\beta=0$. At $t=1$ the result is immediate.
+
+To compare to the preceding size, take $3\le k\le N$ and put
+$c=\sqrt{(N-k+1)/N}$. We have $Nc^2=(N-2)u^2+1$, so
+$(Nc)^2-((N-1)u)^2=N-u^2>0$. Evaluating \eqref{poly} at $c$
+and clearing the denominator gives
+\begin{align*}
+ (N-1)(c+1-u)^2+c^2-(N-1)
+ &=(1-u)\{1+u+2(N-1)(c-u)\}\\
+ &>(1-u)\{1+u-2(N-1)u/N\}>0 .
+\end{align*}
+Thus $z_*<c$. This is a uniform numerical separation for each
+$N,k$. Taking suprema cannot erase it. Combining the upper
+estimate with the simplex at $k-1$ proves strict decrease.
+At $k=2$ the upper bound is strictly below four.
+
+Finally, for trace-class $G$ take finite-rank projections
+respecting every block and increasing strongly to the identity on
+the direct sum of supports of the diagonal blocks. This space
+is separable and contains the support of $G$. The cut matrices
+converge in trace norm by finite-rank approximation, also after
+each principal compression. Their roots converge in
+Hilbert--Schmidt norm by the Powers--St{\o}rmer inequality
+$\|\sqrt A-\sqrt B\|_2^2\le\|A-B\|_1$ \cite{PS}.
+There are finitely many lists. The finite inequalities therefore
+pass to the limit without any spectral lower bound on the original
+infinite-dimensional reference.
+\end{proof}
+
+\begin{remark}[A tighter numerical envelope]
+If $0<t<1$ and $e>a$, one can retain the factor $1+u$ in
+\eqref{balance}. Namely $u^2(1+u)\ell\le(1-u)(d+w)$,
+so $(1+u)r+2u d\le u^2(1+u)a+(1-u)w$.
+Substitution of the same formula for $w$ yields
+\[
+ (1-u)e+(1+u)r+2d\le(1+u)a .
+\]
+Since $d\ge r/(N-1)$, this yields
+$Nz^2/(N-1)+(1-u)z\le u$. At $z_*$ the left side
+minus $u$ equals $(1-u)(u-z_*)>0$, by \eqref{poly}.
+The simpler envelope in Theorem~\ref{main} already gives
+strict separation at every step.
+\end{remark}
+
+\paragraph{Six labels.} For $N=6$, $k=3$, we have
+$\beta=1-\sqrt3/2$, giving
+\[
+ C_{6,3}\le\left(1+\frac{\sqrt{5(6-\beta^2)}-5\beta}{6}\right)^2
+ <(1+\sqrt{2/3})^2\le C_{6,2}.
+\]
+The two middle values are approximately $3.23949231$ and
+$3.29965983$. In particular the gap between these two bounds exceeds
+$0.06016$ by rational enclosures of the radicals. The strict
+comparison itself was proved above. The
+values of $C_{6,2}$ and $C_{6,3}$ themselves are still undetermined
+by this argument.
+
+\section*{Reproducibility and contributions}
+The accompanying \texttt{checks} directory includes exact complex
+sampling tests (\texttt{restriction.py}), rational enclosures for the
+six-label comparison (\texttt{intervals.py}) and separate sign and
+matrix checks (\texttt{controls.py}). Four Lean files check conditional
+algebraic implications, from polarization and transfer through the
+strict comparison of suprema. The analytic premises, including the
+positive weight, compression and trace-class limit, require the written proof.
+
+Rico Brinch R{\o}dgaard directed the research, set the objectives
+and verification requirements, and directed critical reassessment.
+OpenAI ChatGPT and Codex generated substantial parts of the
+mathematics and proofs, including the weighted comparison and separation argument.
+They also produced code, computational checks, literature comparisons
+and manuscript drafts and assisted with revisions. All checks reported
+here are internal. This preprint has no independent academic validation.
+The author assumes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{LL} K.-Y. Lee and L. Lami, Sharp pairwise reduction for
+quantum hypothesis testing, \preprint{2609.28440}, v1, Appendix D.
+\bibitem{CL} H.-C. Cheng and P.-C. Liu, Multiple quantum hypothesis
+testing. One-shot pairwise bounds and sharp asymptotics,
+\preprint{2606.06246}.
+\bibitem{SDNA} Z. Qu, P. Richt\'arik, M. Tak\'a\v c and O. Fercoq,
+SDNA. Stochastic dual Newton ascent for empirical risk minimization,
+Proc. 33rd ICML, PMLR \textbf{48} (2016), 1823--1832, Lemma 4.
+\bibitem{WY} E. P. Wigner and M. M. Yanase, Information contents
+of distributions, Proc. Natl. Acad. Sci. USA \textbf{49} (1963), 910--918.
+\bibitem{Hansen} F. Hansen, Metric adjusted skew information,
+\preprint{math-ph/0607049}.
+\bibitem{PS} R. T. Powers and E. St{\o}rmer, Free states of
+the canonical anticommutation relations, Commun. Math. Phys.
+\textbf{16} (1970), 1--33.
+\end{thebibliography}
+\end{document}
