@@ -1,0 +1,408 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{408pt}
+\setlength{\oddsidemargin}{30pt}
+\setlength{\evensidemargin}{30pt}
+\setlength{\textheight}{653pt}
+\setlength{\topmargin}{-6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{21 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208. Independent Researcher,
+Foundational Scientific Discovery, Nuuk, Greenland. Preprint. AI assistance is detailed at the end.}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype/Link/A<</S/URI/URI(\pdfescapestring{\detokenize{#1}})>>}#2\pdfendlink}
+\title[Finite causal blindness in vacuum]{A compact analytic family of flat spacetimes\\
+with no common finite identifying order}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Lie}{\mathcal L}
+\begin{document}
+\begin{abstract}
+Can the distribution of the causal order of a single fixed number
+of independent volume samples identify every metric in a
+finite-parameter family? We construct a counterexample to
+Bombelli's family-wide conjecture. On one fixed open four-manifold
+a compact interval parametrizes pairwise nonisometric, globally
+hyperbolic flat metrics of unit volume. The metrics are jointly
+real analytic on the interior and the variation is transverse to
+Lie derivatives. Opposite parameters agree in law through order at
+least a constant times $|u|^{-6}$ as $u$ tends to zero. In particular
+the pair $u=\pm 1/10$ agrees through 385,904 events, a sufficient
+cutoff. Each pair is eventually distinguished. The Cauchy surfaces
+are noncompact.
+\end{abstract}
+\maketitle
+
+\section{Statement and interpretation}
+
+Let $P_n$ be the law of the partial order of $n$ independent
+normalized-volume points in a time-oriented spacetime, under
+strict timelike precedence. Null ties have probability zero here.
+The labellings conditional on an isomorphism class are uniform,
+so equality of $P_n$ is unaffected by forgetting labels.
+
+\begin{theorem}\label{main}
+On $M=(0,\infty)^2\times\T^2$ there is a family of
+time-oriented Lorentzian metrics $g_u$, $-1/2\le u\le1/2$,
+with the following properties.
+\begin{enumerate}
+\item The tensor is jointly real analytic on an open neighborhood
+of $[-1/2,1/2]\times M$ in $\R\times M$. The parameter image
+is compact in the smooth compact-open topology. No
+$\partial_u g_u$ is a Lie derivative.
+\item Each spacetime is globally hyperbolic and flat with total
+volume one. The metrics are pairwise nonisometric, even if time
+orientation is ignored.
+\item For $0<|u|\le1/2$ and every positive integer $n$,
+\begin{equation}\label{range}
+           64+c_*(n-1)\le (11+u^{-2})^3
+            \quad\Longrightarrow\quad P_n(g_u)=P_n(g_{-u}).
+\end{equation}
+Here $c_*=1883323/531441<4$.
+Every two distinct parameters have different laws at some finite size.
+\end{enumerate}
+\end{theorem}
+
+Bombelli's revised preprint \cite[p.~8, before (12)]{bo}
+proposes in (ii) that on each finite-parameter family some
+\emph{single} finite $n$ makes $d_n$ a distance. The angle
+between the vectors of square roots of the poset probabilities,
+up to the specified positive scale, vanishes exactly when the
+laws agree. For every fixed $n$, \eqref{range} holds for all
+sufficiently small nonzero $u$, contradicting this reading of (ii).
+In (iii) the finite size may instead depend on the pair, and
+there is an additional limit assertion. We use pairwise separation,
+without needing that limit. This distinction is also discussed in
+\cite[Sec.~6.2]{but}. We refer to the conjectures as worded in
+the revised preprint.
+
+The smooth family in \cite{smooth} already exhibits the failure
+of a single size, with an exact first separating star for selected
+pairs. Here the extra features are vacuum flatness and joint real
+analyticity in the parameter and the interior coordinates. No
+analyticity of the probabilities, norm controlling spatial infinity
+or common analytic compactification is assumed. Our argument uses
+the decay of the time thickness and two incompatible choices of
+reflection. Reconstruction from the entire sequence of order laws
+\cite{br} remains applicable.
+
+\section{A flat region and its volume}
+Use coordinates $(t,x,z,y)$ with $x\in\R$ and $z,y$ of period
+$2\pi$. Let
+\[
+ h_u=dz^2+2u\,dz\,dy+dy^2,\qquad
+ \eta_u=-dt^2+dx^2+h_u,\qquad
+ b(z)=(\cos z+\sin 2z)/10 .
+\]
+Future is increasing $t$. Write $B=b(z)$, $R=10+u^{-2}$,
+$L=R+b(y)$ for nonzero $u$. At $u=0$ take $R=L=+\infty$,
+omitting every upper constraint involving $L$. On $x>B$ put
+\[
+ f(x)=(x+2)^{-2},\qquad
+ H_u(x,z,y)=\min\{ f(x),(x-B)/2,(L-x)/2\}.
+\]
+Take the open region
+\begin{equation}\label{domain}
+ D_u=\{B<x<L,\quad 0<t<H_u(x,z,y)\}.
+\end{equation}
+Use the metric $V_u^{-1/2}\eta_u$ where $V_u=\vol_{\eta_u}(D_u)$.
+It is flat and satisfies the vacuum Einstein equation with zero
+cosmological constant. No condition of maximal extension or
+geodesic completeness is imposed.
+
+All three ceilings have spatial Lipschitz constant strictly below
+one for $x>-.2$. Indeed $|f'|\le2/(1.8)^3$ and for a side
+the bound is $\sqrt{1+.3^2/(1-u^2)}/2$. Along a future causal
+curve each ceiling minus $t$ thus strictly decreases with time.
+The two side inequalities themselves prevent leaving the
+allowed spatial range before a valid endpoint, even in the
+ambient cylinder without the ceilings. The lower time bound is
+also preserved between endpoints. Thus every ambient causal
+curve between points of $D_u$ lies in $D_u$. The ambient flat
+product has compact diamonds by completeness of its spatial
+metric and the unit speed bound. These same compact diamonds
+and strong causality prove global hyperbolicity of $D_u$.
+In particular the order test on admitted points is simply the
+ambient product test using the shortest spatial distance.
+Each vertical open time segment at fixed spatial coordinates is
+an inextendible timelike curve in the region. Any Cauchy surface
+therefore projects onto the whole open spatial domain. The latter
+is noncompact, so the Cauchy surface cannot be compact.
+
+For fixed angles there is a unique left switch $p$ between
+the rising side and $f$ with $p=B+2f(p)$ and $p<1$.
+When the right side is present its switch $q$ satisfies
+$q=L-2 f(q)$ and $q>R-1$. Indeed $x+2f(x)$ is strictly
+increasing for $x\ge-.2$ and crosses $L$ in $(R-1,L)$.
+The inequalities are strict at the outer comparison points
+because $|b|\le.2$ and $R\ge14$. For $u=0$ set $q=\infty$.
+Integrating the two triangular pieces and the intervening graph
+gives
+\begin{align}
+ V_u&=\sqrt{1-u^2}\int_{\T^2}
+ \left[ f(p)^2+\frac{1}{p+2}
+              -\frac{1}{q+2}+ f(q)^2\right]\,dz\,dy .\label{volume}
+\end{align}
+This is finite, positive and even. It is also real analytic
+in $u$, including at zero. In fact $\zeta=1/(q+2)$ satisfies
+\[
+  \zeta\big(1+u^2(12+b(y)-2\zeta^2)\big)=u^2 .
+\]
+The branch is zero at zero with a nonvanishing implicit
+derivative in $\zeta$. Away from zero the preceding switch
+derivatives are nonzero. The implicit functions extend
+analytically in local coordinates. The angles range over a
+compact set so a common small complex parameter neighborhood
+exists around each real parameter, with bounded integrands.
+Integration preserves analyticity. The formulas also hold
+on a slightly larger real interval.
+
+\section{One fixed manifold and a transverse variation}
+Let $(s,v)\in(0,\infty)^2$. To parametrize \eqref{domain}
+define
+\[
+   W^{-1}=\frac{u^2}{1+u^2(10+b(y)-B)},\qquad
+   x=B+\frac{s}{1+sW^{-1}},
+\]
+so $x$ increases bijectively from $B$ to $L$. Solve for $t$ by
+\begin{equation}\label{time}
+  v=\frac{t}{f(x)-t}+
+     \frac{2t}{x-B-2t}+
+     \frac{2u^2t}{1+u^2(10+b(y)-x-2t)} .
+\end{equation}
+For $u=0$ the third term is zero. At each admitted $x$ the
+right side is strictly increasing with positive derivative
+from zero to infinity as $t$ goes from zero to its ceiling.
+The implicit function theorem therefore gives an analytic
+diffeomorphism $\Phi_u$ onto $D_u$, jointly analytic in $u$ and
+the interior coordinates even at a tie of two ceiling functions.
+Its inverse uses $s=(x-B)/(1-(x-B)W^{-1})$ and \eqref{time}.
+This proves connectedness as well. Set
+$g_u=\Phi_u^*(V_u^{-1/2}\eta_u)$. Joint analyticity implies
+continuity into the smooth compact-open topology and hence
+compactness of the parameter image there.
+
+If a derivative of $g_u$ were a Lie derivative, pushing the
+identity to $D_u$ and subtracting the derivative of the coordinate
+change would give
+\[
+       \partial_u(V_u^{-1/2}\eta_u)
+                  =\Lie_X(V_u^{-1/2}\eta_u)
+\]
+on the interior for a smooth vector field $X$. This argument
+is local for the varying domain and global for the vector
+field at the parameter under consideration. Restrict to
+$t=1/100$, $x=2$, where the full torus occurs. The averages
+of the angular entries of the right side vanish by periodicity
+and constancy of the background matrix. The diagonal entries
+on the left would give $(V_u^{-1/2})'=0$, but the off-diagonal
+derivative would then be $V_u^{-1/2}>0$. This contradiction
+also applies at zero.
+
+\section{No global identification}
+Lift any isometry between two members, denoted by $u,u'$, to
+the universal covers of their regions. The coordinate description
+above makes these connected simply connected open sets with
+the angle coordinates unwrapped. The flat metrics have vanishing
+connection coefficients, so the isometry is the restriction of
+an invertible affine map. It conjugates the deck translations.
+Consequently it maps the angular plane onto the angular plane,
+its orthogonal $(t,x)$ plane onto the other such plane, and
+has angular part $U(z,y)^{\mathsf T}+c$ with
+$U\in{\rm GL}(2,\mathbb Z)$. Relative to the unnormalized flat
+metrics its linear part is a similarity of ratio
+$\lambda=(V_{u'}/V_u)^{1/4}$.
+
+The only relatively open three-dimensional affine patches of the lifted boundary lie in
+$t=0$. To see this, the boundary is covered by the bottom
+plane and the finitely many closed pieces of the graphs of
+the ceiling functions, including their seams. A relatively
+open piece of an affine hyperplane covered by these pieces has
+a relatively open subpiece in one of them, by the finite closed
+cover property. The graphs have no planar open piece since
+$f$ and $b$ are nonaffine analytic functions. At the spatial ends
+the time range closes up at $t=0$. The affine isometry therefore
+takes the bottom plane into that plane. Positivity of $t$ and
+the similarity condition give
+\[
+               t'=\lambda t,\qquad x'=\pm\lambda x+c_x .
+\]
+On $1<x<7$ the entire angular torus is present with common height
+$f(x)$. Thus at each corresponding $x'$ the target height must
+be independent of the angles. It must equal $f(x')$: the
+nonconstant side graphs cannot cover a whole torus by one
+level set each. Hence
+\[
+                  \lambda/(x+2)^2=(\pm\lambda x+c_x+2)^{-2}.
+\]
+All denominators before squaring are positive. Comparing the
+linear identities after taking square roots gives the plus
+sign, $\lambda=1$ and $c_x=0$.
+
+Now the two spatial intervals must coincide for every angle.
+A missing right endpoint distinguishes $u=0$ from the other
+members. Otherwise equality of their upper bounds, averaged
+over angles, gives $R=R'$. The individual constraints give
+$b(z')=b(z)$ and $b(y')=b(y)$. The fundamental cosine in each
+identity forces the respective row of $U$ to be the appropriate
+signed coordinate vector, with zero phase modulo $2\pi$.
+The second sine excludes the negative signs. Thus $U$ is the
+identity, and $h_u=h_{u'}$ forces $u=u'$. This also rules out
+identifications by reversing time. The family is a topologically
+embedded arc of distinct tensors and has no zero tangent modulo
+Lie derivatives. We make no assertion of a smooth structure on
+a quotient by all diffeomorphisms.
+
+\section{Why all small orders agree}
+For a labelled directed graph $G$ require all its edges to be
+chronological comparisons, without excluding extra comparisons.
+These probabilities determine the whole labelled order law by
+finite inclusion--exclusion. The probability factors over
+connected components of the underlying undirected graph, by
+independent sampling. Thus it suffices to treat connected $G$.
+
+For an edge let $x_0$ be the smaller spatial coordinate of
+its endpoints. The height bound and the time comparison imply
+\[
+     |\Delta x|\le f(x_0),\qquad
+     |\Delta (x+2)^3|\le
+       3+\frac{3}{(x_0+2)^3}+\frac{1}{(x_0+2)^6}\le c_*<4.
+\]
+The second inequality follows by expanding a cube and using
+$x_0+2\ge1.8$. In an $n$-vertex connected configuration the
+range of $(x+2)^3$ is less than or equal to $c_*(n-1)$ by a
+simple connecting path. This is an implication of the imposed
+edges alone.
+
+Split the integration by whether the least $x$ is at most two.
+If so and \eqref{range} holds, all points have $x\le R-1$.
+There the right ceiling is at least $.4$ and $f(x)\le1/1.8^2$,
+so that ceiling is immaterial. Simultaneous reflection $y\mapsto-y$
+identifies the two restricted integrals. Indeed it interchanges
+the ambient metrics $h_u,h_{-u}$, preserves the active left
+boundary and preserves the volume normalization by \eqref{volume}.
+If every $x>2$, the left ceiling is immaterial and simultaneous
+reflection $z\mapsto-z$ works instead. These substitutions are
+involutions, valid in both directions. The full probability is
+therefore equal. This proves \eqref{range} for every graph,
+including disconnected graphs by the preceding factorization.
+
+For $|u|=1/10$ the right side in \eqref{range} is $111^3$.
+Replacing $c_*$ by the coarser value $4$ gives the original
+guarantee $1+\lfloor(111^3-64)/4\rfloor=341892$. Keeping the
+edge estimate at $x_0+2=9/5$ instead gives
+\[
+  1+\left\lfloor(111^3-64)\frac{531441}{1883323}\right\rfloor
+  =385904 .
+\]
+Both are sufficient cutoffs for agreement. Neither calculation
+exhibits an order that distinguishes the pair at the next size.
+
+Finally the smooth globally hyperbolic, equal-volume, common
+dimension hypotheses of Braun \cite[Theorem 1.4]{br} imply
+that every pair of inequivalent members differs at some finite
+size. Indeed timelike adjacency gives the labelled order matrix,
+and null pairs can be discarded. If the matrix convention uses
+undirected comparabilities, they too are determined by this order. This completes Theorem~\ref{main}. The explicit lower bound
+does not claim to be the first separating size.
+\hfill$\square$
+
+\section{What supplied the obstruction?}
+A connected test must transport information between two regions
+whose local reflections are mutually incompatible. The available
+thickness makes that transport require many sampled sites. The
+proof does not rely on statistical scarcity alone. Even exact
+knowledge of all probabilities at a smaller size is insufficient.
+A record of absolute coordinates in a common frame is a different
+experiment.
+
+The surfaces $t=0$ and $t=H_u$ are excluded. The upper ceiling
+has seams, and the right end recedes to infinity at zero.
+There is no demand that these slabs be maximal vacuum developments,
+have compact Cauchy surfaces, or share a regular bounded observation
+region in an ambient spacetime. The distinction between vacuum
+equations in the interior and an independently selected global
+domain is substantive. Unit volume and vanishing curvature do not
+enforce any of those additional conditions.
+
+\begin{proposition}\label{zigzag}
+In a compact family of smooth globally hyperbolic metrics
+on a fixed connected manifold, continuous in the compact-open
+$C^0$ topology, suppose every member has compact Cauchy surfaces.
+Then any two points can be joined by a uniformly bounded number
+of timelike comparisons, allowing each direction separately.
+\end{proposition}
+\begin{proof}
+At a given metric take a connected smooth compact spacelike
+Cauchy surface $S$ by \cite{bs}. It remains spacelike for
+nearby metrics. In the global splitting for any such metric
+project along its timelike vertical lines. The projection of
+$S$ is open by the inverse function theorem and closed by
+compactness, so is the entire connected base. Every point
+therefore has a timelike link to $S$ or belongs to it.
+For the original metric, connectedness gives a finite zigzag
+between any two points of $S$. Indeed all comparability
+components are open, since nearby points have a common strict
+future. Each finite zigzag persists for small changes of both
+endpoints and metric. Use piecewise smooth timelike arcs with
+compact images and local endpoint segments strictly inside the
+cones, inserting an intermediate point for a constant pair.
+A finite cover of $S^2$ gives a uniform bound for the original
+metric and all sufficiently close family members. Add two
+links and take a finite cover of parameter space.
+\end{proof}
+This excludes diverging comparison distance in that setting.
+It gives no lower bound on the probability of sampling a
+particular zigzag. In particular it does not give finite
+determination of integrated order laws.
+
+The component factorization is related to substructure
+probabilities for exchangeable orders \cite{jan}. The issue
+here is the geometry that makes a connected comparison expensive
+in sample size, even with exact probabilities.
+
+\section*{Reproducibility and contributions}
+The accompanying \texttt{checks/cutoffs.py} checks the Lipschitz
+and height estimates, the exact edge bound and both floors in
+rational arithmetic. The classification of isometries and the
+order comparison use the proofs above.
+
+Rico Brinch R{\o}dgaard directed the research programme, framed the
+objectives, set constraints and verification standards, and directed
+critical reassessment. OpenAI ChatGPT and Codex generated substantial
+parts of the mathematics, including the geometric construction and comparison argument, and assisted with
+proof development and revision, software, computational tests,
+literature comparison, adversarial checks and writing. The proofs
+are mathematical arguments. The accompanying checks are internal
+and finite. They provide neither a formal verification of the
+general results nor independent academic validation.
+
+\begin{thebibliography}{99}
+\bibitem{bs} A. N. Bernal and M. S\'anchez,
+\href{https://arxiv.org/abs/gr-qc/0401112}{Smoothness of time functions and the metric splitting of globally hyperbolic spacetimes},
+Commun. Math. Phys. 257 (2005), 43--50.
+\bibitem{bo} L. Bombelli,
+\href{https://arxiv.org/pdf/gr-qc/0002053}{Statistical Lorentzian geometry and the closeness of Lorentzian manifolds},
+J. Math. Phys. 41 (2000), 6944--6958, revised preprint, p.~8.
+\bibitem{br} M. Braun, \href{https://doi.org/10.1088/1361-6382/ae456c}{Spacetime reconstruction by order and number},
+Class. Quantum Grav. 43 (2026), 045015.
+\bibitem{but} J. Butterfield, \href{https://arxiv.org/abs/2401.15474}{En route to reduction}, Sec.~6.2.
+\bibitem{jan} S. Janson, \href{https://arxiv.org/abs/0902.0306}{Poset limits and exchangeable random posets}.
+\bibitem{smooth} R. B. R{\o}dgaard,
+\href{https://github.com/FSD-roedgaard/fsd-research/blob/v1.4.0/papers/causal-order-separation/main.pdf}{The first distinguishing causal order in a smooth family of spacetimes},
+preprint (2026), archived in release 1.4.0.
+\end{thebibliography}
+\end{document}

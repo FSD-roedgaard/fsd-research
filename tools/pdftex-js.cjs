@@ -20,8 +20,8 @@ const box = {
   printErr() {},
   console,
   Date: class BuildDate extends Date {
-    constructor(...args) { super(...(args.length ? args : [Date.UTC(2026, 11, process.env.FSD_BUILD_DAY === "15" ? 15 : process.env.FSD_BUILD_DAY === "12" ? 12 : 10, 12)])); }
-    static now() { return Date.UTC(2026, 11, process.env.FSD_BUILD_DAY === "15" ? 15 : process.env.FSD_BUILD_DAY === "12" ? 12 : 10, 12); }
+    constructor(...args) { super(...(args.length ? args : [Date.UTC(2026, 11, process.env.FSD_BUILD_DAY === "21" ? 21 : process.env.FSD_BUILD_DAY === "15" ? 15 : process.env.FSD_BUILD_DAY === "12" ? 12 : 10, 12)])); }
+    static now() { return Date.UTC(2026, 11, process.env.FSD_BUILD_DAY === "21" ? 21 : process.env.FSD_BUILD_DAY === "15" ? 15 : process.env.FSD_BUILD_DAY === "12" ? 12 : 10, 12); }
   },
   setTimeout, clearTimeout
 };

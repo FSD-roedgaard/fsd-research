@@ -1,0 +1,6 @@
+$ python3 -B bernstein_checks.py
+Exact conditional spectral identities on interpolation nodes 3310 chi-square identities 230 PASS
+Exact coupled prefix integrations (including endpoints) 12 PASS
+75-digit angular controls, history-sign cells 4512 early invisible cells 768
+Max N^2 sum chi-square / delta^2 in sampled cells 2.6045367 PASS
+Finite controls only. Neither all histories nor asymptotic minimax optimality are certified by this script.

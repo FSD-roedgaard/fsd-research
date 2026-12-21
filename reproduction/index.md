@@ -4,6 +4,9 @@ Each link leads to the paper-specific commands and expected results. The scope c
 
 | Manuscript | Evidence and limits |
 |---|---|
+| [Sharp one-sided quantum extension bounds with an unrestricted reference](../papers/one-sided-extensions/checks/README.md) | Exact rational programs and a separate tensor check, including E₄(3) = 8/15. The general asymptotics require the written proof. |
+| [Moment degree and the cost of learning from repeated Bernoulli trials](../papers/bernoulli-budgets/checks/README.md) | Exact spectral and coupling checks plus decimal diagnostics at selected histories. The adaptive lower bound is proved in the paper. |
+| [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/checks/README.md) | Rational checks of ceiling bounds and both sufficient cutoffs. The geometric proof is analytic. |
 | Limits of affine representations for Boolean circuits | [Paper guide](../papers/affine-circuit-representations/README.md) · [formal](../papers/affine-circuit-representations/formal/README.md). Formal code checks the abstract affine-certificate lemmas. Counting, representation and consequence statements have additional written proofs. |
 | Simultaneous decoding bounds for finite-valued quantum readouts | [Paper guide](../papers/approximate-joint-decoding/README.md). Relative repair lemmas and exact polynomial checks support upper bounds; the operational reduction is written. No new four-bit optimum is claimed. |
 | Rank distance and joint agreement in circuits for bilinear forms | [checks](../papers/bilinear-cache-and-shared-gates/checks/README.md) · [formal](../papers/bilinear-cache-and-shared-gates/formal/README.md). Selected algebraic and operational endpoints in 27 compiled project modules; six named declarations. See the precise quantifiers in the theorem audit. |
