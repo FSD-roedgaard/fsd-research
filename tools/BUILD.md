@@ -36,3 +36,5 @@ The JavaScript translation of pdfTeX, TeX files, fonts and BibTeX sources remain
 The pinned JavaScript engine retains a fixed metadata date of 10 December 2026 for the first 28 papers. It uses 12 December 2026 (UTC minus two hours in the PDF metadata) for the twenty additions from versions 1.2.0 and 1.3.0, except the revised Boolean article. The three additions and one revision in 1.4.0 use 15 December 2026 at UTC minus two hours. Use the distributed directory names. These deterministic metadata dates do not record publication priority.
 
 For the three papers added in 1.5.0 the pinned build uses 21 December 2026, UTC minus two hours. Earlier date settings are retained.
+
+For the three papers added in 1.6.0 the pinned build uses 21 December 2026, UTC minus two hours. Earlier date settings are retained.
