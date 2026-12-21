@@ -1,0 +1,85 @@
+$ python3 -B certificates.py
+d = 4 partition (3, 0, 0, 0) distance 1/2
+d = 4 partition (2, 1, 0, 0) distance 8/15
+d = 4 partition (1, 1, 1, 0) distance 1/2
+d = 5 partition (3, 0, 0, 0, 0) distance 4/7
+d = 5 partition (2, 1, 0, 0, 0) distance 5/8
+d = 5 partition (1, 1, 1, 0, 0) distance 2/3
+PASS exact hook distance and non-necessity of divisibility
+$ python3 -B partitions.py
+Rectangles: 7125 triples, 218 extrema pairs, 30 pair ranks.
+d k  lower  exact  upper  one maximizing partition
+2 1 1/2 1/2 1/2 (1,)
+2 2 1/3 1/3 1/3 (2,)
+2 3 1/4 1/4 1/4 (3,)
+2 4 1/5 1/5 1/5 (4,)
+2 5 1/6 1/6 1/6 (5,)
+2 6 1/7 1/7 1/7 (6,)
+2 7 1/8 1/8 1/8 (7,)
+2 8 1/9 1/9 1/9 (8,)
+2 9 1/10 1/10 1/10 (9,)
+2 10 1/11 1/11 1/11 (10,)
+3 1 2/3 2/3 2/3 (1,)
+3 2 1/2 1/2 1/2 (2,)
+3 3 2/5 2/5 2/5 (3,)
+3 4 1/3 1/3 1/3 (4,)
+3 5 2/7 2/7 2/7 (5,)
+3 6 1/4 1/4 1/4 (6,)
+3 7 2/9 2/9 2/9 (7,)
+3 8 1/5 1/5 1/5 (8,)
+3 9 2/11 2/11 2/11 (9,)
+3 10 1/6 1/6 1/6 (10,)
+4 1 3/4 3/4 3/4 (1,)
+4 2 2/3 2/3 2/3 (1, 1)
+4 3 1/2 8/15 4/7 (2, 1)
+4 4 1/2 1/2 1/2 (2, 2)
+4 5 2/5 5/12 4/9 (3, 2)
+4 6 2/5 2/5 2/5 (3, 3)
+4 7 1/3 12/35 4/11 (4, 3)
+4 8 1/3 1/3 1/3 (4, 4)
+4 9 2/7 8/27 4/13 (5, 4)
+4 10 2/7 2/7 2/7 (5, 5)
+5 1 4/5 4/5 4/5 (1,)
+5 2 3/4 3/4 3/4 (1, 1)
+5 3 3/5 2/3 2/3 (1, 1, 1)
+5 4 3/5 3/5 3/5 (2, 2)
+5 5 1/2 8/15 6/11 (2, 2, 1)
+5 6 1/2 1/2 1/2 (3, 3)
+5 7 3/7 4/9 6/13 (3, 3, 1)
+5 8 3/7 3/7 3/7 (4, 4)
+5 9 3/8 2/5 2/5 (3, 3, 3)
+5 10 3/8 3/8 3/8 (5, 5)
+6 1 5/6 5/6 5/6 (1,)
+6 2 4/5 4/5 4/5 (1, 1)
+6 3 3/4 3/4 3/4 (1, 1, 1)
+6 4 3/5 2/3 9/13 (2, 2)
+6 5 3/5 5/8 9/14 (2, 2, 1)
+6 6 3/5 3/5 3/5 (2, 2, 2)
+6 7 1/2 15/28 9/16 (3, 3, 1)
+6 8 1/2 18/35 9/17 (3, 3, 2)
+6 9 1/2 1/2 1/2 (3, 3, 3)
+6 10 3/7 9/20 9/19 (4, 4, 2)
+Exact primal-dual LP checks: 430 sectors, 3568 interlacings.
+Extension levels: 37 divisible, 13 nondivisible.
+PASS. Finite rational checks only.
+$ python3 -B tensor.py
+d 2 shape (1,) reference rank 2 weights 1,0 support values 0,1/2 distance 1/2
+d 3 shape (1,) reference rank 3 weights 1,0 support values 0,1/3 distance 2/3
+d 3 shape (2,) reference rank 6 weights 1,0 support values 0,1/4,1/2 distance 1/2
+d 3 shape (1, 1) reference rank 3 weights 1,0 support values 0,1/2 distance 1/2
+d 4 shape (1,) reference rank 4 weights 1,0 support values 0,1/4 distance 3/4
+d 4 shape (2,) reference rank 10 weights 1,0 support values 0,1/5,2/5 distance 3/5
+d 4 shape (1, 1) reference rank 6 weights 1,0 support values 0,1/3 distance 2/3
+d 4 shape (3,) reference rank 20 weights 1,0 support values 0,1/6,1/3,1/2 distance 1/2
+d 4 shape (2, 1) reference rank 20 weights 1/2,1/2,0 support values 0,1/5,1/3,7/15 distance 8/15
+d 4 shape (1, 1, 1) reference rank 4 weights 1,0 support values 0,1/2 distance 1/2
+d 5 shape (1,) reference rank 5 weights 1,0 support values 0,1/5 distance 4/5
+d 5 shape (2,) reference rank 15 weights 1,0 support values 0,1/6,1/3 distance 2/3
+d 5 shape (1, 1) reference rank 10 weights 1,0 support values 0,1/4 distance 3/4
+d 5 shape (3,) reference rank 35 weights 1,0 support values 0,1/7,2/7,3/7 distance 4/7
+d 5 shape (2, 1) reference rank 40 weights 1/2,1/2,0 support values 0,1/6,1/4,3/8 distance 5/8
+d 5 shape (1, 1, 1) reference rank 10 weights 1,0 support values 0,1/3 distance 2/3
+d 4 shape (2, 2) reference rank 40 weights 1,0 support values 0,1/4,1/2 distance 1/2
+PASS direct spectral decompositions, compressed product weights, support witnesses and matching upper costs.
+PASS nine complete small levels, plus one rectangular sector at d=k=4.
+Finite tensor checks. Twirling, reference reduction and the general theorem require proof.

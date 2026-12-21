@@ -1,3 +1,21 @@
+# Changes in version 1.5.0
+
+Three preprints with editable sources and finite checks. The catalogue now contains 54 distinct works.
+
+- [A compact analytic family of flat spacetimes with no common finite identifying order](../papers/flat-vacuum/main.pdf). Two nonisometric flat spacetimes agree on random causal orders through 385,904 events. Each pair eventually separates, yet no sample size works uniformly for the family.
+- [Moment degree and the cost of learning from repeated Bernoulli trials](../papers/bernoulli-budgets/main.pdf). To learn an arbitrary distribution of coin biases, varying the repeat counts gives a faster expected Wasserstein rate than the best common count.
+- [Sharp one-sided quantum extension bounds with an unrestricted reference](../papers/one-sided-extensions/main.pdf). How close must an extendible state be to separable? With any finite reference and fixed leaf dimension d, the sharp leading coefficient in half trace distance is floor(d²/4).
+
+## Dated reading notes · 21 December 2026
+
+The [variance paper](../papers/quantum-recovery-variance/main.pdf) records an open finite binary multiplier question. In the same full-cube setting the [separating-questions theorem](../papers/separating-questions/main.pdf) gives the sharp multiplier on mean separately optimized bit error, Cₙ = n + √(n(n−1)). The [earlier five-bit upper bound](../papers/quantum-word-recovery/main.pdf) of 9.7 remains valid. The exact multiplier is 5 + √20, about 9.47214. This does not settle arbitrary nonbinary alphabets.
+
+For unrestricted binary three-flats the [parity restriction paper](../papers/parity-punctured-flats/main.pdf) gives 5/13 ≤ κ₃ < 0.42729736. The [earlier bound](../papers/punctured-binary-flats/main.pdf) and [entropy formula and intermediate bound](../papers/flat-covering/main.pdf) remain part of the record. The strict upper endpoint is an asymptotic bound. The numerical exponent is still unknown.
+
+These are cross-references. No previous manuscript has been replaced. The earlier four-bit, positive-density and Boolean recovery notices remain in the history.
+
+The release also updates the catalogue, paper index, research overview, evidence guide, citation record, build date selection, contribution statement and manifest. The website update adds three paper records, maintains original dates and links the affected editions.
+
 # Changes in version 1.4.0
 
 Three additional papers and one [correction](../papers/boolean-recovery/CORRECTION.md) follow. The fourth entry revises the same work. Earlier notes below reflect their respective versions with the corrected qualification.
