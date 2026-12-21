@@ -1,0 +1,615 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\setlength{\textwidth}{397pt}
+\setlength{\oddsidemargin}{36pt}
+\setlength{\evensidemargin}{36pt}
+\setlength{\textheight}{630pt}
+\setlength{\topmargin}{6pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\allowdisplaybreaks[2]
+\date{21 December 2026}
+\author{R. B. R{\o}dgaard}
+\address{Independent Researcher, Foundational Scientific Discovery, Nuuk, Greenland}
+\thanks{Rico Brinch R{\o}dgaard. ORCID 0009-0007-6509-2208. Independent Researcher,
+Foundational Scientific Discovery, Nuuk, Greenland. Preprint. AI assistance is detailed at the end.}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\D}{\mathsf D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Rea}{\operatorname{Re}}
+\title[One-sided quantum extensions]{Sharp one-sided quantum extension bounds with an unrestricted reference}
+\begin{document}
+\begin{abstract}
+We study the worst half trace distance of a $k$-extendible state from separability when the extended site has dimension $d$ and the reference has arbitrary finite dimension. Extensions are
+permutation invariant and need not have Bose support. No positive
+partial transpose constraint is imposed. We obtain the asymptotic coefficient $\lfloor d^2/4\rfloor$, exact bounds on divisible levels and an exact rational optimization at every level. In particular
+$E_4(3)=8/15$. The reference dimension may grow with the level. Rectangular representations give exact marginal repair losses and an obstruction to bounded-level tests with growing dimension. We also give a certified algorithm for a repeated mixed-state target with the number of leaves in binary.
+\end{abstract}
+\maketitle
+\section{A one-sided extension bound with an unrestricted reference}
+\label{sec:rward}
+Let $B=\mathbb C^d$, $d\ge2$. For $k\ge1$ write
+\[
+ E_d(k)=\sup_{A,\rho}\ \min_{\tau\in{\rm SEP}(A:B)}
+ \tfrac12\|\rho_{AB}-\tau\|_1 .
+\]
+The supremum allows any finite-dimensional $A$ and any state on
+$A\otimes B$ with a common extension to $A B_1\cdots B_k$
+having that state on every $A B_j$. Averaging over permutations of
+the $B_j$ costs nothing. There is no requirement of support on the
+symmetric subspace. Here $\mathrm{SEP}$ is the convex hull of product
+states. This distinction matters for quantitative
+de Finetti estimates. Requiring support on the symmetric subspace
+would keep just the single row sector. No positivity under
+partial transpose (PPT) is required. The unextended reference $A$ can be much larger than $B$.
+
+\begin{theorem}\label{thm:rward}
+Put $s=\min\{k,\lfloor d/2\rfloor\}$, $r=d-s$ and $L=rs$.
+Then
+\[
+ \frac{r}{r+\lceil k/s\rceil}\ \le\ E_d(k)\
+ \le\ \frac{L}{k+L}.
+\]
+In particular equality holds throughout if $s$ divides $k$.
+Divisibility is sufficient.
+For example $d=5,k=3$ gives $s=2$ but the upper bound $2/3$ is
+attained, as shown below. The upper estimate permits a separable approximant with the same
+reference marginal. For fixed $d$,
+$\lim_{k\to\infty} kE_d(k)=\lfloor d^2/4\rfloor$.
+\end{theorem}
+
+We prove the upper bound first. The lower bound will come from
+a family in which both the extension problem and the distance
+problem have explicit solutions.
+
+\subsection{An integral formula for generators}
+For a partition $\nu=(\nu_1,\ldots,\nu_d)$ of $k$, padded with zeros,
+let $V_\nu$ denote the irreducible polynomial representation of
+$U(d)$ of highest weight $\nu$, with unitary action $\pi$,
+complexified differential $D_\pi$ on matrices and dimension $D_\nu$.
+Let $v$ be a highest weight unit vector and
+$Q(U)=\pi(U)|v\rangle\langle v|\pi(U)^*$. Haar measure below is
+probability measure. Schur's lemma gives
+$D_\nu\int Q(U)\,dU=\one$.
+
+\begin{lemma}\label{lem:rward}
+Write $a_i=\nu_i+d+1-2i$. For any $d$ by $d$ matrix $M$,
+\[
+ D_\pi(M)=D_\nu\int Q(U)\,
+             \Tr\bigl[M U\operatorname{diag}(a_i)U^*\bigr]\,dU .
+\]
+One may replace the $a_i$ by their averages on each group of
+equal $\nu_i$.
+\end{lemma}
+\begin{proof}
+For skew Hermitian $Y$ let $R_Y$ differentiate along $U\exp(tY)$
+and extend the derivative complex linearly to all $Y$. This
+extension uses no Haar measure on a complexified group.
+Write $P=|v\rangle\langle v|$, $X=U^*MU$ and $E_{ij}$ for the
+matrix units. Then $R_Y X=[X,Y]$ and
+$R_Y Q=\pi(U)[D_\pi(Y),P]\pi(U)^*$.
+The raising operators $D_\pi(E_{ij})$ for $i<j$ kill $v$ and
+$D_\pi(E_{ii})v=\nu_i v$. For $i>j$, $P D_\pi(E_{ij})=0$
+by adjunction. Thus
+\[
+ D_\pi(M)Q(U)
+ =\Big(\sum_i\nu_i X_{ii}\Big)Q(U)+
+        \sum_{i>j} X_{ij}R_{E_{ij}} Q(U).
+\]
+Haar invariance gives zero integral for every derivative.
+Integration by parts replaces $X_{ij}R_{E_{ij}}Q$ under the
+integral by $(X_{jj}-X_{ii})Q$, since
+$[X,E_{ij}]_{ij}=X_{ii}-X_{jj}$. Counting each diagonal term
+gives $d+1-2i$, as asserted. To average within ties, the
+commutator relation for opposite matrix units gives
+$\|D_\pi(E_{ji})v\|^2=\nu_i-\nu_j$ for $i<j$.
+Consequently all off-diagonal generators inside an equal block
+kill $v$ and the block unitary group preserves its ray.
+Right multiplication by that group leaves $Q$ fixed, giving the
+averaging assertion.
+\end{proof}
+
+\subsection{Rounding by an actual measurement}
+Schur--Weyl duality decomposes $B^{\otimes k}$ into
+$\bigoplus_\nu V_\nu\otimes W_\nu$, where $W_\nu$ is a symmetric
+group module. The observable $\sum_j M^{(j)}$ acts as
+$D_\pi(M)\otimes\one$ on each sector, by differentiating the
+tensor power. For any extension, project onto the sectors and
+discard $W_\nu$. The resulting normalized states on $A V_\nu$
+with their sector probabilities reproduce the mean $A B_j$
+under the corresponding channels $\Phi_\nu$ with
+$\Phi_\nu^*(M)=D_\pi(M)/k$. Indeed this holds against any product
+observable on $AB$. These are channels, since one can append a
+fixed multiplicity state, embed the sector, and retain a uniformly
+chosen site.
+
+Take the averaged coefficients of Lemma~\ref{lem:rward},
+still written $a_i$. Put $l_\nu=\sum_i(-a_i)_+$. Their positive
+parts sum to $k+l_\nu$. Measure the rank-one density of effects
+$D_\nu Q(U)dU$, then prepare $U\operatorname{diag}((a_i)_+)U^*/(k+l_\nu)$
+on $B$. Define a second channel using the negative parts normalized
+by $l_\nu$ when positive, or any fixed preparation otherwise.
+These two measure-and-prepare channels $\Psi_\pm$ satisfy
+\[
+ (k+l_\nu)\Psi_+=k\Phi_\nu+l_\nu\Psi_-.
+\]
+The identity holds also with the untouched reference. In half
+trace norm the loss in using $\Psi_+$ instead of $\Phi_\nu$ is
+therefore at most $l_\nu/(k+l_\nu)$. Its output is separable
+across $A:B$ by construction, with the reference marginal intact.
+
+Averaging cannot increase the sum of the negative parts, so
+$l_\nu\le\sum_i(2i-d-1)_+=\lfloor d^2/4\rfloor$.
+If $k<\lfloor d/2\rfloor$ and $\nu$ has $h$ positive rows, their
+coefficients are positive and all the remaining coefficients
+average to $-h$. Hence $l_\nu=h(d-h)\le k(d-k)$.
+Convexity under mixing the sectors proves the upper bound in
+Theorem~\ref{thm:rward}. This proof estimates a single retained
+leaf with side information. It does not approximate the whole
+extension by a mixture of product powers.
+
+\section{Exact extension and repair in rectangular representations}
+\label{sec:rrect}
+For now take any $1\le r<d$, $s=d-r$, $m\ge1$, and $N=m+r$.
+All four dimensions or shape parameters are integers.
+Fix $A=V_\lambda$, $\lambda=(m^r)$, the diagram with $r$ rows
+of length $m$. By the Pieri rule
+$A\otimes B=V_{\lambda+e_1}\oplus V_{\lambda+e_{r+1}}$.
+Write $P$ for the projection onto the second summand. For
+$0\le f\le1$ let
+\[
+ \omega_f=f\frac P{\Tr P}
+       +(1-f)\frac{\one-P}{\Tr(\one-P)}.
+\]
+These are all invariant states for the simultaneous group action.
+All have maximally mixed reductions by irreducibility.
+Their mutual half trace distances are absolute differences in $f$.
+
+\begin{theorem}\label{thm:rrectangle}
+For $k$ equal edge targets $\omega_f$ on $A B_j$, the least
+possible maximum half trace distance over all joint states is
+\[
+ \Delta=(f-F_k)_+,\qquad
+ F_k=\frac{m+r\min\{1,ms/k\}}{m+r}.
+\]
+The distance of $\omega_f$ to separability is $(f-m/N)_+$.
+\end{theorem}
+
+\begin{proof}
+Embed $A$ in $B^{\otimes rm}$ as one copy of its representation.
+Let $X_j$ be the sum of transpositions between the $rm$ center
+positions and leaf $j$. This sum commutes with center permutations
+and acts trivially on the center multiplicity factor. For any
+partition $\alpha$ write $c(\alpha)=\sum_{(i,b)\in\alpha}(b-i)$.
+The transposition class sum acts by $c(\alpha)$ on the associated
+symmetric group module, by the Jucys--Murphy content formula.
+Subtracting the center sum from the enlarged sum gives the two
+eigenvalues $m,-r$ of $X_j$. Thus $P_j=(m\one-X_j)/N$.
+We claim
+\[
+           \lambda_{\min}\Big(\sum_j X_j\Big)=-r\min(k,ms).
+\]
+The separate bounds give $-rk$. Subtracting both internal class
+sums from the full class sum, the remaining eigenvalues have form
+$c(\mu)-c(\nu)-c(\lambda)$ for a leaf partition $\nu$ of $k$
+and total partition $\mu$, both of height at most $d$, with
+Littlewood--Richardson coefficient $c^\mu_{\nu,\lambda}>0$.
+In a Littlewood--Richardson tableau of $\mu/\nu$ each
+label $i=1,\ldots,r$ occurs $m$ times in distinct columns,
+by column strictness. Its column indices thus sum to at least
+$m(m+1)/2$. The labels in a
+Littlewood--Richardson tableau of $\mu/\nu$ can be grouped by
+their occurrence number in the row word (top down, right to left).
+For each occurrence number $a=1,\dots,m$ the occurrences of
+$1,2,\ldots,r$ lie in strictly increasing rows. Indeed the lattice
+condition places the $a$th copy of each smaller label earlier
+and a row is weakly increasing from left to right. Thus the
+sum of the row indices is at most $m\sum_{i=1}^r(s+i)$.
+Together with the column bound this gives
+$c(\mu)-c(\nu)\ge c(\lambda)-rms$, as desired.
+
+If $k\le ms$ take any $\nu$ fitting inside the $s$ by $m$ rectangle
+and $\mu=(m^r,\nu)$. Filling the appended rows with the row
+numbers of $\nu$ realizes the Littlewood--Richardson rule with the
+two factors interchanged. The content difference is $-rk$.
+If $k\ge ms$, take $\nu$ with $s$ rows all of length at least $m$
+and $\mu=(\nu,m^r)$. The same row filling gives difference $-rms$.
+This proves the claim and the mean bound $k^{-1}\sum_j P_j\le F_k\one$.
+
+Every approximant with maximum error $t$ has mean score at least
+$f-t$. Conversely average a minimizing eigenstate for the sum of
+$X_j$ over the common unitary group and leaf permutations.
+The mean score is unchanged and the reductions become $\omega_{F_k}$.
+The choice $\nu=(k)$, $\mu=\lambda+k e_1$ attains $\sum_j X_j=km$
+and thus produces $\omega_0$ by the same averaging. Mixing the
+two constructions gives every intermediate $f$.
+
+Every separable state admits an extension for every $k$, by
+reproducing each conditional leaf factor. Taking the limit gives
+the asserted lower bound on distance to separability. For equality,
+use the highest weight center vector and a leaf basis vector of
+index $d$. Their product has $X_1$ expectation zero since this
+expectation is the center occupation number $\lambda_d$. Using
+index $1$ gives $m$ instead. Twirling these products yields
+$\omega_{m/N}$ and $\omega_0$, completing the argument.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:rward}]
+Choose $s,r$ there and $m=\lceil k/s\rceil$. Then $k\le ms$,
+so $\omega_1$ has an extension and lies at distance $r/(r+m)$
+from separability. The limit follows by squeezing with $s$ eventually fixed.
+The supremum over all finite references is taken at each level,
+before passing to the limit. For $d=5,k=3$ instead take the
+rectangle parameters $s=3,r=2,m=1$. Its distance $2/3$
+matches the upper estimate from the theorem's $s=2$.
+\end{proof}
+
+\subsection{A repeated target with growing dimensions}
+For $r=s=m=n\ge 2$ and $k=2n^2$ take $f=1$. The formula
+gives $\Delta=1/4$. On any $n^2$ leaves the same target has
+an exact extension. Indeed, take a symmetrized extension on
+$n^2$ leaves and relabel its reductions. These define consistent
+states on all smaller substars even though the full star has a
+positive gap. Both the reference and leaf dimensions vary here.
+
+\subsection{What is computationally certified}
+In the homogeneous input model the tuple $(d,r,m,k,f)$ denotes
+the indicated representations, invariant marginal, and repeated
+assignments, with integers in binary and $f$ a binary rational
+given by numerator and positive denominator. Computing $F_k$,
+comparing to $f$ and returning $\Delta$ use a constant number
+of arithmetic operations on integers of bit length at most a
+constant times the input length. This gives polynomial bit cost
+for exact mixed-state decisions, and hence for every explicit
+rational promise gap. The representation promise is part of the
+input syntax. No test recognizing that promise for noisy dense
+matrices, no efficient circuit for the optimizing state, and no
+pure-state decision follow. For targets independently certified
+within $a$ of this family in maximum edge distance, the computed
+value brackets the true optimum to additive error $a$ by the
+triangle inequality.
+
+\section{An exact finite calculation for the remaining levels}
+\label{sec:rpoly}
+The upper and lower bounds of Theorem~\ref{thm:rward} need
+not be used as a decision procedure between their endpoints.
+Here is an exact alternative, permitting $A$ of any finite
+dimension. The relevant linear programs have rational coefficients.
+
+For each partition $\nu$ of $k$ of length at most $d$, padded by
+zeros, let $n_i=\nu_i+d-i$ for $1\le i\le d$. For each interlacing
+integer sequence $\nu_i\ge\kappa_i\ge\nu_{i+1}$, $1\le i<d$,
+define a vector $p^\kappa$ by partial fractions. Also define $w$
+by
+\begin{align}
+ \sum_{i=1}^d\frac{p_i^\kappa}{z-n_i}
+ &=\frac{\prod_{j=1}^{d-1}(z-\kappa_j-d+j)}
+         {\prod_{i=1}^d(z-n_i)},\label{eq:rres}\\
+ w_i&=\frac{n_i}{k}\prod_{j\ne i}
+                      \frac{n_i-n_j-1}{n_i-n_j}.\label{eq:rw}
+\end{align}
+
+\begin{theorem}\label{thm:rpoly}
+Both $w$ and $p^\kappa$ are probability vectors. With the data
+for each partition as above,
+\[
+ E_d(k)=\max_{\nu}\ \min_{u\in\operatorname{conv}\{p^\kappa\}}
+                        \tfrac12\sum_{i=1}^d |w_i-u_i|.
+\]
+The inner program also computes the distance to separability
+of the normalized Choi state of $\Phi_\nu$. For fixed $d$ the
+bit complexity is polynomial in $k$.
+\end{theorem}
+
+\begin{proof}
+Let $\Omega_\nu$ be obtained by applying $\Phi_\nu$ to half
+of a normalized maximally entangled vector on
+$\overline V_\nu\otimes V_\nu$. It is extendible by averaging
+over permutations in the sector construction. The channel is
+covariant, so the state is invariant under $\overline\pi\otimes U$.
+A nearest separable state $\sigma$ can be chosen invariant by
+twirling. Both positive and negative parts of $\Omega_\nu-\sigma$
+are invariant. Each has reference reduction
+$t\one/D_\nu$ by Schur's lemma, where
+$t=\tfrac12\|\Omega_\nu-\sigma\|_1$. Every pure input on
+$A V_\nu$ arises from the maximally entangled vector by a linear
+map $G:\overline V_\nu\to A$ with $\Tr G^*G=D_\nu$. Under this
+congruence on the reference, $\sigma$ remains separable and
+normalized, and the positive and negative summands keep trace
+$t$. The output distance is at most $t$ by the triangle
+inequality. Convexity extends this to mixed inputs, and then
+to the sector mixture. This proves the reduction to a maximum
+over the $\Omega_\nu$.
+
+Write $M=kD_\nu\Omega_\nu$ in a leaf basis. Its $(i,j)$ block
+is $\overline{D_\pi(E_{ij})}$, with the bar denoting the conjugate
+operator on the conjugate space. Indeed the block is the
+transpose of $D_\pi(E_{ji})$ by the Choi formula. For the dual
+action the complexified differential on $E_{ji}$ is
+$-\overline{D_\pi(E_{ij})}$. Hence $M$ is the negative of the
+cross term $\sum_{ij}D_{\overline\pi}(E_{ji})\otimes E_{ij}$.
+The dual representation has highest weight
+$(-\nu_d,\ldots,-\nu_1)$. For any integral highest weight
+$\xi$ the cross term with a fundamental factor acts on
+$\xi+e_j$ by $\xi_j+1-j$. This is the same one-box content
+calculation as above for polynomial weights. Adding a constant
+to all weights tensors by a determinant power and adds that
+constant times the identity to the cross term, proving the
+integral case as well.
+
+Thus the multiplicity-free summands of
+$\overline V_\nu\otimes B$ are the duals of $V_{\nu-e_i}$ for
+dominant $\nu-e_i$, with eigenvalues $n_i$ for $M$.
+Integral weights with a negative last entry are allowed.
+The Weyl dimension formula gives
+$\dim V_{\nu-e_i}/D_\nu=\prod_{j\ne i}(n_i-n_j-1)/(n_i-n_j)$.
+At an inadmissible index the product vanishes.
+The invariant block probabilities of $\Omega_\nu$ are therefore
+exactly \eqref{eq:rw}.
+
+Every invariant separable state is a mixture of twirled products
+with leaf vector $e_d$, since a common rotation brings any pure
+leaf to that vector. Before twirling, average the reference
+over the subgroup $U(d-1)$ fixing $e_d$. By the unitary branching
+rule the restriction of $\overline V_\nu$ is the multiplicity-free
+sum of $\overline V_\kappa$ over the specified interlacings.
+It suffices to take the normalized identity on each such summand.
+The resulting block probabilities are the spectral probabilities
+of $M$ on that summand tensored with $e_d$.
+
+To compute these probabilities restrict to the multiplicity
+space for $\overline V_\kappa$ in the full product under $U(d-1)$.
+The copy using $e_d$ gives one distinguished unit coordinate.
+The eigenvalues of $M$ there are $n_d$ and the $n_i$ with
+$i<d$ and $\kappa_i<\nu_i$, each once. Indeed this is exactly
+the condition that $\nu-e_i$ is dominant and still interlaces
+$\kappa$, with $i=d$ always allowed. Deleting the distinguished
+row and column compresses $M$ to the first $d-1$ leaf directions.
+Its blocks are the generators of that subgroup. Apply the same
+cross term calculation in dimension $d-1$ to each reference
+branch $\overline V_\theta$. To contribute to
+$\overline V_\kappa$ one needs $\theta=\kappa+e_j$ interlacing
+$\nu$, precisely when $\kappa_j<\nu_j$. The resulting eigenvalue
+is $\theta_j+(d-1)-j=\kappa_j+d-j$, again once.
+The diagonal resolvent entry of the distinguished coordinate
+is the characteristic polynomial of the compression divided
+by the full characteristic polynomial, by the cofactor formula.
+Reinserting canceled factors for $\kappa_j=\nu_j$ gives
+\eqref{eq:rres}. Its residues are the desired spectral probabilities.
+
+For clarity, the subgroup summand $\overline V_\kappa$ need
+not be one-dimensional. In its isotypic space $M$ acts on the
+multiplicity factor tensored with the identity on the irreducible
+factor. The cofactor ratio refers to the former only. Taking
+the normalized trace on the latter cancels its dimension.
+The full ranks sum to $d D_\nu$ and $\Tr M=k D_\nu$ since
+the channel preserves trace. Thus $w$ already includes the
+rank factors. Invariant states are scalar on each full summand, so half
+trace distance is total variation of these probabilities.
+This proves the formula. There are at most $(k+1)^d$ candidate
+partitions and at most $(k+1)^{d-1}$ interlacings per partition.
+Products and residues have bit length $O(d\log(k+d))$.
+Explicitly minimize $\tfrac12\sum_i t_i$ over $t_i\ge0$,
+$x_\kappa\ge0$ with $\sum_\kappa x_\kappa=1$ and
+$-t_i\le w_i-\sum_\kappa x_\kappa p_i^\kappa\le t_i$.
+Denominators are products of nonzero integer differences and
+the positive level. Rational linear programming \cite{gls}
+proves the bit complexity claim. This is a
+bound in the numerical level $k$, with $d$ fixed. It does not give
+a polynomial bound in the binary length of $k$ for this general
+optimization.
+\end{proof}
+
+\subsection{A hand certificate at the first strict gap}
+For $d=4,k=3$ the row and column partitions each give a unit
+point mass $w$ at a coordinate whose greatest attainable product
+weight is $1/2$, by \eqref{eq:rres}. The only other shape is
+$(2,1)$. It gives $w=(1/2,1/2,0,0)$. The four possible first
+two coordinates of the separable vertices are
+\[
+               (3/10,1/6),\quad(1/5,0),\quad(0,1/3),\quad(0,0).
+\]
+All third coordinates vanish. Thus the largest total on the
+first two coordinates is $7/15$. Measuring their union gives
+loss at least $8/15$, and the first vertex attains it.
+Consequently $1/2<E_4(3)=8/15<4/7$. This calculation uses
+only the proved finite formula, independently of a linear
+programming solver.
+
+For an additional check, in the hook sector $D_\nu=20$.
+The eigenvalues $5,3,0$ of $M$ have ranks $6,10,64$.
+The trace is $60$, giving weights $30/60,30/60,0$ on
+the three actual summands. The missing index is inadmissible.
+The compressions of the support projection to the last leaf
+direction have eigenvalues $0,1/5,1/3,7/15$ with multiplicities
+$8,3,6,3$, respectively, from the interlacing dimensions.
+This checks the normalization behind the union test.
+
+\section{A finite hierarchy with no bound on the center}
+For identical $AB$ edge requests on a star, with an arbitrary common target $\rho$, let $\Delta_j$ be
+the mixed repair optimum on $j$ leaves. By symmetrizing an
+optimizer, it is the distance to the convex set of $j$-extendible
+states. Hence for $k\ge j$,
+\[
+ 0\le\Delta_k-\Delta_j\le E_d(j),\qquad
+ \sup_{A,\rho,k\ge j}(\Delta_k-\Delta_j)=E_d(j).
+\]
+Here the optimum minimizes the largest marginal half trace
+distance over mixed joint states. Averaging identifies the problem
+with the distance to the extendible set even for targets without
+unitary symmetry. For the upper estimate take a nearest $j$-extendible state and
+then a nearest separable state, which extends indefinitely.
+For the converse use any $j$-extendible request. As $k$ increases
+its distance to $k$-extendibility approaches its distance to
+separability by Theorem~\ref{thm:rward} applied at $k$ and the
+triangle inequality. This also proves necessity and sufficiency
+of separability for extension to every finite number of copies.
+The supremum need not occur at finite $k$.
+
+For the algorithm take a dense, explicitly given rational target
+(real and imaginary parts), binary positive integer $k$, rational
+threshold $u$ and rational gap $0<g\le1$. Thus for local dimension $d$ and promised gap $g$ it suffices
+to use $j=\min(k,\lceil 2\lfloor d^2/4\rfloor/g\rceil)$ and
+optimize with accuracy $g/8$ (compare at $u+g/4$ for promise
+$\Delta_k\le u$ versus $\Delta_k\ge u+g$). Unlike a general
+star, here one can compress the SDP by decomposing the $j$
+leaves into Schur sectors. There is also a direct rational
+realization without representation matrices. A permutation
+invariant matrix on the leaves has entries depending only on
+the $d$ by $d$ table of counts of ordered input-output letter
+pairs. Use the indicators $E_t$ of those orbits as a basis.
+There are $\binom{j+d^2-1}{d^2-1}$ types. Include matrix units
+on the reference. Products of orbit indicators are computed by
+summing over three-letter count tables with the prescribed
+pair margins. For a fixed output pair of words, each table
+contributes the product, over outer letter pairs, of the
+multinomial counts of the middle letter. Adjoint swaps the
+two indices and trace keeps diagonal types with their multinomial
+multiplicities. The single-leaf partial trace fixes its two
+letters, requires all other pairs diagonal, and counts their
+multinomial multiplicity. All counts have polynomial bit length.
+
+These matrices form a unital star algebra. For Hermitian $X$
+in it, positivity is equivalent to positivity of the small Gram
+matrix $(\Tr E_u^* X E_v)_{uv}$ with reference units included.
+Indeed a negative spectral projection would itself be in the
+algebra by polynomial interpolation, contradicting the tested
+quadratic forms. Impose trace one and use a positive slack
+majorizing the difference on the requested marginal, minimizing
+its trace. For a traceless Hermitian difference $H$, the least
+$\Tr Z$ subject to $Z\ge H$ and $Z\ge0$ is $\Tr H_+$, by
+testing the positive spectral projection and taking $Z=H_+$.
+The maximally mixed matrix is strictly feasible for
+positivity, with a Gram margin at least $1/(\dim A\, d^j)$
+by disjoint supports. Take twice the identity for slack, with
+trace capped at $4\dim A\,d$. Equality elimination and rational
+separation have polynomial bit cost \cite{gls}. Explicitly, the
+coefficients of any feasible state have absolute value at most
+one, the slack entries are bounded by the cap, and an interior
+radius follows by dividing the smallest strict margin by $2(1+\sum_i\|C_i\|_F)$, where the $C_i$ are the linear
+coefficient matrices in the block diagonal constraint, in the trace-one affine space. These bounds
+have polynomial logarithms. Thus for fixed $d$ this decision
+uses polynomial bit time in the dense input length, $\log(k+1)$
+and $1/g$, including inverse polynomial gaps. The number of requested
+leaves can be supplied in binary. This is a mixed-state
+promise algorithm. It need not output a global witness of
+polynomial size in $\log k$.
+
+
+\section{Prior results and scope}
+The hierarchy and its convergence have a substantial history
+\cite{dps,ckmr,km}. With an arbitrary untouched reference,
+Christandl et al.\ \cite[Theorem II.7$'$]{ckmr} give an
+order $d^2/k$ estimate. The separable mixture of Chen et al.\
+\cite[Theorem 1]{chen} bounds the half distance by $d^2/(k+d^2)$
+and preserves the reference marginal. Measure-and-prepare
+approximation for symmetric broadcast channels also appears in
+\cite[Theorem 5]{chiri}. With Bose support the bound
+$(d-1)/(k+d-1)$ is already available \cite[Corollary 5]{nop}.
+For an extended qubit the existence of a Bose extension follows
+from ordinary extendibility \cite[Theorem 2]{liqubit}. Thus
+the qubit upper estimate is prior. In higher dimension the
+distinction affects the answer. At $d=4,k=3$ the Bose bound is
+$1/2$, below the ordinary value proved above.
+
+The two-sided bound of \cite[Corollary 1.5]{gwx} at levels
+$(1,k)$ gives the upper estimate $\tfrac12\sqrt{(d^2-1)/k}$
+after dropping the other dimension constraint. Rates with both
+dimensions fixed, including order $1/k$ without PPT, are treated
+in \cite{zb,zlong}. Here the optimizing reference can grow.
+We make no assertion about a sharp coefficient at fixed reference
+dimension or the PPT hierarchy.
+
+The orbit identity is a coherent upper symbol calculation.
+See Simon \cite[Appendix 2]{simon} and the shifted moment map
+formula of Leung, Li and Ma \cite[Eq.~(2.5), Theorem 2.4]{llm}.
+On a block of equal rows $a,\ldots,b$ the positive roots outside
+the stabilizer contribute $(d-b)-(a-1)=d+1-a-b$, exactly the
+averaged shift above. Our use of this formula is to optimize the
+negative mass and match it with examples. Werner and isotropic
+thresholds \cite{jv} and the sector energies in \cite[Supplement
+B--C]{jsz} precede the rectangular calculation. The latter is
+best viewed as a specialization to a fixed irreducible center.
+Schur compression \cite{tap}, branching coefficients \cite{bch}
+and the representation rules \cite{fulton} are established tools.
+
+\paragraph{What the Choi reduction uses.}
+Zeiss and Berta \cite[Appendix B.1, in particular (B.2)]{zlong}
+decompose the same one-site channel into covariant Pieri
+channels. In their notation the coefficient is the ratio of
+symmetric-group dimensions after and before removal of box $i$,
+or $n_i D_{\nu-e_i}/(kD_\nu)$ in ours. This is exactly $w_i$.
+Their Choi blocks and arbitrary-reference norm comparison in
+Lemma B.1 already supply the sector structure and a bound by the
+sum of absolute channel coefficients. A Schmidt number bound
+$d-1$ for specified maps there does not impose Schmidt number one
+when $d>2$. Here the extra step needed for the optimization is to
+describe the entire separable slice by the vectors $p^\kappa$
+and attain the norm comparison on normalized Choi inputs.
+Ye, Bergh and Datta \cite[Theorems 1--3]{ybd} compare symmetric
+state marginals and permutation-covariant channel reductions
+with mixtures of independent or almost independent objects.
+Their channel inputs and outputs are repeated systems. A single
+irreducible input and the optimization over separable states
+of its reference and one leaf are different targets.
+These comparisons leave priority open. The rational program
+evaluates a worst-case gap. The mixed star decision above has
+the additional repeated-target promise. Neither procedure
+decides general separability or arbitrary pure marginal problems.
+
+\section*{Reproducibility and contributions}
+Run \texttt{certificates.py}, \texttt{partitions.py} and
+\texttt{tensor.py} in the accompanying checks directory.
+The rational calculator checks primal and dual witnesses for
+$2\le d\le6$, $1\le k\le10$. A separate tensor implementation
+checks small spectra and product compressions, including the hook.
+No numerical optimization is needed to justify the limiting coefficient.
+
+Rico Brinch R{\o}dgaard directed the research programme, framed the
+objectives, set constraints and verification standards, and directed
+critical reassessment. OpenAI ChatGPT and Codex generated substantial
+parts of the mathematics, including the extremal argument, constructions and finite optimization, and assisted with
+proof development and revision, software, computational tests,
+literature comparison, adversarial checks and writing. The proofs
+are mathematical arguments. The accompanying checks are internal
+and finite. They provide neither a formal verification of the
+general results nor independent academic validation.
+
+\begin{thebibliography}{99}
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver, Geometric Algorithms and Combinatorial Optimization, Springer, 1988.
+\bibitem{dps} A. C. Doherty, P. A. Parrilo and F. M. Spedalieri, Complete family of separability criteria, Phys. Rev. A \textbf{69} (2004), 022308.
+\bibitem{ckmr} M. Christandl, R. K\"onig, G. Mitchison and R. Renner, One-and-a-half quantum de Finetti theorems, Commun. Math. Phys. \textbf{273} (2007), 473--498. arXiv:quant-ph/0602130.
+\bibitem{gwx} F. G. Jeronimo, P. Wu and H. Xu, Optimal quantum de Finetti theorems via argmax rounding, arXiv:2608.02590.
+\bibitem{zb} J. A. Zeiss and M. Berta, The power of PPT in quantum de Finetti theorems, arXiv:2612.25029.
+\bibitem{jv} P. D. Johnson and L. Viola, Compatible quantum correlations on extension problems for Werner and isotropic states, Phys. Rev. A \textbf{88} (2013), 032323. arXiv:1305.1342.
+\bibitem{jsz} D. Jakab, A. Solymos and Z. Zimbor\'as, Extendibility of Werner states, arXiv:2208.13743.
+\bibitem{fulton} W. Fulton and J. Harris, Representation Theory, Springer, 1991.
+\bibitem{km} R. K\"onig and G. Mitchison, A most compendious and facile quantum de Finetti theorem, arXiv:quant-ph/0703210.
+\bibitem{chen} J. Chen, Z. Ji, N. Yu and B. Zeng, Detecting consistency of overlapping quantum marginals by separability, arXiv:1509.06591.
+\bibitem{chiri} G. Chiribella, On quantum estimation, quantum cloning and finite quantum de Finetti theorems, arXiv:1010.1875.
+\bibitem{nop} M. Navascu\'es, M. Owari and M. B. Plenio, The power of symmetric extensions for entanglement detection, arXiv:0906.2731.
+\bibitem{liqubit} Y. Li, S. Huang, D. Ruan and B. Zeng, Symmetric vs. bosonic extension for bipartite states, arXiv:1809.05641.
+\bibitem{simon} B. Simon, The classical limit of quantum partition functions, Commun. Math. Phys. 71 (1980), 247--276. DOI 10.1007/BF01197294.
+\bibitem{llm} N. C. Leung, Q. Li and Z. N. Ma, Geometric quantization and quantum moment maps on coadjoint orbits and K\"ahler--Einstein manifolds, arXiv:2010.14339.
+\bibitem{bch} D. Bacon, I. L. Chuang and A. W. Harrow, The quantum Schur transform I. Efficient qudit circuits, arXiv:quant-ph/0601001.
+\bibitem{tap} Y. Li et al., Tapping into permutation symmetry for improved detection of $k$-symmetric extensions, arXiv:2309.04144.
+\bibitem{zlong} J. A. Zeiss and M. Berta, The power of PPT in quantum de Finetti theorems, Hexagon 2612.00375v3, Appendix B.1, pp.~75--77.
+\bibitem{ybd} L. Ye, B. Bergh and N. Datta, Quantum de Finetti theorems for states and channels in any distance measure, arXiv:2609.40343v1.
+\end{thebibliography}
+\end{document}
