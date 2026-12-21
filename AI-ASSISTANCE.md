@@ -13,3 +13,7 @@ For the nine additions in 1.3.0 the director set the research objectives and ver
 ## Version 1.4.0
 
 OpenAI ChatGPT and Codex assisted extensively with mathematical exploration, central arguments and proofs, computation, code, literature review, checks and drafting. Rico Brinch Rødgaard directed the research and set objectives, constraints and verification standards. No independent human validation is claimed. The mathematical work includes the quantum construction and converse, the two recovery estimates, the entropy and parity arguments, the certificate computations and the Boolean revision. See the contributions in each paper.
+
+## Version 1.5.0
+
+Rico Brinch Rødgaard directed the programme and set objectives, constraints and verification standards. OpenAI ChatGPT and Codex generated central mathematical arguments, proof text, software and checks, and assisted extensively with literature work, revision and writing. The evidence is internal. No independent academic validation or priority is claimed. See each paper for details of the construction, proof work and limits of computation.
